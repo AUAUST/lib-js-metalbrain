@@ -31,3 +31,8 @@ entries:
     tried: running the suite after a sync
     stopped: 151 tests failed; built first so exports were written
     created: 2026-12-25T20:08:06Z
+  - id: FR-b935de
+    subject: readdirSync recursive follows symlinks
+    tried: listing a project's files with its linked node_modules
+    stopped: the test hung; removed node_modules first
+    created: 2026-12-25T20:18:05Z

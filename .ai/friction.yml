@@ -76,3 +76,13 @@ entries:
     tried: gh issue view, gh search issues and a GraphQL read of an issue edit history
     stopped: refused; planning issue read and search used instead, edit history left unread
     created: 2026-12-25T22:32:55Z
+  - id: FR-502507
+    subject: shell guard on zsh parameter flags
+    tried: a for loop splitting a variable with ${=d}
+    stopped: the PreToolUse guard failed to parse it and ran no check, the command running unguarded
+    created: 2026-12-25T23:27:39Z
+  - id: FR-7a2937
+    subject: changeset version on a self-dependency
+    tried: a plain ^0.1.0 range on the package itself
+    stopped: "versioning rewrote it to the unpublished version; an npm: alias keeps the range"
+    created: 2026-12-25T23:27:42Z

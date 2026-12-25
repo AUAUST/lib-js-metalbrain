@@ -46,6 +46,46 @@ test.each([
   });
 });
 
+test.each([
+  "npx prettier ${=d}",
+  "sed -n 1p ${(f)x}",
+  'kill 12 "',
+  "gh issue view 1 ${=d}",
+])("denies %s, which it cannot read", async (command) => {
+  await expect(guard(command)).resolves.toEqual({
+    decision: "deny",
+    reason: expect.stringMatching(
+      /^the command is not valid shell: .*rewrite it in POSIX sh/v,
+    ),
+  });
+});
+
+test("denies a git command its host's own copy of the parser cannot read", async () => {
+  class ShellSyntaxError extends SyntaxError {
+    override readonly name = "ShellSyntaxError";
+  }
+
+  await expect(
+    guard("git status ${=d}", {
+      ...claudeHost,
+      loadGuards: () => {
+        return Promise.resolve({
+          findGateBypass() {
+            throw new ShellSyntaxError("invalid parameter name");
+          },
+        });
+      },
+    }),
+  ).resolves.toEqual({
+    decision: "deny",
+    reason: expect.stringContaining("invalid parameter name"),
+  });
+});
+
+test("lets run an unreadable command holding nothing it checks", async () => {
+  await expect(guard("echo ${=d}")).resolves.toBeUndefined();
+});
+
 test("denies a trap its host states for its own program", async () => {
   await expect(
     guard("pnpm skiff sail", {

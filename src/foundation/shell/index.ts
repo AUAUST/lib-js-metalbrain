@@ -10,6 +10,7 @@ export { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError.ts";
 export { parseShell } from "#foundation/shell/operations/parseShell.ts";
 // @end
 
+export { explainUnreadableShell } from "#foundation/shell/utils/explainUnreadableShell.ts";
 export { quoteShellWord } from "#foundation/shell/utils/quoteShellWord.ts";
 export { readShellLiteral } from "#foundation/shell/utils/readShellLiteral.ts";
 export { readShellProgram } from "#foundation/shell/utils/readShellProgram.ts";

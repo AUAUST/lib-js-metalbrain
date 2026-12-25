@@ -1,4 +1,4 @@
-import { ShellSyntaxError } from "#foundation/shell";
+import { explainUnreadableShell } from "#foundation/shell";
 import { validateBashPayload } from "#metalbrain/claude/checks/operations/validateBashPayload.ts";
 import type { ClaudeHost, HookGuards } from "#metalbrain/claude/ports";
 import type { HookVerdict } from "#metalbrain/runtimes";
@@ -12,11 +12,13 @@ async function findDenial(
   try {
     bypass = await findGateBypass?.(command);
   } catch (error) {
-    if (!(error instanceof ShellSyntaxError)) {
+    const unreadable = explainUnreadableShell(error);
+
+    if (unreadable === undefined) {
       throw error;
     }
 
-    return `the command is not valid shell: ${error.message}`;
+    return unreadable;
   }
 
   if (bypass !== undefined) {

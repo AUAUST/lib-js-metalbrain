@@ -24,6 +24,7 @@ import type {
 import { isArray } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
 
+import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError.ts";
 import { hasBraceExpansion } from "#foundation/shell/utils/hasBraceExpansion.ts";
 import { hasTilde } from "#foundation/shell/utils/hasTilde.ts";
 import { isNode } from "#foundation/shell/utils/isNode.ts";
@@ -411,8 +412,8 @@ function createReader(
  * nested in a substitution following the command holding it. A `for` loop over
  * literal words lists its body once per word, the loop variable read as that word.
  *
- * @throws {ShellSyntaxError} `source` is no valid Bash, asking for POSIX sh when
- * it uses another shell's feature.
+ * @throws {ShellSyntaxError} `source` is no valid Bash, or uses another
+ * shell's feature.
  */
 export function parseShell(source: string): readonly ShellCommand[] {
   const loaded = loadParser();
@@ -427,8 +428,10 @@ export function parseShell(source: string): readonly ShellCommand[] {
       throw readParseError(source, error, loaded.createSourceIndex);
     }
 
-    if (error instanceof ShSyntaxError && error.code === ErrorCode.Language) {
-      throw readDialectError(source, error.message);
+    if (error instanceof ShSyntaxError) {
+      throw error.code === ErrorCode.Language
+        ? readDialectError(source, error.message)
+        : new ShellSyntaxError(error.message, 0, 0);
     }
 
     throw error;

@@ -209,4 +209,6 @@ entries:
       - A decided count of this repository's word caps, which a release read from its installation empties
     facts:
       - With markers in both, 0.1.0 sync wrote the checkout's texts; resolving outside the package scope wrote the release's (run on 0.1.0, 2026-12-26).
+      - "`createLoadPlan` counts words of installed agent files, so once these hold release texts, ownership alone cannot count the source (read at 6dffdd8)."
+      - "`findReadingViolations` judges texts of `readTextPackage`, the running package, so a release run skips this repository's own (read at 6dffdd8)."
     created: 2026-12-25T23:29:01Z

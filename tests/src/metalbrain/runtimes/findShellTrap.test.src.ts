@@ -59,7 +59,6 @@ describe("findShellTrap", () => {
     ["timeout as an argument", "pnpm vitest --timeout 5"],
     ["a lone =", "[ a = b ]"],
     ["= inside a word", "git log --format=%H"],
-    ["zsh-only syntax", "echo ${(f)x}"],
     [
       "a single-quoted metalbrain argument",
       "metalbrain friction search '$(rm -rf x)'",
@@ -80,5 +79,9 @@ describe("findShellTrap", () => {
     ["pgrep alone", "pgrep -f vitest"],
   ])("passes %s", (_case, command) => {
     expect(findShellTrap(command)).toBeUndefined();
+  });
+
+  test("refuses a command it cannot read", () => {
+    expect(findShellTrap("echo ${(f)x}")).toContain("rewrite it in POSIX sh");
   });
 });

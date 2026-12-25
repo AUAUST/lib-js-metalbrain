@@ -6,7 +6,7 @@ export function readDialectError(source: string, message: string) {
     message,
   );
 
-  const text = `${match?.[3] ?? message}: write POSIX sh`;
+  const text = match?.[3] ?? message;
 
   if (match?.[1] === undefined || match[2] === undefined) {
     return new ShellSyntaxError(text, 0, 0);

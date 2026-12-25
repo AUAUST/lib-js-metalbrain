@@ -1,4 +1,4 @@
-import { ShellSyntaxError } from "#foundation/shell";
+import { explainUnreadableShell } from "#foundation/shell";
 import { checkGithubWrite } from "#metalbrain/planning/issues/contract/operations/checkGithubWrite.ts";
 import { parseDirectIssueCalls } from "#metalbrain/planning/issues/contract/operations/parseDirectIssueCalls.ts";
 import type { DirectIssueCall } from "#metalbrain/planning/issues/contract/types";
@@ -65,11 +65,13 @@ export async function checkGithubCommand(
   try {
     calls = parseDirectIssueCalls(command);
   } catch (error) {
-    if (error instanceof ShellSyntaxError) {
-      return `the command is not valid shell: ${error.message}`;
+    const unreadable = explainUnreadableShell(error);
+
+    if (unreadable === undefined) {
+      throw error;
     }
 
-    throw error;
+    return unreadable;
   }
 
   const refused = calls.find(({ bypass }) => bypass === undefined);

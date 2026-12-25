@@ -1,9 +1,9 @@
 import {
+  explainUnreadableShell,
   parseShell,
   readShellLiteral,
   readShellProgram,
   readShellText,
-  ShellSyntaxError,
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell";
@@ -215,8 +215,8 @@ function findCommandTrap(
 /**
  * Finds the first shell trap the Bash `command` falls into under zsh on macOS,
  * `npx`, `npm`, a `metalbrain` argument the shell expands, a signal beyond one
- * PID and those `binaryTraps` find included, returning its fix, or `undefined`
- * when it has none or is no valid Bash.
+ * PID and those `binaryTraps` find included, returning its fix or `undefined`.
+ * A command that is no valid Bash is a trap.
  */
 export function findShellTrap(
   command: string,
@@ -227,11 +227,13 @@ export function findShellTrap(
   try {
     commands = parseShell(command);
   } catch (error) {
-    if (error instanceof ShellSyntaxError) {
-      return;
+    const unreadable = explainUnreadableShell(error);
+
+    if (unreadable === undefined) {
+      throw error;
     }
 
-    throw error;
+    return unreadable;
   }
 
   for (const shellCommand of commands) {

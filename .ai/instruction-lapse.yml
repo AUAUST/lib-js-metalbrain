@@ -9,3 +9,8 @@ entries:
     happened: planning, records and commands modules printed whole in a few calls, passing the thoroughness limit before the first edit
     expected: read by search and line range only what the next edit needs
     created: 2026-12-25T22:41:56Z
+  - id: IL-f9ba29
+    subject: unquoted glob argument in a shell command
+    happened: grep --include=*.ts left unquoted, zsh refused it
+    expected: every literal argument single-quoted
+    created: 2026-12-25T23:36:19Z

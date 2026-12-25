@@ -10,7 +10,8 @@ export interface HookGuards {
    * The part of a shell command skipping the commit gate, or `undefined`.
    * Without it, none is found.
    *
-   * @throws {ShellSyntaxError} When the command is not valid shell.
+   * @throws {SyntaxError} The command is not valid shell, the error named
+   * `ShellSyntaxError`.
    */
   findGateBypass?(
     command: string,

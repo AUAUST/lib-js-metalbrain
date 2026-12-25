@@ -156,7 +156,7 @@ entries:
     want: Each recipe an agent can derive becomes a principle with its premise, stop and refusal lists kept exact
     leads:
       - "Condense session, 2026-12-06: main-session passes, issue-tree Deepening and Readiness, curation stages 2-6 remain exact recipes"
-      - "Condense session, 2026-12-06: dispatch layering waits on AUAUST/lib-js-engrenage#1197; the walking table could move into walk check"
+      - "Condense session, 2026-12-06: dispatch layering waits on #6; the walking table could move into walk check"
       - "Reduction pass, 2026-12-15: curation stage 1 condensed; debugging Diagnosis already states principles, kept"
     created: 2026-12-06T13:15:24Z
   - id: BL-f204e8

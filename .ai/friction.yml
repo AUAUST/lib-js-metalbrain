@@ -41,3 +41,8 @@ entries:
     tried: running the gates of two clones at once
     stopped: each failed one test on a timeout at load 20; ran them one after the other
     created: 2026-12-25T20:55:55Z
+  - id: FR-bac565
+    subject: temporary test project without the package linked
+    tried: reproducing a sync defect in a test fixture
+    stopped: reference blocks are left unfilled with only a warning, so the test passed; linked the package
+    created: 2026-12-25T21:06:49Z

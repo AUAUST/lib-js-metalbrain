@@ -1,0 +1,6 @@
+{
+  "agent:analyser": 16,
+  "main": 16,
+  "skill:analysis": 16,
+  "skill:curation": 16
+}

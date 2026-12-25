@@ -1,0 +1,7 @@
+{
+  "baseBranch": "main",
+  "access": "restricted",
+  "commit": false,
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "changelog": "@auaust/engrenage/changesets/changelog"
+}

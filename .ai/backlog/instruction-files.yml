@@ -200,15 +200,14 @@ entries:
     want: the overrun message asking for that weighing, and a command raising a role's cap to its measured count.
     created: 2026-11-22T00:00:00Z
   - id: BL-633e23
-    title: This repository fills its agent files from its own `data/`, not its installed release
+    title: This repository's own instruction texts escape the check that entries state what their readers read
     sites:
-      - src/metalbrain/instructions/operations/resolveAgentReference.ts
-    why: A `@reference` to `@auaust/metalbrain` resolves by package self-reference to the checkout; code loads from the release
-    want:
-      - Agent files follow the release until it is upgraded
-      - A decided count of this repository's word caps, which a release read from its installation empties
+      - src/metalbrain/instructions/operations/findReadingViolations.ts
+    why: The check judges the texts and entries of the running package, here the installed release
+    want: A test of this repository judges the source's texts against the source's entries
     facts:
-      - With markers in both, 0.1.0 sync wrote the checkout's texts; resolving outside the package scope wrote the release's (run on 0.1.0, 2026-12-26).
-      - "`createLoadPlan` counts words of installed agent files, so once these hold release texts, ownership alone cannot count the source (read at 6dffdd8)."
       - "`findReadingViolations` judges texts of `readTextPackage`, the running package, so a release run skips this repository's own (read at 6dffdd8)."
+    leads:
+      - Agent files here take their texts from this checkout, chosen 2026-12-26 to try instructions before release
+      - An instruction needing unreleased code may fail this repository's sync (untried, 2026-12-26)
     created: 2026-12-25T23:29:01Z

@@ -16,8 +16,8 @@ export function createConfigProvider({
   getReporter,
 }: {
   /**
-   * Loads what finds the projects without metalbrain's own config, called only
-   * for one of them, with the directory it was looked for from.
+   * Loads what finds a project without metalbrain's own config, given the
+   * directory searched from.
    */
   loadFallback(directory: Directory): Promise<SourceProvider>;
   /**

@@ -22,6 +22,7 @@ export {
 } from "#metalbrain/records";
 export type {
   CitationPolicy,
+  DisclosurePolicy,
   FoundRecord,
   GroupedRecordKind,
   RecordField,

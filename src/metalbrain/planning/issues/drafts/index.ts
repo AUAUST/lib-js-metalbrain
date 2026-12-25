@@ -7,9 +7,12 @@ export { createDraft } from "#metalbrain/planning/issues/drafts/operations/creat
 export { createPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/createPublishedIssue.ts";
 export { detachSubIssues } from "#metalbrain/planning/issues/drafts/operations/detachSubIssues.ts";
 export { fetchPublishedDraft } from "#metalbrain/planning/issues/drafts/operations/fetchPublishedDraft.ts";
+export { findDraftDisclosures } from "#metalbrain/planning/issues/drafts/operations/findDraftDisclosures.ts";
+export { findPublicationDisclosures } from "#metalbrain/planning/issues/drafts/operations/findPublicationDisclosures.ts";
 export { finishPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/finishPublishedIssue.ts";
 export { linkPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/linkPublishedIssue.ts";
 export { linkSubIssues } from "#metalbrain/planning/issues/drafts/operations/linkSubIssues.ts";
+export { listExternalWriteLogs } from "#metalbrain/planning/issues/drafts/operations/listExternalWriteLogs.ts";
 export { publishIssues } from "#metalbrain/planning/issues/drafts/operations/publishIssues.ts";
 export { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDraft.ts";
 export { readLocalDrafts } from "#metalbrain/planning/issues/drafts/operations/readLocalDrafts.ts";
@@ -35,6 +38,7 @@ export { checkDraftReferences } from "#metalbrain/planning/issues/drafts/utils/c
 export { checkDrafts } from "#metalbrain/planning/issues/drafts/utils/checkDrafts.ts";
 export { checkExternalDraft } from "#metalbrain/planning/issues/drafts/utils/checkExternalDraft.ts";
 export { createManifestSchema } from "#metalbrain/planning/issues/drafts/utils/createManifestSchema.ts";
+export { explainPublishRefusal } from "#metalbrain/planning/issues/drafts/utils/explainPublishRefusal.ts";
 export { findBlockersField } from "#metalbrain/planning/issues/drafts/utils/findBlockersField.ts";
 export { findCycles } from "#metalbrain/planning/issues/drafts/utils/findCycles.ts";
 export { findPublishedLocation } from "#metalbrain/planning/issues/drafts/utils/findPublishedLocation.ts";
@@ -46,11 +50,11 @@ export { isExternalWrite } from "#metalbrain/planning/issues/drafts/utils/isExte
 export { isForeignReference } from "#metalbrain/planning/issues/drafts/utils/isForeignReference.ts";
 export { listBodyLogs } from "#metalbrain/planning/issues/drafts/utils/listBodyLogs.ts";
 export { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";
-export { listExternalWriteLogs } from "#metalbrain/planning/issues/drafts/utils/listExternalWriteLogs.ts";
 export { listManifestOptions } from "#metalbrain/planning/issues/drafts/utils/listManifestOptions.ts";
 export { listManifestTexts } from "#metalbrain/planning/issues/drafts/utils/listManifestTexts.ts";
 export { listPublishedFieldValues } from "#metalbrain/planning/issues/drafts/utils/listPublishedFieldValues.ts";
 export { listResplitLogs } from "#metalbrain/planning/issues/drafts/utils/listResplitLogs.ts";
+export { listTexts } from "#metalbrain/planning/issues/drafts/utils/listTexts.ts";
 export { listTypeFields } from "#metalbrain/planning/issues/drafts/utils/listTypeFields.ts";
 export { localizeReferences } from "#metalbrain/planning/issues/drafts/utils/localizeReferences.ts";
 export { locateFetchedIssue } from "#metalbrain/planning/issues/drafts/utils/locateFetchedIssue.ts";
@@ -63,6 +67,7 @@ export { renderDraft } from "#metalbrain/planning/issues/drafts/utils/renderDraf
 export { renderDraftReferences } from "#metalbrain/planning/issues/drafts/utils/renderDraftReferences.ts";
 export { resolveIssueLocation } from "#metalbrain/planning/issues/drafts/utils/resolveIssueLocation.ts";
 export { resolveManifestTarget } from "#metalbrain/planning/issues/drafts/utils/resolveManifestTarget.ts";
+export { resolveReferenceRepository } from "#metalbrain/planning/issues/drafts/utils/resolveReferenceRepository.ts";
 export { resolveReferenceStem } from "#metalbrain/planning/issues/drafts/utils/resolveReferenceStem.ts";
 export { resolveStemArguments } from "#metalbrain/planning/issues/drafts/utils/resolveStemArguments.ts";
 export { splitBodySections } from "#metalbrain/planning/issues/drafts/utils/splitBodySections.ts";

@@ -9,6 +9,7 @@ export { createCommandHost } from "#metalbrain/commands/adapters/createCommandHo
 export { createCommandProject } from "#metalbrain/commands/adapters/createCommandProject.ts";
 export { createConfigProvider } from "#metalbrain/commands/adapters/createConfigProvider.ts";
 export { createConfigSource } from "#metalbrain/commands/adapters/createConfigSource.ts";
+export { createDisclosurePolicy } from "#metalbrain/commands/adapters/createDisclosurePolicy.ts";
 export { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
 export { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 export { loadHostedSource } from "#metalbrain/commands/adapters/loadHostedSource.ts";

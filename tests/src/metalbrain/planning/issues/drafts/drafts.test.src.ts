@@ -429,13 +429,77 @@ describe("a draft citing a report file as a source", () => {
   );
 });
 
+describe("a draft for a public repository", () => {
+  async function check(config: object, draft: string) {
+    const source = await createProject({
+      ".config/metalbrain.mjs": `export default ${JSON.stringify({
+        github: { repository: "AUAUST/app", ...config },
+      })};`,
+      ".config/metalbrain/github.json": JSON.stringify({
+        ...snapshot,
+        repositories: {
+          ...snapshot.repositories,
+          kit: { ...snapshot.repositories.app, repository: "AUAUST/kit" },
+        },
+      }),
+      ".ai/issues/kit.new-x.draft.md": draft,
+      ".ai/issues/new-y.draft.md": first,
+    });
+
+    return checkDrafts(source, "kit.new-x");
+  }
+
+  const kit = { repository: "AUAUST/kit", visibility: "public" };
+
+  const app = { repository: "AUAUST/app", visibility: "private" };
+
+  test("is refused when it links the private repository it is written from", async () => {
+    const { lines, passed } = await check(
+      {
+        repositories: { app, kit },
+      },
+      first.replace(
+        "- Done.",
+        "- Done after #{new-y}, #{app.4} and AUAUST/other.",
+      ),
+    );
+
+    expect(passed).toBe(false);
+
+    expect(lines).toContainEqual(
+      expect.stringMatching(
+        /^kit\.new-x: the draft references `AUAUST\/other`, `app\.4`, `#\{new-y\}`, not stated public/u,
+      ),
+    );
+  });
+
+  test("is refused until the origin's visibility is stated", async () => {
+    const { lines } = await check(
+      {
+        repositories: { kit },
+      },
+      first,
+    );
+
+    expect(lines).toContainEqual(
+      expect.stringContaining(
+        "nothing states whether AUAUST/app is private or public",
+      ),
+    );
+  });
+});
+
 describe("checkIssues", () => {
   test("takes a sub-issue whose owner is spelled in another case", async () => {
     const source = await createProject({
       ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
           repository: "AUAUST/app",
-          repositories: { kit: "auaust/kit", other: "acme/other" },
+          repositories: {
+            app: { repository: "AUAUST/app", visibility: "private" },
+            kit: { repository: "auaust/kit", visibility: "private" },
+            other: { repository: "acme/other", visibility: "private" },
+          },
         },
       })};`,
       ".ai/issues/new-x.draft.md": first.replace(
@@ -896,7 +960,9 @@ describe("without a current repository", () => {
       "package.json": JSON.stringify({ name: "@auaust/app", type: "module" }),
       ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
-          repositories: { toolkit: "AUAUST/toolkit" },
+          repositories: {
+            toolkit: { repository: "AUAUST/toolkit", visibility: "private" },
+          },
         },
       })};`,
       ".config/metalbrain/github.json": JSON.stringify({

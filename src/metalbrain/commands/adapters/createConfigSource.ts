@@ -14,6 +14,7 @@ import { claudeAgentRuntime } from "#metalbrain/claude";
 import { ownAgents, planningFeature } from "#metalbrain/commands/constants";
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
+import { listVisibilities } from "#metalbrain/commands/utils/listVisibilities.ts";
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
 import {
   collectContributors,
@@ -167,6 +168,7 @@ export async function createConfigSource(
 
     return {
       ...github,
+      visibilities: listVisibilities(repositories),
       repositories: once(async () => {
         return registerRepositories(
           github.repository ?? (await gitReader.readRepository(root)),

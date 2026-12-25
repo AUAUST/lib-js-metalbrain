@@ -152,11 +152,17 @@ export async function checkIssues(
       readLocalDrafts(workspace.filesystem),
     ]);
 
-    const checked = await checkCitedDrafts(drafts, citations, context, {
-      known,
-      complete: true,
-      audience,
-    });
+    const checked = await checkCitedDrafts(
+      drafts,
+      citations,
+      host.disclosure,
+      context,
+      {
+        known,
+        complete: true,
+        audience,
+      },
+    );
 
     for (const [stem, found] of checked) {
       const blocking = found.filter(isBlockingFinding);

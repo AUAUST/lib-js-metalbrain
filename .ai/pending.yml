@@ -1,0 +1,19 @@
+entries:
+  - id: PD-309ec2
+    subject: visibility stated in own configs
+    what: state visibility in this repository and engrenage configs, the private repository engrenage registers stated private
+    why: needs a release holding the option
+    owner: repository visibility flag
+    created: 2026-12-25T22:32:59Z
+  - id: PD-f4c068
+    subject: metalbrain 0.2.0 release order
+    what: hold the metalbrain version PR until engrenage 0.34.0, whose own github.repositories takes the visibility and feeds it
+    why: "engrenage 0.33.1 feeds plain strings, which 0.2.0 refuses: loadGithubOptions"
+    owner: AUAUST/lib-js-engrenage#1379
+    created: 2026-12-25T22:43:28Z
+  - id: PD-563ed8
+    subject: commit messages unguarded
+    what: engrenage gate passes each commit message to createDisclosurePolicy
+    why: the message check is engrenage-owned; needs metalbrain 0.2.0
+    owner: AUAUST/lib-js-engrenage#1379
+    created: 2026-12-25T22:43:30Z

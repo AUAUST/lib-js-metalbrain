@@ -7,6 +7,7 @@ export {
   createClaudeHost,
   createCommandHost,
   createConfigProvider,
+  createDisclosurePolicy,
   createReferenceContext,
   hintInstructions,
   isProjectFile,

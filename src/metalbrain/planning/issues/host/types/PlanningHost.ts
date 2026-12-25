@@ -6,6 +6,7 @@ import type {
   GitReader,
 } from "#metalbrain/planning/issues/host/ports";
 import type { PlanningOptions } from "#metalbrain/planning/issues/host/types/PlanningOptions.ts";
+import type { DisclosurePolicy } from "#metalbrain/records";
 import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";
 
@@ -34,4 +35,8 @@ export interface PlanningHost {
   readonly reporter: Reporter;
   readonly git: GitReader;
   readonly settler: DraftSettler;
+  /**
+   * Which repositories a write may reference, by the repository it goes to.
+   */
+  readonly disclosure: DisclosurePolicy;
 }

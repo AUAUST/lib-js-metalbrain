@@ -5,6 +5,7 @@ export type * from "#foundation/references/types";
 // @barrel utils
 export { findCommitReferences } from "#foundation/references/utils/findCommitReferences.ts";
 export { findRegisteredRepository } from "#foundation/references/utils/findRegisteredRepository.ts";
+export { findRepositoryReferences } from "#foundation/references/utils/findRepositoryReferences.ts";
 export { findShortName } from "#foundation/references/utils/findShortName.ts";
 export { isSlug } from "#foundation/references/utils/isSlug.ts";
 export { locateIssue } from "#foundation/references/utils/locateIssue.ts";

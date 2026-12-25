@@ -1,5 +1,6 @@
 import { findRecordEntryViolations } from "#metalbrain/records/operations/findRecordEntryViolations.ts";
 import { findUncitableRecordTexts } from "#metalbrain/records/operations/findUncitableRecordTexts.ts";
+import { listAddedTexts } from "#metalbrain/records/operations/listAddedTexts.ts";
 import { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
@@ -16,9 +17,10 @@ import type {
  * Stages `record`'s group file once the group and its entry `id`, which an edit
  * just wrote, pass the kind's schema, leaving the index as it is.
  *
- * @throws {Error} When the group or that entry would break the kind's schema, or
- * the entry or the tap note `note` this edit adds cites what `citations` finds
- * uncitable, staging nothing.
+ * @throws {Error} When the group or that entry would break the kind's schema,
+ * or the entry or the tap note `note` this edit adds cites what `citations`
+ * finds uncitable, or what the edit adds references what `disclosure` refuses,
+ * staging nothing.
  */
 export async function writeRecordDocument(
   filesystem: Filesystem,
@@ -46,9 +48,9 @@ export async function writeRecordDocument(
 
   const subject = `${file}: entry ${id}`;
 
-  const { citations } = options;
+  const { citations, disclosure } = options;
 
-  const uncitable = written.valid
+  const refused = written.valid
     ? await findUncitableRecordTexts(
         filesystem,
         kind,
@@ -61,13 +63,26 @@ export async function writeRecordDocument(
   const noted = await citations.findUncitableCitations(note);
 
   if (noted.length > 0) {
-    uncitable.push(
+    refused.push(
       formatUncitableCitations(
         `${subject}: tap note`,
         noted,
         citations.lastingOption,
       ),
     );
+  }
+
+  const refusal = written.valid
+    ? await disclosure.findRefusal(subject, {
+        text: [
+          ...(await listAddedTexts(filesystem, kind, file, written.entry)),
+          note,
+        ].join("\n"),
+      })
+    : undefined;
+
+  if (refusal !== undefined) {
+    refused.push(refusal);
   }
 
   throwViolations(
@@ -81,7 +96,7 @@ export async function writeRecordDocument(
         written,
         options,
       )),
-      ...uncitable,
+      ...refused,
     ],
   );
 

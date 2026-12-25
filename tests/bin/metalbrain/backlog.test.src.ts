@@ -138,7 +138,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
 
     project.write(
       ".config/metalbrain.mjs",
-      'export default { preferred: ["claude"], github: { repository: "acme/project" } };',
+      'export default { preferred: ["claude"], github: { repository: "acme/project", repositories: { project: { repository: "acme/project", visibility: "private" } } } };',
     );
 
     project.write("7", "");

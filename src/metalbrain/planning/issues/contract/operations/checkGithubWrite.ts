@@ -17,16 +17,54 @@ import type { Directory } from "#types";
 
 type PlanningWriteHost = Pick<
   PlanningHost,
-  "git" | "options" | "repositoryOption"
+  "disclosure" | "git" | "options" | "repositoryOption"
 >;
 
+async function findDisclosure(
+  { disclosure, git, options, repositoryOption }: PlanningWriteHost,
+  write: GithubWrite,
+  cwd: Directory,
+  subject: string,
+  text: string,
+) {
+  const target = write.repository === undefined
+    ? await git.readRepository(cwd)
+    : await resolveRepository(
+        {
+          git,
+          root: cwd,
+          repositories: options.repositories,
+          repositoryOption,
+        },
+        write.repository,
+      );
+
+  return disclosure.findRefusal(subject, { text }, target);
+}
+
 async function checkWrite(
-  { git, options, repositoryOption }: PlanningWriteHost,
+  host: PlanningWriteHost,
   write: GithubWrite,
   cwd: Directory,
   citations: CitationPolicy,
 ): Promise<string | undefined> {
+  const { git, options, repositoryOption } = host;
+
   const { contract: contractNames, repositories } = options;
+
+  if (write.title !== undefined) {
+    const refusal = await findDisclosure(
+      host,
+      write,
+      cwd,
+      "the title",
+      write.title,
+    );
+
+    if (refusal !== undefined) {
+      return refusal;
+    }
+  }
 
   if (write.body === undefined) {
     return;
@@ -50,6 +88,12 @@ async function checkWrite(
       uncitable,
       citations.lastingOption,
     );
+  }
+
+  const refusal = await findDisclosure(host, write, cwd, "the body", body);
+
+  if (refusal !== undefined) {
+    return refusal;
   }
 
   if (write.action === "comment") {

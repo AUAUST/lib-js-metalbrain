@@ -2,6 +2,7 @@ import { join } from "node:path";
 
 import { cache } from "@auaust/toolkit/function";
 
+import { createDisclosurePolicy } from "#metalbrain/commands/adapters/createDisclosurePolicy.ts";
 import { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
 import { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 import { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
@@ -33,6 +34,7 @@ async function buildPlanningHost(source: ProjectSource): Promise<PlanningHost> {
     reporter,
     git: createProjectGitReader(source),
     settler: createDraftSettler(source),
+    disclosure: createDisclosurePolicy(source),
   };
 }
 

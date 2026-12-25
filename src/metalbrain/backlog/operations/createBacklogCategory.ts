@@ -1,5 +1,5 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { createRecordGroup } from "#metalbrain/records";
+import { createRecordGroup, type DisclosurePolicy } from "#metalbrain/records";
 import type { Filesystem } from "#metalbrain/files";
 import type { File } from "#types";
 
@@ -13,6 +13,7 @@ export async function createBacklogCategory(
   filesystem: Filesystem,
   name: string,
   purpose: string,
+  disclosure: DisclosurePolicy,
 ): Promise<File> {
-  return createRecordGroup(filesystem, backlog, name, purpose);
+  return createRecordGroup(filesystem, backlog, name, purpose, disclosure);
 }

@@ -177,6 +177,7 @@ let requests: string[];
 let links: Record<string, unknown>[];
 let failing: string | undefined;
 let commentIds: number;
+let visibilities: Record<MockRepository, "private" | "public">;
 
 function createIssue(number: number, values: Partial<MockIssue>): MockIssue {
   const type = values.type ?? "Task";
@@ -480,6 +481,7 @@ beforeEach(() => {
   links = [];
   failing = undefined;
   commentIds = 0;
+  visibilities = { app: "private", toolkit: "private" };
 
   issues = new Map([
     [
@@ -539,7 +541,7 @@ afterEach(() => {
 });
 
 function renderConfig(name = "app", host = "{}") {
-  return `export default { github: { repository: "AUAUST/${name}", repositories: { app: "AUAUST/app", toolkit: "AUAUST/toolkit" } }, host: ${host} };`;
+  return `export default { github: { repository: "AUAUST/${name}", repositories: { app: { repository: "AUAUST/app", visibility: "${visibilities.app}" }, toolkit: { repository: "AUAUST/toolkit", visibility: "${visibilities.toolkit}" } } }, host: ${host} };`;
 }
 
 function createProject(files: Record<string, string> = {}) {
@@ -1941,59 +1943,69 @@ ${planBody}
     );
   });
 
-  test("republishes another repository's published Plan with a new issue of its tree", async () => {
-    const root = createProject({
-      "package.json": JSON.stringify({
-        name: "@auaust/toolkit",
-        type: "module",
-      }),
-      ".config/metalbrain.mjs": renderConfig("toolkit"),
-    });
+  test.each([
+    { app: "private", origin: "AUAUST/toolkit" },
+    { app: "public", origin: undefined },
+  ] as const)(
+    "republishes the published Plan of another repository, $app, with a new issue of its tree",
+    async ({ app, origin }) => {
+      visibilities.app = app;
 
-    const host = await loadHost(root);
+      const root = createProject({
+        "package.json": JSON.stringify({
+          name: "@auaust/toolkit",
+          type: "module",
+        }),
+        ".config/metalbrain.mjs": renderConfig("toolkit"),
+      });
 
-    await claimIssues(host, ["app.10"]);
+      const host = await loadHost(root);
 
-    await host.workspace.filesystem.write(
-      ".ai/issues/app.10.draft.md",
-      read(root, "app.10.draft.md").replace(
-        '  - ref: "#{app.12}"',
-        '  - ref: "#{app.new-need}"\n    gist: the need\n    sections: []\n  - ref: "#{app.12}"',
-      ),
-    );
+      await claimIssues(host, ["app.10"]);
 
-    await host.workspace.filesystem.write(
-      ".ai/issues/app.new-need.draft.md",
-      `---\ntitle: Need\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the need").replace(foreignTests, "")}\n`,
-    );
-
-    await host.settler.settle();
-
-    const { lines, passed } = await publishIssues(
-      await loadHost(root),
-      citeAnything,
-      ["app.10", "app.new-need"],
-    );
-
-    expect({ lines, passed }).toMatchObject({ passed: true });
-
-    expect(findIssue(10).body).not.toContain(externalWritePrefix);
-
-    expect(findIssue(10).comments).toEqual([
-      {
-        id: 1,
-        body: expect.stringMatching(
-          /^External write log\n\n- \d{4}-\d{2}-\d{2} · AUAUST\/toolkit$/,
+      await host.workspace.filesystem.write(
+        ".ai/issues/app.10.draft.md",
+        read(root, "app.10.draft.md").replace(
+          '  - ref: "#{app.12}"',
+          '  - ref: "#{app.new-need}"\n    gist: the need\n    sections: []\n  - ref: "#{app.12}"',
         ),
-      },
-    ]);
+      );
 
-    expect(findIssue(14).body.split("\n").slice(0, 3)).toEqual([
-      renderExternalWriteMarker("AUAUST/toolkit"),
-      "",
-      "#10 · Compass: the need",
-    ]);
-  });
+      await host.workspace.filesystem.write(
+        ".ai/issues/app.new-need.draft.md",
+        `---\ntitle: Need\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the need").replace(foreignTests, "")}\n`,
+      );
+
+      await host.settler.settle();
+
+      const { lines, passed } = await publishIssues(
+        await loadHost(root),
+        citeAnything,
+        ["app.10", "app.new-need"],
+      );
+
+      expect({ lines, passed }).toMatchObject({ passed: true });
+
+      expect(findIssue(10).body).not.toContain(externalWritePrefix);
+
+      expect(findIssue(10).comments).toEqual([
+        {
+          id: 1,
+          body: expect.stringMatching(
+            new RegExp(
+              String.raw`^External write log\n\n- \d{4}-\d{2}-\d{2} · ${origin ?? "a private repository"}$`,
+            ),
+          ),
+        },
+      ]);
+
+      expect(findIssue(14).body.split("\n").slice(0, 3)).toEqual([
+        renderExternalWriteMarker(origin),
+        "",
+        "#10 · Compass: the need",
+      ]);
+    },
+  );
 
   test("drops the external write marker when the target repository republishes the issue", async () => {
     findIssue(
@@ -2107,6 +2119,157 @@ ${planBody}
   });
 });
 
+describe("publishing where one repository is public", () => {
+  test("refuses a private parent of a public sub-issue before any write", async () => {
+    visibilities.toolkit = "public";
+
+    const { root, host } = await claimEdited(
+      ["10", "11"],
+      "11",
+      '  - "#13"',
+      '  - "#13"\n  - "#{toolkit.new-port}"',
+    );
+
+    await host.workspace.filesystem.write(
+      ".ai/issues/toolkit.new-port.draft.md",
+      `---\ntitle: Port\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the port").replace(foreignTests, "")}\n`,
+    );
+
+    await host.settler.settle();
+
+    requests = [];
+
+    const { lines, passed } = await publishIssues(
+      await loadHost(root),
+      citeAnything,
+      ["10", "11", "toolkit.new-port"],
+    );
+
+    expect(passed).toBe(false);
+
+    expect(lines).toEqual([
+      expect.stringContaining(
+        "11: the parent of `#{toolkit.new-port}` references `AUAUST/app`",
+      ),
+    ]);
+
+    expect(listWrites()).toEqual([]);
+  });
+
+  test("refuses the header of a public issue linking its private ancestors", async () => {
+    visibilities.toolkit = "public";
+
+    findIssue(11).toolkitSubIssues = [45];
+
+    findIssue(45, "toolkit").body = taskBody
+      .replace("#10 · ", "AUAUST/app#10 › AUAUST/app#11 · ")
+      .replace(foreignTests, "");
+
+    const root = createProject();
+
+    await claimIssues(await loadHost(root), ["toolkit.45"]);
+
+    requests = [];
+
+    const {
+      lines,
+      passed,
+    } = await publishIssues(await loadHost(root), citeAnything, ["toolkit.45"]);
+
+    expect(passed).toBe(false);
+
+    expect(lines).toEqual([
+      expect.stringContaining("toolkit.45: its header references `#10`, `#11`"),
+    ]);
+
+    expect(listWrites()).toEqual([]);
+  });
+
+  test("refuses logging a private issue's re-split on a public Plan", async () => {
+    visibilities.app = "public";
+
+    findIssue(11).toolkitSubIssues = [45];
+
+    const child = taskBody
+      .replace("#10 · ", "AUAUST/app#10 › AUAUST/app#11 › #45 · ")
+      .replace(foreignTests, "");
+
+    toolkitIssues = new Map([
+      [
+        45,
+        createIssue(45, {
+          repository: "toolkit",
+          body: child.replace(" › #45", ""),
+          toolkitSubIssues: [46],
+        }),
+      ],
+      [46, createIssue(46, { repository: "toolkit", body: child })],
+    ]);
+
+    const root = createProject();
+
+    const host = await loadHost(root);
+
+    await claimIssues(host, ["toolkit.45", "toolkit.46"]);
+
+    const { filesystem } = host.workspace;
+
+    await filesystem.write(
+      ".ai/issues/toolkit.45.draft.md",
+      withResplit(
+        read(root, "toolkit.45.draft.md").replace(
+          /subIssues:\n {2}- .*/,
+          "subIssues: []",
+        ),
+        "the step folds into the task",
+      ),
+    );
+
+    await filesystem.write(
+      ".ai/issues/toolkit.46.draft.md",
+      read(root, "toolkit.46.draft.md").replace("Compass: the extra\n\n", ""),
+    );
+
+    await host.settler.settle();
+
+    requests = [];
+
+    const { lines, passed } = await publishIssues(
+      await loadHost(root),
+      citeAnything,
+      ["toolkit.45", "toolkit.46"],
+    );
+
+    expect(passed).toBe(false);
+
+    expect(lines).toEqual([
+      expect.stringContaining(
+        "toolkit.45: the re-split logged on #10 references `toolkit.45`",
+      ),
+    ]);
+
+    expect(listWrites()).toEqual([]);
+  });
+
+  test("refuses the roadmap of a public Plan naming a Segment's private child", async () => {
+    visibilities.app = "public";
+
+    findIssue(11).toolkitSubIssues = [45];
+
+    const root = createProject();
+
+    await claimIssues(await loadHost(root), ["10"]);
+
+    requests = [];
+
+    await expect(
+      publishIssues(await loadHost(root), citeAnything, ["10"]),
+    ).rejects.toThrow("10: the published body references `AUAUST/toolkit#45`");
+
+    expect(listWrites()).toEqual([]);
+  });
+});
+
 describe("releaseIssues", () => {
   test("removes Drafting from Blockers, keeping the other options", async () => {
     findIssue(12).fields.set("Blockers", ["Drafting", "Delayed"]);
@@ -2198,7 +2361,7 @@ describe("cached copies after writes", () => {
 describe("metalbrain planning issue publish", () => {
   test("exits 0 once every draft published, its drafts named in any reference form", async () => {
     const root = createProject({
-      ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", planning: true, repositories: { toolkit: "AUAUST/toolkit" } } };',
+      ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", planning: true, repositories: { toolkit: { repository: "AUAUST/toolkit", visibility: "private" } } } };',
     });
 
     await claimPlanWithExtra(root);

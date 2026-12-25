@@ -1,4 +1,14 @@
-import { literal, pipe, rawCheck, record, regex, string, union } from "valibot";
+import {
+  literal,
+  picklist,
+  pipe,
+  rawCheck,
+  record,
+  regex,
+  strictObject,
+  string,
+  union,
+} from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
@@ -8,7 +18,16 @@ import { repositorySchema } from "#metalbrain/planning/options/config/schemas/re
 export const repositoriesSchema = pipe(
   record(
     pipe(string(), regex(/^[^/]+$/u)),
-    union([repositorySchema, literal(false)]),
+    union(
+      [
+        strictObject({
+          repository: repositorySchema,
+          visibility: picklist(["private", "public"]),
+        }),
+        literal(false),
+      ],
+      'Expected `{ repository: "<owner>/<repo>", visibility: "private" | "public" }`, or `false`',
+    ),
   ),
   rawCheck(({ dataset, addIssue }) => {
     if (!dataset.typed) {

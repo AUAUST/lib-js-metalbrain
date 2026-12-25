@@ -7,7 +7,9 @@ import {
   readRecordGroups,
   type GroupedRecordKind,
 } from "#metalbrain/records";
+import { updateRecord } from "#metalbrain/records/operations/updateRecord.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
+import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const notes = {
@@ -25,19 +27,104 @@ const notes = {
 } as const satisfies GroupedRecordKind;
 
 describe("record core", () => {
-  test("stores and lists an entry of a kind declaring no storage code", async () => {
-    const project = createTemporaryProject({});
+  test("judges only what a write adds against the disclosure policy", async () => {
+    const filesystem = createFilesystem(createTemporaryProject({}).root);
 
-    const filesystem = createFilesystem(project.root);
+    await createRecordGroup(
+      filesystem,
+      notes,
+      "tools",
+      "Tool notes.",
+      discloseAnything,
+    );
 
-    await createRecordGroup(filesystem, notes, "tools", "Tool notes.");
+    const options = {
+      wordCap: 50,
+      citations: citeAnything,
+      disclosure: discloseAnything,
+    };
 
     const id = await addRecord(
       filesystem,
       notes,
       "tools",
-      { subject: "A note", tried: ["one"] },
-      { wordCap: 50, citations: citeAnything },
+      { subject: "Seen in acme/app", tried: ["one"] },
+      options,
+    );
+
+    const refusing = {
+      ...options,
+      disclosure: {
+        ...discloseAnything,
+        findRefusal: (_subject: string, { text = "" }: { text?: string }) => {
+          return Promise.resolve(
+            text.includes("acme/app") ? "refused" : undefined,
+          );
+        },
+      },
+    };
+
+    await updateRecord(
+      filesystem,
+      notes,
+      id,
+      {
+        values: { tried: ["two"] },
+        unset: [],
+      },
+      refusing,
+    );
+
+    await expect(
+      updateRecord(
+        filesystem,
+        notes,
+        id,
+        {
+          values: { tried: ["acme/app"] },
+          unset: [],
+        },
+        refusing,
+      ),
+    ).rejects.toThrow("refused");
+
+    await expect(
+      createRecordGroup(
+        filesystem,
+        notes,
+        "sites",
+        "Notes of acme/app.",
+        refusing.disclosure,
+      ),
+    ).rejects.toThrow("refused");
+  });
+
+  test("stores and lists an entry of a kind declaring no storage code", async () => {
+    const project = createTemporaryProject({});
+
+    const filesystem = createFilesystem(project.root);
+
+    await createRecordGroup(
+      filesystem,
+      notes,
+      "tools",
+      "Tool notes.",
+      discloseAnything,
+    );
+
+    const id = await addRecord(
+      filesystem,
+      notes,
+      "tools",
+      {
+        subject: "A note",
+        tried: ["one"],
+      },
+      {
+        wordCap: 50,
+        citations: citeAnything,
+        disclosure: discloseAnything,
+      },
     );
 
     expect(id).toMatch(/^NT-[\da-f]{6}$/u);

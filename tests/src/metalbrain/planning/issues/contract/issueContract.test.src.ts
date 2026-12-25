@@ -19,9 +19,11 @@ import { formatIssueCheck } from "#metalbrain/planning/issues/contract/utils/for
 import { parseIssueBody } from "#metalbrain/planning/issues/contract/utils/parseIssueBody.ts";
 import { renderExternalWriteMarker } from "#metalbrain/planning/issues/contract/utils/renderExternalWriteMarker.ts";
 import { renderHeader } from "#metalbrain/planning/issues/contract/utils/renderHeader.ts";
+import { stripExternalWriteMarker } from "#metalbrain/planning/issues/contract/utils/stripExternalWriteMarker.ts";
 import { stripHeaderChain } from "#metalbrain/planning/issues/contract/utils/stripHeaderChain.ts";
 import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
+import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { checkoutAt } from "#tests/helpers/checkoutAt.ts";
 import { commitIn } from "#tests/helpers/commitIn.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -52,6 +54,7 @@ const commandHost = {
     repositories: () => Promise.resolve(new Map<string, string>()),
   },
   repositoryOption: "`github.repository`",
+  disclosure: discloseAnything,
 };
 
 function respond(
@@ -1865,4 +1868,14 @@ describe("explainIssueBypass", () => {
 
     expect(explainIssueBypass("comment", new Error("no body"))).toBeUndefined();
   });
+});
+
+test("an external write marker names no withheld origin, and strips either way", () => {
+  const unnamed = renderExternalWriteMarker(undefined);
+
+  expect(unnamed).toContain("External write from a private repository:");
+
+  for (const marker of [unnamed, renderExternalWriteMarker("acme/app")]) {
+    expect(stripExternalWriteMarker(`${marker}\n\nBody`)).toBe("Body");
+  }
 });

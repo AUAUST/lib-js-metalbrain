@@ -66,3 +66,13 @@ entries:
     tried: writing 13 drafts from the section contract
     stopped: the 40-word cap per numbered entry is stated in no rule; found only by a failing check
     created: 2026-12-25T22:09:05Z
+  - id: FR-23ba13
+    subject: planning issue search output unbounded
+    tried: counting public references with planning issue search across two repositories
+    stopped: full listings ran past the output limit; no count or names-only form, cut by hand
+    created: 2026-12-25T22:32:52Z
+  - id: FR-e32c82
+    subject: gh issue reads refused by hook
+    tried: gh issue view, gh search issues and a GraphQL read of an issue edit history
+    stopped: refused; planning issue read and search used instead, edit history left unread
+    created: 2026-12-25T22:32:55Z

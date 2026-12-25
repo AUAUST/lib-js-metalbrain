@@ -15,6 +15,7 @@ import {
   resolveIssueReference,
 } from "#metalbrain/planning/issues/reads";
 import { checkCommentCitations } from "#metalbrain/planning/issues/writes/operations/checkCommentCitations.ts";
+import { checkCommentDisclosure } from "#metalbrain/planning/issues/writes/operations/checkCommentDisclosure.ts";
 import { writeIssueComment } from "#metalbrain/planning/issues/writes/operations/writeIssueComment.ts";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
@@ -89,6 +90,22 @@ export async function closeIssue(
 
   const location = resolveIssueReference(reference, "close", context);
 
+  const duplicated = duplicateOf === undefined
+    ? undefined
+    : resolveIssueReference(duplicateOf, "close", context);
+
+  await checkCommentDisclosure(
+    host.disclosure,
+    reference,
+    location.repository,
+    {
+      text: comment,
+      links: duplicated === undefined || duplicateOf === undefined
+        ? []
+        : [{ reference: duplicateOf, repository: duplicated.repository }],
+    },
+  );
+
   const draft = await findIssueDraft(context, location);
 
   if (draft !== undefined) {
@@ -99,12 +116,9 @@ export async function closeIssue(
 
   const client = await context.client();
 
-  const canonical = duplicateOf === undefined
+  const canonical = duplicated === undefined
     ? undefined
-    : await fetchIssueId(
-        client,
-        resolveIssueReference(duplicateOf, "close", context),
-      );
+    : await fetchIssueId(client, duplicated);
 
   const route = {
     ...splitRepository(location.repository),

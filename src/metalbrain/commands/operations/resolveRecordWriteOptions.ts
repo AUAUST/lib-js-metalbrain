@@ -1,12 +1,13 @@
 import { isNumber } from "@auaust/toolkit";
 
 import { createCitationPolicy } from "#metalbrain/commands/adapters/createCitationPolicy.ts";
+import { createDisclosurePolicy } from "#metalbrain/commands/adapters/createDisclosurePolicy.ts";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { RecordKind, RecordWriteOptions } from "#metalbrain/records";
 
 /**
  * What `source`'s project checks an entry of `kind` against: the word cap the
- * kind names and the project's citation policy.
+ * kind names and the project's citation and disclosure policies.
  *
  * @throws {Error} When the source holds no word cap of that name.
  */
@@ -24,5 +25,9 @@ export async function resolveRecordWriteOptions(
     );
   }
 
-  return { wordCap, citations: createCitationPolicy(source) };
+  return {
+    wordCap,
+    citations: createCitationPolicy(source),
+    disclosure: createDisclosurePolicy(source),
+  };
 }

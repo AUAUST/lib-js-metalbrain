@@ -11,6 +11,7 @@ import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
 import type { Filesystem } from "#metalbrain/files";
+import type { DisclosurePolicy } from "#metalbrain/records/ports";
 import type { GroupedRecordKind } from "#metalbrain/records/types";
 import type { File } from "#types";
 
@@ -21,13 +22,15 @@ const groupNamePattern = /^[a-z\d]+(?:-[a-z\d]+)*$/u;
  * regenerates the kind's index.
  *
  * @throws {Error} When `name` is no lowercase dash-separated name, names the
- * index, or a file already holds it, or `purpose` breaks the kind's schema.
+ * index, or a file already holds it, or `purpose` breaks the kind's schema or
+ * references what `disclosure` refuses.
  */
 export async function createRecordGroup(
   filesystem: Filesystem,
   kind: GroupedRecordKind,
   name: string,
   purpose: string,
+  disclosure: DisclosurePolicy,
 ): Promise<File> {
   const subject = `${capitalize(kind.name)} category "${name}"`;
 
@@ -59,6 +62,14 @@ export async function createRecordGroup(
     `${subject} departs from the ${kind.name} file schema:`,
     formatSchemaIssues(file, group.issues),
   );
+
+  const refusal = await disclosure.findRefusal(`${subject}: purpose`, {
+    text: purpose,
+  });
+
+  if (refusal !== undefined) {
+    throw new Error(refusal);
+  }
 
   await filesystem.write(file, content);
 

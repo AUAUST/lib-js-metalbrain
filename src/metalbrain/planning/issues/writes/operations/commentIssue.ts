@@ -17,6 +17,7 @@ import {
   resolveIssueReference,
 } from "#metalbrain/planning/issues/reads";
 import { checkCommentCitations } from "#metalbrain/planning/issues/writes/operations/checkCommentCitations.ts";
+import { checkCommentDisclosure } from "#metalbrain/planning/issues/writes/operations/checkCommentDisclosure.ts";
 import { checkCommentWordCap } from "#metalbrain/planning/issues/writes/operations/checkCommentWordCap.ts";
 import { writeIssueComment } from "#metalbrain/planning/issues/writes/operations/writeIssueComment.ts";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
@@ -80,6 +81,13 @@ export async function commentIssue(
   }
 
   await checkCommentCitations(citations, reference, body);
+
+  await checkCommentDisclosure(
+    host.disclosure,
+    reference,
+    location.repository,
+    { text: body },
+  );
 
   const warnings = checkCommentWordCap(host, reference, body);
 

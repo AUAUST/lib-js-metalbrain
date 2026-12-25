@@ -53,9 +53,9 @@ async function listMembers(
   return fetchLinkedIssues(client, location, "sub-issues");
 }
 
-function renderBodyHeader(
+async function renderBodyHeader(
   { body, contract, ancestors, access }: PublishedDraft,
-  { context, numbers }: Publication,
+  { host, context, numbers }: Publication,
 ) {
   const rendered = renderDraftReferences(
     body,
@@ -80,7 +80,12 @@ function renderBodyHeader(
       });
 
   const marker = isExternalWrite(access.repository, context.repository)
-    ? [renderExternalWriteMarker(context.repository), ""]
+    ? [
+        renderExternalWriteMarker(
+          await host.disclosure.nameOrigin(access.repository),
+        ),
+        "",
+      ]
     : [];
 
   if (chain.length === 0 && marker.length === 0) {
@@ -98,7 +103,7 @@ function renderBodyHeader(
     .trimEnd();
 }
 
-export async function renderPublishedBody(
+async function renderBody(
   publication: Publication,
   draft: PublishedDraft,
 ): Promise<string> {
@@ -106,7 +111,7 @@ export async function renderPublishedBody(
 
   const { context, numbers } = publication;
 
-  const body = renderBodyHeader(draft, publication);
+  const body = await renderBodyHeader(draft, publication);
 
   if (contract?.subIssues !== "roadmap" || manifest.subIssues === undefined) {
     return body;
@@ -157,4 +162,30 @@ export async function renderPublishedBody(
     renderRoadmap(entries, headings, members),
     contract.sections,
   );
+}
+
+/**
+ * The body `draft` publishes, its references resolved, its header and
+ * roadmap rendered.
+ *
+ * @throws {Error} When it references a repository its own may not, such as one
+ * of a Segment's published children.
+ */
+export async function renderPublishedBody(
+  publication: Publication,
+  draft: PublishedDraft,
+): Promise<string> {
+  const text = await renderBody(publication, draft);
+
+  const refusal = await publication.host.disclosure.findRefusal(
+    `${draft.stem}: the published body`,
+    { text },
+    draft.access.repository,
+  );
+
+  if (refusal !== undefined) {
+    throw new Error(refusal);
+  }
+
+  return text;
 }

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { isString } from "@auaust/toolkit";
 
 import { createCitationPolicy, loadPlanningHost } from "#metalbrain/commands";
+import { checkGithubWrite } from "#metalbrain/planning/issues/contract/operations/checkGithubWrite.ts";
 import { readIssue } from "#metalbrain/planning/issues/reads/operations/readIssue.ts";
 import { closeIssue } from "#metalbrain/planning/issues/writes/operations/closeIssue.ts";
 import { commentIssue } from "#metalbrain/planning/issues/writes/operations/commentIssue.ts";
@@ -407,4 +408,46 @@ describe("commentIssue", () => {
       "11: 151 words, over the comment word cap of 150. Link to where the detail lives or split it; never truncate decisions.",
     ]);
   });
+});
+
+test("comments and closings linking a private repository from a public one are refused before any request", async () => {
+  const source = await createProject({
+    ".config/metalbrain.mjs": `export default ${JSON.stringify({
+      github: {
+        repository: "AUAUST/app",
+        repositories: {
+          app: { repository: "AUAUST/app", visibility: "public" },
+          site: { repository: "AUAUST/site", visibility: "private" },
+        },
+      },
+    })};`,
+  });
+
+  const host = await loadPlanningHost(source);
+
+  await expect(
+    commentIssue(host, citeAnything, "11", {
+      body: "Seen in AUAUST/site#4.",
+      edit: undefined,
+    }),
+  ).rejects.toThrow("11: the write references `AUAUST/site#4`");
+
+  await expect(
+    closeIssue(host, citeAnything, "11", {
+      reason: "duplicate",
+      duplicateOf: "site.4",
+      comment: undefined,
+    }),
+  ).rejects.toThrow("11: the write references `site.4`");
+
+  expect(listWrites()).toEqual([]);
+
+  await expect(
+    checkGithubWrite(
+      host,
+      "gh issue comment 3 --repo AUAUST/app --body 'Seen in AUAUST/site'",
+      source.root,
+      citeAnything,
+    ),
+  ).resolves.toContain("the body references `AUAUST/site`");
 });

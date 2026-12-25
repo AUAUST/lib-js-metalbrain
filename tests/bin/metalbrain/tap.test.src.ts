@@ -7,6 +7,7 @@ import { recordFiles } from "#metalbrain/kinds/constants";
 import { friction } from "#metalbrain/logs/constants";
 import { findRecordViolations } from "#metalbrain/records";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
+import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
@@ -212,6 +213,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
       await findRecordViolations(createFilesystem(project.root), friction, {
         wordCap: 200,
         citations: citeAnything,
+        disclosure: discloseAnything,
       }),
     ).toEqual([]);
   });

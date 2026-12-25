@@ -11,6 +11,7 @@ export { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 export { findRecordViolations } from "#metalbrain/records/operations/findRecordViolations.ts";
 export { findSimilarRecords } from "#metalbrain/records/operations/findSimilarRecords.ts";
 export { findUncitableRecordTexts } from "#metalbrain/records/operations/findUncitableRecordTexts.ts";
+export { listAddedTexts } from "#metalbrain/records/operations/listAddedTexts.ts";
 export { listRecordIds } from "#metalbrain/records/operations/listRecordIds.ts";
 export { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 export { locateRecords } from "#metalbrain/records/operations/locateRecords.ts";

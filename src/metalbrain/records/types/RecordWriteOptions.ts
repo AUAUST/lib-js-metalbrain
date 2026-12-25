@@ -1,4 +1,7 @@
-import type { CitationPolicy } from "#metalbrain/records/ports";
+import type {
+  CitationPolicy,
+  DisclosurePolicy,
+} from "#metalbrain/records/ports";
 
 /**
  * Options of a write that checks the written entry against its kind's schema.
@@ -13,4 +16,8 @@ export interface RecordWriteOptions {
    * What the written entry may cite.
    */
   readonly citations: CitationPolicy;
+  /**
+   * Which repositories what the write adds may reference.
+   */
+  readonly disclosure: DisclosurePolicy;
 }

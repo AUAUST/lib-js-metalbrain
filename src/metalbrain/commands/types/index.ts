@@ -5,5 +5,6 @@ export type * from "#metalbrain/commands/types/AgentFileFailure.ts";
 export type * from "#metalbrain/commands/types/AgentFilePart.ts";
 export type * from "#metalbrain/commands/types/AgentFileReport.ts";
 export type * from "#metalbrain/commands/types/InstructionInputs.ts";
+export type * from "#metalbrain/commands/types/RegisteredRepositories.ts";
 export type * from "#metalbrain/commands/types/SourceAgents.ts";
 export type * from "#metalbrain/commands/types/SourceOption.ts";

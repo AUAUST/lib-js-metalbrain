@@ -30,7 +30,8 @@ export function declarePlanningOptions({
         kind: "tree",
       },
       description: [
-        "Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.",
+        "Repositories reached by short name, each `{ repository, visibility }`: `owner/repo` or a GitHub URL, and whether it is `private` or `public`; `false` drops one.",
+        "The current repository states its visibility here too. A public repository's texts may reference, among the repositories of `github.owners`, only those stated public.",
         "Every `--repo` option accepts a short name.",
       ],
       optional: {

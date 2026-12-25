@@ -45,13 +45,17 @@ function describeRefusal({
 /**
  * Judges a command's direct `gh` issue calls: refuses each one without the escape
  * marker, naming the tool command serving it, and each bypassed text write sent
- * through `--input` or GraphQL, naming the `gh issue` form the checks read; then
- * checks every issue write against the issue contract and `citations`.
+ * through `--input` or GraphQL, naming the `gh issue` form the checks read;
+ * then checks every issue write against the issue contract, `citations` and the
+ * host's disclosure policy.
  *
  * @returns The reason to deny the command, or `undefined` to let it run.
  */
 export async function checkGithubCommand(
-  host: Pick<PlanningHost, "git" | "options" | "repositoryOption">,
+  host: Pick<
+    PlanningHost,
+    "disclosure" | "git" | "options" | "repositoryOption"
+  >,
   command: string,
   cwd: Directory,
   citations: CitationPolicy,

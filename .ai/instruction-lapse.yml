@@ -4,3 +4,8 @@ entries:
     happened: metalbrain's Compass stated what engrenage did and it must not repeat
     expected: state what the package does, readable without knowing engrenage
     created: 2026-12-25T19:23:58Z
+  - id: IL-6d6e55
+    subject: whole files read in batches
+    happened: planning, records and commands modules printed whole in a few calls, passing the thoroughness limit before the first edit
+    expected: read by search and line range only what the next edit needs
+    created: 2026-12-25T22:41:56Z

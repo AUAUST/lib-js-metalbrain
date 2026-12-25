@@ -1,4 +1,3 @@
-import { RequestError } from "@octokit/request-error";
 import { parse } from "valibot";
 
 import { isString } from "@auaust/toolkit";
@@ -19,8 +18,10 @@ import { checkCitedDrafts } from "#metalbrain/planning/issues/drafts/operations/
 import { createPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/createPublishedIssue.ts";
 import { detachSubIssues } from "#metalbrain/planning/issues/drafts/operations/detachSubIssues.ts";
 import { fetchPublishedDraft } from "#metalbrain/planning/issues/drafts/operations/fetchPublishedDraft.ts";
+import { findPublicationDisclosures } from "#metalbrain/planning/issues/drafts/operations/findPublicationDisclosures.ts";
 import { finishPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/finishPublishedIssue.ts";
 import { linkPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/linkPublishedIssue.ts";
+import { listExternalWriteLogs } from "#metalbrain/planning/issues/drafts/operations/listExternalWriteLogs.ts";
 import { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDraft.ts";
 import { readLocalDrafts } from "#metalbrain/planning/issues/drafts/operations/readLocalDrafts.ts";
 import { renderPublishedBody } from "#metalbrain/planning/issues/drafts/operations/renderPublishedBody.ts";
@@ -31,11 +32,11 @@ import { updatePublishedIssue } from "#metalbrain/planning/issues/drafts/operati
 import { writePlanningLogs } from "#metalbrain/planning/issues/drafts/operations/writePlanningLogs.ts";
 import { canonicalizeManifest } from "#metalbrain/planning/issues/drafts/utils/canonicalizeManifest.ts";
 import { createManifestSchema } from "#metalbrain/planning/issues/drafts/utils/createManifestSchema.ts";
+import { explainPublishRefusal } from "#metalbrain/planning/issues/drafts/utils/explainPublishRefusal.ts";
 import { findPublishedLocation } from "#metalbrain/planning/issues/drafts/utils/findPublishedLocation.ts";
 import { isClaimedStem } from "#metalbrain/planning/issues/drafts/utils/isClaimedStem.ts";
 import { listBodyLogs } from "#metalbrain/planning/issues/drafts/utils/listBodyLogs.ts";
 import { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";
-import { listExternalWriteLogs } from "#metalbrain/planning/issues/drafts/utils/listExternalWriteLogs.ts";
 import { listResplitLogs } from "#metalbrain/planning/issues/drafts/utils/listResplitLogs.ts";
 import { resolveManifestTarget } from "#metalbrain/planning/issues/drafts/utils/resolveManifestTarget.ts";
 import { resolveStemArguments } from "#metalbrain/planning/issues/drafts/utils/resolveStemArguments.ts";
@@ -212,11 +213,17 @@ export async function publishIssues(
 
   // @debt `complete: false` alone states that publish leaves required sections, a Segment's sub-issue count and the audience to readiness; the contract check could expose its readiness part apart instead of a flag.
   const checked = [
-    ...(await checkCitedDrafts(read.drafts, citations, context, {
-      known: await readLocalDrafts(filesystem),
-      publishing: new Set(read.drafts.keys()),
-      complete: false,
-    })),
+    ...(await checkCitedDrafts(
+      read.drafts,
+      citations,
+      host.disclosure,
+      context,
+      {
+        known: await readLocalDrafts(filesystem),
+        publishing: new Set(read.drafts.keys()),
+        complete: false,
+      },
+    )),
   ];
 
   const notes = checked.flatMap(([stem, found]) => {
@@ -311,49 +318,19 @@ async function publishChecked(
     return failed(lines);
   }
 
+  const disclosures = await findPublicationDisclosures(publication, resplits);
+
+  if (disclosures.length > 0) {
+    return failed(disclosures);
+  }
+
   try {
     return await refreshAfterWrites(host, (wrote) => {
       return writeDrafts(publication, resplits, wrote);
     });
   } catch (error) {
-    throw explainRefusal(error, context.repository);
+    throw explainPublishRefusal(error, context.repository);
   }
-}
-
-function explainRefusal(error: unknown, current: string | undefined) {
-  if (!(error instanceof RequestError)) {
-    return error;
-  }
-
-  const repository = /\/repos\/([\w.-]+\/[\w.-]+)\//.exec(
-    new URL(error.request.url).pathname,
-  )?.[1];
-
-  if (repository === undefined) {
-    return error;
-  }
-
-  if (
-    (error.status === 403 || error.status === 404) &&
-    repository.toLowerCase() !== current?.toLowerCase()
-  ) {
-    return new Error(
-      `${repository} refused the write (${error.status}): publishing there needs \`repo\` on a classic or \`gh\` token, or Issues read and write on ${repository} for a fine-grained token`,
-      { cause: error },
-    );
-  }
-
-  if (
-    error.status === 422 &&
-    /\/(?:sub_issues|dependencies\/blocked_by)$/.test(error.request.url)
-  ) {
-    return new Error(
-      `GitHub refused a link on an issue of ${repository} (422): a sub-issue must share its parent's owner, and GitHub does not document blocked-by across repositories; ${error.message}`,
-      { cause: error },
-    );
-  }
-
-  return error;
 }
 
 async function writeDrafts(
@@ -361,7 +338,7 @@ async function writeDrafts(
   resplits: readonly Resplit[],
   wrote: IssueWriteRecorder,
 ): Promise<IssuesCheck> {
-  const { drafts, context, client, numbers } = publication;
+  const { host, drafts, context, client, numbers } = publication;
 
   for (const draft of drafts.filter(({ stem }) => !isClaimedStem(stem))) {
     await createPublishedIssue(publication, draft);
@@ -398,7 +375,13 @@ async function writeDrafts(
     [
       ...listBodyLogs(drafts, context, numbers),
       ...listResplitLogs(resplits, context, numbers, date),
-      ...listExternalWriteLogs(drafts, context, numbers, date),
+      ...(await listExternalWriteLogs(
+        drafts,
+        context,
+        numbers,
+        date,
+        host.disclosure,
+      )),
     ],
     wrote,
   );

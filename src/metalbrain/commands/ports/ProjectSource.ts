@@ -67,8 +67,9 @@ export interface ProjectSource {
   loadAgents(): Promise<SourceAgents>;
   /**
    * The options on GitHub, their defaults applied; `repository`, as `owner/repo`,
-   * is the one at `root`, `undefined` when nothing states it, and `owners` are
-   * as configured, `undefined` when they are not.
+   * is the one at `root`, `undefined` when nothing states it, and `owners` are as
+   * configured, `undefined` when they are not; `visibilities` are those stated,
+   * by lowercase `owner/repo`.
    */
   loadGithub(): Promise<
     PlanningOptions & {
@@ -76,6 +77,7 @@ export interface ProjectSource {
       readonly owners: readonly string[] | undefined;
       readonly labels: Readonly<Record<string, DeclaredLabel>>;
       readonly planning: boolean;
+      readonly visibilities: ReadonlyMap<string, "private" | "public">;
     }
   >;
   /**

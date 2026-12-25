@@ -1,12 +1,14 @@
 import { entries, values } from "@auaust/toolkit/object";
 
+import type { RegisteredRepositories } from "#metalbrain/commands/types";
+
 /**
  * The repositories a config registers, by short name: those `configured`, but the
  * ones set to `false`, and `current` under its own name unless it is among them.
  */
 export function registerRepositories(
   current: string | undefined,
-  configured: Readonly<Record<string, string | false>>,
+  configured: RegisteredRepositories,
 ): ReadonlyMap<string, string> {
   const repositories = new Map<string, string>();
 
@@ -15,16 +17,18 @@ export function registerRepositories(
   if (
     current !== undefined &&
     name !== undefined &&
-    !values(configured).includes(current)
+    !values(configured).some((registered) => {
+      return registered !== false && registered.repository === current;
+    })
   ) {
     repositories.set(name, current);
   }
 
-  for (const [short, repository] of entries(configured)) {
-    if (repository === false) {
+  for (const [short, registered] of entries(configured)) {
+    if (registered === false) {
       repositories.delete(short);
     } else {
-      repositories.set(short, repository);
+      repositories.set(short, registered.repository);
     }
   }
 

@@ -112,6 +112,8 @@ A `Thoroughness:` line sets how far a dispatched agent's work reaches:
 - **`scoped`**: the material the brief names, and what answering or applying it needs; the default for gatherers and analysers.
 - **`standard`**: also the sources sharing the task's subject, and the leads they open within it; the default for other dispatched agents.
 
+Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`, or the copy your skill names.
+
 ### Prior art and formats
 
 - **Before designing a format, convention or protocol, or building a capability.** Adopt an established one, from a current dependency or an established library weighed by its size, the share you would use, its maintenance, adoption and maturity, a weakness raising its cost, never ruling it out; depart from it only for a benefit outweighing its testing and familiarity. Data of one kind takes one form wherever it is accepted, unless a benefit outweighs learning another; a format another party owns follows its owner's grammar.

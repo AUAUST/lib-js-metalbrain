@@ -1,0 +1,26 @@
+purpose: Test infrastructure and coverage gaps.
+entries:
+  - id: BL-456d16
+    title: No test covers a resumed re-split logging once
+    sites:
+      - tests/src/metalbrain/planning/issues/drafts/publish.test.src.ts:809
+    why: the interrupted-publish test checked the Re-split log written once on resume through a child addition, which S.1 no longer counts as a re-split.
+    want: one case resuming a failed publish of a genuine re-split, expecting a single log line.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-89522e
+    title: Unlisting one package keeping the shared files of others beside a common skill is untested
+    sites:
+      - src/metalbrain/runtimes/operations/placeSkillFiles.ts
+    why: Fixed in AUAUST/lib-js-engrenage@98a0aef6f without a regression test
+    done: A test unlists one of two packages sharing a skill directory and finds the other files kept
+    created: 2026-12-23T11:31:18Z
+  - id: BL-5c4e8a
+    title: Tests set up git repositories and identities by hand
+    sites:
+      - tests/bin/metalbrain/hook/claude/stop.test.ts:28
+      - tests/bin/metalbrain/backlog.test.src.ts:603
+      - tests/bin/metalbrain/tap.test.src.ts:154
+      - tests/src/metalbrain/planning/issues/contract/issueTree.test.src.ts:282
+      - tests/src/metalbrain/planning/issues/contract/issueContract.test.src.ts:1497
+    want: One helper initializes a repository, and every git call with an identity goes through `runGit`
+    created: 2026-12-25T22:01:39Z

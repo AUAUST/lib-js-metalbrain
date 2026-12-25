@@ -1,0 +1,12 @@
+purpose: Placement and naming of the modules metalbrain is made of.
+entries:
+  - id: BL-c0ec47
+    title: The metalbrain facts domain names configuration values after the Fact record kind
+    sites:
+      - src/metalbrain/facts/.domain.json:3
+    want: A domain name that does not collide with the Fact record kind
+    facts:
+      - AGENTS.md › Precedence and conflicts defines a Fact as an input staying true were every decision reversed (2026-11-30)
+    leads:
+      - src/metalbrain/facts held word caps and config values, which are choices, not facts in that sense (before 2026-12-06)
+    created: 2026-11-30T15:39:15Z

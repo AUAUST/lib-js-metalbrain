@@ -1,0 +1,273 @@
+purpose: "The instruction texts metalbrain ships: sections, rules, skills, shared files and templates."
+taps:
+  - {id: BL-9f7733, at: 2026-11-30T18:25:38Z, note: denied again deleting consumed 1073 reports and resumed handoff}
+  - {id: BL-b0a5bc, at: 2026-12-15T17:42:29Z, note: "second writer pass: issue-drafts Drafts tables trimmed to what check/publish messages lack; walk stops moved to walking/stops.md; curation stages 2-6, main-session passes, issue-tree Deepening/Readiness still open"}
+  - {id: BL-9d6bf2, at: 2026-12-19T20:12:48Z}
+  - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on AUAUST/lib-js-engrenage#1363: two parallel issue reads refused"}
+  - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
+entries:
+  - id: BL-2ca55f
+    title: A restarted walk holds completed leaf work instead of integrating it
+    why: walking › Stops and restarts holds every leaf branch it finds; a completed leaf waits on the user, its agent gone.
+    want: route completed held work to §Integration or §Review with a new agent; its `snap` commit never lands as a checkpoint.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-c953ef
+    title: The walker has no rule for silent agents
+    why: nothing in the walking and dispatching texts states what follows an agent that stops answering.
+    want: hold the leaf after 3 more silent timeouts.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-d0ac5e
+    title: Flaky gate failures and the walker's resume count have no rule
+    why: load timeouts fail the stop gate transiently, and walking's resume limit counts any gate failure (friction ×3).
+    want: rerun the gate once before reporting; failures outside the leaf's change are no resume cause.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-9797a9
+    title: Dropping an agent's work in the main checkout loses its pending debt markers
+    sites:
+      - data/metalbrain/shared/worktree-dispatch.md
+    why: "reported by a writer: the reset discards the agent's files, markers included; only the friction and discarded logs carry over."
+    want: their markers carried over as backlog entries, or a stated reason to drop them.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-d80841
+    title: Handoffs and carry-overs travel as text an orchestrator rereads and repeats
+    why: a walker reads each worker, planner and merger report and restates the parts it forwards, and the carried text stays in its context every turn.
+    want: handoffs and carry-overs written to files, the orchestrator receiving and forwarding only their paths.
+    done: "measured first: fewer tokens than inline handoffs, counting the rereads skipped each turn; dropped otherwise, since saving tokens is its only purpose."
+    created: 2026-11-22T00:00:00Z
+  - id: BL-6b22ea
+    title: The model fact to name specific behaviors justifies lists of cases
+    sites:
+      - data/metalbrain/skills/instruction-writing.md
+    want: Model facts define when naming a behavior is the rule itself and when it only illustrates one
+    created: 2026-11-22T00:00:00Z
+  - id: BL-9d6bf2
+    title: Agents keep echoing = runs as separators, which the shell-trap hook refuses as zsh =word expansion
+    sites:
+      - data/metalbrain/sections/shell.md:1
+    why: Seven friction lines across walkers, writers and workers
+    want: Agents stop writing separators the hook refuses, through the Shell traps table or a hook message naming the alternative
+    created: 2026-11-22T00:00:00Z
+  - id: BL-d0f942
+    title: Agents reach for git stash in the shared checkout and lose or misapply work
+    why: "friction subject git stash recurs (6 entries): refused stashes, pops applying unrelated stashes, index writes beside concurrent commits"
+    want: Instructions or a tool give a stash-free way to test a base or set work aside, such as a temporary worktree
+    created: 2026-11-24T00:00:00Z
+  - id: BL-a33d47
+    title: Worktree dispatch carries agent-log entries by hand although record files merge as unions
+    sites:
+      - data/metalbrain/shared/worktree-dispatch.md
+    why: Its committing and dropping steps exclude the agent logs from cherry-picks for conflicts union merge now resolves, and re-add kept entries with new IDs, losing taps and created
+    want: Cherry-pick the agent logs with the rest wherever the record files merge as unions
+    created: 2026-11-25T06:11:47Z
+  - id: BL-530fd5
+    title: Walk consultants settle foreign leaves in issues their readers now distrust as external writes
+    sites:
+      - data/metalbrain/skills/consultant.md
+      - data/metalbrain/skills/walking/cross-repository.md:1
+    why: "Consultant and planner edits to another registered repository's items are external writes: check refuses their decided sections and readers treat the rest as symptoms"
+    want: Decide whether cross-repository plans keep foreign items, and how decisions settled for them reach that repository's agents
+    created: 2026-11-26T13:52:46Z
+  - id: BL-c5e806
+    title: A user saying they will compact gets no resume prompt unasked
+    why: resume prompts are framed ad hoc; the user must ask for one and its shape varies
+    want: "on a compaction notice, the agent sends a resume prompt shaped like a handoff: Markdown block, opening with the invoking skill command when there is one, naming the support files to reread"
+    done: a bare "I will compact" yields such a prompt
+    created: 2026-11-26T14:31:09Z
+  - id: BL-2799d1
+    title: Analysis of consumer reports planned tooling workarounds for defects owned by a rule, its fix or the consumer code
+    why: "AUAUST/lib-js-engrenage#972 planned shielding suppressed code from ESLint fixes after a fix broke type checking, instead of reproducing that fix as the bug"
+    want: Before planning a change from a consumer symptom, agents locate the layer owning the defect and route it there
+    created: 2026-11-26T16:19:09Z
+  - id: BL-89dddf
+    title: Decisions recorded without a premise have no stated reading
+    sites:
+      - data/metalbrain/sections/precedence.md:15
+    why: Issues and records written before premises keep premise-less decisions until next edited; Precedence binds a decision only while its premise holds
+    want: Every role reads a premise-less decision the same way; the analysis method alone states one reading
+    facts:
+      - shared/analysis.md › Decisions reads it by the premise its context implies, named as inferred (AUAUST/lib-js-engrenage#1085 writer pass)
+    created: 2026-11-30T00:53:10Z
+  - id: BL-12290b
+    title: A provisional choice made in code has no permitted mark in a project that declares no @provisional doc tag
+    sites:
+      - data/metalbrain/sections/decision-protocol.md:17
+      - data/metalbrain/sections/implementation.md:10
+    why: Agents in such projects either write a forbidden comment or leave the provisional choice unmarked
+    facts:
+      - Implementation allows @provisional and @experimental doc tags only where the project declares them (sections/implementation.md:10)
+      - Decision protocol marks a provisional choice where its dependents meet it, within the comment rules (sections/decision-protocol.md:17)
+    created: 2026-11-30T13:01:44Z
+  - id: BL-9f7733
+    title: Dispatchers deleting a consumed report left by an earlier session may hit the auto-mode deletion denial
+    sites:
+      - data/metalbrain/shared/dispatching.md:24
+    why: Auto mode denies deleting a pre-session file with uncommitted changes unless the user names it (AGENTS.md › Shell); reports are never committed
+    want: Dispatchers delete consumed reports without a permission stop
+    leads:
+      - "Worktree-isolated agents could not write to the main checkout: the Write tool refused (probe, 2026-11-30)"
+    created: 2026-11-30T13:20:57Z
+  - id: BL-941270
+    title: Curation report has no slot for recurring discarded and instruction-lapse subjects reported unfiled
+    sites:
+      - data/metalbrain/skills/curation.md
+    facts:
+      - "Stage 3.3 reports recurring discarded and lapse subjects without filing; the Logs: line holds only <subject> ×<n> → <ref> (curation.md)"
+    created: 2026-11-30T15:36:06Z
+  - id: BL-259c30
+    title: Curation description says it turns agent logs into backlog entries, covering the instruction-lapse log it never files from
+    sites:
+      - data/metalbrain/skills/curation.md:3
+      - data/metalbrain/skills/curation.md:8
+    facts:
+      - Stage 3.3 never files work from instruction-lapse or discarded subjects (curation.md:80)
+    created: 2026-11-30T15:36:06Z
+  - id: BL-845a01
+    title: No design check reaches a skill-less main session or curation when they propose a record kind or field
+    sites:
+      - data/metalbrain/shared/design.md
+    want: a design-time basis check loaded by every role that proposes record designs
+    facts:
+      - "The reach was deferred here, AUAUST/lib-js-engrenage#1107 Decisions"
+    leads:
+      - The Basis criterion loaded only through design.md, in 7 skills (review of AUAUST/lib-js-engrenage@cfd4f0ab4)
+    created: 2026-11-30T18:49:08Z
+  - id: BL-77a154
+    title: Templates beyond compass.md were never scanned for weighing by author
+    sites:
+      - src/metalbrain/instructions/builtins/constants.ts
+    want: each template and agent description read against the Basis test
+    leads:
+      - "The AUAUST/lib-js-engrenage#1107 scan read only compass.md in data/metalbrain/templates and only grepped agent descriptions (1107 scan report, Unchecked)"
+    created: 2026-11-30T18:57:58Z
+  - id: BL-7d07b9
+    title: A scoped debugger is told to run the full gate at any thoroughness level
+    sites:
+      - data/metalbrain
+    leads:
+      - debugging Input made full-gate run part of the task at any level while Thoroughness levels made the level a ceiling (condense audit, before 2026-12-06)
+    created: 2026-12-06T10:54:59Z
+  - id: BL-b0a5bc
+    title: Procedure recipes left to condense into principles after the 2026-12 cuts
+    sites:
+      - data/metalbrain/skills/planning/main-session.md
+      - data/metalbrain/skills/curation.md
+      - data/metalbrain/shared/issue-tree.md
+      - data/metalbrain/skills/walking.md
+    want: Each recipe an agent can derive becomes a principle with its premise, stop and refusal lists kept exact
+    leads:
+      - "Condense session, 2026-12-06: main-session passes, issue-tree Deepening and Readiness, curation stages 2-6 remain exact recipes"
+      - "Condense session, 2026-12-06: dispatch layering waits on AUAUST/lib-js-engrenage#1197; the walking table could move into walk check"
+      - "Reduction pass, 2026-12-15: curation stage 1 condensed; debugging Diagnosis already states principles, kept"
+    created: 2026-12-06T13:15:24Z
+  - id: BL-f204e8
+    title: Request analysis lists the work types that draft a missing Compass instead of stating a criterion
+    sites:
+      - data/metalbrain/shared/request-analysis.md
+    want: Step 1 states one criterion deciding when an agent drafts a Compass
+    leads:
+      - 'second reduction writer, 2026-12-20: "work whose direction its request leaves open" reaches every role and may pause main sessions more often'
+    created: 2026-12-11T09:50:01Z
+  - id: BL-c2b0f4
+    title: Planning agents leave design covering only some items under the plan's Planning or Questions, which blocks the plan's direct children
+    sites:
+      - .claude/skills/planning/main-session.md
+      - .claude/skills/planning/issue-tree.md
+    why: "Decision: a plan's Planning and Questions hold only what applies to all its leaves; premise: they block every direct child, while deeper ancestors gate nothing"
+    want: Planning agents place design concerning a subset of items in an issue under the plan covering exactly that subset, leaving the plan's sections to what all its leaves share
+    facts:
+      - Dispatch blocks a leaf on its direct parent's open Planning or Questions only, never on higher ancestors (checkIssue.ts, aboveParent; user decision 2026-12-11)
+    leads:
+      - "AUAUST/clients-intscr-shopify#434 under plan AUAUST/clients-intscr-shopify#433 refused at dispatch for AUAUST/clients-intscr-shopify#433's open Planning and Questions covering later items (user report, 2026-12-11)"
+      - User frequently asks interscript agents to create placeholder items taking over the plan's Planning and Questions (user, 2026-12-11)
+    created: 2026-12-11T17:53:23Z
+  - id: BL-9a3f35
+    title: Start-loaded sections and dispatch files were barely cut by the reduction passes
+    sites:
+      - data/metalbrain/sections
+      - data/metalbrain/shared/worktree-dispatch.md
+      - data/metalbrain/shared/foreign-checkouts.md
+      - data/metalbrain/skills/shape
+      - data/metalbrain/skills/walking
+    want: Each listed file reduced or judged at its floor, caps lowered
+    leads:
+      - "second reduction writer, 2026-12-20: decision-protocol user bullets, about 130 words, serve only main sessions yet every dispatched agent loads them"
+    created: 2026-12-15T17:44:05Z
+  - id: BL-597b20
+    title: Worktree dispatch moves reports by hand, and debugging names its dispatch file only for main sessions
+    sites:
+      - data/metalbrain/shared/worktree-dispatch.md
+      - data/metalbrain/skills/debugging.md
+    why: Several passages restate what the dispatch hook now checks, or work around what it now does
+    want: Dispatchers move no report by hand; a dispatched debugger reaches its dispatch file from its skill
+    facts:
+      - Reports written under .ai/reports/ in a worktree are copied to the dispatching project (shareReport.ts)
+      - The debugging skill names its dispatch file only for the main session (skills/debugging/main-session.md)
+    created: 2026-12-19T18:12:10Z
+  - id: BL-a65adb
+    title: Which rule groups to drop to reach half the word caps of AUAUST/lib-js-engrenage@0601499a5
+    sites:
+      - data/metalbrain/rules/agent-records.md
+      - data/metalbrain/sections
+      - data/metalbrain/shared/design.md
+    why: Rewording alone left every role about 900 to 1650 words over the target on 2026-12-20
+    want: The user keeps the target and picks groups, or retires it
+    leads:
+      - "Reduction writer, 2026-12-20: Prior art and formats saves about 95 words per role, with no recorded lapse against dropping it"
+      - "Reduction writer, 2026-12-20: Cost and New structure in design.md save about 180 words in seven roles, with no recorded lapse"
+      - "Reduction writer, 2026-12-20: Shell saves about 140 words per role once hooks refuse every trap; unquoted globs still reach zsh (engrenage's IL-9ec1ee)"
+      - "Reduction writer, 2026-12-20: target needs agent-records and Precedence cut to about 120 words each, against engrenage's IL-2fa194, IL-da143d, IL-c283cf, IL-8cc30e"
+    created: 2026-12-20T14:39:17Z
+  - id: BL-1c47fc
+    title: A dispatched agent with no briefed issue cannot commit checkpoints
+    why: checkpoints must be Towards a briefed issue; rolling-wave agents self-size batches
+    want: agents commit settled checkpoints, leaving the latest changes uncommitted; Closes and snap stay with the dispatcher; message form without an issue open
+    done: user consents to the end state; engrenage's IL-3b3d97 shows dispatchers adding commit orders
+    created: 2026-12-20T16:25:16Z
+  - id: BL-a855b3
+    title: A restarted walk or shape session holds a stopped remainder for the user, though its rule has it taken up without waiting
+    sites:
+      - data/metalbrain/skills/walking/stops.md
+      - data/metalbrain/skills/shape.md
+      - data/metalbrain/shared/dispatching.md
+    why: Both skills report every hold branch found at start as held work and build on none until the user answers
+    want: A session start tells a remainder awaiting its next agent from work held on a decision, and takes up the former
+    created: 2026-12-20T19:02:05Z
+  - id: BL-c6706e
+    title: Main sessions running a skill load the words written for its dispatched agent
+    want: Each reader loads only the sections written for it
+    facts:
+      - Eight skills each load 361 dispatched-only words in a main session (library-split-metalbrain-model analysis, 2026-12-22)
+    created: 2026-12-22T18:13:53Z
+  - id: BL-87d6ae
+    title: Metalbrain's design criteria and issue drafts rest on batiment's structure vocabulary
+    sites:
+      - data/metalbrain/shared/design.md
+      - data/metalbrain/rules/issue-drafts.md
+      - data/metalbrain/skills/merging.md
+    why: Without batiment, a planner must name a domain, role and `purpose` nothing defines, so it records new structure for each item.
+    want: Metalbrain texts judge and place work in a project without batiment too
+    created: 2026-12-24T01:01:44Z
+  - id: BL-30f712
+    title: Hold branches assume one issue per agent, so nothing names a batch's hold branch
+    sites:
+      - data/metalbrain/skills/walking/stops.md:5
+    why: one brief now takes all ready issues
+    created: 2026-12-24T15:22:24Z
+  - id: BL-18ccc5
+    title: A mixed batch runs at its hardest issue's effort and level, an all-trivial one at the scoped limit however long
+    sites:
+      - data/metalbrain/shared/dispatching.md:38
+    done: runs show the cost is negligible, or the level fits the batch
+    created: 2026-12-24T15:22:27Z
+  - id: BL-f9a301
+    title: A main session implementing a large issue itself has no rule to split it
+    why: The implement skill bars issue edits, and the stop rules bind only dispatched agents
+    want: A large issue is split whoever implements it
+    created: 2026-12-24T21:21:17Z
+  - id: BL-1d9675
+    title: Whether a dispatch model overrides the gatherer agent pin is unstated
+    sites:
+      - data/metalbrain
+    leads:
+      - shape asked the smallest model for gatherers while .claude/agents/gatherer.md pinned sonnet (condense audit, before 2026-12-06)
+    created: 2026-12-06T10:55:00Z

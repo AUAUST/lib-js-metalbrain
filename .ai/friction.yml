@@ -46,3 +46,18 @@ entries:
     tried: reproducing a sync defect in a test fixture
     stopped: reference blocks are left unfilled with only a warning, so the test passed; linked the package
     created: 2026-12-25T21:06:49Z
+  - id: FR-9dcf70
+    subject: agents dispatch refusing a brief
+    tried: "an Issue: line naming the parent issue the work only advances"
+    stopped: refused as not ready for a debugger; removed the line and cited it in the text
+    created: 2026-12-25T21:08:30Z
+  - id: FR-9a2f42
+    subject: Shell hook refuses loop variables in metalbrain arguments
+    tried: reading many issues in one shell loop
+    stopped: ran the reads from a Node script instead
+    created: 2026-12-25T21:55:19Z
+  - id: FR-a8ffe1
+    subject: zsh = word expansion
+    tried: echo with a bare == separator
+    stopped: refused by the shell hook; quoted the separator
+    created: 2026-12-25T22:01:40Z

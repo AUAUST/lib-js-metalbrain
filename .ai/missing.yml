@@ -1,0 +1,6 @@
+entries:
+  - id: MI-d974de
+    subject: Transferring backlog entries to another repository with their IDs, dates and taps
+    need: moving metalbrain entries out of the engrenage backlog
+    instead: a hand-copy plan in .ai/reports/analyser-migration.md
+    created: 2026-12-25T21:55:28Z

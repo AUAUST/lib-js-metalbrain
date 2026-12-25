@@ -1,0 +1,201 @@
+purpose: Rendering, installing, syncing and checking instruction files, their hints and word caps.
+taps:
+  - {id: BL-f2991b, at: 2026-11-26T13:53:17Z, note: met again on the external-write and architecture-review instruction change}
+  - {id: BL-aab2db, at: 2026-11-27T20:52:16Z, note: "met again on AUAUST/lib-js-engrenage#1017; fitted the cap by cutting instead"}
+  - {id: BL-93956a, at: 2026-11-30T14:25:27Z, note: Also hits `@skill-file` markers (AUAUST/lib-js-engrenage#1102)}
+  - {id: BL-aab2db, at: 2026-12-17T10:34:25Z, note: "Met scaffolding admin-invoice: the user approved the raise and the file was edited by script, no command doing it"}
+  - {id: BL-df9230, at: 2026-12-19T17:51:07Z, note: "Same for the structure rule: fixed globs (**/*.ts, **/*.tsx, **/*.js, **/*.py, **/*.liquid) miss other languages; the project map environment paths would select it exactly"}
+  - {id: BL-ceea23, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
+entries:
+  - id: BL-9cfec8
+    title: Instruction sync keeps or drops rules silently
+    sites:
+      - src/metalbrain/runtimes/operations/updateInstructionFiles.ts:57
+      - src/metalbrain/runtimes/operations/updateInstructionFiles.ts:193
+    why: removed extensions leave rules installed; a project file at a wanted rule path keeps it out; upgrades confuse deleted and new default rules.
+    want: "sync reports or fails each. Related: AUAUST/lib-js-engrenage#699."
+    created: 2026-11-22T00:00:00Z
+  - id: BL-2130b9
+    title: Instruction markers have no single definition
+    sites:
+      - src/metalbrain/instructions/utils/listReferences.ts:4
+      - src/metalbrain/instructions/utils/filterConditionalBlocks.ts:8
+    why: "`listReferences` counts markers inside code, unlike `listInstructionMarkers`, while `syncBlocks` fills both; the filter guesses blank lines around markers without parsing Markdown."
+    want: one Markdown-aware marker reader.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-a13caf
+    title: AGENTS.md cannot name a shared file's path for every runtime
+    sites:
+      - data/metalbrain/sections/analysis.md:21
+      - data/metalbrain/sections/analysis.md:38
+      - data/metalbrain/sections/analysis.md:44
+    why: "`@shared-file` renders only in a skill, so section pointers name one skill's copy in `@file` blocks: the analysis method's Claude-only, `dispatching.md`'s lost without the shape skill."
+    want: a section-level filler rendering the installed path of a shared file for the reading runtime.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-296afd
+    title: Instruction text is Markdown markers and fillers, not typed sections
+    why: about 110 markers (@shared, @file, @extension, @skill-file, @agent-limits) compose 33k words; agents and skills share one source; fillers take LoadedConfig instead of facts; command usage in prose drifts from registration
+    want: "After AUAUST/lib-js-engrenage#1305: sections typed and shared as values, commands owning their usage; no paragraph-level syntax tree, no class inheritance of content"
+    done: "Taken up by the work following AUAUST/lib-js-engrenage#1305"
+    created: 2026-11-22T00:00:00Z
+  - id: BL-77e41f
+    title: No check warns on instruction sentences whose condition or scope hangs on a participle or absolute phrase
+    sites:
+      - data/metalbrain/sections/writing.md:14
+    why: Over-compressed rules hide conditions and scope; a heuristic sync warning would catch them before review
+    want: Decide whether a warning-only sync check is worth its false positives
+    created: 2026-11-22T00:00:00Z
+  - id: BL-f2991b
+    title: Sync can write and grow word caps without a user decision
+    sites:
+      - src/metalbrain/commands/operations/checkAgentFiles.ts:170
+    want: Only a step the user takes raises a cap; sync only lowers caps
+    created: 2026-11-22T00:00:00Z
+  - id: BL-359cd9
+    title: No warning flags illustrative markers in changed instruction lines
+    sites:
+      - data/metalbrain/skills/instruction-writing.md:63
+    want: A mechanical warning on changed instruction lines holding parenthesized lists or illustrative markers, catching what the cold read misses
+    created: 2026-11-22T00:00:00Z
+  - id: BL-df9230
+    title: Path-scoped built-in rules miss consumers with other test dirs or suffixes
+    sites:
+      - src/metalbrain/instructions/builtins/constants.ts:1
+    want: Rule paths settable in metalbrain's own configuration, and new default rules reaching existing consumers
+    facts:
+      - The tests rule paths are fixed globs tests/** and **/*.test.* (AUAUST/lib-js-engrenage#1089 writer pass)
+    leads:
+      - Sync installed no new built-in rule in existing consumers, only init or agents rules add did (AUAUST/lib-js-engrenage#1089 writer pass, before 2026-12-06)
+    created: 2026-11-30T11:05:32Z
+  - id: BL-597412
+    title: Instruction hints flag "to avoid", "since" for time and quoted terms as rationale clauses
+    sites:
+      - src/metalbrain/instructions/utils/listInstructionHints.ts:1
+    want: the rationale pattern matches only purpose clauses, skipping hint words inside quotes or backticks and 'since' not followed by a clause
+    leads:
+      - "AUAUST/lib-js-engrenage#1102 writer run on 2026-11-30 kept such hints in the instruction-writing skill as legitimate"
+      - 'Whole-set audit of AUAUST/lib-js-engrenage#1073, 2026-11-30: "since" for time in merging.md, walking.md, worktree-dispatch.md; quoted "to avoid", "often" also flagged'
+    created: 2026-11-30T14:28:36Z
+  - id: BL-ddc099
+    title: No check fails when a source redefines a term the Definitions section defines
+    sites:
+      - data/metalbrain/sections/definitions.md
+      - data/metalbrain/shared/issue-tree.md
+    want: Exempt issue section names such as Context from the redefinition check
+    leads:
+      - issue-tree redefined plan, segment, task and problem against Definitions (.ai/reports/condense-definitions-review.md, finding 1, before 2026-12-06)
+    created: 2026-12-06T11:58:45Z
+  - id: BL-c9219e
+    title: Command paths and flags named in agent instructions are not checked against the CLI definitions
+    sites:
+      - data/metalbrain
+    why: after the signature cuts, instructions still name command paths and the flags a rule sets (`walk check --depth`, `debt --output json`); a renamed command or flag leaves them stale silently.
+    want: sync or the gate fails on an instruction naming a `metalbrain` command path or option its definitions lack, naming the site.
+    facts:
+      - Help prints each command from its definition (AUAUST/lib-js-engrenage#1195, nexus/cli).
+    created: 2026-12-06T13:01:27Z
+  - id: BL-dc36ed
+    title: Sync accepts a skill naming its supporting file by bare name
+    sites:
+      - src/metalbrain/instructions/utils/createSkillFileFiller.ts:5
+    why: a bare `consultant.md` outside a `<!-- @skill-file -->` block escapes the path sync renders and validates; `data/metalbrain/skills/planning.md` Modes table still does.
+    want: sync fails on a supporting file's name outside a `@skill-file` block of its skill.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-8511c0
+    title: One init or sync run rebuilds the same agent templates and skill definitions many times
+    sites:
+      - src/metalbrain/commands/operations/loadFragmentRenderer.ts
+    why: an init with two runtimes called `getInstructionTemplates` 48 times; the frontmatter memo removes only reparsing, not rereading, validation or rendering.
+    want: computed once per run and shared; a run lifecycle contract to decide first.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-93956a
+    title: An indented `@shared-file` marker is silently left unrendered
+    why: block markers match at column 0 only, so an indented one in an agent fragment renders nothing and sync passes.
+    want: sync rejecting marker-like indented lines in agent fragments.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-274397
+    title: A shared file installed beside a skill cannot use @shared-file or @skill-file
+    sites:
+      - src/metalbrain/runtimes/operations/getSkillDefinitions.ts:104
+    want: a shared copy renders skill-scoped directives against the skill it sits beside, or the error names that limit
+    leads:
+      - "The installed copy rendered without skill context, so those directives failed as unknown directives (getSkillDefinitions.ts:104, seen while testing AUAUST/lib-js-engrenage#1096)"
+    created: 2026-11-30T11:24:20Z
+  - id: BL-883782
+    title: Instruction hints name only the generated line, not the source line it renders from
+    sites:
+      - src/metalbrain/commands/operations/hintInstructions.ts:27
+    want: Each hint also names its fragment source path and line, so writers edit the source
+    leads:
+      - agents hints listed lines of generated .claude files, e.g. writer.md:144 (.ai/reports/1100-review-writer.md, finding 8)
+    created: 2026-11-30T14:31:39Z
+  - id: BL-da6745
+    title: Instruction hints cannot bound a reviewed range's end
+    sites:
+      - src/metalbrain/commands/operations/hintInstructions.ts:27
+    want: An optional head ref limiting hints to lines changed in base..head
+    leads:
+      - hints compared the working tree against --base, so a range ending before HEAD listed later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)
+    created: 2026-11-30T14:31:40Z
+  - id: BL-ceea23
+    title: Installing shared skills after init leaves the gate failing on word caps
+    sites:
+      - src/metalbrain/commands/operations/checkAgentFiles.ts
+    why: Init records caps for the roles it installs; a skill or agent added later has none, which fails the check
+    want: Installing a shared skill or agent records its cap
+    leads:
+      - Thirteen caps failed sync --check; adding shape added 19 words to AGENTS.md; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:33:59Z
+  - id: BL-094cd4
+    title: No command installs every shared rule and skill at once
+    sites:
+      - data/metalbrain/skills
+    why: init installs a subset; each other rule or skill takes its own agents rules add or agents skills add call
+    want: One command installing all those that apply to the project
+    leads:
+      - Eleven skill names had to be read from engrenage's data directory; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:02Z
+  - id: BL-ac74f7
+    title: agents rules add and skills add call planning-gated names unknown
+    sites:
+      - src/metalbrain/instructions/builtins/constants.ts:130
+    want: The error names the condition the rule or skill waits on, GitHub planning
+    leads:
+      - planning, walking, consultant, merging, github and issue-drafts were reported as Unknown without a GitHub repository; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:04Z
+  - id: BL-813959
+    title: Some instruction citation forms stay unchecked
+    sites:
+      - src/metalbrain/instructions/operations/findBrokenCitations.ts
+    why: A second name without its own `›` ("Holding work and Dropping work"), an unsectioned one-word rule name ("the structure rule") and skill descriptions are not read.
+    want: A renamed target strands none of these forms.
+    created: 2026-12-20T15:01:42Z
+  - id: BL-09cb2f
+    title: Sync overwrites project text added to a skill supporting file or a main session shared file it installs
+    sites:
+      - src/metalbrain/runtimes/operations/updateInstructionFiles.ts
+    why: It writes the whole file where SKILL.md, rules and agents get only their block and frontmatter synced
+    want: Text outside the block survives
+    created: 2026-12-23T10:57:31Z
+  - id: BL-bacc0a
+    title: An @extension directive naming an unregistered extension drops its block silently
+    sites:
+      - data/metalbrain/rules/git.md
+    want: Sync fails, naming the directive and the registered extensions
+    leads:
+      - "After renaming the planning extension, sync removed 73 instruction lines and lowered word caps without an error (worker on AUAUST/lib-js-engrenage#1350, 2026-12-23)."
+    created: 2026-12-23T18:00:55Z
+  - id: BL-0cd1ba
+    title: A sync before init writes `AGENTS.md` records a word cap of 0 for `main`, on which the next init fails
+    why: Naming an agent in `agents.preferred`, then syncing, records caps for instruction files init has not created yet
+    want: A project naming its agents after a first init reaches a passing setup without touching its caps
+    leads:
+      - Met setting up AUAUST/lib-js-metalbrain on 0.33.0, `init` failing until `word-caps.json` was deleted (2026-12-25)
+    created: 2026-12-25T10:14:52Z
+  - id: BL-aab2db
+    title: The word-cap check still treats caps as hard and raises none
+    sites:
+      - src/metalbrain/commands/operations/checkAgentFiles.ts:164
+    why: "user, 2026-11-22: growth a request needs is expected; instruction-writing step 7 now has the writer split into supporting files, cut what the request does not need, then raise the cap. The check's overrun message still says to raise a cap only on the user's decision, and raising means editing `word-caps.json` by hand."
+    want: the overrun message asking for that weighing, and a command raising a role's cap to its measured count.
+    created: 2026-11-22T00:00:00Z

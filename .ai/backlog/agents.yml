@@ -1,0 +1,245 @@
+purpose: "Agent runtimes: hooks, guards, dispatch, models and run records."
+taps:
+  - {id: BL-22f523, at: 2026-12-20T14:48:55Z, note: Thoroughness hook ignores a `Thoroughness:` line in a later caller message}
+  - {id: BL-b3a601, at: 2026-12-22T00:39:52Z, note: "Inflated Opus 5.6 workers to 30-39 min on 2026-12-21; from their briefs, 10 to 25 min"}
+  - {id: BL-e3a05c, at: 2026-12-22T00:39:55Z, note: "Met live 2026-12-21: three workers thoroughness-stopped, the stop gate refused each once, then accepted the hand-back"}
+  - {id: BL-e3a05c, at: 2026-12-22T00:40:29Z, note: "Corrects the 2026-12-22 note: two workers, not three, thoroughness-stopped and were refused once before the hand-back passed"}
+  - {id: BL-65a246, at: 2026-12-24T15:38:58Z, note: "until fixed, dispatching.md keeps 'each ready alone', and walk check prints Followers no instruction explains"}
+entries:
+  - id: BL-14f06a
+    title: Agent runtime names are checked only by type narrowing
+    sites:
+      - src/metalbrain/runtimes/utils/selectPreferredAgents.ts:5
+    why: "narrowing a contributed name to `Agent` holds only while every `agents.runtimes` contribution augments `Metalbrain.AgentRuntimes`. Hook matching and the duplicated github action: AUAUST/lib-js-engrenage#598."
+    want: runtime names checked against the augmentation at load.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-203f27
+    title: Nothing bounds a main session's context in a long run
+    why: "AUAUST/lib-js-engrenage#654: walker context 65k→214k, ~75% of cost re-reading; main sessions are 43% of cost, starting at 65k, mostly harness (AUAUST/lib-js-engrenage#809)."
+    want:
+      - "walks: `autoCompactWindow` (≥100k), PreCompact stdout keeping segment gists and pending handoffs."
+      - "interactive (AUAUST/lib-js-engrenage#809 Q.9): one short `/compact` offer per threshold crossing; a smaller harness start per project (plugins, MCP servers); a fresh session per task; the 1-hour cache only where gaps need it."
+    created: 2026-11-22T00:00:00Z
+  - id: BL-d4fcea
+    title: The resume hook names the walking skill
+    sites:
+      - src/metalbrain/runtimes/operations/checkAgentResume.ts:60
+    why: the refusal says "briefed as walking §Resumed agents states"; right while only the walker resumes agents with a freshness limit.
+    want: a message naming the dispatching skill generically once another skill resumes such agents.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-c36fbb
+    title: Nothing catches a subagent stopping with unlogged friction
+    why: of 8 subagents meeting refusals and retries in one session, one logged friction.
+    want: a SubagentStop check blocking the first stop when the transcript holds refused or failed tool results and `.ai/friction.yml` is unchanged, leaving out failures the agent's own changes caused.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-8b47db
+    title: The hook directory is resolved twice, in shell and in Node
+    sites:
+      - src/metalbrain/claude/utils/createHookCommand.ts:5
+      - src/metalbrain/hooks/utils/resolveHookDirectory.ts:5
+    why: the shell walk restates `findRepositoryRoot` and bounds the root by markers; both cut at `node_modules` by hand.
+    want: the config lookup skipping dependencies, read by both.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-19804d
+    title: Agent usage records rest on undocumented Claude transcripts
+    sites:
+      - src/metalbrain/claude/operations/readClaudeTranscript.ts:64
+      - src/metalbrain/claude/checks/operations/recordRun.ts:34
+    why: a format change silently zeroes the counters; `SubagentStop` fires for agents without a transcript, so a missing one is skipped unidentified.
+    want: "format drift detected and reported. Related: AUAUST/lib-js-engrenage#319."
+    created: 2026-11-22T00:00:00Z
+  - id: BL-f067b2
+    title: Dispatch and resume checks read the wrong names
+    sites:
+      - src/metalbrain/commands/operations/dispatchAgent.ts:40
+      - src/metalbrain/runtimes/operations/checkAgentResume.ts:30
+    why: briefs are checked against the caller's contract names, not the target checkout's; a recipient that is no agent id resolves by role name, so other names escape the resume limit.
+    want: the target's contract names; recipients resolved to agent ids.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-efd122
+    title: The worker dispatch hook misreads cross-repository ancestors and stale fields
+    why: a bare `AUAUST/lib-js-engrenage#676` in a client repository's ancestor resolved against that repository; `Open questions` Blockers stayed after `gh issue edit` removed **Planning**, until claim and publish.
+    want: ancestors resolved against the issue's own repository; the Blockers check reading the body too.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-4684f6
+    title: The dispatch hook may let a `Draft:` brief holding **Housekeeping** through
+    why: the hook denies Housekeeping issues read from `Issue:` lines; a shape dispatch from a draft may rely only on the worker-side stop in the implement skill.
+    want: the hook reading `Draft:` paths too, or a test showing it does.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-821cd3
+    title: The tool call log misses failed calls and some start times
+    sites:
+      - bin/metalbrain/hook/claude/index.ts:11
+    why: failed calls arrive as `PostToolUseFailure`, which is not hooked; async hooks let a fast call's PostToolUse read before PreToolUse writes, leaving no duration and a stale start file.
+    want: failures logged; start times never lost or left behind.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-a03e39
+    title: "Open questions on token spend from AUAUST/lib-js-engrenage#771"
+    why: "AUAUST/lib-js-engrenage#771 closed with these open; desktop base context is ~43k tokens against the CLI's 22k (AUAUST/lib-js-engrenage#791)."
+    want: 'a decision on each: a "batch independent calls" rule for every agent; which base-context parts to disable; mergers on Sonnet (AUAUST/lib-js-engrenage#809 H9). The `gh issue view` hook is taken up by AUAUST/lib-js-engrenage#1116'
+    created: 2026-11-22T00:00:00Z
+  - id: BL-ad6729
+    title: "`agents stats --all` costs disagree between role and model views"
+    why: "at the AUAUST/lib-js-engrenage#785 review, gatherers showed $0.48 but Haiku $0.18 over the same 10 runs; cause unchecked: per-model pricing, runs without a model, or a role/model join."
+    want: both views summing to the same cost for the same runs, or the difference named in the output.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-ad5beb
+    title: Forked sessions count their shared opening twice in run records
+    why: 6 session pairs in `.ai/stats/` share their opening transcript; about $21.6, 2% of main cost, counted twice by `agents stats`.
+    want: a forked session's record counting only what follows the fork.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-3e5c2a
+    title: Consultant freshness forces fresh consultants mid-walk
+    sites:
+      - data/metalbrain/skills/planning.md:15
+      - src/metalbrain/runtimes/operations/checkAgentResume.ts:8
+    why: "`freshness: 2` refused resumes in walk df67d597, which spent 47% on 8 fresh consultants; raising it re-writes the whole context per resume on the 5-minute cache (AUAUST/lib-js-engrenage#809)."
+    want: an absolute context ceiling, a small consultant agent file, the walker batching contacts.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-e3a05c
+    title: The thoroughness hook's stop path is unproven on a worker
+    why: "landed 2026-11-20 (`AUAUST/lib-js-engrenage@6331641f3`); its one firing, the AUAUST/lib-js-engrenage#813 worker, stopped near done with a tree the commit gate refused; the finish-or-stop rule now replaces that stop, untested live."
+    want: a fixture or replay run proving a worker past the threshold thoroughness-stops with a passing tree.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-9ed8dd
+    title: Walk tuning awaits the first spec walks
+    why: "AUAUST/lib-js-engrenage#809 S.26 moved its Q.6 and D.2 out so it can close; each needs live spec-walk evidence (Q.5)."
+    want: from the first walks' measurements, decide the leaf floor, worker continuity across leaves (H10), whether one central walker with sequential chains in one agent holds (G1, G2), and when parallel leaves (K > 1) earn their cost over the default of one writing agent, user, 2026-11-22.
+    done: each decided, or dropped as unneeded by the walk data.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-4d7278
+    title: Run records hold no review findings or rework
+    sites:
+      - src/metalbrain/runtimes/utils/summarizeAgentTask.ts:61
+    why: "AUAUST/lib-js-engrenage#809 A.5: outcomes are recorded (AUAUST/lib-js-engrenage@81b4e618), but no record counts a merger's findings or the resumes a leaf took to pass review, so rework cost stays unmeasured."
+    want: per walked leaf, the merger findings by kind and the worker resumes they caused, in its run records.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-22f523
+    title: The thoroughness hook opens a window on every caller message
+    sites:
+      - src/metalbrain/claude/hooks/operations/checkThoroughness.ts:81
+    why: "AUAUST/lib-js-engrenage#809 S.40: only a caller message holding a new `Thoroughness:` line opens a window, at that level; the instructions state it, the hook still opens one per message."
+    want: the hook following S.40, and `.changeset/budget-per-contact.md` reworded.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-e6bd3b
+    title: No check keeps instruction edits to the writer
+    why: "AUAUST/lib-js-engrenage#815's worker edited `data/metalbrain/` citing its issue's Done when, through Instruction maintenance's no-writer row; that section now bars every dispatched agent but `writer`, in prose only."
+    want: the stop gate failing a gated subagent other than `writer` whose diff from its `Base:` changes an instruction source (`data/metalbrain/`, project rule, skill or agent files outside `@reference` blocks), sync output exempt.
+    done: "user, 2026-11-22: not enforced while it stays the one case the fixed no-writer row caused; build the check if a non-writer edits instructions again, otherwise drop the entry."
+    created: 2026-11-22T00:00:00Z
+  - id: BL-559e80
+    title: A stale hook entry fails open without naming the fix
+    sites:
+      - bin/metalbrain/executable.ts
+    why: engrenage-hook appended 'regenerate the hooks with pnpm install, then pnpm engrenage sync' to usage errors; metalbrain hook opens with the bare Commander error, so a consumer whose settings name a removed event is not told to sync.
+    want: metalbrain hook usage errors name the install-and-sync fix, as engrenage-hook's did.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-aa2833
+    title: SubagentStart hook is async, so it likely cannot inject context
+    sites:
+      - .claude/settings.json:1
+    why: unverified against the hooks docs
+    want: A separate synchronous SubagentStart hook entry wherever context injection is needed
+    facts:
+      - Async hook output arrives on the next conversation turn (code.claude.com/docs/en/hooks, Async hooks › Limitations)
+    created: 2026-11-29T20:01:35Z
+  - id: BL-cb7d46
+    title: "`agents stats --since` accepts any Date.parse text, unlike the record commands"
+    sites:
+      - bin/metalbrain/agents/actions/stats.ts
+    want: one <when> form across metalbrain commands, durations included
+    leads:
+      - selectSince parsed --since with Date.parse and threw a TypeError, not a CommandUsageError (bin/metalbrain/agents/actions/stats.ts, before 2026-12-06)
+      - Record list and search commands read --since/--until through parsePointInTime (src/foundation/time, before 2026-12-06)
+    created: 2026-12-05T10:07:35Z
+  - id: BL-eeee75
+    title: Engrenage hooks skip their checks when the project's engrenage is missing or rejects its config
+    want: hooks resolve the session's own project and fail visibly when they cannot run
+    leads:
+      - "jaune friction, 2026-12-10: PreToolUse hooks block every call in a fresh worktree until pnpm install"
+      - "FR-1e2c4e, 2026-12-10: hooks loaded jaune's 0.14.1 config from the cwd and skipped"
+    created: 2026-12-10T15:32:41Z
+  - id: BL-83c0a7
+    title: The thoroughness hook reads a denied tool call as a caller message
+    sites:
+      - src/metalbrain/claude/hooks/operations/checkThoroughness.ts:62-79
+    why: A denied call writes a non-meta user prompt `[Request interrupted by user for tool use]`, which resets the window start.
+    want: Only a brief, resume or coordinator message opens a window.
+    facts:
+      - "Session 32962db7 worker a2535f08: denial at 15:07:12Z reset start 29k→97k; peaked 173k, 144k gain, no warning."
+    created: 2026-12-20T15:40:17Z
+  - id: BL-b3a601
+    title: Agent run start times read replayed queued-command entries, inflating run minutes
+    sites:
+      - src/metalbrain/claude/operations/readClaudeTranscript.ts:198-202
+    why: Since Claude Code 2.1.353, subagent transcripts open with the main session's queued_command attachments at their original timestamps.
+    want: A run starts at its brief.
+    facts:
+      - "Session 32962db7: every agent shows started 14:43:37Z; gatherer aaf2f46a ran 0.8 min, stats report 48.9."
+      - Sessions before 2.1.353 (Dec 14 and earlier) open subagent transcripts with the brief.
+    created: 2026-12-20T15:40:21Z
+  - id: BL-65a246
+    title: The dispatch hook refuses a brief whose later issue is blocked only by an earlier issue of that brief
+    sites:
+      - src/metalbrain/planning/operations/checkAgentDispatch.ts
+      - src/metalbrain/planning/issues/contract/utils/checkIssueReadiness.ts
+      - src/metalbrain/planning/issues/contract/utils/listFollowers.ts
+      - data/metalbrain/skills/implement.md
+    why: walk check lists such issues as followers to brief together, and a stopped remainder is to be briefed with the next issue
+    want: An open blocker briefed earlier in the same brief refuses neither the dispatch nor the worker
+    facts:
+      - checkAgentDispatch checks each briefed issue alone, and checkIssueReadiness reports any open blocked-by issue without a closing local commit
+      - The implement skill has a worker run planning issue check on each briefed issue and stop when it fails (data/metalbrain/skills/implement.md)
+    created: 2026-12-20T18:35:20Z
+  - id: BL-2815e8
+    title: Nothing flags a dispatch carrying only a stopped remainder
+    sites:
+      - src/metalbrain/planning/operations/checkAgentDispatch.ts
+    why: The dispatching rule is read once at session start and can be forgotten by the time an agent stops
+    want: Briefing a partly delivered issue alone recalls that the next issue of that role joins it, unless none can
+    leads:
+      - "Interscript session, 2026-12-20, engrenage's lapse IL-0f0fd4: a worker was dispatched for the remainder of AUAUST/lib-js-engrenage#732 alone, AUAUST/lib-js-engrenage#733 never weighed"
+    created: 2026-12-20T18:35:22Z
+  - id: BL-000513
+    title: Subagents get no notice that a shell command was slow
+    sites:
+      - src/metalbrain/claude/checks/operations/limitOutput.ts
+    why: Opus 5.6 spends longer in tests, builds and scripts, which token-based thoroughness limits never see.
+    want: A PostToolUse notice after a slow Bash command, at most once a minute, compatible with the gate lock.
+    facts:
+      - Anthropic measured about 15% less time from a reminder after commands over 15 s (Prompting Claude Opus 5.6, Speed up slow commands).
+      - "Bash calls over 15 s per agent run: 2.6 on Opus 5.5, 6.3 on Opus 5.6 (transcripts, 2026-12-08 to 12-22)."
+      - Claude Code 2.1.354 sent that reminder to an Opus 5.6 main session, and to none of 18 Opus 5.6 subagents (transcripts, 2026-12-21 to 12-22).
+    created: 2026-12-22T00:39:47Z
+  - id: BL-47e6cb
+    title: The model facts lack the 5.6 models, so their runs have no cost
+    sites:
+      - data/metalbrain/models.json
+      - data/metalbrain/skills/instruction-writing/model-facts.md
+    want: Facts, prices and prompting guidance cover Opus 5.6 and Sonnet 5.6.
+    facts:
+      - Opus 5.6 is the default Opus on most plans since Claude Code 2.1.354, at $4/$20 per Mtok (Claude Code changelog).
+    created: 2026-12-22T00:39:49Z
+  - id: BL-33c4c3
+    title: Without installed dependencies, hooks run `bin/metalbrain/executable.ts` even where `bin.selfLink` is off
+    sites:
+      - src/metalbrain/claude/utils/createHookCommand.ts
+      - src/metalbrain/runtimes/constants.ts
+    why: The self link already puts that source among the installed binaries
+    want: A repository kept off its own commands never runs them; an uninstalled one is told to install
+    leads:
+      - "Removing the fallback changes the hook commands of every project, and both copies of metalbrain must agree (read in createHookCommand and AUAUST/lib-js-engrenage#1377, 2026-12-25)"
+    created: 2026-12-25T19:40:39Z
+  - id: BL-9fcc03
+    title: No reminder to quote the user exactly when writing a user-decision credit
+    sites:
+      - data/metalbrain/sections/precedence.md
+    want: A hook reminds an agent writing text resembling a user-decision credit that its quote must be the exact words
+    created: 2026-12-20T20:56:56Z
+  - id: BL-2f3232
+    title: The main worktree is assumed to hold the common git directory
+    sites:
+      - src/metalbrain/hooks/operations/resolveMainWorktree.ts
+    why: False for submodules and separate git directories
+    want: The main worktree read from `git worktree list`
+    created: 2026-12-25T22:01:39Z

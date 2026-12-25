@@ -1,2 +1,185 @@
 # Generated from the backlog files by every backlog write. Do not edit.
-{}
+agent-instructions:
+  purpose: "The instruction texts metalbrain ships: sections, rules, skills, shared files and templates."
+  entries:
+    - BL-2ca55f
+    - BL-c953ef
+    - BL-d0ac5e
+    - BL-9797a9
+    - BL-d80841
+    - BL-6b22ea
+    - BL-9d6bf2
+    - BL-d0f942
+    - BL-a33d47
+    - BL-530fd5
+    - BL-c5e806
+    - BL-2799d1
+    - BL-89dddf
+    - BL-12290b
+    - BL-9f7733
+    - BL-941270
+    - BL-259c30
+    - BL-845a01
+    - BL-77a154
+    - BL-7d07b9
+    - BL-b0a5bc
+    - BL-f204e8
+    - BL-c2b0f4
+    - BL-9a3f35
+    - BL-597b20
+    - BL-a65adb
+    - BL-1c47fc
+    - BL-a855b3
+    - BL-c6706e
+    - BL-87d6ae
+    - BL-30f712
+    - BL-18ccc5
+    - BL-f9a301
+    - BL-1d9675
+agents:
+  purpose: "Agent runtimes: hooks, guards, dispatch, models and run records."
+  entries:
+    - BL-14f06a
+    - BL-203f27
+    - BL-d4fcea
+    - BL-c36fbb
+    - BL-8b47db
+    - BL-19804d
+    - BL-f067b2
+    - BL-efd122
+    - BL-4684f6
+    - BL-821cd3
+    - BL-a03e39
+    - BL-ad6729
+    - BL-ad5beb
+    - BL-3e5c2a
+    - BL-e3a05c
+    - BL-9ed8dd
+    - BL-4d7278
+    - BL-22f523
+    - BL-e6bd3b
+    - BL-559e80
+    - BL-aa2833
+    - BL-cb7d46
+    - BL-eeee75
+    - BL-83c0a7
+    - BL-b3a601
+    - BL-65a246
+    - BL-2815e8
+    - BL-000513
+    - BL-47e6cb
+    - BL-33c4c3
+    - BL-9fcc03
+    - BL-2f3232
+claude-code:
+  purpose: Upstream Claude Code harness behavior.
+  entries:
+    - BL-4583ea
+cli:
+  purpose: Command definitions, help and program runs.
+  entries:
+    - BL-207e60
+    - BL-009837
+    - BL-ea4fbf
+    - BL-f7ca50
+    - BL-e25c1a
+    - BL-266192
+foundations:
+  purpose: The low-level modules shared by every domain.
+  entries:
+    - BL-5ad68f
+    - BL-423fa9
+instruction-files:
+  purpose: Rendering, installing, syncing and checking instruction files, their hints and word caps.
+  entries:
+    - BL-9cfec8
+    - BL-2130b9
+    - BL-a13caf
+    - BL-296afd
+    - BL-77e41f
+    - BL-f2991b
+    - BL-359cd9
+    - BL-df9230
+    - BL-597412
+    - BL-ddc099
+    - BL-c9219e
+    - BL-dc36ed
+    - BL-8511c0
+    - BL-93956a
+    - BL-274397
+    - BL-883782
+    - BL-da6745
+    - BL-ceea23
+    - BL-094cd4
+    - BL-ac74f7
+    - BL-813959
+    - BL-09cb2f
+    - BL-bacc0a
+    - BL-0cd1ba
+    - BL-aab2db
+issues:
+  purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
+  entries:
+    - BL-756b4f
+    - BL-cef515
+    - BL-b74b6f
+    - BL-e25ae9
+    - BL-978eec
+    - BL-fc8caf
+    - BL-6bd2b4
+    - BL-a20920
+    - BL-050e8b
+    - BL-4e0b2d
+    - BL-0c220f
+    - BL-5a9bcc
+    - BL-4e53c9
+    - BL-f760c2
+    - BL-073588
+    - BL-f4306f
+    - BL-fa7a6a
+    - BL-e91cc1
+    - BL-945811
+    - BL-071ccb
+    - BL-cb1518
+    - BL-39e0fb
+    - BL-e10058
+    - BL-74c83b
+    - BL-b67b2b
+    - BL-87b5f1
+    - BL-9e0934
+    - BL-8be029
+    - BL-1bb720
+    - BL-a26eb0
+    - BL-189820
+    - BL-ec4742
+    - BL-7166af
+    - BL-608d35
+records:
+  purpose: The backlog, agent logs and debt markers, their IDs and commands.
+  entries:
+    - BL-511109
+    - BL-3aa775
+    - BL-459f7b
+    - BL-bb0f35
+    - BL-60b8f0
+    - BL-cc5744
+    - BL-c0c419
+    - BL-ec0e5d
+    - BL-29001e
+    - BL-9b6979
+structure:
+  purpose: Placement and naming of the modules metalbrain is made of.
+  entries:
+    - BL-c0ec47
+tests:
+  purpose: Test infrastructure and coverage gaps.
+  entries:
+    - BL-456d16
+    - BL-89522e
+    - BL-5c4e8a
+toolkit:
+  purpose: Helpers metalbrain needs from `@auaust/toolkit`.
+  entries:
+    - BL-583fd8
+    - BL-166885
+    - BL-33bc93

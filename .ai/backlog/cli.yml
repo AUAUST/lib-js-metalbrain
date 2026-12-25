@@ -1,0 +1,55 @@
+purpose: Command definitions, help and program runs.
+entries:
+  - id: BL-207e60
+    title: metalbrain close and show actions repeat their record prologue
+    sites:
+      - bin/metalbrain/actions/close.ts:4-17
+      - bin/metalbrain/actions/show.ts:13-27
+    want: one shared prologue for record actions taking IDs and a kind
+    leads:
+      - "jscpd in the worktree gate flagged the clone after AUAUST/lib-js-engrenage#1136 (gate run 2026-12-03)"
+    created: 2026-12-03T17:34:56Z
+  - id: BL-009837
+    title: The planning command group description reads as covering only planned issues
+    sites:
+      - bin/metalbrain/planning/index.ts
+    leads:
+      - "Consider-line worker, 2026-12-06: the group also holds issue reads, drafts and comments for any issue"
+    created: 2026-12-06T13:13:37Z
+  - id: BL-ea4fbf
+    title: Commands do not state the procedure that applies at the moment they run, so instructions restate it
+    want: Each command help or output states the step it owns when it applies, such as backlog category choice at backlog add
+    done: AGENTS.md Backlog and similar sections drop what a command then states
+    created: 2026-12-19T17:51:10Z
+  - id: BL-f7ca50
+    title: Every host-bound metalbrain command repeats the same action loader
+    sites:
+      - bin/metalbrain/logs/index.ts
+      - bin/metalbrain/planning/issue/index.ts
+      - bin/metalbrain/backlog/index.ts
+    why: bin has no role for shared helpers
+    want: One helper loads an action module and binds the host
+    facts:
+      - 43 actions import a module then return run.bind(undefined, host), in 11 files of bin/metalbrain (AUAUST/lib-js-engrenage@c34218225)
+      - "batiment/import-effects refuses a helper in bin/metalbrain or its utils directory, imported by a group index: its evaluation is unranked (2026-12-24)"
+    leads:
+      - "Consultant on AUAUST/lib-js-engrenage#1311, 2026-12-24: outside its Done when, so left here; the helper owner, bin or extendo, is unsettled"
+    created: 2026-12-24T04:50:26Z
+  - id: BL-e25c1a
+    title: Root help loads the project config to print word caps
+    sites:
+      - bin/metalbrain/backlog/actions/wordCapHelp.ts
+    why: Root help prints every command contract, so configured word caps cost it a config load
+    want: A decision on deferring config-derived help to each command, or a cheaper config load
+    leads:
+      - metalbrain --help took about 270 ms against 165 to 180 ms before nexus (engrenage, 2026-11-28)
+    created: 2026-12-25T22:01:39Z
+  - id: BL-266192
+    title: Commands join subjects and details into plain report text
+    sites:
+      - bin/metalbrain/actions/debt.ts
+      - bin/metalbrain/agents/actions/hints.ts
+      - bin/metalbrain/github/labels/actions/sync.ts:25
+    why: Extendo 0.2.0 prints a subject and a detail as fields of their own, JSON included
+    want: Commands naming a subject report it as one
+    created: 2026-12-25T22:01:39Z

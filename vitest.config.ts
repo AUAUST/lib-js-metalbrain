@@ -1,3 +1,5 @@
 import { defineVitestConfig } from "@auaust/engrenage/vitest";
 
-export default defineVitestConfig.at(import.meta.url)();
+export default defineVitestConfig.at(import.meta.url)({
+  restoreMocks: true,
+});

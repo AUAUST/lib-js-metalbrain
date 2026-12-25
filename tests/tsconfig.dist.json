@@ -1,6 +1,12 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["**/*.test.ts", "**/*.test.dist.ts", "setup.ts", "**/*.d.ts"],
+  "include": [
+    "**/*.test.ts",
+    "**/*.test.dist.ts",
+    "setup.ts",
+    "**/*.d.ts",
+    "../global.d.ts"
+  ],
   "compilerOptions": {
     "paths": {},
     "incremental": true,

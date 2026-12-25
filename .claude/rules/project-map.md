@@ -2,6 +2,7 @@
 paths:
   - src/**
   - tests/**
+  - bin/**
   - tooling/**
   - "*.config.ts"
   - .*.ts
@@ -32,31 +33,36 @@ Trees: `name*` public domain, `{…}` sub-domains, `<alias>…` import alias, `[
 | --- | --- |
 | `src` | The published package, within the Compass. |
 | `tests` | Behavior tests of the package, run against source and build. |
+| `bin` | The `metalbrain` CLI: a Node program published with the package and run in the user's project, each command thin over `src` domains. |
 | `tooling` | Scripts and local tool extensions maintaining this repository. |
+| `data` | Static files published with the package for its code and its users' projects to read: the instruction texts, and the facts on models and thoroughness. |
 
-The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable` file may import a root index or entry file of `src`, `tooling`. `tooling` import `src` only through a domain's index, entry and public roles.
+The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable` file may import a root index or entry file of `src`, `tooling`. `bin`, `tooling` import `src` only through a domain's index, entry and public roles.
 
 | Category | Meaning |
 | --- | --- |
 | `public-entries` | the package name and its subpaths |
 | `internal-aliases` | import aliases into `src` |
 | `tests` | the tests namespace's files |
+| `bin` | the bin namespace's files |
 | `tooling` | the tooling namespace's files |
+| `data` | the data namespace's files |
 | `dist-artefacts` | the build output |
 
-| from / to | public-entries | internal-aliases | tests | tooling | dist-artefacts | map |
-| --- | --- | --- | --- | --- | --- | --- |
-| `src` | yes | yes | never | never | yes | `.claude/rules/project-map/src.md` |
-| `tests` | per variant | per variant | yes | per variant | yes | `.claude/rules/project-map/tests.md` |
-| `tooling` | yes | yes | never | yes | yes | `.claude/rules/project-map/tooling.md` |
+| from / to | public-entries | internal-aliases | tests | bin | tooling | data | dist-artefacts | map |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `src` | yes | yes | never | never | never | never | yes | `.claude/rules/project-map/src.md` |
+| `tests` | per variant | per variant | yes | per variant | per variant | never | yes | `.claude/rules/project-map/tests.md` |
+| `bin` | yes | yes | never | yes | never | never | yes | `.claude/rules/project-map/bin.md` |
+| `tooling` | yes | yes | never | never | yes | never | yes | `.claude/rules/project-map/tooling.md` |
 
 ## Test files
 
 | Files | Runs against | May import | Never |
 | --- | --- | --- | --- |
-| `**/*.test.ts` | source and dist | `public-entries`, `tests`, `dist-artefacts` | `internal-aliases`, `tooling` |
-| `**/*.test.src.ts` | source | `internal-aliases`, `tests`, `tooling`, `dist-artefacts` | `public-entries` |
-| `**/*.test.dist.ts` | dist | `public-entries`, `tests`, `dist-artefacts` | `internal-aliases`, `tooling` |
+| `**/*.test.ts` | source and dist | `public-entries`, `tests`, `dist-artefacts` | `internal-aliases`, `bin`, `tooling`, `data` |
+| `**/*.test.src.ts` | source | `internal-aliases`, `tests`, `bin`, `tooling`, `dist-artefacts` | `public-entries`, `data` |
+| `**/*.test.dist.ts` | dist | `public-entries`, `tests`, `dist-artefacts` | `internal-aliases`, `bin`, `tooling`, `data` |
 
 ## Roles
 
@@ -70,11 +76,10 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 
 | Role | Purpose | Files | Companions | Exports | Level | Imports | Namespaces |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests`, `tooling` |
+| `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests`, `bin`, `tooling` |
 | `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | pure | public | `src`, `tests`, `tooling` |
 | `declarations` | Ambient type declarations. | `*.d.ts` |  |  |  |  | `src`, `tests`, `tooling` |
 | `types` | Types only, one per module. |  |  | `index`, values `none`, types `named-match` |  | type-only | `src`, `tests`, `tooling` |
-| `utils` | Confined functions, one per module. |  |  | values `named-match`, types `named` | confined |  | `src`, `tooling` |
 | `errors` | Error classes, importable module by module. |  |  | values `named-match`, types `named-match` | pure | public | `src`, `tests`, `tooling` |
 | `enums` | Enumerations, one per module. |  |  | values `named-match`, types `named-match` | pure |  | `src`, `tests`, `tooling` |
 | `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | `index`, values `none`, types `named-match` | pure | type-only, public | `src`, `tests`, `tooling` |
@@ -85,8 +90,19 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `entrypoint` | The package entry of a public domain, re-exporting the public subset of its surface. | `entry.ts` |  |  | evaluation confined |  | `src` |
 | `evaluated` | A module whose evaluation is its behavior. | `*.config.ts`, `.config/*.ts` |  |  | effectful |  | `src`, `tooling` |
 | `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | `index`, values `none`, types `named-match` | pure | type-only, public | `src`, `tests`, `tooling` |
-| `tsconfig` | TypeScript configuration of the directory's files. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `tooling` |
+| `tsconfig` | TypeScript configuration of the directory's files. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `bin`, `tooling` |
+| `utils` | Confined functions, one per module. |  |  | values `named-match`, types `none` | confined |  | `src` |
+| `config` | Everything that configures the domain: its definer, option declarations and sections. |  |  | values `named-match`, types `named-match` |  |  | `src`, `tests` |
+| `plugins` | The tool's own plugins, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests` |
+| `rules` | ESLint rules, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
+| `config/definers` | The domain's `define…Config` definer. | `define<Domain>Config.ts`, `defineConfig.ts` |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
+| `config/declarers` | Functions creating option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
+| `config/schemas` | Validation schemas of the option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
 | `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testsetup` | Test runner setup file. | `setup.ts` |  |  | effectful, stateful |  | `tests` |
+| `executable` | A program's executable, whose importing is its behavior: it loads its domain's program and runs it. | `executable.ts` |  |  | effectful |  | `bin` |
+| `actions` | The behavior of one command, without its name, aliases or argument structure, loaded when it runs. |  |  | values `default`, types `none` | evaluation confined, invocation effectful |  | `bin` |
+| `commands` | Modules beside a command group's index, each holding a command, several or a group. | `*.ts` |  |  |  |  | `bin` |
+| `utils` | Confined functions, one per module. |  |  | values `named-match`, types `named` | confined |  | `tooling` |

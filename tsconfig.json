@@ -4,7 +4,60 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "paths": {
-      "@auaust/metalbrain": ["./src/entry.ts"]
+      "@auaust/metalbrain": ["./src/entry.ts"],
+      "@auaust/metalbrain/backlog": ["./src/metalbrain/backlog/entry.ts"],
+      "@auaust/metalbrain/backlog/constants": [
+        "./src/metalbrain/backlog/constants.ts"
+      ],
+      "@auaust/metalbrain/claude": ["./src/metalbrain/claude/entry.ts"],
+      "@auaust/metalbrain/claude/constants": [
+        "./src/metalbrain/claude/constants.ts"
+      ],
+      "@auaust/metalbrain/commands": ["./src/metalbrain/commands/entry.ts"],
+      "@auaust/metalbrain/commands/constants": [
+        "./src/metalbrain/commands/constants.ts"
+      ],
+      "@auaust/metalbrain/config": ["./src/metalbrain/config/entry.ts"],
+      "@auaust/metalbrain/debt": ["./src/metalbrain/debt/entry.ts"],
+      "@auaust/metalbrain/debt/constants": [
+        "./src/metalbrain/debt/constants.ts"
+      ],
+      "@auaust/metalbrain/facts": ["./src/metalbrain/facts/entry.ts"],
+      "@auaust/metalbrain/facts/constants": [
+        "./src/metalbrain/facts/constants.ts"
+      ],
+      "@auaust/metalbrain/files": ["./src/metalbrain/files/entry.ts"],
+      "@auaust/metalbrain/hooks": ["./src/metalbrain/hooks/entry.ts"],
+      "@auaust/metalbrain/hooks/constants": [
+        "./src/metalbrain/hooks/constants.ts"
+      ],
+      "@auaust/metalbrain/instructions": [
+        "./src/metalbrain/instructions/entry.ts"
+      ],
+      "@auaust/metalbrain/instructions/constants": [
+        "./src/metalbrain/instructions/constants.ts"
+      ],
+      "@auaust/metalbrain/kinds": ["./src/metalbrain/kinds/entry.ts"],
+      "@auaust/metalbrain/kinds/constants": [
+        "./src/metalbrain/kinds/constants.ts"
+      ],
+      "@auaust/metalbrain/lint": ["./src/metalbrain/lint/entry.ts"],
+      "@auaust/metalbrain/planning": ["./src/metalbrain/planning/entry.ts"],
+      "@auaust/metalbrain/planning/constants": [
+        "./src/metalbrain/planning/constants.ts"
+      ],
+      "@auaust/metalbrain/records": ["./src/metalbrain/records/entry.ts"],
+      "@auaust/metalbrain/records/constants": [
+        "./src/metalbrain/records/constants.ts"
+      ],
+      "@auaust/metalbrain/runtimes": ["./src/metalbrain/runtimes/entry.ts"],
+      "@auaust/metalbrain/runtimes/constants": [
+        "./src/metalbrain/runtimes/constants.ts"
+      ],
+      "@auaust/metalbrain/workspace": ["./src/metalbrain/workspace/entry.ts"],
+      "@auaust/metalbrain/workspace/constants": [
+        "./src/metalbrain/workspace/constants.ts"
+      ]
     }
   },
   "files": [],
@@ -14,6 +67,9 @@
     },
     {
       "path": "./tests/tsconfig.json"
+    },
+    {
+      "path": "./bin/tsconfig.json"
     },
     {
       "path": "./tooling/tsconfig.json"

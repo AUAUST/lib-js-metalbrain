@@ -14,7 +14,9 @@ Skills and checks name issue types, fields, options and close reasons by their m
 | Short name | Repository |
 | --- | --- |
 | `metalbrain` | `AUAUST/lib-js-metalbrain` |
+| `extendo` | `AUAUST/lib-js-extendo` |
 | `engrenage` | `AUAUST/lib-js-engrenage` |
+| `toolkit` | `AUAUST/lib-js-toolkit` |
 
 ## Labels
 
@@ -56,6 +58,10 @@ Labels are each repository's own: pick them by their description.
 | 🧠 — Documentation | Improvements or additions to the documentation or wiki. |
 | 🧪 — Tests | Related to test suites, code security and quality. |
 
+### `extendo`
+
+Not in the snapshot: run `metalbrain github fetch`.
+
 ### `engrenage`
 
 | Label | Description |
@@ -81,6 +87,10 @@ Labels are each repository's own: pick them by their description.
 | Sync | Sync targets, synced and generated files. |
 | Tests | The test runner, test selection and the test suites. |
 | TypeScript | tsconfig composition, type checking and declarations. |
+
+### `toolkit`
+
+Not in the snapshot: run `metalbrain github fetch`.
 
 ## Types: AUAUST
 

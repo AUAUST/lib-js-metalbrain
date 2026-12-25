@@ -1,3 +1,5 @@
+taps:
+  - {id: FR-c8468f, at: 2026-12-25T20:08:13Z, note: pnpm refuses scripts after sync writes bin}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh
@@ -24,3 +26,8 @@ entries:
     tried: stop gate on copied code without its dependencies
     stopped: ESLint crashes instead of reporting; left for once dependencies are installed
     created: 2026-12-25T19:18:55Z
+  - id: FR-7f9cf9
+    subject: text exports exist only after a build
+    tried: running the suite after a sync
+    stopped: 151 tests failed; built first so exports were written
+    created: 2026-12-25T20:08:06Z

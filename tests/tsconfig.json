@@ -1,6 +1,6 @@
 {
   "extends": "../tsconfig.json",
-  "include": ["**/*.ts"],
+  "include": ["**/*.ts", "../global.d.ts"],
   "exclude": ["**/fixtures/**"],
   "compilerOptions": {
     "incremental": true,

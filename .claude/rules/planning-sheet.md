@@ -24,6 +24,22 @@ Labels are each repository's own: pick them by their description.
 
 | Label | Description |
 | --- | --- |
+| Agents | Agent runtimes: their settings, hooks, guards, dispatch, models and efforts. |
+| CLI | Commands, actions and process handling. |
+| Configuration | Metalbrain's config file, its options, and the host answering for a project. |
+| Dependencies | Dependencies and their upgrades, `@auaust/engrenage` included. |
+| Documentation | Public documentation: README, JSDoc and contract docs. |
+| Extensions | Packages contributing instructions, and the registry holding them. |
+| Foundations | The low-level modules every domain builds on: files, options, references. |
+| Instructions | Instruction content: AGENTS.md sections, rule files, skills and shared files. |
+| Linting | Lint rules and conventions, other than structure boundaries. |
+| Packaging | Build outputs, entries and exports, the emitted manifest and bundling. |
+| Planning | The issue contract, drafts, planning commands and the GitHub snapshot. |
+| Records | The backlog, agent logs and debt markers. |
+| Release | Changesets, versions, changelogs and publishing workflows. |
+| Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
+| Sync | Writing the agent files of a project and checking them. |
+| Tests | The test suites, their layout, helpers and fixtures. |
 | ⏳️ — Awaiting others | Waiting for approval, information or feedback from non-developers |
 | ⏳️ — Delayed | Waiting for a better time to work on this. |
 | ⏳️ — High priority | The sooner the better! |

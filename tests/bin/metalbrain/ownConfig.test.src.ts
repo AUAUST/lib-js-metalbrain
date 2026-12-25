@@ -222,3 +222,24 @@ test("a hook's references resolve to the stated repository, at the config's root
     await (await host.loadReferences(join(root, ".ai"))).repository(),
   ).toBeUndefined();
 });
+
+test(
+  "a hook finding no config names the directory it was called for",
+  { timeout: binaryTimeout },
+  () => {
+    const stated = createOwnProject("{}");
+    const { root } = createTemporaryProject({ ".git/HEAD": "" });
+
+    const { stdout } = runExecutable(
+      stated.root,
+      ["metalbrain", "hook", "claude", "Stop", "gateStop"],
+      {
+        session_id: "session",
+        agent_id: "agent",
+        cwd: root,
+      },
+    );
+
+    expect(stdout).toContain(`No .config/metalbrain.ts found from ${root} up`);
+  },
+);

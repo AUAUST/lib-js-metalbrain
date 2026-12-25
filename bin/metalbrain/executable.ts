@@ -12,10 +12,10 @@ await launch(async () => {
   return {
     program: program({
       root: createMetalbrain({
-        loadProvider() {
+        loadProvider(directory) {
           return Promise.reject(
             new Error(
-              `No .config/metalbrain.ts found from ${process.cwd()} up: create it to state the project's metalbrain config`,
+              `No .config/metalbrain.ts found from ${directory} up: create it to state the project's metalbrain config`,
             ),
           );
         },

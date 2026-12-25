@@ -36,3 +36,8 @@ entries:
     tried: listing a project's files with its linked node_modules
     stopped: the test hung; removed node_modules first
     created: 2026-12-25T20:18:05Z
+  - id: FR-38cfc2
+    subject: reading a long gate in the agent shell
+    tried: running the gates of two clones at once
+    stopped: each failed one test on a timeout at load 20; ran them one after the other
+    created: 2026-12-25T20:55:55Z

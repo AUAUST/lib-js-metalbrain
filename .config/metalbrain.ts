@@ -1,7 +1,7 @@
 import { defineMetalbrainConfig } from "@auaust/engrenage/metalbrain";
 
 export default defineMetalbrainConfig.at(import.meta.url)({
-  compass: "Metalbrain gives any project what it needs to work with coding agents: the instructions they follow, the records and issues they keep, and the hooks and commands that guide, check and dispatch them. It knows a project only through its own configuration, whoever writes it, and never infers from other files what that configuration should state.",
+  compass: "Metalbrain gives any project what it needs to work with coding agents: the instructions they follow, the records and issues they keep, and the hooks and commands that guide, check and dispatch them. It knows a project through its own configuration.",
   github: {
     labels: {
       Agents: "Agent runtimes: their settings, hooks, guards, dispatch, models and efforts.",

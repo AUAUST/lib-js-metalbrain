@@ -1,0 +1,6 @@
+entries:
+  - id: IL-431241
+    subject: defining a thing against what it came from
+    happened: metalbrain's Compass stated what engrenage did and it must not repeat
+    expected: state what the package does, readable without knowing engrenage
+    created: 2026-12-25T19:23:58Z

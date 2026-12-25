@@ -8,7 +8,7 @@ Apply throughout the repository. Follow these rules in changed code; preserve un
 
 The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member it touches, each part of the work judged by its own member's. Pause on work outside its Compass. Loosen the ties of a member marked `[debt: …]` wherever your change touches them; never take it as precedent.
 
-Metalbrain gives any project what it needs to work with coding agents: the instructions they follow, the records and issues they keep, and the hooks and commands that guide, check and dispatch them. It knows a project only through its own configuration, whoever writes it, and never infers from other files what that configuration should state.
+Metalbrain gives any project what it needs to work with coding agents: the instructions they follow, the records and issues they keep, and the hooks and commands that guide, check and dispatch them. It knows a project through its own configuration.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->
 

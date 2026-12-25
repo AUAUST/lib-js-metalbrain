@@ -1,0 +1,26 @@
+entries:
+  - id: FR-a48db1
+    subject: reading a GitHub issue with gh
+    tried: gh issue view 1
+    stopped: hook refused it; used pnpm metalbrain planning issue read
+    created: 2026-12-25T19:13:20Z
+  - id: FR-f43e5b
+    subject: shell directory shared by parallel calls
+    tried: relative paths in a call beside one that ran cd into a skill directory
+    stopped: files not found; read them again from the root
+    created: 2026-12-25T19:13:22Z
+  - id: FR-c8468f
+    subject: engrenage sync writes manifest pnpm then refuses
+    tried: pnpm engrenage sync after adding bin/
+    stopped: sync adds bin and a self link; verifyDepsBeforeRun fails every pnpm script; restored package.json
+    created: 2026-12-25T19:17:03Z
+  - id: FR-9e5569
+    subject: zsh expands == in echo
+    tried: echo with a word starting with =
+    stopped: hook refused the command; reworded it
+    created: 2026-12-25T19:17:04Z
+  - id: FR-70413c
+    subject: await-thenable lint crash on unresolved types
+    tried: stop gate on copied code without its dependencies
+    stopped: ESLint crashes instead of reporting; left for once dependencies are installed
+    created: 2026-12-25T19:18:55Z

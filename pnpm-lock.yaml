@@ -229,8 +229,8 @@ importers:
         version: 2.9.1
     devDependencies:
       '@auaust/engrenage':
-        specifier: ^0.33.0
-        version: 0.33.0(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+        specifier: ^0.33.1
+        version: 0.33.1(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       '@auaust/toolkit':
         specifier: ^0.10.1
         version: 0.10.1
@@ -300,8 +300,8 @@ packages:
   '@altano/repository-tools@2.1.3':
     resolution: {integrity: sha512-XziG37d1GILC6KDfGyormXDGXra8yGhJ5ux/QqhQZ0HtDrJ6pzxjVeZDtI1ikfnOMrPju5WkmnmRL4OujOVPLA==}
 
-  '@auaust/engrenage@0.33.0':
-    resolution: {integrity: sha512-YahxKL+Zwi7JAX8PpCV1wQDupGPMBcEqK1sVbRBqegt7OO+RP+j+tLzOgira3JFJHiOZX9cJuAiuCM5IPdog6A==}
+  '@auaust/engrenage@0.33.1':
+    resolution: {integrity: sha512-f1wJs5Md7FDf/sNxVszhXgDBMZxY0EId+4SwJTXHhv5WtS+xAhCscUQ55jsiNC4vAod1HG1jqLmn59UiEbE0aA==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -2483,7 +2483,7 @@ snapshots:
 
   '@altano/repository-tools@2.1.3': {}
 
-  '@auaust/engrenage@0.33.0(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
+  '@auaust/engrenage@0.33.1(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@auaust/extendo': 0.2.1
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0))

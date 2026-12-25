@@ -252,7 +252,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@auaust/engrenage": "^0.33.0",
+    "@auaust/engrenage": "^0.33.1",
     "@auaust/toolkit": "^0.10.1",
     "@changesets/cli": "^3.0.0",
     "@clack/prompts": "^1.8.1",

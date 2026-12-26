@@ -9,7 +9,8 @@ import {
   listRecordTaps,
   locateRecords,
   orderRecordEntry,
-  splitRecordWait,
+  readRecordRelations,
+  splitRecordLinks,
 } from "#metalbrain/records";
 import type { CommandHost } from "#metalbrain/commands";
 
@@ -30,20 +31,25 @@ export default async function (
     failures,
   } = await locateRecords(filesystem, ids, createRecordKindResolver(kindName));
 
-  const records = located.map(({ kind, found }) => {
-    const { created, ...keys } = found.entry;
+  const records = await Promise.all(
+    located.map(async ({ kind, found }) => {
+      const relations = await readRecordRelations(filesystem, kind);
 
-    const { entry, ...waiting } = splitRecordWait(kind, keys);
+      const { created, ...keys } = found.entry;
 
-    return {
-      kind,
-      group: found.group,
-      created: isString(created) ? created : undefined,
-      taps: listRecordTaps(found, found.id),
-      ...waiting,
-      entry: orderRecordEntry(kind, entry),
-    };
-  });
+      const { entry, ...waiting } = splitRecordLinks(kind, keys);
+
+      return {
+        kind,
+        group: found.group,
+        created: isString(created) ? created : undefined,
+        taps: listRecordTaps(found, found.id),
+        related: relations.get(found.id) ?? [],
+        ...waiting,
+        entry: orderRecordEntry(kind, entry),
+      };
+    }),
+  );
 
   if (records.length > 0) {
     reporter.log(formatRecordDetailTree(records));

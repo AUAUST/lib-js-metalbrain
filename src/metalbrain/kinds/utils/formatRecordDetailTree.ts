@@ -134,26 +134,46 @@ function createMetadataFields(
 }
 
 function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {
-  const { entry, created, taps, wait } = record;
+  const { entry, created, taps, related, wait } = record;
 
   const { id: _id, ...fields } = entry;
 
   const title = kind.title === undefined ? undefined : fields[kind.title];
+
+  const links: ReportField[] = assemble(
+    related.length !== 0 && [
+      {
+        name: "related",
+        value: {
+          items: related.map(({ id, title: other }) => {
+            return other === undefined ? id : `${id} ${other}`;
+          }),
+        },
+        role: "reference",
+      } as const,
+    ],
+    wait !== undefined && [
+      {
+        name: "waits",
+        value: formatRecordWait(wait),
+        role: "content",
+      } as const,
+    ],
+    wait?.questions !== undefined && [
+      {
+        name: "questions",
+        value: { items: [...wait.questions] },
+        role: "content",
+      } as const,
+    ],
+  );
 
   return {
     tag: readRecordId(record),
     label: title === undefined ? "" : formatValue(title),
     fields: [
       ...createEntryFields(kind, fields),
-      ...(wait === undefined
-        ? []
-        : [
-            {
-              name: "waits",
-              value: formatRecordWait(wait),
-              role: "content",
-            } as const,
-          ]),
+      ...links,
       ...createMetadataFields(created, taps),
     ],
     children: [],
@@ -162,7 +182,7 @@ function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {
 
 /**
  * The tree `createRecordTree` makes of `records`, each entry tagged by its ID,
- * labelled by its title, its other fields, its wait, `created` and taps as
+ * labelled by its title, its other fields, its links, `created` and taps as
  * fields, `sites` as reference.
  */
 export function formatRecordDetailTree(

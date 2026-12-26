@@ -1,6 +1,7 @@
 import type { RecordFields } from "#metalbrain/records/types/RecordFields.ts";
 import type { RecordLocation } from "#metalbrain/records/types/RecordLocation.ts";
 import type { RecordSearch } from "#metalbrain/records/types/RecordSearch.ts";
+import type { RecordWaitKind } from "#metalbrain/records/types/RecordWaitKind.ts";
 
 /**
  * A record kind's declaration, all the record core needs to store, check,
@@ -43,5 +44,9 @@ export interface RecordKind<WordCap extends string = string> {
   /**
    * What entries may state they wait on, each name with its meaning.
    */
-  readonly waits?: Readonly<Record<string, string>>;
+  readonly waits?: Readonly<Record<string, RecordWaitKind>>;
+  /**
+   * Whether entries may name others to consider together with them.
+   */
+  readonly related?: boolean;
 }

@@ -11,6 +11,7 @@ const tree = formatRecordDetailTree([
     kind: backlog,
     group: "tools",
     created: "2026-11-22T00:00:00Z",
+    related: [],
     taps: [
       {
         id: "BL-3fa9c1",

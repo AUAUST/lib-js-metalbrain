@@ -4,6 +4,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { full, since, until } from "#bin/metalbrain/logs";
 import { backlog } from "#metalbrain/backlog/constants";
+import { isRecordId } from "#metalbrain/records";
 import { facts, leads } from "#metalbrain/records/constants";
 import type { CommandHost } from "#metalbrain/commands";
 
@@ -39,6 +40,26 @@ function requireForm(
   }
 
   return value;
+}
+
+function listWaitKinds() {
+  return keys(backlog.waits)
+    .map((name) => `\`${name}\``)
+    .join(", ");
+}
+
+function checkAwaited(awaited: string | undefined) {
+  if (
+    awaited !== undefined &&
+    !isRecordId(awaited) &&
+    !Object.hasOwn(backlog.waits, awaited)
+  ) {
+    throw new CommandUsageError(
+      `--waits-on ${awaited}: expected one of ${listWaitKinds()}, or an entry ID`,
+    );
+  }
+
+  return awaited;
 }
 
 const fieldOptions = [
@@ -118,15 +139,14 @@ export function createListCommand(host: CommandHost) {
       option({
         name: "waits-on",
         type: "string",
-        placeholder: "kind",
-        description: "only entries waiting on <kind>",
-        choices: keys(backlog.waits),
+        placeholder: "kind-or-id",
+        description: `only entries waiting on one of ${listWaitKinds()}, or on the entry of that ID`,
       }),
       option({
         name: "due",
         type: "boolean",
         default: false,
-        description: "only waiting entries to check again: the reason rests on text alone, or a commit changed a site since it was read",
+        description: "only waiting entries to check again: the entry awaited is closed, the reason of another wait rests on text alone, or a commit changed a site since it was read",
       }),
       full,
       since,
@@ -150,7 +170,7 @@ export function createListCommand(host: CommandHost) {
         period,
         {
           takeable,
-          waitsOn,
+          waitsOn: checkAwaited(waitsOn),
           due,
         },
       ];
@@ -191,6 +211,14 @@ export function createAddCommand(host: CommandHost) {
         description: "the problem or need; or give it as the second argument",
       }),
       ...fieldOptions,
+      option({
+        name: "related",
+        type: "string",
+        placeholder: "ids",
+        description: "the IDs of entries to consider together with it",
+        multiple: true,
+        separator: ",",
+      }),
       option({
         name: "keywords",
         type: "string",

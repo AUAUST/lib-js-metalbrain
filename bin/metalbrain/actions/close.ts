@@ -1,17 +1,59 @@
-import { createRecordKindResolver } from "#metalbrain/kinds";
-import { closeRecords } from "#metalbrain/records";
+import { getRunContext } from "@auaust/extendo";
+import { lineEntry } from "@auaust/extendo/reports";
+
+import { createRecordKindResolver, formatRecordTree } from "#metalbrain/kinds";
+import {
+  closeRecords,
+  listLinkedRecords,
+  type SearchedRecord,
+} from "#metalbrain/records";
 import type { CommandHost } from "#metalbrain/commands";
+import type { Filesystem } from "#metalbrain/files";
+
+async function listLinked(
+  filesystem: Filesystem,
+  ids: readonly string[],
+  kindOf: ReturnType<typeof createRecordKindResolver>,
+): Promise<SearchedRecord[]> {
+  const linked = await Promise.all(
+    [...new Set(ids.map(kindOf))].map(async (kind) => {
+      const records = await listLinkedRecords(filesystem, kind, ids);
+
+      return records.map((record) => {
+        return { ...record, kind };
+      });
+    }),
+  );
+
+  return linked.flat();
+}
 
 export default async function (
   host: CommandHost,
   ids: readonly string[],
   kindName?: string,
 ): Promise<void> {
+  const { reporter } = getRunContext();
+
   const project = await host.loadProject();
 
   const { filesystem } = project;
 
-  await closeRecords(filesystem, ids, createRecordKindResolver(kindName));
+  const kindOf = createRecordKindResolver(kindName);
+
+  const linked = await listLinked(filesystem, ids, kindOf);
+
+  await closeRecords(filesystem, ids, kindOf);
 
   await project.settle();
+
+  if (linked.length === 0) {
+    return;
+  }
+
+  reporter.log(
+    lineEntry("Related to a closed entry or waiting on it, to check again:"),
+  );
+
+  reporter.log(formatRecordTree(linked));
 }

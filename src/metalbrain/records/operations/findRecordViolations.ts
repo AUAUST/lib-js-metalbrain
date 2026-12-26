@@ -2,13 +2,46 @@ import { findRecordEntryViolations } from "#metalbrain/records/operations/findRe
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import type { Filesystem } from "#metalbrain/files";
-import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
+import type {
+  RecordGroup,
+  RecordKind,
+  RecordWriteOptions,
+} from "#metalbrain/records/types";
+
+function listDanglingRelations(
+  kind: RecordKind,
+  groups: readonly RecordGroup[],
+  owners: ReadonlyMap<string, string>,
+): string[] {
+  return groups.flatMap((group) => {
+    if (group.kind === "invalid") {
+      return [];
+    }
+
+    return group.entries.flatMap((read) => {
+      if (!read.valid) {
+        return [];
+      }
+
+      const {
+        entry: { id },
+        related = [],
+      } = read;
+
+      return related
+        .filter((other) => !owners.has(other))
+        .map((other) => {
+          return `${group.file}: entry ${id}: related to no entry ${other}: remove it with \`pnpm metalbrain ${kind.name} unrelate ${id} ${other}\``;
+        });
+    });
+  });
+}
 
 /**
  * Each departure of the group files of `kind` from its schema: an unparsable
  * file, a group key or value of the wrong form, an ID another entry holds, a tap
- * naming no entry of its group, and each departure `findRecordEntryViolations`
- * finds in an entry.
+ * naming no entry of its group, a relation naming no entry, and each departure
+ * `findRecordEntryViolations` finds in an entry.
  */
 export async function findRecordViolations(
   filesystem: Filesystem,
@@ -19,7 +52,9 @@ export async function findRecordViolations(
 
   const owners = new Map<string, string>();
 
-  for (const group of await readRecordGroups(filesystem, kind)) {
+  const groups = await readRecordGroups(filesystem, kind);
+
+  for (const group of groups) {
     const { file } = group;
 
     if (group.kind === "invalid") {
@@ -69,5 +104,5 @@ export async function findRecordViolations(
     }
   }
 
-  return violations;
+  return [...violations, ...listDanglingRelations(kind, groups, owners)];
 }

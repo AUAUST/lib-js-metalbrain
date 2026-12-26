@@ -97,3 +97,13 @@ entries:
     tried: matched \b in git grep -E on macOS to rename a word
     stopped: it matches nothing there, so files were missed; dropped the boundary
     created: 2026-12-26T18:10:05Z
+  - id: FR-ff783b
+    subject: transcript directories starting with a dash
+    tried: find, du and grep over ~/.claude/projects entries by bare name
+    stopped: names read as options; walked them with Python
+    created: 2026-12-26T18:13:59Z
+  - id: FR-2c7026
+    subject: released metalbrain source not runnable alone
+    tried: running node_modules/@auaust/metalbrain/src modules from a copy
+    stopped: "@auaust/toolkit is bundled in dist and not a linked dependency; linked the checkout copy"
+    created: 2026-12-26T18:14:00Z

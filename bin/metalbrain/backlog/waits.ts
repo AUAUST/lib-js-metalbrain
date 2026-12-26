@@ -1,13 +1,16 @@
 import { argument, command, option } from "@auaust/extendo";
-import { defined, entries, keys } from "@auaust/toolkit/object";
+import { defined, entries } from "@auaust/toolkit/object";
 
 import { backlog } from "#metalbrain/backlog/constants";
-import { waitReasonWordCap } from "#metalbrain/records/constants";
+import {
+  statementWordCap,
+  waitReasonWordCap,
+} from "#metalbrain/records/constants";
 import type { CommandHost } from "#metalbrain/commands";
 
 function describeWaits() {
   return entries(backlog.waits)
-    .map(([name, meaning]) => `\`${name}\`, ${meaning}`)
+    .map(([name, { description }]) => `\`${name}\`, ${description}`)
     .join("; ");
 }
 
@@ -31,17 +34,22 @@ export function createWaitCommands(host: CommandHost) {
         option({
           name: "on",
           type: "string",
-          placeholder: "kind",
-          description: `what they wait on: ${describeWaits()}`,
-          choices: keys(backlog.waits),
+          placeholder: "kind-or-id",
+          description: `what they wait on: ${describeWaits()}; or another entry, as its ID`,
           required: true,
         }),
         option({
           name: "why",
           type: "string",
           placeholder: "reason",
-          description: `the reason, on one line of at most ${waitReasonWordCap} words`,
-          required: true,
+          description: `the reason, on one line of at most ${waitReasonWordCap} words; required but on \`user\``,
+        }),
+        option({
+          name: "questions",
+          type: "string",
+          placeholder: "question",
+          description: `on \`user\`, in place of --why: a question whose answer they await, readable alone, on one line of at most ${statementWordCap} words`,
+          multiple: true,
         }),
         option({
           name: "read",
@@ -57,15 +65,34 @@ export function createWaitCommands(host: CommandHost) {
 
         return run.bind(undefined, host);
       },
-      parse(ids, { on, why, read }, _invocation) {
+      parse(ids, { on, why, questions, read }, _invocation) {
         return [
           ids,
           defined({
             on,
             why,
+            questions,
             read,
           }),
         ];
+      },
+    }),
+    questions: command({
+      name: "questions",
+      description: "List the questions entries wait for the user to answer, under their entries.",
+      arguments: [
+        argument({
+          name: "category",
+          description: "list only this category's questions",
+          optional: true,
+        }),
+      ],
+      async action() {
+        const {
+          default: run,
+        } = await import("#bin/metalbrain/backlog/actions/questions.ts");
+
+        return run.bind(undefined, host);
       },
     }),
     unwait: command({

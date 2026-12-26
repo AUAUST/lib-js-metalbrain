@@ -2,6 +2,7 @@ import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
+import { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
 import { listRecordPaths } from "#metalbrain/records/utils/listRecordPaths.ts";
 import { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
 import type { Filesystem } from "#metalbrain/files";
@@ -29,8 +30,9 @@ async function namesPath(
  * its removal when `undefined`.
  *
  * @throws {Error} When the kind declares no waits, an ID names no entry, an entry
- * has no wait to remove, or no existing path among its sites for `wait.read` to
- * be compared with, or the entry would break the kind's schema.
+ * has no wait to remove, waits on itself or an unknown entry, or has no existing
+ * path among its sites for `wait.read` to be compared with, or the entry would
+ * break the kind's schema.
  */
 export async function setRecordWaits(
   filesystem: Filesystem,
@@ -49,6 +51,16 @@ export async function setRecordWaits(
     () => kind,
     "No entry was changed:",
   );
+
+  if (wait !== undefined && isRecordId(wait.on)) {
+    await findRecord(filesystem, kind, wait.on);
+
+    if (ids.includes(wait.on)) {
+      throw new Error(
+        `The ${kind.name} entry ${wait.on} cannot wait on itself`,
+      );
+    }
+  }
 
   for (const {
     found: { id },
@@ -79,7 +91,10 @@ export async function setRecordWaits(
     await writeRecordDocument(filesystem, kind, found, {
       id,
       ...(wait !== undefined && {
-        addition: { name: "wait", text: wait.why },
+        addition: {
+          name: "wait",
+          text: wait.why ?? wait.questions?.join("\n\n") ?? "",
+        },
       }),
       ...options,
     });

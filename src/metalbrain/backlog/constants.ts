@@ -57,11 +57,19 @@ export const backlog = freeze({
     group: "category",
   }),
   taps: true,
+  related: true,
   waits: freeze({
-    user: "the user's answer or decision",
-    environment: "a tool, service or device out of the agent's reach",
-    upstream: "a change or release of another repository",
-    design: "a design still open in this project",
+    user: freeze({
+      description: "the user's answer or decision",
+      asks: true,
+    }),
+    environment: freeze({
+      description: "a tool, service or device out of the agent's reach",
+    }),
+    upstream: freeze({
+      description: "a change or release of another repository",
+    }),
+    design: freeze({ description: "a design still open in this project" }),
   }),
 } as const) satisfies GroupedRecordKind;
 

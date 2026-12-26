@@ -37,6 +37,12 @@ function createProject() {
   return project;
 }
 
+async function run(...args: string[]) {
+  const { messages } = await runCommand("backlog", backlog, ...args);
+
+  return JSON.stringify(messages);
+}
+
 describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
   test("create writes the category and lists it in index.yml, refusing it once it exists", async () => {
     const project = createProject();
@@ -652,12 +658,6 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
   test("wait states, replaces and removes what entries wait on, which list shows and filters by", async () => {
     const project = createProject();
 
-    async function run(...args: string[]) {
-      const { messages } = await runCommand("backlog", backlog, ...args);
-
-      return JSON.stringify(messages);
-    }
-
     await run(
       "wait",
       "BL-3fa9c1,BL-0b1c2d",
@@ -667,12 +667,19 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "Needs a screen reader",
     );
 
-    await run("wait", "BL-3fa9c1", "--on", "user", "--why", "Which price?");
+    await run(
+      "wait",
+      "BL-3fa9c1",
+      "--on",
+      "user",
+      "--questions",
+      "Which price?",
+    );
 
     expect(parse(project.read(".ai/backlog/tools.yml"))).toMatchObject({
       entries: [
         {
-          wait: { on: "user", why: "Which price?" },
+          wait: { on: "user", questions: ["Which price?"] },
         },
       ],
     });
@@ -686,6 +693,16 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     expect(await run("show", "BL-3fa9c1")).toContain(
       "on user: Which price? (text alone)",
     );
+
+    const questions = await run("questions");
+
+    expect(questions).toContain("Which price?");
+
+    expect(questions).not.toContain("BL-0b1c2d");
+
+    await expect(
+      run("wait", "BL-0b1c2d", "--on", "user", "--why", "No question"),
+    ).rejects.toThrow("expected `questions`");
 
     await run("unwait", "BL-0b1c2d");
 
@@ -752,6 +769,136 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     await expect(wait("BL-3fa9c1", "--read", "gone")).rejects.toThrow(
       "names no commit",
     );
+  });
+
+  test("list --due lists a wait read at a commit the repository lacks", async () => {
+    const project = createProject();
+
+    commitProject(project);
+
+    project.write(
+      ".ai/backlog/tools.yml",
+      `${tools}    wait: { on: design, why: The layout is open, read: abcdef012345 }\n`,
+    );
+
+    expect(await run("list", "--due")).toContain("BL-3fa9c1");
+  });
+
+  test("relate shows from either side, unrelate removes from either, and close lists the others and drops the relation", async () => {
+    const project = createProject();
+
+    await run("relate", "BL-3fa9c1", "BL-0b1c2d");
+
+    await run("relate", "BL-0b1c2d", "BL-3fa9c1");
+
+    expect(await run("show", "BL-3fa9c1")).toContain(
+      "BL-0b1c2d Document the gate",
+    );
+
+    expect(await run("show", "BL-0b1c2d")).toContain("BL-3fa9c1 A claim");
+
+    expect(await run("list", "docs")).toContain("[related BL-3fa9c1]");
+
+    await run("unrelate", "BL-0b1c2d", "BL-3fa9c1");
+
+    expect(await run("list")).not.toContain("[related");
+
+    await run("add", "tools", "A third", "--related", "BL-3fa9c1");
+
+    expect(await run("close", "BL-3fa9c1")).toContain("A third");
+
+    expect(project.read(".ai/backlog/tools.yml")).not.toContain("BL-3fa9c1");
+  });
+
+  test("a wait on an entry is due once that entry closes, or waits on it in turn", async () => {
+    createProject();
+
+    async function wait(id: string, on: string) {
+      return run("wait", id, "--on", on, "--why", "It settles the shape");
+    }
+
+    await expect(wait("BL-3fa9c1", "BL-3fa9c1")).rejects.toThrow("itself");
+
+    await expect(wait("BL-3fa9c1", "BL-ffffff")).rejects.toThrow("BL-ffffff");
+
+    await wait("BL-3fa9c1", "BL-0b1c2d");
+
+    expect(await run("list", "--due")).not.toContain("BL-3fa9c1");
+
+    expect(await run("list", "--waits-on", "BL-0b1c2d")).toContain("BL-3fa9c1");
+
+    await wait("BL-0b1c2d", "BL-3fa9c1");
+
+    expect(await run("list", "--due")).toContain("A claim");
+
+    expect(await run("close", "BL-0b1c2d")).toContain("BL-3fa9c1");
+
+    expect(await run("list", "--due")).toContain("BL-3fa9c1");
+  });
+
+  test("move carries an entry's wait and relations, and merge moves links to the kept entry, whose own wait stays", async () => {
+    const project = createProject();
+
+    async function wait(id: string, on: string, why: string) {
+      await run("wait", id, "--on", on, "--why", why);
+    }
+
+    project.write(
+      ".ai/backlog/tools.yml",
+      `${tools}  - id: BL-aaaaaa\n    created: 2026-11-20T00:00:00Z\n    title: A duplicate\n    related: [BL-bbbbbb]\n  - id: BL-bbbbbb\n    created: 2026-11-20T00:00:00Z\n    title: A dependent\n`,
+    );
+
+    project.write(
+      ".ai/backlog/index.yml",
+      project
+        .read(".ai/backlog/index.yml")
+        .replace("[BL-3fa9c1]", "[BL-3fa9c1, BL-aaaaaa, BL-bbbbbb]"),
+    );
+
+    await wait("BL-3fa9c1", "design", "The kept reason");
+
+    await wait("BL-aaaaaa", "upstream", "The dropped reason");
+
+    await wait("BL-bbbbbb", "BL-aaaaaa", "The duplicate comes first");
+
+    await run("move", "BL-aaaaaa", "--category", "docs");
+
+    expect(project.read(".ai/backlog/docs.yml")).toContain(
+      "The dropped reason",
+    );
+
+    await run("merge", "BL-aaaaaa", "BL-3fa9c1");
+
+    expect(project.read(".ai/backlog/docs.yml")).not.toContain(
+      "The dropped reason",
+    );
+
+    expect(parse(project.read(".ai/backlog/tools.yml"))).toMatchObject({
+      entries: [
+        {
+          id: "BL-3fa9c1",
+          related: ["BL-bbbbbb"],
+          wait: { on: "design", why: "The kept reason" },
+        },
+        {
+          id: "BL-bbbbbb",
+          wait: { on: "BL-3fa9c1" },
+        },
+      ],
+    });
+
+    await run("merge", "BL-bbbbbb", "BL-3fa9c1");
+
+    expect(parse(project.read(".ai/backlog/tools.yml"))).toMatchObject({
+      entries: [
+        {
+          id: "BL-3fa9c1",
+          wait: { on: "design" },
+        },
+      ],
+    });
+
+    expect(project.read(".ai/backlog/tools.yml")).not.toContain("related");
   });
 
   test("add into a missing category fails loudly, naming backlog create", () => {

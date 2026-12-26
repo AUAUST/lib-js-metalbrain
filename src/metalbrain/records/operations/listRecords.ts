@@ -1,16 +1,17 @@
 import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
+import { readRecordRelations } from "#metalbrain/records/operations/readRecordRelations.ts";
 import { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
-import { splitRecordWait } from "#metalbrain/records/utils/splitRecordWait.ts";
+import { splitRecordLinks } from "#metalbrain/records/utils/splitRecordLinks.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind, RecordPeriod } from "#metalbrain/records/types";
 
 /**
  * Every entry of the group files of `kind`, or of `group` alone, in file order,
- * each with its group, its `created`, its taps in list order, its wait when it
- * has one, and its other keys in the order the kind writes them; only those
- * created within `period` when given, as `isCreatedIn` reads it.
+ * each with its group, its `created`, its taps in list order, the entries related
+ * to it, its wait when it has one, and its other keys in the order the kind writes
+ * them; only those created within `period` when given, as `isCreatedIn` reads it.
  *
  * @throws {Error} When `group` is missing, or a group file read is unparsable.
  */
@@ -23,6 +24,8 @@ export async function listRecords(
   const groups = group === undefined
     ? await readRecordGroups(filesystem, kind)
     : [await readRecordGroup(filesystem, kind, group)];
+
+  const relations = await readRecordRelations(filesystem, kind);
 
   return groups.flatMap((read) => {
     if (read === undefined) {
@@ -44,12 +47,15 @@ export async function listRecords(
       .map(({ loose }) => {
         const { created, ...keys } = loose;
 
-        const { entry, ...waiting } = splitRecordWait(kind, keys);
+        const { entry, ...waiting } = splitRecordLinks(kind, keys);
 
         return {
           group: read.name,
           created,
           taps: (loose.id === undefined ? undefined : taps.get(loose.id)) ?? [],
+          related: (
+            (loose.id === undefined ? undefined : relations.get(loose.id)) ?? []
+          ),
           ...waiting,
           entry: orderRecordEntry(kind, entry),
         };

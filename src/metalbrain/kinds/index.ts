@@ -9,6 +9,7 @@ export { findNamedRecordKind } from "#metalbrain/kinds/utils/findNamedRecordKind
 export { findRecordKind } from "#metalbrain/kinds/utils/findRecordKind.ts";
 export { formatRecordDetailTree } from "#metalbrain/kinds/utils/formatRecordDetailTree.ts";
 export { formatRecordLine } from "#metalbrain/kinds/utils/formatRecordLine.ts";
+export { formatRecordQuestionTree } from "#metalbrain/kinds/utils/formatRecordQuestionTree.ts";
 export { formatRecordText } from "#metalbrain/kinds/utils/formatRecordText.ts";
 export { formatRecordTree } from "#metalbrain/kinds/utils/formatRecordTree.ts";
 export { formatRecordWait } from "#metalbrain/kinds/utils/formatRecordWait.ts";

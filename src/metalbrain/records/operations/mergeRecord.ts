@@ -1,9 +1,11 @@
-import { isString } from "@auaust/toolkit";
+import { isArray, isString } from "@auaust/toolkit";
 
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
+import { replaceRecordLinks } from "#metalbrain/records/operations/replaceRecordLinks.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
+import { addRelatedIds } from "#metalbrain/records/utils/addRelatedIds.ts";
 import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
 import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
@@ -14,8 +16,8 @@ import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 /**
  * Stages the removal of the `kind` entry `removed` and a tap at the current
  * time on the entry `kept`, which keeps its `created` and receives the removed
- * entry's taps; the tap's note is `note`, otherwise the removed entry's `title`
- * field on one line. Then regenerates the kind's index.
+ * entry's taps and links but its wait; the tap's note is `note`, otherwise the
+ * removed entry's `title` field on one line. Then regenerates the kind's index.
  *
  * @throws {Error} When the kind takes no taps, `note` is not one line within
  * `noteCap` words, `findRecord` finds either entry not, both name one entry,
@@ -61,7 +63,17 @@ export async function mergeRecord(
 
   await removeRecordEntry(filesystem, source);
 
+  await replaceRecordLinks(filesystem, kind, source.id, target.id);
+
   const current = await findRecord(filesystem, kind, target.id);
+
+  const { related } = source.entry;
+
+  addRelatedIds(
+    kind,
+    current,
+    isArray(related) ? related.filter(isString) : [],
+  );
 
   appendRecordTaps(current, [
     ...carried.map((tap) => {

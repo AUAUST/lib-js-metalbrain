@@ -76,6 +76,27 @@ export function createBacklog(host: CommandHost): CommandDeclaration {
 
         return createWaitCommands(host).unwait;
       },
+      async () => {
+        const {
+          createWaitCommands,
+        } = await import("#bin/metalbrain/backlog/waits.ts");
+
+        return createWaitCommands(host).questions;
+      },
+      async () => {
+        const {
+          createRelationCommands,
+        } = await import("#bin/metalbrain/backlog/relations.ts");
+
+        return createRelationCommands(host).relate;
+      },
+      async () => {
+        const {
+          createRelationCommands,
+        } = await import("#bin/metalbrain/backlog/relations.ts");
+
+        return createRelationCommands(host).unrelate;
+      },
       merge,
       async () => {
         const {

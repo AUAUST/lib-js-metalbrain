@@ -12,6 +12,7 @@ export { findRecordViolations } from "#metalbrain/records/operations/findRecordV
 export { findSimilarRecords } from "#metalbrain/records/operations/findSimilarRecords.ts";
 export { findUncitableRecordTexts } from "#metalbrain/records/operations/findUncitableRecordTexts.ts";
 export { listAddedTexts } from "#metalbrain/records/operations/listAddedTexts.ts";
+export { listLinkedRecords } from "#metalbrain/records/operations/listLinkedRecords.ts";
 export { listRecordIds } from "#metalbrain/records/operations/listRecordIds.ts";
 export { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 export { locateRecords } from "#metalbrain/records/operations/locateRecords.ts";
@@ -23,14 +24,18 @@ export { readRecordDocument } from "#metalbrain/records/operations/readRecordDoc
 export { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
 export { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 export { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.ts";
+export { readRecordRelations } from "#metalbrain/records/operations/readRecordRelations.ts";
+export { relateRecords } from "#metalbrain/records/operations/relateRecords.ts";
 export { relocateRecordSites } from "#metalbrain/records/operations/relocateRecordSites.ts";
 export { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
+export { replaceRecordLinks } from "#metalbrain/records/operations/replaceRecordLinks.ts";
 export { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 export { resolveRecordSites } from "#metalbrain/records/operations/resolveRecordSites.ts";
 export { searchRecords } from "#metalbrain/records/operations/searchRecords.ts";
 export { setRecordWaits } from "#metalbrain/records/operations/setRecordWaits.ts";
 export { tapRecord } from "#metalbrain/records/operations/tapRecord.ts";
 export { tapRecords } from "#metalbrain/records/operations/tapRecords.ts";
+export { unrelateRecords } from "#metalbrain/records/operations/unrelateRecords.ts";
 export { updateRecord } from "#metalbrain/records/operations/updateRecord.ts";
 export { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 export { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
@@ -41,9 +46,11 @@ export type * from "#metalbrain/records/types";
 // @end
 
 // @barrel utils
+export { addRelatedIds } from "#metalbrain/records/utils/addRelatedIds.ts";
 export { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.ts";
 export { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
 export { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
+export { createRelatedSchema } from "#metalbrain/records/utils/createRelatedSchema.ts";
 export { createWaitSchema } from "#metalbrain/records/utils/createWaitSchema.ts";
 export { findNamespaceViolations } from "#metalbrain/records/utils/findNamespaceViolations.ts";
 export { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
@@ -63,10 +70,11 @@ export { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts"
 export { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 export { pickRecordValues } from "#metalbrain/records/utils/pickRecordValues.ts";
 export { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
+export { replaceRelatedId } from "#metalbrain/records/utils/replaceRelatedId.ts";
 export { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile.ts";
 export { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
+export { splitRecordLinks } from "#metalbrain/records/utils/splitRecordLinks.ts";
 export { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
-export { splitRecordWait } from "#metalbrain/records/utils/splitRecordWait.ts";
 export { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
 export { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
 export { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";

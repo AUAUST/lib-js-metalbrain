@@ -77,15 +77,6 @@ entries:
     leads:
       - "Reported by AUAUST/lib-js-engrenage#1234's debugger as present before its change, 2026-12-10"
     created: 2026-12-10T22:05:01Z
-  - id: BL-ccb1d4
-    title: Backlog entries cannot say what they wait on, so takeable ones are not separable from the rest
-    why: Runs emptying a backlog keep the reasons in a side file, which drifts and which later runs do not know.
-    want: An entry states what it waits on, why, and whether its code was read at which commit; the list filters takeable entries, those waiting on the user, and those due again since a site changed.
-    facts:
-      - Interscript's side file held 198 deferral lines on 2026-12-26, 9 naming entries already gone and 77 judged by text alone.
-    leads:
-      - "Kinds of wait met in the runs of 2026-12-21 to 2026-12-26: user, environment, another repository, open design, scope."
-    created: 2026-12-26T17:48:52Z
   - id: BL-d12604
     title: Related backlog entries and the questions holding one open are written only as prose, so no command follows them
     why: Entries sharing a cause are weighed apart, and closing one does not show which others it may have settled or changed.
@@ -93,3 +84,14 @@ entries:
     facts:
       - Backlog entries already cite others by ID in prose, in metalbrain, engrenage and Interscript, counted by script on 2026-12-26.
     created: 2026-12-26T18:04:14Z
+  - id: BL-9e754e
+    title: Searching a new entry by its whole text misses duplicates a few keywords find
+    sites:
+      - src/metalbrain/kinds/operations/listMergeHints.ts
+    want: add finds them without the agent naming keywords, which are then dropped; otherwise keywords stay.
+    facts:
+      - Replaying 1,755 adds of three projects, entry text found 74 of 146 merged duplicates and text with keywords 144 (2026-12-26).
+      - Stored keywords would have found no further duplicate and answered 4 of 407 empty searches (same replay).
+    leads:
+      - A third short query on the title or subject alone may find most of them, untried on 2026-12-26.
+    created: 2026-12-26T18:15:00Z

@@ -4,6 +4,7 @@ import { backlog } from "#metalbrain/backlog/constants";
 import { listMergeHints } from "#metalbrain/kinds";
 import {
   addRecord,
+  relateRecords,
   resolveRecordSites,
   type RecordChanges,
 } from "#metalbrain/records";
@@ -15,10 +16,12 @@ export default async function (
   title: string,
   {
     keywords = [],
+    related = [],
     sites,
     ...values
   }: Omit<RecordChanges<typeof backlog.fields>, "title"> & {
     readonly keywords?: readonly string[] | undefined;
+    readonly related?: readonly string[] | undefined;
   },
 ): Promise<void> {
   const { reporter } = getRunContext();
@@ -43,6 +46,16 @@ export default async function (
     },
     await project.loadRecordOptions(backlog),
   );
+
+  if (related.length > 0) {
+    await relateRecords(
+      filesystem,
+      backlog,
+      id,
+      related,
+      await project.loadRecordOptions(backlog),
+    );
+  }
 
   await project.settle();
 

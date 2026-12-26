@@ -13,7 +13,7 @@ entries:
     created: 2026-12-26T17:48:53Z
   - id: PD-365577
     subject: links and questions on entries
-    what: resume the worker of BL-ccb1d4 with this entry once it reports, before the writer; then settle persisting or dropping keywords from .ai/reports/keywords-analysis.md
-    why: same record shape, unreleased; interrupting its run wastes no named work
+    what: review the resumed worker on BL-d12604 (.ai/reports/depop-links.md), commit, then the writer; its probe decides whether the reviewer rename lands over two releases
+    why: the worker is running; keywords are settled, kept unstored, BL-9e754e
     owner: depop skill
     created: 2026-12-26T18:04:15Z

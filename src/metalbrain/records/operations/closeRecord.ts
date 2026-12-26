@@ -1,12 +1,14 @@
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
+import { replaceRecordLinks } from "#metalbrain/records/operations/replaceRecordLinks.ts";
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind } from "#metalbrain/records/types";
 
 /**
- * Stages the removal of the `kind` entry `id`, then regenerates the kind's index;
- * closing a group's last entry removes the group with its file.
+ * Stages the removal of the `kind` entry `id` and of relations to it, then
+ * regenerates the kind's index; closing a group's last entry removes the
+ * group with its file.
  *
  * @returns The entry's current ID and group, and whether closing it
  * removed the group.
@@ -20,6 +22,8 @@ export async function closeRecord(
   const found = await findRecord(filesystem, kind, id);
 
   const removed = await removeRecordEntry(filesystem, found);
+
+  await replaceRecordLinks(filesystem, kind, found.id);
 
   await writeRecordIndex(filesystem, kind);
 

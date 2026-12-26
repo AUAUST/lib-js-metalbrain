@@ -1,6 +1,8 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import {
+  isRecordId,
   listRecordPaths,
+  listRecords,
   namesEntry,
   type ListedRecord,
 } from "#metalbrain/records";
@@ -11,16 +13,38 @@ type ChangedPathLister = (
   commit: string,
 ) => Promise<readonly File[] | undefined>;
 
-async function isDue(
-  filesystem: Filesystem,
-  { wait, entry }: ListedRecord,
-  listChangedPaths: ChangedPathLister,
-): Promise<boolean> {
-  if (wait?.read === undefined) {
-    return wait !== undefined;
+/**
+ * Whether the entry `id` awaits is closed, or the entries awaited from it on
+ * wait on one another, so that none can come first.
+ */
+function isAwaitedGone(
+  id: string,
+  waits: ReadonlyMap<unknown, string | undefined>,
+): boolean {
+  const met = new Set<string>();
+
+  let current: string | undefined = id;
+
+  while (current !== undefined && isRecordId(current)) {
+    if (met.has(current)) {
+      return true;
+    }
+
+    met.add(current);
+
+    current = waits.get(current);
   }
 
-  const changed = await listChangedPaths(wait.read);
+  return !waits.has(id);
+}
+
+async function hasSiteChanged(
+  filesystem: Filesystem,
+  { entry }: ListedRecord,
+  read: string,
+  listChangedPaths: ChangedPathLister,
+): Promise<boolean> {
+  const changed = await listChangedPaths(read);
 
   const paths = listRecordPaths(backlog, entry);
 
@@ -43,10 +67,11 @@ async function isDue(
 }
 
 /**
- * Those of `records` waiting on nothing with `takeable`, waiting on `waitsOn`
- * when given, and, with `due`, whose wait is to be checked again: its reason
- * rests on text alone, one of its paths changed since the commit it was read at,
- * or that commit or every path is gone.
+ * Those of `records` waiting on nothing with `takeable`, on `waitsOn` when
+ * given, and, with `due`, whose wait is to be checked again: the entry it awaits
+ * is closed, or awaits it in turn; the reason of any other wait rests on text
+ * alone; or a path changed since the commit it was read at, or that commit
+ * or every path is gone.
  */
 export async function selectBacklogEntries(
   filesystem: Filesystem,
@@ -78,9 +103,33 @@ export async function selectBacklogEntries(
 
   const changes = new Map<string, ReturnType<ChangedPathLister>>();
 
+  const open = await listRecords(filesystem, backlog);
+
+  const waits = new Map(
+    open.map(({ entry, wait }) => {
+      return [entry.id, wait?.on];
+    }),
+  );
+
   const verdicts = await Promise.all(
     waiting.map(async (record) => {
-      return isDue(filesystem, record, async (commit) => {
+      const { wait } = record;
+
+      if (wait === undefined) {
+        return false;
+      }
+
+      const isEntry = isRecordId(wait.on);
+
+      if (isEntry && isAwaitedGone(wait.on, waits)) {
+        return true;
+      }
+
+      if (wait.read === undefined) {
+        return !isEntry;
+      }
+
+      return hasSiteChanged(filesystem, record, wait.read, async (commit) => {
         const known = changes.get(commit) ?? listChangedPaths(commit);
 
         changes.set(commit, known);

@@ -9,8 +9,9 @@ import type { ListedRecord, RecordKind } from "#metalbrain/records";
 
 // @debt the `category` flag branches backlog's line format only; a kind declaring its own line parts would let trees and lists compose them
 /**
- * The text of a listed entry of `kind` after its ID, as its kind's `list` prints
- * it, followed by its wait, then its tap count, once it has them.
+ * The text of a listed entry of `kind` after its ID, as its kind's `list`
+ * prints it, followed by the entries related to it, its wait, then its tap
+ * count, once it has them.
  */
 export function formatRecordText(
   kind: RecordKind,
@@ -33,11 +34,15 @@ export function formatRecordText(
     ? formatBacklog(record)
     : formatLogEntryLine(kind, record);
 
-  const { wait, taps } = record;
+  const { related, wait, taps } = record;
+
+  const linked = related.length === 0
+    ? line
+    : `${line} [related ${related.map(({ id }) => id).join(", ")}]`;
 
   const stated = wait === undefined
-    ? line
-    : `${line} [waits ${formatRecordWait(wait)}]`;
+    ? linked
+    : `${linked} [waits ${formatRecordWait(wait)}]`;
 
   const { length } = taps;
 

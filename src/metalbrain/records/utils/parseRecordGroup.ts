@@ -21,6 +21,7 @@ import {
 } from "valibot";
 import { parse as parseYaml } from "yaml";
 
+import { createRelatedSchema } from "#metalbrain/records/utils/createRelatedSchema.ts";
 import { createWaitSchema } from "#metalbrain/records/utils/createWaitSchema.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
@@ -143,8 +144,12 @@ function createEntrySchemas({ namespace, fields, waits }: RecordKind) {
     strictMessage,
   );
 
-  const wait: GenericSchema<unknown, { readonly wait?: RecordWait }> = object({
-    wait: exactOptional(createWaitSchema(waits ?? {})),
+  const links: GenericSchema<
+    unknown,
+    { readonly related?: readonly string[]; readonly wait?: RecordWait }
+  > = object({
+    related: exactOptional(createRelatedSchema({ namespace })),
+    wait: exactOptional(createWaitSchema({ namespace, waits })),
   });
 
   const details = declared.filter(([, { type }]) => type === "detail");
@@ -167,9 +172,42 @@ function createEntrySchemas({ namespace, fields, waits }: RecordKind) {
 
   return {
     entry,
-    wait,
+    links,
     loose,
   };
+}
+
+/**
+ * The keys of `raw` a `kind` entry holds as links apart from the others; anything
+ * but an object is left to the fields.
+ */
+function splitEntryKeys(kind: RecordKind, raw: unknown) {
+  const read = safeParse(looseObject({}), raw);
+
+  if (!read.success) {
+    return {
+      fields: raw,
+      links: {},
+    };
+  }
+
+  const fields = { ...read.output };
+
+  const links: Record<string, unknown> = {};
+
+  for (const key of ["related", "wait"]) {
+    const declared = key === "wait" ? kind.waits !== undefined : kind.related;
+
+    if (!(declared === true && key in fields)) {
+      continue;
+    }
+
+    links[key] = fields[key];
+
+    delete fields[key];
+  }
+
+  return { fields, links };
 }
 
 /**
@@ -209,29 +247,23 @@ export function parseRecordGroup(kind: RecordKind, content: string) {
     entries: entries.map((raw) => {
       const loose = parse(schemas.loose, raw);
 
-      const { wait, ...fields } = loose;
+      const { fields, links } = splitEntryKeys(kind, raw);
 
-      const parsed = safeParse(
-        schemas.entry,
-        kind.waits === undefined || wait === undefined ? raw : fields,
-      );
+      const parsed = safeParse(schemas.entry, fields);
 
-      const waiting = safeParse(
-        schemas.wait,
-        kind.waits === undefined ? {} : loose,
-      );
+      const linked = safeParse(schemas.links, links);
 
-      return parsed.success && waiting.success
+      return parsed.success && linked.success
         ? {
             loose,
             valid: true as const,
             entry: parsed.output,
-            ...waiting.output,
+            ...linked.output,
           }
         : {
             loose,
             valid: false as const,
-            issues: [...(parsed.issues ?? []), ...(waiting.issues ?? [])],
+            issues: [...(parsed.issues ?? []), ...(linked.issues ?? [])],
           };
     }),
   };

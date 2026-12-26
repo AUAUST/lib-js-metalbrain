@@ -273,3 +273,10 @@ entries:
     facts:
       - Every merger range met exceeded one run, the smallest at 51 files (Interscript runs, 2026-12-21 to 2026-12-26).
     created: 2026-12-26T18:44:43Z
+  - id: BL-f2f08d
+    title: A /depop run has no path for a group needing a design, nor for waits naming no file
+    sites:
+      - data/metalbrain/skills/depop.md
+    why: It dispatches only debuggers, so design work waits for the user; a wait on an entry without sites stays due and is reread at every sort.
+    want: The first real runs show whether either costs enough to change.
+    created: 2026-12-26T18:48:48Z

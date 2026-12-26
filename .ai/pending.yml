@@ -11,3 +11,9 @@ entries:
     why: breaking rename, unreleased
     owner: depop skill
     created: 2026-12-26T18:32:52Z
+  - id: PD-da3b0f
+    subject: walks and work of another repository
+    what: "on consent, dispatch a writer: the hand-over rule states its exception for a walk, which dispatches foreign leaves itself"
+    why: two rules contradict; the exception widens a rule the user consented to
+    owner: depop skill
+    created: 2026-12-26T18:48:47Z

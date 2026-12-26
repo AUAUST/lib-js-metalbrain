@@ -16,7 +16,7 @@ Records: uncommitted changes to the agent log files (agent-records rule), and fi
 
 <!-- @file .ai/backlog/index.yml -->
 
-- Backlog entries the commit gate lists as related: as a subagent, name their IDs in your report unless the commit is a checkpoint; in the main session, close each one the commit resolves and reduce each one it advances to what remains.
+- Backlog entries the commit gate lists as related: as a subagent, name their IDs in your report unless the commit is a checkpoint; in the main session, close or reduce each by what the commit settles.
 
 <!-- @end -->
 

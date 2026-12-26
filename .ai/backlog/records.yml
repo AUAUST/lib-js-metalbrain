@@ -77,13 +77,6 @@ entries:
     leads:
       - "Reported by AUAUST/lib-js-engrenage#1234's debugger as present before its change, 2026-12-10"
     created: 2026-12-10T22:05:01Z
-  - id: BL-d12604
-    title: Related backlog entries and the questions holding one open are written only as prose, so no command follows them
-    why: Entries sharing a cause are weighed apart, and closing one does not show which others it may have settled or changed.
-    want: An entry names those to consider with it, shown from either side; closing one lists them; an entry waiting on another is due again once that one closes; a wait on an answer holds its questions, listed together.
-    facts:
-      - Backlog entries already cite others by ID in prose, in metalbrain, engrenage and Interscript, counted by script on 2026-12-26.
-    created: 2026-12-26T18:04:14Z
   - id: BL-9e754e
     title: Searching a new entry by its whole text misses duplicates a few keywords find
     sites:

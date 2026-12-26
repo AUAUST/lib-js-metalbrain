@@ -55,14 +55,14 @@ describe("@agent-limits", () => {
 
     const limits = await render(
       project.root,
-      "<!-- @agent-limits merger worker -->\n<!-- @end -->\n",
+      "<!-- @agent-limits reviewer worker -->\n<!-- @end -->\n",
     );
 
     const rows = limits.trim().split("\n").slice(2);
 
     expect(rows).toHaveLength(2);
 
-    expect(rows[0]).toContain("| `merger` |");
+    expect(rows[0]).toContain("| `reviewer` |");
 
     expect(rows[1]).toContain("| `worker` |");
   });

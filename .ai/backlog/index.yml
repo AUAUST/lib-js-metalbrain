@@ -28,7 +28,6 @@ agent-instructions:
     - BL-9a3f35
     - BL-597b20
     - BL-a65adb
-    - BL-1c47fc
     - BL-a855b3
     - BL-c6706e
     - BL-87d6ae
@@ -36,6 +35,7 @@ agent-instructions:
     - BL-18ccc5
     - BL-f9a301
     - BL-1d9675
+    - BL-ff9ef4
 agents:
   purpose: "Agent runtimes: hooks, guards, dispatch, models and run records."
   entries:
@@ -171,7 +171,6 @@ records:
     - BL-ec0e5d
     - BL-29001e
     - BL-9b6979
-    - BL-d12604
     - BL-9e754e
 structure:
   purpose: Placement and naming of the modules metalbrain is made of.

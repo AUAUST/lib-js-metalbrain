@@ -85,17 +85,6 @@ export const planningInstructions = freeze([
     },
   },
   {
-    kind: "skill",
-    name: "merging",
-    category: "workflow",
-    invocation: "explicit",
-    readings: {
-      "shared/compatibility": "condition",
-      "rules/debt": "always",
-      "shared/review": "always",
-    },
-  },
-  {
     kind: "agent",
     name: "planner",
     category: "workflow",
@@ -119,23 +108,6 @@ export const planningInstructions = freeze([
     effort: "medium",
     thoroughness: "standard",
     ceiling: 100_000,
-    runtimes: {
-      claude: {
-        model: "opus",
-        tools: agentTools,
-      },
-    },
-  },
-  {
-    kind: "agent",
-    name: "merger",
-    category: "workflow",
-    body: "skills/merging",
-    description: "Merger that reviews the files a commit range changed, as they stand at its dispatch base, starting from the full gate, fixes its findings and shortens that code, editing only those files, the helpers it extracts from them and the `utils` modules holding them. Dispatch it only when a skill you follow or the user asks for a merger; otherwise do the work yourself.",
-    effort: "medium",
-    thoroughness: "standard",
-    ceiling: 100_000,
-    gate: true,
     runtimes: {
       claude: {
         model: "opus",

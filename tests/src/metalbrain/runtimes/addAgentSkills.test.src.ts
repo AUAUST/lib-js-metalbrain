@@ -107,6 +107,24 @@ describe("addAgentSkills", () => {
     ).rejects.toThrow("`preferred` in `.config/metalbrain.mjs`");
   });
 
+  test("installs the depop skill and its reviewer without planning", async () => {
+    const source = await loadConsumer(false);
+
+    await addAgentSkills(await loadInstructionInputs(source), [
+      "depop",
+      "reviewing",
+    ]);
+
+    const skill = await source.filesystem.read(".claude/skills/depop/SKILL.md");
+
+    expect(skill).toContain("| `reviewer` |");
+    expect(skill).not.toContain("GitHub issue");
+
+    expect(await source.filesystem.exists(".claude/agents/reviewer.md")).toBe(
+      true,
+    );
+  });
+
   test.each([false, true])(
     "gates the debugging walk text on planning: %s",
     async (planning) => {

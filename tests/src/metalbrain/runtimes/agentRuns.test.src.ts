@@ -571,7 +571,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
   const output = formatAgentAggregate(
     [
       run("first", "worker", "claude-opus-5-5", "2026-11-18T10:00:00.000Z"),
-      run("first", "merger", "claude-sonnet-5-5", "2026-11-18T11:00:00.000Z"),
+      run("first", "reviewer", "claude-sonnet-5-5", "2026-11-18T11:00:00.000Z"),
       run("second", "worker", "claude-sonnet-5-5", "2026-11-19T09:00:00.000Z"),
     ],
     await readModelFacts(),
@@ -580,7 +580,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
 
   expect(output).toMatch(/\| worker \| 2 \| 4 \|/u);
 
-  expect(output).toMatch(/\| merger \| 1 \| 2 \|/u);
+  expect(output).toMatch(/\| reviewer \| 1 \| 2 \|/u);
 
   expect(output).toMatch(/\| claude-sonnet-5-5 \| 2 \| 4 \|/u);
 

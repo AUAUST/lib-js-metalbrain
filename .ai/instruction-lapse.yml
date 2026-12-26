@@ -24,11 +24,6 @@ entries:
     happened: claimed an engrenage issue from metalbrain, whose check refuses Decisions and Leads there, then redid it in engrenage
     expected: draft in the checkout owning the issue
     created: 2026-12-26T00:04:23Z
-  - id: IL-04e1f9
-    subject: cross-repository dispatch
-    happened: prepared an agent dispatch into engrenage; the user runs a shaper from its checkout instead
-    expected: hand the work over as a resume prompt for that checkout
-    created: 2026-12-26T00:10:09Z
   - id: IL-4e094b
     subject: npm run directly
     happened: npm view typed for a registry lookup; the hook refused it, rerun through pnpm

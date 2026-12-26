@@ -94,4 +94,26 @@ export const builtInSkills = freeze([
       "skills/instruction-writing/audit": "condition",
     },
   },
+  {
+    kind: "skill",
+    name: "reviewing",
+    category: "workflow",
+    invocation: "explicit",
+    readings: {
+      "shared/compatibility": "condition",
+      "rules/debt": "always",
+      "shared/review": "always",
+    },
+  },
+  {
+    kind: "skill",
+    name: "depop",
+    category: "workflow",
+    invocation: "explicit",
+    readings: {
+      "shared/dispatching": "always",
+      "shared/worktree-dispatch": "always",
+      "rules/issue-drafts": "condition",
+    },
+  },
 ] as const satisfies readonly SkillEntry[]);

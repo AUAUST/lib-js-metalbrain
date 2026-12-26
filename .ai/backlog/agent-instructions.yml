@@ -217,12 +217,6 @@ entries:
       - "Reduction writer, 2026-12-20: Shell saves about 140 words per role once hooks refuse every trap; unquoted globs still reach zsh (engrenage's IL-9ec1ee)"
       - "Reduction writer, 2026-12-20: target needs agent-records and Precedence cut to about 120 words each, against engrenage's IL-2fa194, IL-da143d, IL-c283cf, IL-8cc30e"
     created: 2026-12-20T14:39:17Z
-  - id: BL-1c47fc
-    title: A dispatched agent with no briefed issue cannot commit checkpoints
-    why: checkpoints must be Towards a briefed issue; rolling-wave agents self-size batches
-    want: agents commit settled checkpoints, leaving the latest changes uncommitted; Closes and snap stay with the dispatcher; message form without an issue open
-    done: user consents to the end state; engrenage's IL-3b3d97 shows dispatchers adding commit orders
-    created: 2026-12-20T16:25:16Z
   - id: BL-a855b3
     title: A restarted walk or shape session holds a stopped remainder for the user, though its rule has it taken up without waiting
     sites:
@@ -243,7 +237,7 @@ entries:
     sites:
       - data/metalbrain/shared/design.md
       - data/metalbrain/rules/issue-drafts.md
-      - data/metalbrain/skills/merging.md
+      - data/metalbrain/skills/reviewing.md
     why: Without batiment, a planner must name a domain, role and `purpose` nothing defines, so it records new structure for each item.
     want: Metalbrain texts judge and place work in a project without batiment too
     created: 2026-12-24T01:01:44Z
@@ -271,3 +265,11 @@ entries:
     leads:
       - shape asked the smallest model for gatherers while .claude/agents/gatherer.md pinned sonnet (condense audit, before 2026-12-06)
     created: 2026-12-06T10:55:00Z
+  - id: BL-ff9ef4
+    title: Runs over a backlog judge by eye when a review is due and which entries share sites
+    sites:
+      - data/metalbrain/skills/depop.md
+    want: If trial runs of /depop show it costs them, a command measures unreviewed changes against a reviewer, and one groups entries by shared site.
+    facts:
+      - Every merger range met exceeded one run, the smallest at 51 files (Interscript runs, 2026-12-21 to 2026-12-26).
+    created: 2026-12-26T18:44:43Z

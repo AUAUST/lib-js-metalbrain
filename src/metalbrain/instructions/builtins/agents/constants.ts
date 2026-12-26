@@ -103,4 +103,21 @@ export const builtInAgents = freeze([
       },
     },
   },
+  {
+    kind: "agent",
+    name: "reviewer",
+    category: "workflow",
+    body: "skills/reviewing",
+    description: "Reviewer that reviews the files a commit range changed, as they stand at its dispatch base, starting from the full gate, seeks defects, then cleanup, then simplification, and fixes its findings, editing only those files, the helpers it extracts from them and the `utils` modules holding them. Dispatch it only when a skill you follow or the user asks for a reviewer; otherwise do the work yourself.",
+    effort: "medium",
+    thoroughness: "standard",
+    ceiling: 100_000,
+    gate: true,
+    runtimes: {
+      claude: {
+        model: "opus",
+        tools: claudeTools,
+      },
+    },
+  },
 ] as const satisfies readonly AgentEntry[]);

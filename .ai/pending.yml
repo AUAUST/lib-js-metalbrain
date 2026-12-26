@@ -1,19 +1,13 @@
 entries:
-  - id: PD-761ebb
-    subject: work of another repository handed over
-    what: "dispatch a writer: work of another checkout is handed over as a resume prompt when the user can run a session there. Consented by the user: \"Yes, it'd be nice\", answering \"Do you consent to that instruction change?\""
-    why: waits until engrenage is done with this linked checkout
-    owner: instruction change
-    created: 2026-12-26T00:10:11Z
-  - id: PD-0f9291
-    subject: depop skill
-    what: "the writer: `/depop` skill and the merger reframed as reviewer, by .ai/reports/depop-analysis.md; its worker part, BL-ccb1d4 and the rename, runs first"
-    why: needs the commands the worker adds
+  - id: PD-68e8ba
+    subject: upgrade to the release holding /depop
+    what: sync so the reviewer agent and the reviewing and depop skills install, check word caps moved to the new names, then state waits on entries
+    why: this gate runs installed 0.2.0
     owner: depop skill
-    created: 2026-12-26T17:48:53Z
-  - id: PD-365577
-    subject: links and questions on entries
-    what: review the resumed worker on BL-d12604 (.ai/reports/depop-links.md), commit, then the writer; its probe decides whether the reviewer rename lands over two releases
-    why: the worker is running; keywords are settled, kept unstored, BL-9e754e
+    created: 2026-12-26T18:32:51Z
+  - id: PD-a79f51
+    subject: engrenage readers of skills/merging
+    what: tell the engrenage session to rename them to skills/reviewing, in src/tools/metalbrain/constants.ts and src/project/structure/constants.ts, when it takes that release
+    why: breaking rename, unreleased
     owner: depop skill
-    created: 2026-12-26T18:04:15Z
+    created: 2026-12-26T18:32:52Z

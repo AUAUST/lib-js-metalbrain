@@ -113,3 +113,13 @@ entries:
     tried: debugging/run.md declared in the working-tree registry
     stopped: installed release's registry refuses it at sync; text put inline in debugging.md
     created: 2026-12-26T18:42:59Z
+  - id: FR-564140
+    subject: grep --include glob in zsh
+    tried: grep -rn … --include=*.ts unquoted
+    stopped: zsh "no matches found"; reran with rg -g quoted
+    created: 2026-12-26T19:05:34Z
+  - id: FR-9c1dde
+    subject: npm view refused by hook
+    tried: npm view for published versions
+    stopped: hook refuses npm; pnpm view works
+    created: 2026-12-26T19:06:27Z

@@ -21,14 +21,13 @@ import { checkDraftReferences } from "#metalbrain/planning/issues/drafts/utils/c
 import { checkExternalDraft } from "#metalbrain/planning/issues/drafts/utils/checkExternalDraft.ts";
 import { createManifestSchema } from "#metalbrain/planning/issues/drafts/utils/createManifestSchema.ts";
 import { findCycles } from "#metalbrain/planning/issues/drafts/utils/findCycles.ts";
+import { findDraftRepository } from "#metalbrain/planning/issues/drafts/utils/findDraftRepository.ts";
 import { findReferenceStem } from "#metalbrain/planning/issues/drafts/utils/findReferenceStem.ts";
 import { isClaimedStem } from "#metalbrain/planning/issues/drafts/utils/isClaimedStem.ts";
 import { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";
+import { noteUncheckedLabels } from "#metalbrain/planning/issues/drafts/utils/noteUncheckedLabels.ts";
 import { noteUncheckedProvides } from "#metalbrain/planning/issues/drafts/utils/noteUncheckedProvides.ts";
-import {
-  resolveStem,
-  resolveStemRepository,
-} from "#metalbrain/planning/issues/reads";
+import { resolveManifestTarget } from "#metalbrain/planning/issues/drafts/utils/resolveManifestTarget.ts";
 import type {
   Draft,
   DraftManifest,
@@ -37,14 +36,6 @@ import type {
 
 function listRelations({ subIssues, blockedBy = [] }: DraftManifest) {
   return [...listDraftReferences(subIssues), ...blockedBy];
-}
-
-function findDraftRepository(stem: string, context: DraftsContext) {
-  const parsed = parseStem(stem);
-
-  return parsed === undefined
-    ? resolveStemRepository(undefined, stem, context).repository
-    : resolveStem(parsed, context).repository;
 }
 
 function checkManifest(
@@ -74,6 +65,10 @@ function checkManifest(
     isString(value.type) ? value.type : undefined,
   );
 
+  const unchecked = noteUncheckedLabels(
+    resolveManifestTarget(context.snapshot, repository),
+  );
+
   const result = safeParse(
     createManifestSchema(context.snapshot, repository, context.contractNames),
     value,
@@ -82,20 +77,25 @@ function checkManifest(
   if (!result.success) {
     return {
       meaning,
-      findings: result.issues.map((issue) => {
-        const path = getDotPath(issue);
+      findings: [
+        ...result.issues.map((issue) => {
+          const path = getDotPath(issue);
 
-        return {
-          rule: "manifest",
-          message: path === null ? issue.message : `${path}: ${issue.message}`,
-        };
-      }),
+          return {
+            rule: "manifest",
+            message: path === null
+              ? issue.message
+              : `${path}: ${issue.message}`,
+          };
+        }),
+        ...unchecked,
+      ],
     };
   }
 
   return {
     meaning,
-    findings: [],
+    findings: unchecked,
     manifest: result.output,
   };
 }

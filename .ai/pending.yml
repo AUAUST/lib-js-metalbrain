@@ -1,7 +1,7 @@
 entries:
   - id: PD-68e8ba
     subject: upgrade to the release holding /depop
-    what: sync so the reviewer agent and the reviewing and depop skills install, check word caps moved to the new names, then state waits on entries
+    what: sync so reviewer, reviewing and depop install; add their word caps from measured counts, skill:walking passing its own; move the debugger text on runs to a file read only in runs; then state waits on entries
     why: this gate runs installed 0.2.0
     owner: depop skill
     created: 2026-12-26T18:32:51Z

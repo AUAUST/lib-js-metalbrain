@@ -37,7 +37,7 @@ export function resolveManifestTarget(
 
   return {
     repository,
-    labels: fetched.labels.map(({ name }) => name),
+    labels: fetched.labels?.map(({ name }) => name),
     types: organization.types
       .filter(({ enabled }) => enabled)
       .map(({ name, nodeId, pinnedFields }) => {

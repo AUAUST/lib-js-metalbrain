@@ -3,6 +3,7 @@ export { ensureGithubSnapshot } from "#metalbrain/planning/issues/api/operations
 export { fetchGithubSnapshot } from "#metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts";
 export { fetchLinkedIssues } from "#metalbrain/planning/issues/api/operations/fetchLinkedIssues.ts";
 export { fetchRepositoryLabels } from "#metalbrain/planning/issues/api/operations/fetchRepositoryLabels.ts";
+export { fetchSnapshotLabels } from "#metalbrain/planning/issues/api/operations/fetchSnapshotLabels.ts";
 export { readGithubSnapshot } from "#metalbrain/planning/issues/api/operations/readGithubSnapshot.ts";
 export { readOriginRepository } from "#metalbrain/planning/issues/api/operations/readOriginRepository.ts";
 export { refreshGithubSnapshot } from "#metalbrain/planning/issues/api/operations/refreshGithubSnapshot.ts";
@@ -17,11 +18,14 @@ export { createGithubClient } from "#metalbrain/planning/issues/api/factories/cr
 
 // @barrel utils
 export { checkTokenScopes } from "#metalbrain/planning/issues/api/utils/checkTokenScopes.ts";
+export { compareText } from "#metalbrain/planning/issues/api/utils/compareText.ts";
+export { describeWithheldLabels } from "#metalbrain/planning/issues/api/utils/describeWithheldLabels.ts";
 export { isMissingResource } from "#metalbrain/planning/issues/api/utils/isMissingResource.ts";
 export { locateGithubSnapshot } from "#metalbrain/planning/issues/api/utils/locateGithubSnapshot.ts";
 export { readApiIssue } from "#metalbrain/planning/issues/api/utils/readApiIssue.ts";
 export { readApiRepository } from "#metalbrain/planning/issues/api/utils/readApiRepository.ts";
 export { requireCurrentRepository } from "#metalbrain/planning/issues/api/utils/requireCurrentRepository.ts";
+export { sortByName } from "#metalbrain/planning/issues/api/utils/sortByName.ts";
 export { splitRepository } from "#metalbrain/planning/issues/api/utils/splitRepository.ts";
 // @end
 

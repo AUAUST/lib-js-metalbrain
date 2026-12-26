@@ -24,7 +24,7 @@ export const githubSnapshotSchema = object({
       repository: string(),
       id: number(),
       nodeId: string(),
-      labels: array(object(entitySchema)),
+      labels: optional(array(object(entitySchema))),
     }),
   ),
   organizations: record(

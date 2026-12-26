@@ -103,6 +103,7 @@ async function createRegistry(github: Readonly<Record<string, unknown>> = {}) {
       github: {
         repository: "o/b",
         repositories: {
+          b: { repository: "o/b", visibility: "private" },
           a: { repository: "o/a", visibility: "private" },
         },
         ...github,
@@ -218,6 +219,38 @@ describe("fetchGithubSnapshot", () => {
     expect(source.filesystem.changes()).toEqual([]);
 
     expect(project.read(".config/metalbrain/github.json")).toBe(written);
+  });
+
+  test("neither requests nor writes the labels of a repository the current one withholds", async () => {
+    const fetch = vi.fn((url: string) => {
+      return respond(responses[url.replace(/\?.*$/, "")]);
+    });
+
+    vi.stubGlobal("fetch", fetch);
+
+    const { source } = await createRegistry({
+      repositories: {
+        a: { repository: "o/a", visibility: "private" },
+      },
+    });
+
+    const host = await loadPlanningHost(source);
+
+    await fetchGithubSnapshot(host, client);
+
+    const snapshot = await readGithubSnapshot(host);
+
+    expect(snapshot?.repositories.a).toEqual({
+      repository: "o/a",
+      id: 1,
+      nodeId: "R_1",
+    });
+
+    expect(snapshot?.repositories.b?.labels).toHaveLength(2);
+
+    expect(fetch.mock.calls.map(([url]) => url)).not.toContainEqual(
+      expect.stringContaining("/repos/o/a/labels"),
+    );
   });
 
   test("writes the snapshot while github.planning is false", async () => {

@@ -258,7 +258,7 @@ export async function createDraft(
     blockedBy: [],
   });
 
-  const options = listManifestOptions(target.labels, fields);
+  const options = listManifestOptions(target, fields);
 
   const header = placement.parent !== undefined && contract?.hasHeader === true
     ? [headerPlaceholder]

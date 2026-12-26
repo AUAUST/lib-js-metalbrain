@@ -31,7 +31,7 @@ export function declarePlanningOptions({
       },
       description: [
         "Repositories reached by short name, each `{ repository, visibility }`: `owner/repo` or a GitHub URL, and whether it is `private` or `public`; `false` drops one.",
-        "The current repository states its visibility here too. A public repository's texts may reference, among the repositories of `github.owners`, only those stated public.",
+        "The current repository states its visibility here too. A public repository's texts may reference, among the repositories of `github.owners`, only those stated public, and the snapshot and planning sheet of a repository not stated private hold the labels of no other one not stated public.",
         "Every `--repo` option accepts a short name.",
       ],
       optional: {

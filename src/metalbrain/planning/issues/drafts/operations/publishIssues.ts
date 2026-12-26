@@ -18,6 +18,7 @@ import { checkCitedDrafts } from "#metalbrain/planning/issues/drafts/operations/
 import { createPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/createPublishedIssue.ts";
 import { detachSubIssues } from "#metalbrain/planning/issues/drafts/operations/detachSubIssues.ts";
 import { fetchPublishedDraft } from "#metalbrain/planning/issues/drafts/operations/fetchPublishedDraft.ts";
+import { fetchWithheldLabels } from "#metalbrain/planning/issues/drafts/operations/fetchWithheldLabels.ts";
 import { findPublicationDisclosures } from "#metalbrain/planning/issues/drafts/operations/findPublicationDisclosures.ts";
 import { finishPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/finishPublishedIssue.ts";
 import { linkPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/linkPublishedIssue.ts";
@@ -201,15 +202,17 @@ export async function publishIssues(
 ): Promise<IssuesCheck> {
   const { filesystem } = host.workspace;
 
-  const context = await resolveDraftsContext(host);
+  const local = await resolveDraftsContext(host);
 
-  const resolved = resolveStemArguments(references, context);
+  const resolved = resolveStemArguments(references, local);
 
   const read = await readDrafts(filesystem, resolved.stems);
 
   if (resolved.lines.length > 0 || read.lines.length > 0) {
     return failed([...resolved.lines, ...read.lines]);
   }
+
+  const context = await fetchWithheldLabels(local, read.drafts.keys());
 
   // @debt `complete: false` alone states that publish leaves required sections, a Segment's sub-issue count and the audience to readiness; the contract check could expose its readiness part apart instead of a flag.
   const checked = [

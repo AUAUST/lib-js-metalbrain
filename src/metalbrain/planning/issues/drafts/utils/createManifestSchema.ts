@@ -38,6 +38,7 @@ import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
 import type {
   DraftManifest,
   ManifestField,
+  ManifestTarget,
 } from "#metalbrain/planning/issues/drafts/types";
 
 type FieldMeaning = keyof ContractNames["fields"];
@@ -93,6 +94,24 @@ function choice(options: readonly string[], subject: string) {
   return picklist(options, (issue) => {
     return `${issue.received} is not ${subject}: use ${listOptions(options)}`;
   });
+}
+
+function createLabelsSchema({ labels, repository }: ManifestTarget) {
+  if (labels === undefined) {
+    return optional(array(filled("write the label's name")));
+  }
+
+  const label = choice(labels, `a label of ${repository}`);
+
+  return labels.length > 0
+    ? optional(
+        pipe(
+          array(label),
+          minLength(1, `set at least one label: use ${listOptions(labels)}`),
+        ),
+        [],
+      )
+    : optional(array(label));
 }
 
 function createFieldSchema(
@@ -152,22 +171,9 @@ export function createManifestSchema(
 ): GenericSchema<unknown, DraftManifest> {
   const target = resolveManifestTarget(snapshot, repository);
 
-  const label = choice(target.labels, `a label of ${repository}`);
-
   const common = {
     title: filled("write the issue title"),
-    labels: target.labels.length > 0
-      ? optional(
-          pipe(
-            array(label),
-            minLength(
-              1,
-              `set at least one label: use ${listOptions(target.labels)}`,
-            ),
-          ),
-          [],
-        )
-      : optional(array(label)),
+    labels: createLabelsSchema(target),
     blockedBy: optional(array(referenceSchema)),
     state: optional(picklist(draftStates)),
     claim: optional(picklist(claimStates)),

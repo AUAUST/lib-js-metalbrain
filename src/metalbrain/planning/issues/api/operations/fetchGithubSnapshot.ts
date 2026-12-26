@@ -17,9 +17,11 @@ import type { Reporter } from "@auaust/extendo/reports";
 import { validate } from "#foundation/options";
 import { resolveWithin } from "#metalbrain/files";
 import { scopesHeader } from "#metalbrain/planning/issues/api/constants";
-import { fetchRepositoryLabels } from "#metalbrain/planning/issues/api/operations/fetchRepositoryLabels.ts";
+import { fetchSnapshotLabels } from "#metalbrain/planning/issues/api/operations/fetchSnapshotLabels.ts";
 import { checkTokenScopes } from "#metalbrain/planning/issues/api/utils/checkTokenScopes.ts";
+import { compareText } from "#metalbrain/planning/issues/api/utils/compareText.ts";
 import { locateGithubSnapshot } from "#metalbrain/planning/issues/api/utils/locateGithubSnapshot.ts";
+import { sortByName } from "#metalbrain/planning/issues/api/utils/sortByName.ts";
 import { splitRepository } from "#metalbrain/planning/issues/api/utils/splitRepository.ts";
 import type {
   GithubClient,
@@ -116,16 +118,6 @@ function toEntity<
   };
 }
 
-function compareText(a: string, b: string): number {
-  return a < b ? -1 : a > b ? 1 : 0;
-}
-
-function sortByName<Item extends { readonly name: string }>(
-  items: Item[],
-): Item[] {
-  return sort(items, (a, b) => compareText(a.name, b.name));
-}
-
 function sortByKey<Value>(items: (readonly [string, Value])[]) {
   return record(sort(items, ([a], [b]) => compareText(a, b)));
 }
@@ -200,6 +192,7 @@ async function openReader(
 async function readRepository(
   reader: Reader,
   repository: string,
+  withheld: boolean,
   data?: unknown,
 ) {
   const [details, labels] = await Promise.all([
@@ -217,9 +210,13 @@ async function readRepository(
           },
         )
       : data,
-    read(reader, `the "Issues" repository permission on ${repository}`, () => {
-      return fetchRepositoryLabels(reader.client, repository);
-    }),
+    withheld
+      ? undefined
+      : read(
+          reader,
+          `the "Issues" repository permission on ${repository}`,
+          () => fetchSnapshotLabels(reader.client, repository),
+        ),
   ]);
 
   const {
@@ -232,9 +229,7 @@ async function readRepository(
     repository,
     id,
     nodeId: node_id,
-    labels: sortByName(
-      map(labels, ({ color: _color, ...label }) => toEntity(label)),
-    ),
+    ...(labels === undefined ? {} : { labels }),
   };
 
   return { snapshot, owner };
@@ -357,7 +352,7 @@ async function readOrganizations(
 }
 
 export async function fetchGithubSnapshot(
-  { workspace, options, repositoryOption, reporter }: PlanningHost,
+  { workspace, options, repositoryOption, reporter, disclosure }: PlanningHost,
   client: GithubClient,
 ): Promise<void> {
   const { repositories } = options;
@@ -378,7 +373,12 @@ export async function fetchGithubSnapshot(
     registered.map(async ([short, repository], index) => {
       const data = index === 0 ? firstData : undefined;
 
-      return [short, await readRepository(reader, repository, data)] as const;
+      const withheld = await disclosure.isWithheld(repository);
+
+      return [
+        short,
+        await readRepository(reader, repository, withheld, data),
+      ] as const;
     }),
   );
 

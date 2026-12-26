@@ -77,9 +77,11 @@ const snapshot = {
 async function createProject({
   github = {},
   withSnapshot = true,
+  repositories = snapshot.repositories,
 }: {
   github?: Record<string, unknown>;
   withSnapshot?: boolean;
+  repositories?: Record<string, unknown>;
 } = {}) {
   const project = createTemporaryProject({
     ".config/metalbrain.mjs": `export default ${JSON.stringify({
@@ -97,7 +99,12 @@ async function createProject({
       },
     })};`,
     ...(withSnapshot
-      ? { ".config/metalbrain/github.json": JSON.stringify(snapshot) }
+      ? {
+          ".config/metalbrain/github.json": JSON.stringify({
+            ...snapshot,
+            repositories,
+          }),
+        }
       : {}),
   });
 
@@ -142,6 +149,26 @@ describe("planning sheet", () => {
     expect(content).toContain('- Field "Estimate": Estimate field.');
     expect(content).toContain("`.config/metalbrain/github.json`");
     expect(content).not.toMatch(/"id"|nodeId/u);
+  });
+
+  test("states that labels are withheld and how to list them, asking for no fetch", async () => {
+    const { toolkit, app } = snapshot.repositories;
+
+    const { labels: _labels, ...withheld } = toolkit;
+
+    const { source } = await createProject({
+      repositories: { app, toolkit: withheld },
+    });
+
+    await writeAgentFiles(source);
+
+    const content = await source.filesystem.read(sheet);
+
+    expect(content).toMatch(
+      /### `toolkit`\n\nLabels withheld .* not stated public.*`gh label list --repo AUAUST\/lib-js-toolkit /u,
+    );
+
+    expect(content).not.toContain("Not in the snapshot");
   });
 
   test("removes the stale rules below its own path and keeps the others", async () => {

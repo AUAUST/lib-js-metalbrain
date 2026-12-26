@@ -7,6 +7,7 @@ export { createDraft } from "#metalbrain/planning/issues/drafts/operations/creat
 export { createPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/createPublishedIssue.ts";
 export { detachSubIssues } from "#metalbrain/planning/issues/drafts/operations/detachSubIssues.ts";
 export { fetchPublishedDraft } from "#metalbrain/planning/issues/drafts/operations/fetchPublishedDraft.ts";
+export { fetchWithheldLabels } from "#metalbrain/planning/issues/drafts/operations/fetchWithheldLabels.ts";
 export { findDraftDisclosures } from "#metalbrain/planning/issues/drafts/operations/findDraftDisclosures.ts";
 export { findPublicationDisclosures } from "#metalbrain/planning/issues/drafts/operations/findPublicationDisclosures.ts";
 export { finishPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/finishPublishedIssue.ts";
@@ -41,6 +42,7 @@ export { createManifestSchema } from "#metalbrain/planning/issues/drafts/utils/c
 export { explainPublishRefusal } from "#metalbrain/planning/issues/drafts/utils/explainPublishRefusal.ts";
 export { findBlockersField } from "#metalbrain/planning/issues/drafts/utils/findBlockersField.ts";
 export { findCycles } from "#metalbrain/planning/issues/drafts/utils/findCycles.ts";
+export { findDraftRepository } from "#metalbrain/planning/issues/drafts/utils/findDraftRepository.ts";
 export { findPublishedLocation } from "#metalbrain/planning/issues/drafts/utils/findPublishedLocation.ts";
 export { findReferenceStem } from "#metalbrain/planning/issues/drafts/utils/findReferenceStem.ts";
 export { findTypeNodeId } from "#metalbrain/planning/issues/drafts/utils/findTypeNodeId.ts";
@@ -60,6 +62,7 @@ export { localizeReferences } from "#metalbrain/planning/issues/drafts/utils/loc
 export { locateFetchedIssue } from "#metalbrain/planning/issues/drafts/utils/locateFetchedIssue.ts";
 export { mergeDraftBody } from "#metalbrain/planning/issues/drafts/utils/mergeDraftBody.ts";
 export { mergeDraftManifest } from "#metalbrain/planning/issues/drafts/utils/mergeDraftManifest.ts";
+export { noteUncheckedLabels } from "#metalbrain/planning/issues/drafts/utils/noteUncheckedLabels.ts";
 export { noteUncheckedProvides } from "#metalbrain/planning/issues/drafts/utils/noteUncheckedProvides.ts";
 export { readDraftHeader } from "#metalbrain/planning/issues/drafts/utils/readDraftHeader.ts";
 export { readIssueManifest } from "#metalbrain/planning/issues/drafts/utils/readIssueManifest.ts";

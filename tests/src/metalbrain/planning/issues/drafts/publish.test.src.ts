@@ -129,6 +129,14 @@ const snapshot = {
   },
 };
 
+const toolkitLabel = {
+  id: 7,
+  node_id: "L7",
+  name: "Tooling",
+  description: null,
+  color: "f1f3f6",
+};
+
 const planBody = `## Compass
 
 g
@@ -529,7 +537,11 @@ beforeEach(() => {
         return Promise.resolve(respond({ message: "Server Error" }, 500));
       }
 
-      return Promise.resolve(route(method, pathname, readBody(init)));
+      return Promise.resolve(
+        request === "GET /repos/AUAUST/toolkit/labels"
+          ? respond([toolkitLabel])
+          : route(method, pathname, readBody(init)),
+      );
     }),
   );
 });
@@ -1823,6 +1835,92 @@ See #{unknown.1}.
     ]);
 
     expect(listWrites()).toEqual([]);
+  });
+
+  describe("with the labels of the draft's repository withheld", () => {
+    const { labels: _labels, ...withheld } = snapshot.repositories.toolkit;
+
+    const file = ".ai/issues/toolkit.45.draft.md";
+
+    async function claimWithheld(label: string) {
+      visibilities.app = "public";
+
+      findIssue(45, "toolkit").labels = ["Tooling"];
+
+      findIssue(45, "toolkit").body = taskBody
+        .replace("#10 · Compass: the extra\n\n", "")
+        .replace(foreignTests, "");
+
+      const root = createProject({
+        ".config/metalbrain/github.json": JSON.stringify({
+          ...snapshot,
+          repositories: { ...snapshot.repositories, toolkit: withheld },
+        }),
+      });
+
+      const host = await loadHost(root);
+
+      await claimIssues(host, ["toolkit.45"]);
+
+      expect(read(root, "toolkit.45.draft.md")).toMatch(
+        /# Options: withheld .*`gh label list --repo AUAUST\/toolkit .*`\nlabels:/u,
+      );
+
+      await host.workspace.filesystem.write(
+        file,
+        read(root, "toolkit.45.draft.md").replace("- Tooling", () => {
+          return `- ${label}`;
+        }),
+      );
+
+      await host.settler.settle();
+
+      requests = [];
+
+      return loadHost(root);
+    }
+
+    test("passes the check unchecked, then refuses to publish a label GitHub lacks before any write", async () => {
+      const host = await claimWithheld("Missing");
+
+      const checked = await checkIssues(
+        host,
+        citeAnything,
+        ["toolkit.45"],
+        "worker",
+      );
+
+      expect(checked.passed).toBe(true);
+
+      expect(checked.lines).toContainEqual(
+        expect.stringMatching(
+          /^toolkit\.45: info: labels: not checked .*`gh label list/u,
+        ),
+      );
+
+      expect(requests).toEqual([]);
+
+      expect(await publishIssues(host, citeAnything, ["toolkit.45"])).toEqual({
+        passed: false,
+        lines: [
+          'toolkit.45: labels.0: "Missing" is not a label of AUAUST/toolkit: use Tooling',
+        ],
+      });
+
+      expect(listWrites()).toEqual([]);
+    });
+
+    test("publishes a label GitHub has", async () => {
+      const host = await claimWithheld("Tooling");
+
+      const {
+        passed,
+      } = await publishIssues(host, citeAnything, ["toolkit.45"]);
+
+      expect(passed).toBe(true);
+
+      expect(findIssue(45, "toolkit").labels).toEqual(["Tooling"]);
+    });
   });
 
   function createForeignDraft(reference: string) {

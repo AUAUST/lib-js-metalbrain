@@ -2,7 +2,10 @@ import type { ManifestField } from "#metalbrain/planning/issues/drafts/types/Man
 
 export interface ManifestTarget {
   readonly repository: string;
-  readonly labels: readonly string[];
+  /**
+   * `undefined` when the snapshot withholds them.
+   */
+  readonly labels: readonly string[] | undefined;
   readonly types: readonly {
     readonly name: string;
     readonly nodeId: string;

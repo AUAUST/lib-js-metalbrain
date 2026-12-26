@@ -391,6 +391,23 @@ blockedBy: []
     ).rejects.toThrow("idea (Suggestion)");
   });
 
+  test("states where to list the labels the snapshot withholds", async () => {
+    const { labels: _labels, ...withheld } = snapshot.repositories.app;
+
+    const source = await createProject({
+      ".config/metalbrain/github.json": JSON.stringify({
+        ...snapshot,
+        repositories: { app: withheld },
+      }),
+    });
+
+    const file = await createDraft(await loadPlanningHost(source), "idea", {});
+
+    expect(await source.filesystem.read(file)).toMatch(
+      /# Options: withheld .*`gh label list --repo AUAUST\/app .*`\nlabels: \[\]/u,
+    );
+  });
+
   test("names the claim command when the parent has no draft", async () => {
     const source = await createProject({});
 

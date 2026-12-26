@@ -52,6 +52,22 @@ describe("a text of a public repository", () => {
   });
 });
 
+describe("isWithheld", () => {
+  const { lib, ...unstated } = registered;
+
+  test.each([
+    ["a public repository", "acme/lib", registered, true],
+    ["an unstated repository", "acme/lib", unstated, true],
+    ["a private repository", "Acme/App", registered, false],
+  ])("of %s", async (_, current, repositories, withheld) => {
+    const policy = await createPolicy(current, repositories);
+
+    expect(await policy.isWithheld("other/guest")).toBe(withheld);
+    expect(await policy.isWithheld("acme/kit")).toBe(false);
+    expect(await policy.isWithheld(current.toUpperCase())).toBe(false);
+  });
+});
+
 test("judges a text by the repository written to", async () => {
   const policy = await createPolicy("acme/app", registered);
 

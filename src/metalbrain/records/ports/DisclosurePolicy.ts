@@ -1,8 +1,8 @@
 import type { RepositoryMention } from "#foundation/references";
 
 /**
- * Tells which repositories a text may reference by the visibility of the one it
- * is written to, the current one unless `target` names another.
+ * Tells what may be written of each repository by the visibility of the one
+ * written to, the current one unless `target` names another.
  */
 export interface DisclosurePolicy {
   /**
@@ -18,6 +18,12 @@ export interface DisclosurePolicy {
     },
     target?: string,
   ): Promise<string | undefined>;
+  /**
+   * Whether the current repository's files must hold nothing read from
+   * `repository`: another one, not stated public, while the current one is
+   * not stated private.
+   */
+  isWithheld(repository: string): Promise<boolean>;
   /**
    * The current repository as a text of `target` may name it, `undefined` when
    * it must stay unnamed there.

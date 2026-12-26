@@ -2,12 +2,15 @@ import { entries, keys, values } from "@auaust/toolkit/object";
 
 import { formatMarkdownTable } from "#foundation/markdown";
 import {
+  describeWithheldLabels,
+  type GithubSnapshot,
+} from "#metalbrain/planning/issues/api";
+import {
   closeReasonMeanings,
   fieldMeanings,
   optionMeanings,
   typeMeanings,
 } from "#metalbrain/planning/issues/contract/constants";
-import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
 import type { ContractNames } from "#metalbrain/planning/issues/contract/types";
 import type { File } from "#types";
 
@@ -63,22 +66,24 @@ function renderLabels(
     "## Labels",
     "Labels are each repository's own: pick them by their description.",
     ...[...repositories].flatMap(([short, repository]) => {
-      const labels = fetched.find(
-        (entry) => entry.repository === repository,
-      )?.labels;
+      const entry = fetched.find((entry) => entry.repository === repository);
+
+      const labels = entry?.labels;
 
       return [
         `### ${code(short)}`,
-        labels === undefined
+        entry === undefined
           ? "Not in the snapshot: run `metalbrain github fetch`."
-          : labels.length === 0
-            ? "No labels."
-            : formatMarkdownTable(
-                ["Label", "Description"],
-                labels.map(({ name, description }) => {
-                  return [cell(name), cell(description)];
-                }),
-              ),
+          : labels === undefined
+            ? `Labels ${describeWithheldLabels(repository)}.`
+            : labels.length === 0
+              ? "No labels."
+              : formatMarkdownTable(
+                  ["Label", "Description"],
+                  labels.map(({ name, description }) => {
+                    return [cell(name), cell(description)];
+                  }),
+                ),
       ];
     }),
   ];

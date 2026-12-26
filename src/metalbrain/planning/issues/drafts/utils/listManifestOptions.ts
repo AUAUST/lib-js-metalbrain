@@ -1,15 +1,32 @@
-import type { ManifestField } from "#metalbrain/planning/issues/drafts/types";
+import { describeWithheldLabels } from "#metalbrain/planning/issues/api";
+import type {
+  ManifestField,
+  ManifestTarget,
+} from "#metalbrain/planning/issues/drafts/types";
 
+function listNames(names: readonly string[]) {
+  return names.join(", ") || "none";
+}
+
+/**
+ * What a draft of `target` states of the options of its labels and `fields`,
+ * by manifest key.
+ */
 export function listManifestOptions(
-  labels: readonly string[],
+  { labels, repository }: ManifestTarget,
   fields: readonly ManifestField[],
-): ReadonlyMap<string, readonly string[]> {
+): ReadonlyMap<string, string> {
   return new Map([
-    ["labels", labels],
+    [
+      "labels",
+      labels === undefined
+        ? describeWithheldLabels(repository)
+        : listNames(labels),
+    ],
     ...fields
       .filter(({ options }) => options.length > 0)
       .map(({ name, options }) => {
-        return [name, options.map((option) => option.name)] as const;
+        return [name, listNames(options.map((option) => option.name))] as const;
       }),
   ]);
 }

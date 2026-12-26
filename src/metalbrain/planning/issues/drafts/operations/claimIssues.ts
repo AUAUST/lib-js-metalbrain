@@ -82,10 +82,7 @@ export async function claimIssues(
         renderDraft(
           new Document(manifest),
           toDraftBody(issue.body, repository, context, contract),
-          listManifestOptions(
-            target.labels,
-            listTypeFields(target, issue.type),
-          ),
+          listManifestOptions(target, listTypeFields(target, issue.type)),
         ),
       );
 

@@ -1,6 +1,6 @@
 {
   "name": "@auaust/metalbrain",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "What a project needs to work with coding agents: instructions, records, issue planning, hooks and commands.",
   "repository": {
     "type": "git",

@@ -137,11 +137,11 @@ Labels are each repository's own: pick them by their description.
 
 ### `interscript`
 
-Not in the snapshot: run `metalbrain github fetch`.
+Labels withheld from the committed snapshot, as AUAUST/clients-intscr-shopify is not stated public, nor the current repository private: list them with `gh label list --repo AUAUST/clients-intscr-shopify --limit 1000`.
 
 ### `admin-bureau`
 
-Not in the snapshot: run `metalbrain github fetch`.
+Labels withheld from the committed snapshot, as AUAUST/tools-admin-bureau is not stated public, nor the current repository private: list them with `gh label list --repo AUAUST/tools-admin-bureau --limit 1000`.
 
 ## Types: AUAUST
 

@@ -14,3 +14,18 @@ entries:
     happened: grep --include=*.ts left unquoted, zsh refused it
     expected: every literal argument single-quoted
     created: 2026-12-25T23:36:19Z
+  - id: IL-0da07a
+    subject: issue read through gh
+    happened: read an issue with gh issue view, refused by the hook
+    expected: planning issue read
+    created: 2026-12-26T00:02:10Z
+  - id: IL-e584c8
+    subject: issue drafted from another checkout
+    happened: claimed an engrenage issue from metalbrain, whose check refuses Decisions and Leads there, then redid it in engrenage
+    expected: draft in the checkout owning the issue
+    created: 2026-12-26T00:04:23Z
+  - id: IL-04e1f9
+    subject: cross-repository dispatch
+    happened: prepared an agent dispatch into engrenage; the user runs a shaper from its checkout instead
+    expected: hand the work over as a resume prompt for that checkout
+    created: 2026-12-26T00:10:09Z

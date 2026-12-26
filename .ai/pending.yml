@@ -11,21 +11,21 @@ entries:
     why: engrenage drops its copy by taking types and constants from the released package, so 0.2.0 comes first; until 0.34.0, engrenage feeds plain names 0.2.0 refuses
     owner: AUAUST/lib-js-engrenage#1379
     created: 2026-12-25T22:43:28Z
-  - id: PD-563ed8
-    subject: commit messages unguarded
-    what: engrenage gate passes each commit message to createDisclosurePolicy
-    why: the message check is engrenage-owned; needs metalbrain 0.2.0
-    owner: AUAUST/lib-js-engrenage#1379
-    created: 2026-12-25T22:43:30Z
   - id: PD-a330d3
     subject: verify 0.2.0 once installed here
     what: "run git status ${=d} and npx foo ${=d} through the Bash tool: both refused; state visibility in the configs"
     why: live hooks run the installed release
     owner: metalbrain 0.2.0
     created: 2026-12-25T23:37:47Z
-  - id: PD-d4af3c
-    subject: engrenage 0.34.0 removal brief
-    what: dispatch step 2 of AUAUST/lib-js-engrenage#1379 once npm holds metalbrain 0.2.0; what still imports the copy is mapped in engrenage .ai/reports/worker-swap-tests.md, then delete it
-    why: built on the released 0.2.0
+  - id: PD-14d366
+    subject: engrenageCopy test removal
+    what: remove tests/src/engrenageCopy.test.ts when upgrading to engrenage 0.34.0 and metalbrain 0.2.0 together
+    why: its subject, the copy, leaves in 0.34.0
     owner: AUAUST/lib-js-engrenage#1379
-    created: 2026-12-25T23:46:35Z
+    created: 2026-12-26T00:10:07Z
+  - id: PD-761ebb
+    subject: work of another repository handed over
+    what: "ask consent for an instruction change: work belonging to another checkout is handed over as a resume prompt, not dispatched from here, when the user can run a session there"
+    why: due at the work end; the user stated it on 2026-12-26
+    owner: instruction change
+    created: 2026-12-26T00:10:11Z

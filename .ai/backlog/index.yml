@@ -156,6 +156,7 @@ issues:
     - BL-7166af
     - BL-608d35
     - BL-63e295
+    - BL-28c32b
 records:
   purpose: The backlog, agent logs and debt markers, their IDs and commands.
   entries:

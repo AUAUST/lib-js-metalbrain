@@ -1,5 +1,6 @@
 taps:
   - {id: FR-c8468f, at: 2026-12-25T20:08:13Z, note: pnpm refuses scripts after sync writes bin}
+  - {id: FR-f43e5b, at: 2026-12-26T17:26:04Z, note: "a cd into the skill directory left later calls there; files not found, read again from the root"}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh

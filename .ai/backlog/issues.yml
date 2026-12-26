@@ -286,3 +286,12 @@ entries:
     why: the hook parses only issue creation, edits and comments; an issue title given through a variable reads as absent
     want: every gh write of text to a public repository meets the disclosure policy, an unreadable title refused as an unreadable body is
     created: 2026-12-25T22:47:52Z
+  - id: BL-28c32b
+    title: A public repository's GitHub snapshot commits the labels of the private repositories it registers
+    sites:
+      - src/metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts
+    why: The fetch writes every registered repository's labels to committed files, whatever visibility is stated.
+    want: What a public repository's snapshot and planning sheet hold of a private repository is a stated decision, applied by the fetch.
+    leads:
+      - The planning sheet asks for `metalbrain github fetch` for each registered private repository missing from the snapshot, seen here on 2026-12-26.
+    created: 2026-12-26T17:26:04Z

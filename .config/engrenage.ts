@@ -54,6 +54,34 @@ const strictUtils = utils({
 export default defineConfig({
   preset: "library",
   visibility: "private",
+  github: {
+    repositories: {
+      "metalbrain": {
+        repository: "AUAUST/lib-js-metalbrain",
+        visibility: "public",
+      },
+      "engrenage": {
+        repository: "AUAUST/lib-js-engrenage",
+        visibility: "public",
+      },
+      "toolkit": {
+        repository: "AUAUST/lib-js-toolkit",
+        visibility: "public",
+      },
+      "extendo": {
+        repository: "AUAUST/lib-js-extendo",
+        visibility: "public",
+      },
+      "interscript": {
+        repository: "AUAUST/clients-intscr-shopify",
+        visibility: "private",
+      },
+      "admin-bureau": {
+        repository: "AUAUST/tools-admin-bureau",
+        visibility: "private",
+      },
+    },
+  },
   environments: {
     src: {
       execution: { globals: "node", syntax: 24 },

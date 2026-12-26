@@ -29,3 +29,8 @@ entries:
     happened: prepared an agent dispatch into engrenage; the user runs a shaper from its checkout instead
     expected: hand the work over as a resume prompt for that checkout
     created: 2026-12-26T00:10:09Z
+  - id: IL-4e094b
+    subject: npm run directly
+    happened: npm view typed for a registry lookup; the hook refused it, rerun through pnpm
+    expected: every package manager command through pnpm
+    created: 2026-12-26T17:26:04Z

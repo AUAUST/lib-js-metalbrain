@@ -252,8 +252,8 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@auaust/engrenage": "^0.33.1",
-    "@auaust/metalbrain": "npm:@auaust/metalbrain@^0.1.0",
+    "@auaust/engrenage": "^0.34.0",
+    "@auaust/metalbrain": "npm:@auaust/metalbrain@^0.2.0",
     "@auaust/toolkit": "^0.10.1",
     "@changesets/cli": "^3.0.0",
     "@clack/prompts": "^1.8.1",

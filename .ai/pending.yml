@@ -1,28 +1,4 @@
 entries:
-  - id: PD-309ec2
-    subject: visibility stated in own configs
-    what: state visibility in this repository and engrenage configs, the private repository engrenage registers stated private
-    why: needs a release holding the option
-    owner: repository visibility flag
-    created: 2026-12-25T22:32:59Z
-  - id: PD-f4c068
-    subject: metalbrain 0.2.0 release order
-    what: publish metalbrain 0.2.0 once engrenage 0.33.2, whose notes pin ^0.1.0, is out and the own-release fixes are in; then build engrenage 0.34.0 on it
-    why: engrenage drops its copy by taking types and constants from the released package, so 0.2.0 comes first; until 0.34.0, engrenage feeds plain names 0.2.0 refuses
-    owner: AUAUST/lib-js-engrenage#1379
-    created: 2026-12-25T22:43:28Z
-  - id: PD-a330d3
-    subject: verify 0.2.0 once installed here
-    what: "run git status ${=d} and npx foo ${=d} through the Bash tool: both refused; state visibility in the configs"
-    why: live hooks run the installed release
-    owner: metalbrain 0.2.0
-    created: 2026-12-25T23:37:47Z
-  - id: PD-14d366
-    subject: engrenageCopy test removal
-    what: remove tests/src/engrenageCopy.test.ts when upgrading to engrenage 0.34.0 and metalbrain 0.2.0 together
-    why: its subject, the copy, leaves in 0.34.0
-    owner: AUAUST/lib-js-engrenage#1379
-    created: 2026-12-26T00:10:07Z
   - id: PD-761ebb
     subject: work of another repository handed over
     what: "ask consent for an instruction change: work belonging to another checkout is handed over as a resume prompt, not dispatched from here, when the user can run a session there"

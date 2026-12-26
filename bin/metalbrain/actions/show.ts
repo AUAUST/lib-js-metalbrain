@@ -9,6 +9,7 @@ import {
   listRecordTaps,
   locateRecords,
   orderRecordEntry,
+  splitRecordWait,
 } from "#metalbrain/records";
 import type { CommandHost } from "#metalbrain/commands";
 
@@ -30,13 +31,16 @@ export default async function (
   } = await locateRecords(filesystem, ids, createRecordKindResolver(kindName));
 
   const records = located.map(({ kind, found }) => {
-    const { created, ...entry } = found.entry;
+    const { created, ...keys } = found.entry;
+
+    const { entry, ...waiting } = splitRecordWait(kind, keys);
 
     return {
       kind,
       group: found.group,
       created: isString(created) ? created : undefined,
       taps: listRecordTaps(found, found.id),
+      ...waiting,
       entry: orderRecordEntry(kind, entry),
     };
   });

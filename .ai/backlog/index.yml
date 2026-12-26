@@ -118,6 +118,7 @@ instruction-files:
     - BL-0cd1ba
     - BL-aab2db
     - BL-633e23
+    - BL-befa1c
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:
@@ -170,6 +171,8 @@ records:
     - BL-ec0e5d
     - BL-29001e
     - BL-9b6979
+    - BL-ccb1d4
+    - BL-d12604
 structure:
   purpose: Placement and naming of the modules metalbrain is made of.
   entries:

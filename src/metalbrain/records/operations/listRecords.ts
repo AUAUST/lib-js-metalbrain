@@ -2,14 +2,15 @@ import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
+import { splitRecordWait } from "#metalbrain/records/utils/splitRecordWait.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind, RecordPeriod } from "#metalbrain/records/types";
 
 /**
  * Every entry of the group files of `kind`, or of `group` alone, in file order,
- * each with its group, its `created`, its taps in list order, and its other keys
- * in the order the kind writes them; only those created within `period` when
- * given, as `isCreatedIn` reads it.
+ * each with its group, its `created`, its taps in list order, its wait when it
+ * has one, and its other keys in the order the kind writes them; only those
+ * created within `period` when given, as `isCreatedIn` reads it.
  *
  * @throws {Error} When `group` is missing, or a group file read is unparsable.
  */
@@ -41,12 +42,15 @@ export async function listRecords(
         return isCreatedIn(loose.created, period);
       })
       .map(({ loose }) => {
-        const { created, ...entry } = loose;
+        const { created, ...keys } = loose;
+
+        const { entry, ...waiting } = splitRecordWait(kind, keys);
 
         return {
           group: read.name,
           created,
           taps: (loose.id === undefined ? undefined : taps.get(loose.id)) ?? [],
+          ...waiting,
           entry: orderRecordEntry(kind, entry),
         };
       });

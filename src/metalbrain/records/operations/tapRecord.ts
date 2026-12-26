@@ -36,7 +36,9 @@ export async function tapRecord(
 
   await writeRecordDocument(filesystem, kind, found, {
     id: found.id,
-    note,
+    ...(note !== undefined && {
+      addition: { name: "tap note", text: note },
+    }),
     ...options,
   });
 

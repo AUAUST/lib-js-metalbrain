@@ -87,3 +87,13 @@ entries:
     tried: a plain ^0.1.0 range on the package itself
     stopped: "versioning rewrote it to the unpublished version; an npm: alias keeps the range"
     created: 2026-12-25T23:27:42Z
+  - id: FR-86c6f1
+    subject: code-review skill hides its instructions
+    tried: invoking it to read its instructions
+    stopped: it runs in a fork and returns only a result; used its listed description
+    created: 2026-12-26T17:48:21Z
+  - id: FR-03635d
+    subject: git grep -E word boundary
+    tried: matched \b in git grep -E on macOS to rename a word
+    stopped: it matches nothing there, so files were missed; dropped the boundary
+    created: 2026-12-26T18:10:05Z

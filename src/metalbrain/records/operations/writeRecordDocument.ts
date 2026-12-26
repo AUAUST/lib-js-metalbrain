@@ -18,9 +18,9 @@ import type {
  * just wrote, pass the kind's schema, leaving the index as it is.
  *
  * @throws {Error} When the group or that entry would break the kind's schema,
- * or the entry or the tap note `note` this edit adds cites what `citations`
- * finds uncitable, or what the edit adds references what `disclosure` refuses,
- * staging nothing.
+ * or the entry or the `addition` this edit makes beside its fields cites what
+ * `citations` finds uncitable, or what the edit adds references what `disclosure`
+ * refuses, staging nothing.
  */
 export async function writeRecordDocument(
   filesystem: Filesystem,
@@ -28,9 +28,12 @@ export async function writeRecordDocument(
   { file, document }: RecordDocument,
   {
     id,
-    note = "",
+    addition,
     ...options
-  }: { id: string; note?: string | undefined } & RecordWriteOptions,
+  }: {
+    id: string;
+    addition?: { readonly name: string; readonly text: string };
+  } & RecordWriteOptions,
 ): Promise<void> {
   const content = formatRecordDocument(document);
 
@@ -60,13 +63,15 @@ export async function writeRecordDocument(
       )
     : [];
 
-  const noted = await citations.findUncitableCitations(note);
+  const added = addition === undefined
+    ? []
+    : await citations.findUncitableCitations(addition.text);
 
-  if (noted.length > 0) {
+  if (addition !== undefined && added.length > 0) {
     refused.push(
       formatUncitableCitations(
-        `${subject}: tap note`,
-        noted,
+        `${subject}: ${addition.name}`,
+        added,
         citations.lastingOption,
       ),
     );
@@ -76,7 +81,7 @@ export async function writeRecordDocument(
     ? await disclosure.findRefusal(subject, {
         text: [
           ...(await listAddedTexts(filesystem, kind, file, written.entry)),
-          note,
+          addition?.text ?? "",
         ].join("\n"),
       })
     : undefined;

@@ -11,6 +11,7 @@ import { isArray, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
 import { createRecordTree } from "#metalbrain/kinds/utils/createRecordTree.ts";
+import { formatRecordWait } from "#metalbrain/kinds/utils/formatRecordWait.ts";
 import { readRecordId } from "#metalbrain/kinds/utils/readRecordId.ts";
 import {
   joinRecordSites,
@@ -133,7 +134,7 @@ function createMetadataFields(
 }
 
 function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {
-  const { entry, created, taps } = record;
+  const { entry, created, taps, wait } = record;
 
   const { id: _id, ...fields } = entry;
 
@@ -144,6 +145,15 @@ function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {
     label: title === undefined ? "" : formatValue(title),
     fields: [
       ...createEntryFields(kind, fields),
+      ...(wait === undefined
+        ? []
+        : [
+            {
+              name: "waits",
+              value: formatRecordWait(wait),
+              role: "content",
+            } as const,
+          ]),
       ...createMetadataFields(created, taps),
     ],
     children: [],
@@ -151,9 +161,9 @@ function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {
 }
 
 /**
- * The tree `createRecordTree` makes of `records`, each entry tagged by its
- * ID, labelled by its title, its other fields, `created` and taps as fields,
- * `sites` as reference.
+ * The tree `createRecordTree` makes of `records`, each entry tagged by its ID,
+ * labelled by its title, its other fields, its wait, `created` and taps as
+ * fields, `sites` as reference.
  */
 export function formatRecordDetailTree(
   records: readonly SearchedRecord[],

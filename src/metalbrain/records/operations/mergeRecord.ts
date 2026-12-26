@@ -76,7 +76,9 @@ export async function mergeRecord(
 
   await writeRecordDocument(filesystem, kind, current, {
     id: current.id,
-    note: tapNote,
+    ...(tapNote !== undefined && {
+      addition: { name: "tap note", text: tapNote },
+    }),
     ...options,
   });
 

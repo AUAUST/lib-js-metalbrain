@@ -11,5 +11,6 @@ export { formatRecordDetailTree } from "#metalbrain/kinds/utils/formatRecordDeta
 export { formatRecordLine } from "#metalbrain/kinds/utils/formatRecordLine.ts";
 export { formatRecordText } from "#metalbrain/kinds/utils/formatRecordText.ts";
 export { formatRecordTree } from "#metalbrain/kinds/utils/formatRecordTree.ts";
+export { formatRecordWait } from "#metalbrain/kinds/utils/formatRecordWait.ts";
 export { readRecordId } from "#metalbrain/kinds/utils/readRecordId.ts";
 // @end

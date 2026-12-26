@@ -211,3 +211,12 @@ entries:
       - Agent files here take their texts from this checkout, chosen 2026-12-26 to try instructions before release
       - An instruction needing unreleased code may fail this repository's sync (untried, 2026-12-26)
     created: 2026-12-25T23:29:01Z
+  - id: BL-befa1c
+    title: sync renders this repository's texts from its checkout but the built-in registry from the installed release, so renaming or adding a built-in fails its gate
+    sites:
+      - .config/metalbrain.ts
+      - src/metalbrain/planning/constants.ts
+    want: Texts and registry come from one version here.
+    facts:
+      - "With skills/merging renamed in source, gate --worktree failed sync --check on 2026-12-26: no skill reviewing, merging.md unresolved."
+    created: 2026-12-26T18:09:02Z

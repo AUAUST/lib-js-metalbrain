@@ -6,6 +6,7 @@ import {
   looseObject,
   minLength,
   nonEmpty,
+  object,
   optional,
   parse,
   pipe,
@@ -20,9 +21,14 @@ import {
 } from "valibot";
 import { parse as parseYaml } from "yaml";
 
+import { createWaitSchema } from "#metalbrain/records/utils/createWaitSchema.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
-import type { RecordFieldType, RecordKind } from "#metalbrain/records/types";
+import type {
+  RecordFieldType,
+  RecordKind,
+  RecordWait,
+} from "#metalbrain/records/types";
 
 type FieldValue = string | readonly string[];
 
@@ -118,7 +124,7 @@ function createGroupSchema({ location, namespace, taps }: RecordKind) {
   };
 }
 
-function createEntrySchemas({ namespace, fields }: RecordKind) {
+function createEntrySchemas({ namespace, fields, waits }: RecordKind) {
   const declared = Object.entries(fields);
 
   const entry: GenericSchema<
@@ -136,6 +142,10 @@ function createEntrySchemas({ namespace, fields }: RecordKind) {
     },
     strictMessage,
   );
+
+  const wait: GenericSchema<unknown, { readonly wait?: RecordWait }> = object({
+    wait: exactOptional(createWaitSchema(waits ?? {})),
+  });
 
   const details = declared.filter(([, { type }]) => type === "detail");
 
@@ -155,13 +165,17 @@ function createEntrySchemas({ namespace, fields }: RecordKind) {
     {},
   );
 
-  return { entry, loose };
+  return {
+    entry,
+    wait,
+    loose,
+  };
 }
 
 /**
  * A `kind` group file's `content`: its parse error, or its schema issues beside
- * its purpose, valid taps and each entry read loosely and checked alone, so no
- * departure hides another.
+ * its purpose, valid taps and each entry read loosely and checked alone, its
+ * wait apart from its fields, so no departure hides another.
  */
 export function parseRecordGroup(kind: RecordKind, content: string) {
   let data: unknown;
@@ -195,18 +209,29 @@ export function parseRecordGroup(kind: RecordKind, content: string) {
     entries: entries.map((raw) => {
       const loose = parse(schemas.loose, raw);
 
-      const parsed = safeParse(schemas.entry, raw);
+      const { wait, ...fields } = loose;
 
-      return parsed.success
+      const parsed = safeParse(
+        schemas.entry,
+        kind.waits === undefined || wait === undefined ? raw : fields,
+      );
+
+      const waiting = safeParse(
+        schemas.wait,
+        kind.waits === undefined ? {} : loose,
+      );
+
+      return parsed.success && waiting.success
         ? {
             loose,
             valid: true as const,
             entry: parsed.output,
+            ...waiting.output,
           }
         : {
             loose,
             valid: false as const,
-            issues: parsed.issues,
+            issues: [...(parsed.issues ?? []), ...(waiting.issues ?? [])],
           };
     }),
   };

@@ -1,5 +1,6 @@
 // @barrel operations
 export { createBacklogCategory } from "#metalbrain/backlog/operations/createBacklogCategory.ts";
+export { selectBacklogEntries } from "#metalbrain/backlog/operations/selectBacklogEntries.ts";
 // @end
 
 // @barrel utils

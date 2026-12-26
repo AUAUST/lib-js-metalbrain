@@ -6,6 +6,7 @@ import { parse } from "yaml";
 import { createBacklog } from "#bin/metalbrain/backlog";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { commitProject } from "#tests/helpers/commitProject.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
@@ -646,6 +647,111 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand("backlog", backlog, "move", "BL-3fa9c1", "--category", "docs"),
     ).rejects.toThrow("entry BL-3fa9c1: title cites `.ai/scratchpad.md`,");
+  });
+
+  test("wait states, replaces and removes what entries wait on, which list shows and filters by", async () => {
+    const project = createProject();
+
+    async function run(...args: string[]) {
+      const { messages } = await runCommand("backlog", backlog, ...args);
+
+      return JSON.stringify(messages);
+    }
+
+    await run(
+      "wait",
+      "BL-3fa9c1,BL-0b1c2d",
+      "--on",
+      "environment",
+      "--why",
+      "Needs a screen reader",
+    );
+
+    await run("wait", "BL-3fa9c1", "--on", "user", "--why", "Which price?");
+
+    expect(parse(project.read(".ai/backlog/tools.yml"))).toMatchObject({
+      entries: [
+        {
+          wait: { on: "user", why: "Which price?" },
+        },
+      ],
+    });
+
+    const listed = await run("list", "--waits-on", "user");
+
+    expect(listed).toContain("[waits on user: Which price? (text alone)]");
+
+    expect(listed).not.toContain("BL-0b1c2d");
+
+    expect(await run("show", "BL-3fa9c1")).toContain(
+      "on user: Which price? (text alone)",
+    );
+
+    await run("unwait", "BL-0b1c2d");
+
+    const takeable = await run("list", "--takeable");
+
+    expect(takeable).toContain("BL-0b1c2d");
+
+    expect(takeable).not.toContain("BL-3fa9c1");
+
+    await expect(run("unwait", "BL-0b1c2d")).rejects.toThrow(
+      "waits on nothing",
+    );
+  });
+
+  test("list --due lists a wait on text alone, then one read at a commit once a site changes", async () => {
+    const project = createProject();
+
+    const { commit } = commitProject(project);
+
+    async function listDue() {
+      const {
+        messages,
+      } = await runCommand("backlog", backlog, "list", "--due");
+
+      return JSON.stringify(messages);
+    }
+
+    async function wait(id: string, ...read: string[]) {
+      await runCommand(
+        "backlog",
+        backlog,
+        "wait",
+        id,
+        "--on",
+        "design",
+        "--why",
+        "The layout is open",
+        ...read,
+      );
+    }
+
+    await wait("BL-3fa9c1");
+
+    expect(await listDue()).toContain("BL-3fa9c1");
+
+    await wait("BL-3fa9c1", "--read", "HEAD");
+
+    project.write("src/index.ts", "export {};\n");
+
+    commit("another file");
+
+    expect(await listDue()).not.toContain("BL-3fa9c1");
+
+    project.write("src/a.ts", "export {};\n");
+
+    commit("its site");
+
+    expect(await listDue()).toContain("BL-3fa9c1");
+
+    await expect(wait("BL-0b1c2d", "--read", "HEAD")).rejects.toThrow(
+      "names no file its reason was read in",
+    );
+
+    await expect(wait("BL-3fa9c1", "--read", "gone")).rejects.toThrow(
+      "names no commit",
+    );
   });
 
   test("add into a missing category fails loudly, naming backlog create", () => {

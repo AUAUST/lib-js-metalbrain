@@ -1,7 +1,19 @@
 entries:
   - id: PD-761ebb
     subject: work of another repository handed over
-    what: "ask consent for an instruction change: work belonging to another checkout is handed over as a resume prompt, not dispatched from here, when the user can run a session there"
-    why: due at the work end; the user stated it on 2026-12-26
+    what: "dispatch a writer: work of another checkout is handed over as a resume prompt when the user can run a session there. Consented by the user: \"Yes, it'd be nice\", answering \"Do you consent to that instruction change?\""
+    why: waits until engrenage is done with this linked checkout
     owner: instruction change
     created: 2026-12-26T00:10:11Z
+  - id: PD-0f9291
+    subject: depop skill
+    what: "the writer: `/depop` skill and the merger reframed as reviewer, by .ai/reports/depop-analysis.md; its worker part, BL-ccb1d4 and the rename, runs first"
+    why: needs the commands the worker adds
+    owner: depop skill
+    created: 2026-12-26T17:48:53Z
+  - id: PD-365577
+    subject: links and questions on entries
+    what: resume the worker of BL-ccb1d4 with this entry once it reports, before the writer; then settle persisting or dropping keywords from .ai/reports/keywords-analysis.md
+    why: same record shape, unreleased; interrupting its run wastes no named work
+    owner: depop skill
+    created: 2026-12-26T18:04:15Z

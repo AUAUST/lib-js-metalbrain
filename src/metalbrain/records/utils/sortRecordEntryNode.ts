@@ -1,5 +1,6 @@
 import { isScalar, type YAMLMap } from "yaml";
 
+import { listRecordKeys } from "#metalbrain/records/utils/listRecordKeys.ts";
 import type { RecordKind } from "#metalbrain/records/types";
 
 /**
@@ -7,7 +8,7 @@ import type { RecordKind } from "#metalbrain/records/types";
  * `orderRecordEntry` orders an entry's keys, keys the kind lacks as they were.
  */
 export function sortRecordEntryNode(kind: RecordKind, node: YAMLMap): void {
-  const declared = ["id", ...Object.keys(kind.fields), "created"];
+  const declared = listRecordKeys(kind);
 
   function rank(key: unknown): number {
     const position = declared.indexOf(String(isScalar(key) ? key.value : key));

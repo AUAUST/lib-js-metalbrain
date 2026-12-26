@@ -7,6 +7,11 @@ import { freeze } from "@auaust/toolkit/object";
 export const statementWordCap = 25;
 
 /**
+ * Most words of the reason an entry waits, short enough for a list to print.
+ */
+export const waitReasonWordCap = 15;
+
+/**
  * The `facts` field of the kinds whose entries rest on facts a later agent relies
  * on without re-deriving them.
  */

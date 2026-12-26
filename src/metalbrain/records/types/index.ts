@@ -18,6 +18,7 @@ export type * from "#metalbrain/records/types/RecordSearch.ts";
 export type * from "#metalbrain/records/types/RecordSiteRelocation.ts";
 export type * from "#metalbrain/records/types/RecordTap.ts";
 export type * from "#metalbrain/records/types/RecordValues.ts";
+export type * from "#metalbrain/records/types/RecordWait.ts";
 export type * from "#metalbrain/records/types/RecordWriteOptions.ts";
 export type * from "#metalbrain/records/types/SearchedRecord.ts";
 export type * from "#metalbrain/records/types/SimilarRecord.ts";

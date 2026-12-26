@@ -40,4 +40,8 @@ export interface RecordKind<WordCap extends string = string> {
    * Whether entries take taps, each recording when the entry mattered again.
    */
   readonly taps?: boolean;
+  /**
+   * What entries may state they wait on, each name with its meaning.
+   */
+  readonly waits?: Readonly<Record<string, string>>;
 }

@@ -35,6 +35,7 @@ export {
   settleWordCaps,
   syncFrontmatter,
 } from "#metalbrain/instructions";
+export { defineDocument, defineInstruction } from "#metalbrain/instructions";
 export type {
   AgentEntry,
   AgentFiller,
@@ -63,4 +64,15 @@ export type {
   RuleEntry,
   SectionEntry,
   SkillEntry,
+} from "#metalbrain/instructions";
+export type {
+  DocumentCondition,
+  DocumentDefinition,
+  DocumentPart,
+  DocumentReference,
+  ExtensionReference,
+  FactPart,
+  InstructionDefinition,
+  InstructionDocument,
+  ListJoin,
 } from "#metalbrain/instructions";

@@ -1,9 +1,11 @@
 import { expect, test } from "vitest";
 
+import {
+  defineInstruction,
+  type InstructionEntry,
+} from "@auaust/metalbrain/instructions";
 import { instructionSlot } from "@auaust/metalbrain/instructions/constants";
-import { defineInstruction } from "@auaust/metalbrain/instructions/form";
 import { collectExtensions } from "@auaust/nexus/extensions";
-import type { InstructionEntry } from "@auaust/metalbrain/instructions";
 
 test("another package offers metalbrain's slot from its declaration alone", () => {
   const agent = {

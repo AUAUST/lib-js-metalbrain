@@ -52,6 +52,7 @@
     "#metalbrain/claude/types",
     "#metalbrain/commands",
     "#metalbrain/commands/constants",
+    "#metalbrain/commands/contributions",
     "#metalbrain/commands/ports",
     "#metalbrain/commands/types",
     "#metalbrain/config",

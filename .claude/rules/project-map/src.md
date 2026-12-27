@@ -23,7 +23,8 @@ src/  The published package, within the Compass.  (global roles: types constants
    ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
    │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs, the files each run changed and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
    │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
-   ├─ commands*  The host answering metalbrain's commands and hooks, from the source a config states a project through, and the check a package runs on the instructions it contributes.
+   ├─ commands*{contributions*}  The host answering metalbrain's commands and hooks, from the source a config states a project through.
+   │  └─ contributions*  The check a package runs in its own tests on the instructions it contributes.
    ├─ config*  Metalbrain's own config file: its definer, its options with their defaults, and its loading, none read from the project's other files.
    ├─ debt*  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
    ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
@@ -31,12 +32,12 @@ src/  The published package, within the Compass.  (global roles: types constants
    ├─ git  What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts.
    ├─ github  Own the options a project states under `github`, as declared and resolved: the current and registered repositories, the owners, the labels, whether planning runs, and the issue contract's names with what each means.
    ├─ hooks*  The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply.
-   ├─ instructions*{builtins{agents documents skills} form*}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
+   ├─ instructions*{builtins{agents documents skills} form}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
    │  ├─ builtins{agents documents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
    │  │  ├─ agents  The built-in agent entries, each naming the skill body it shares.
    │  │  ├─ documents  The documents metalbrain publishes by name to the definitions of every package.
    │  │  └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
-   │  └─ form*  The form instructions are defined in: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
+   │  └─ form  The form instructions are defined in: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
    ├─ kinds*  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
    ├─ lint*  Metalbrain's ESLint plugin: the rules holding files to the formats metalbrain defines, the packs grouping them and their types.
    ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.

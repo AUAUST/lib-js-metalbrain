@@ -1,0 +1,4 @@
+{
+  "specifier": "instructions/check",
+  "purpose": "The check a package runs in its own tests on the instructions it contributes."
+}

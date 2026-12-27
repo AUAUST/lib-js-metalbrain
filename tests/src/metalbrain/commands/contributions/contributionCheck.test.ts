@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { findContributionViolations } from "@auaust/metalbrain/commands";
+import { findContributionViolations } from "@auaust/metalbrain/instructions/check";
 import { entries, keys, record } from "@auaust/toolkit/object";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

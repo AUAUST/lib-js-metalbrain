@@ -1,4 +1,4 @@
 {
   "specifier": "commands",
-  "purpose": "The host answering metalbrain's commands and hooks, from the source a config states a project through, and the check a package runs on the instructions it contributes."
+  "purpose": "The host answering metalbrain's commands and hooks, from the source a config states a project through."
 }

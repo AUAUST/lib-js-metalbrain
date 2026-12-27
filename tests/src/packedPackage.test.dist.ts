@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
+import { build } from "tsdown";
 import { expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
@@ -61,7 +62,15 @@ const engrenageNames = {
   ],
 };
 
-async function installPacked() {
+function checkTypes(cwd: string) {
+  return run(
+    process.execPath,
+    [join(cwd, "node_modules/typescript/bin/tsc"), "--project", cwd],
+    { cwd },
+  );
+}
+
+async function installPacked(files: Readonly<Record<string, string>> = {}) {
   const consumer = createTemporaryProject({
     "package.json": JSON.stringify({ name: "consumer", type: "module" }),
     ".git/HEAD": "",
@@ -79,8 +88,9 @@ export default defineConfig({ preferred: ["claude"], compass: "Test." });
         skipLibCheck: true,
         types: ["node"],
       },
-      files: [".config/metalbrain.ts"],
+      include: [".config/*.ts", "src/*.ts"],
     }),
+    ...files,
   });
 
   const { stdout } = await run(
@@ -167,10 +177,80 @@ console.log(JSON.stringify({ lacking, agents: ownAgents.map(({ name, variables }
 
     await run(process.execPath, [program, "sync", "--check"], { cwd });
 
-    await run(
-      process.execPath,
-      [join(cwd, "node_modules/typescript/bin/tsc"), "--project", cwd],
-      { cwd },
-    );
+    await checkTypes(cwd);
+  },
+);
+
+test(
+  "the packed package types, builds and checks what another package contributes in code",
+  { timeout: workflowTimeout * 2 },
+  async () => {
+    const { consumer } = await installPacked({
+      "package.json": JSON.stringify({
+        name: "consumer",
+        type: "module",
+        exports: {
+          "./agents": "./dist/agents.mjs",
+          "./metalbrain/sections/*.md": "./metalbrain/sections/*.md",
+        },
+      }),
+      "metalbrain/sections/subject.md": "{{unfilled}}\n",
+      "src/agents.ts": `import {
+  defineDocument,
+  defineInstruction,
+  type InstructionDefinition,
+  type InstructionDocument,
+} from "${manifest.name}/instructions";
+
+const body: InstructionDocument = defineDocument({ text: "sections/subject" });
+
+const subject: InstructionDefinition = defineInstruction({
+  kind: "section",
+  name: "subject",
+  category: "fixture",
+  title: "Subject",
+  description: "The subject.",
+  body,
+});
+
+// @ts-expect-error a kind no instruction has
+defineInstruction({ ...subject, kind: "unknown" });
+
+export default { instructions: { version: "2.0", entries: [subject] } };
+`,
+      "src/check.ts": `import { findContributionViolations } from "${manifest.name}/instructions/check";
+
+const violations: readonly string[] = await findContributionViolations({
+  name: "consumer",
+  root: process.cwd(),
+});
+
+console.log(JSON.stringify(violations));
+`,
+    });
+
+    const cwd = consumer.root;
+
+    await checkTypes(cwd);
+
+    await build({
+      config: false,
+      cwd,
+      entry: ["src/agents.ts"],
+      deps: { alwaysBundle: [/./u] },
+      dts: false,
+      logLevel: "silent",
+    });
+
+    const built = consumer.read("dist/agents.mjs");
+
+    expect(built).toContain("function defineInstruction");
+    expect(built).not.toMatch(/^import|mdast|micromark/mu);
+
+    const { stdout } = await run(process.execPath, ["src/check.ts"], { cwd });
+
+    expect(JSON.parse(stdout)).toEqual([
+      "sections/subject: nothing fills {{unfilled}}",
+    ]);
   },
 );

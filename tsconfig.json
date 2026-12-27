@@ -17,6 +17,9 @@
       "@auaust/metalbrain/commands/constants": [
         "./src/metalbrain/commands/constants.ts"
       ],
+      "@auaust/metalbrain/instructions/check": [
+        "./src/metalbrain/commands/contributions/entry.ts"
+      ],
       "@auaust/metalbrain/config": ["./src/metalbrain/config/entry.ts"],
       "@auaust/metalbrain/debt": ["./src/metalbrain/debt/entry.ts"],
       "@auaust/metalbrain/debt/constants": [
@@ -36,9 +39,6 @@
       ],
       "@auaust/metalbrain/instructions/constants": [
         "./src/metalbrain/instructions/constants.ts"
-      ],
-      "@auaust/metalbrain/instructions/form": [
-        "./src/metalbrain/instructions/form/entry.ts"
       ],
       "@auaust/metalbrain/kinds": ["./src/metalbrain/kinds/entry.ts"],
       "@auaust/metalbrain/kinds/constants": [

@@ -1,3 +1,19 @@
+export {
+  defineDocument,
+  defineInstruction,
+} from "#metalbrain/instructions/form";
+export type {
+  DocumentCondition,
+  DocumentDefinition,
+  DocumentPart,
+  DocumentReference,
+  ExtensionReference,
+  FactPart,
+  InstructionDefinition,
+  InstructionDocument,
+  ListJoin,
+} from "#metalbrain/instructions/form";
+
 // @barrel operations
 export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules.ts";
 export { collectContributors } from "#metalbrain/instructions/operations/collectContributors.ts";

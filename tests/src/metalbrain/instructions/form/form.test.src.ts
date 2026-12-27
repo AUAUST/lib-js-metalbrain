@@ -1,9 +1,8 @@
 import { expect, test } from "vitest";
 
-import {
-  defaultWordCaps,
-  metalbrainFacts,
-} from "@auaust/metalbrain/facts/constants";
+import { hasOwn } from "@auaust/toolkit/object";
+
+import { defaultWordCaps, metalbrainFacts } from "#metalbrain/facts/constants";
 import {
   collectReadings,
   defineDocument,
@@ -14,9 +13,8 @@ import {
   type DefinitionHost,
   type DocumentHost,
   type DocumentPart,
-} from "@auaust/metalbrain/instructions/form";
-import { hasOwn } from "@auaust/toolkit/object";
-import type { FactDeclaration } from "@auaust/metalbrain/facts";
+} from "#metalbrain/instructions/form";
+import type { FactDeclaration } from "#metalbrain/facts";
 
 const own = "@auaust/metalbrain";
 const other = "@fixture/other";

@@ -34,9 +34,10 @@ export interface DocumentHost {
    */
   readFact(fact: FactPart): FactValue | undefined;
   /**
-   * Whether the extension is active.
+   * Whether the extension is active, one of a package contributing nothing being
+   * inactive; none when its package contributes without declaring it.
    */
-  hasExtension(extension: ExtensionReference): boolean;
+  hasExtension(extension: ExtensionReference): boolean | undefined;
   /**
    * Whether the project holds the file.
    */

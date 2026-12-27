@@ -147,6 +147,50 @@ describe("the packages metalbrain's config lists", () => {
     ]);
   });
 
+  test("lose alone the instruction holding a part metalbrain does not know, with a warning", async () => {
+    const [rule, skill] = entries;
+
+    const project = createProject({
+      extensions: {
+        [name]: {
+          "agents.instructions": { guide: false },
+        },
+      },
+      instructions: {
+        version: "2.0",
+        entries: [
+          {
+            kind: "rule",
+            name: "subject",
+            former: rule,
+          },
+          {
+            ...skill,
+            title: "Guide",
+            description: "Guides.",
+            body: {
+              text: "skills/guide",
+              slots: {
+                later: { kind: "later" },
+              },
+            },
+          },
+        ],
+      },
+    });
+
+    const active = await listActive(project);
+
+    expect(active).toContain("rule/subject");
+    expect(active).not.toContain("skill/guide");
+
+    const findings = await (await loadSource(project)).loadFindings();
+
+    expect(findings.map(({ message }) => message)).toEqual([
+      `The agent skill "guide" of ${name} is left out, holding the unknown kind "later". Update @auaust/metalbrain.`,
+    ]);
+  });
+
   test("stop on a former name two instructions claim until one is left out", async () => {
     const instructions = [
       {

@@ -20,4 +20,8 @@ export interface Contributor<
    * Root of the package shipping the bodies, slash-terminated.
    */
   readonly root?: URL;
+  /**
+   * Whether an instruction of the package was left out unread.
+   */
+  readonly isPartial?: boolean;
 }

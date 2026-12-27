@@ -52,11 +52,30 @@ export const defaultCodeFiles = freeze(["**/*"] as const);
  * a definition gives them.
  */
 export const metalbrainFacts = freeze({
-  "compass": { holds: "text", isOptional: true },
-  "compass-option": { holds: "text" },
-  "sync-command": { holds: "text" },
-  "owners": { holds: "texts", isOptional: true },
-  "word-caps": { holds: "text", args: wordCapKinds },
-  "agent-limits": { holds: "text", args: "agents" },
-  "code-files": { holds: "globs" },
+  "compass": {
+    holds: "text",
+    isOptional: true,
+  },
+  "compass-option": {
+    holds: "text",
+  },
+  "sync-command": {
+    holds: "text",
+  },
+  "owners": {
+    holds: "texts",
+    isOptional: true,
+  },
+  "word-caps": {
+    holds: "text",
+    args: wordCapKinds,
+  },
+  "agent-limits": {
+    holds: "text",
+    args: "agents",
+    isOptional: true,
+  },
+  "code-files": {
+    holds: "globs",
+  },
 } as const satisfies Readonly<Record<string, FactDeclaration>>);

@@ -2,6 +2,7 @@
 
 export type * from "#metalbrain/instructions/types/BrokenCitation.ts";
 export type * from "#metalbrain/instructions/types/ContributedInstruction.ts";
+export type * from "#metalbrain/instructions/types/ContributionFinding.ts";
 export type * from "#metalbrain/instructions/types/Contributor.ts";
 export type * from "#metalbrain/instructions/types/FormerInstruction.ts";
 export type * from "#metalbrain/instructions/types/FragmentConditions.ts";

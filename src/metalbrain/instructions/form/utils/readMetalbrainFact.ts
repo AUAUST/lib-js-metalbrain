@@ -88,11 +88,11 @@ export function readMetalbrainFact(
         return agent;
       });
 
-      return renderAgentLimits(
-        (named.length === 0 ? agents : named)
-          .filter(({ active }) => active)
-          .map(({ entry }) => entry),
-      );
+      const held = (named.length === 0 ? agents : named)
+        .filter(({ active }) => active)
+        .map(({ entry }) => entry);
+
+      return held.length === 0 ? undefined : renderAgentLimits(held);
     }
   }
 }

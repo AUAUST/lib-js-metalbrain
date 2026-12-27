@@ -29,11 +29,19 @@ async function testCondition(
 ): Promise<boolean> {
   switch (test.kind) {
     case "extension": {
-      return host.hasExtension(test);
+      const isActive = host.hasExtension(test);
+
+      if (isActive === undefined) {
+        throw new Error(`Unknown extension "${test.name}" of ${test.package}`);
+      }
+
+      return isActive;
     }
+
     case "file": {
       return host.hasFile(test.file);
     }
+
     case "document": {
       return host.hasDocument(test);
     }
@@ -45,7 +53,7 @@ async function testCondition(
  * agents read, whichever instruction reads or places it.
  *
  * @throws {Error} Naming the text, when its slots and their fillings disagree,
- * or a document or fact is unknown or missing.
+ * or a document, fact or extension is unknown or missing.
  */
 export async function renderDocument(
   document: InstructionDocument | DocumentReference,
@@ -121,7 +129,11 @@ export async function renderDocument(
             : read;
 
           if (found === undefined) {
-            throw new Error(`{{${name}}} reads an unknown document`);
+            throw new Error(
+              isDocumentReference(read)
+                ? `Unknown document "${read.document}" of ${read.package}`
+                : `{{${name}}} reads an unknown document`,
+            );
           }
 
           return `\`${host.locate(found.text, isDocumentReference(read) ? read.package : holder)}\``;

@@ -53,6 +53,7 @@ export { getTextsSubpath } from "#metalbrain/instructions/utils/getTextsSubpath.
 export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
+export { leaveOutUnknownEntries } from "#metalbrain/instructions/utils/leaveOutUnknownEntries.ts";
 export { listContributingPackages } from "#metalbrain/instructions/utils/listContributingPackages.ts";
 export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints.ts";
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
@@ -60,6 +61,7 @@ export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentioned
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
 export { listTextSections } from "#metalbrain/instructions/utils/listTextSections.ts";
+export { listUnknownKinds } from "#metalbrain/instructions/utils/listUnknownKinds.ts";
 export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";
 export { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
 export { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";

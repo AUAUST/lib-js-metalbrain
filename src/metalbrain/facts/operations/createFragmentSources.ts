@@ -49,6 +49,10 @@ export function createFragmentSources(
     metalbrain,
     extensions: new Set(features),
     origins: [...new Map(roots.map((root) => [root.href, root])).values()],
-    unchecked: new Set(unchecked.map(({ root }) => root.href)),
+    unchecked: new Set(
+      [...unchecked, ...owners.filter(({ isPartial }) => isPartial)].map(
+        ({ root }) => root.href,
+      ),
+    ),
   };
 }

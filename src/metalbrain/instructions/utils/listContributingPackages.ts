@@ -11,11 +11,16 @@ export function listContributingPackages(
   extensions: readonly {
     readonly root?: URL;
     readonly flags?: readonly string[];
+    readonly isPartial?: boolean;
   }[],
 ): readonly ContributingPackage[] {
-  return filterMap(extensions, ({ root, flags = [] }) => {
+  return filterMap(extensions, ({ root, flags = [], isPartial = false }) => {
     return root === undefined
       ? undefined
-      : { root, shipsOthers: flags.includes(shipsOthersFlag) };
+      : {
+          root,
+          shipsOthers: flags.includes(shipsOthersFlag),
+          isPartial,
+        };
   });
 }

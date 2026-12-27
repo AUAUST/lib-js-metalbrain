@@ -75,7 +75,11 @@ function createHost(
         renderAgentLimits: (agents) => agents.map(({ name }) => name).join(),
       });
     },
-    hasExtension: ({ name }) => name === "on",
+    hasExtension: ({ package: declarer, name }) => {
+      return declarer === own && !["on", "off"].includes(name)
+        ? undefined
+        : name === "on";
+    },
     hasFile: async (file) => file === "present.md",
     hasDocument: ({ document }) => document === "guide",
     registersAgent: (name) => {
@@ -491,6 +495,40 @@ test("agent limits leave an inactive agent out", async () => {
   ).resolves.toBe("worker");
 });
 
+test("agent limits naming only inactive agents take their absent region", async () => {
+  await expect(
+    render("{{#limits}}{{limits}}{{/limits}}{{^limits}}None.{{/limits}}", {
+      limits: {
+        kind: "fact",
+        package: own,
+        name: "agent-limits",
+        args: ["resting"],
+      },
+    }),
+  ).resolves.toBe("None.");
+});
+
+test("an extension its package does not declare is refused, one of an absent package inactive", async () => {
+  function renderTesting(declarer: string) {
+    return render("Text.{{#x}} More.{{/x}}", {
+      x: {
+        kind: "condition",
+        test: {
+          kind: "extension",
+          package: declarer,
+          name: "later",
+        },
+      },
+    });
+  }
+
+  await expect(renderTesting(own)).rejects.toThrow(
+    `Unknown extension "later" of ${own}`,
+  );
+
+  await expect(renderTesting("@scope/absent")).resolves.toBe("Text.");
+});
+
 test("an unknown argument of a fact is refused", async () => {
   await expect(
     render("{{limits}}", {
@@ -569,7 +607,7 @@ test.each<[string, Readonly<Record<string, DocumentPart>>, string]>([
     `body: names the document "nothing", which ${own} does not publish`,
   ],
   [
-    "{{limits}}",
+    "{{#limits}}{{limits}}{{/limits}}",
     {
       limits: {
         kind: "fact",

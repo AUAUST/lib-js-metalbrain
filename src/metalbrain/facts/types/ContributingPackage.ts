@@ -11,4 +11,9 @@ export interface ContributingPackage {
    * without it, one is an error.
    */
   readonly shipsOthers?: boolean;
+  /**
+   * Whether an instruction was left out unread, so a text of the package may
+   * be registered by none.
+   */
+  readonly isPartial?: boolean;
 }

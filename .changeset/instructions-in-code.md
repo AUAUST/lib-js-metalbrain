@@ -8,4 +8,4 @@
   Migrate:
   1. In a tool reading the slot's entries itself, take a former entry from `former`, beside its `kind` and `name`.
   2. In a package contributing in version 2.0, require this release as peer: the sync of a former release fails on it.
-- Change `sync` to leave out, with a warning naming the package to update, a package whose instructions are written in a version of that slot it does not read
+- Change `sync` to leave out, with a warning naming the package to update, a package whose instructions are written in a version of that slot it does not read, and alone an instruction holding a part it does not know

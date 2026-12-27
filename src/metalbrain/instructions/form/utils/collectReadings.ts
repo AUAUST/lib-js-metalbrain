@@ -4,64 +4,79 @@ import { readNeeds } from "#metalbrain/instructions/constants";
 import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
 import type { DocumentHost } from "#metalbrain/instructions/form/ports";
 import type {
+  DocumentReading,
   DocumentReference,
   InstructionDocument,
 } from "#metalbrain/instructions/form/types";
-import type {
-  InstructionReadings,
-  ReadNeed,
-} from "#metalbrain/instructions/types";
+import type { ReadNeed } from "#metalbrain/instructions/types";
 
 function rank(need: ReadNeed): number {
   return readNeeds.indexOf(need);
 }
 
 /**
- * What the readers of a document read beyond it, by its slots, regions always
- * counting: each by its strongest need, never above its carrier's.
+ * What readers of a document of `owner` read beyond it, by its slots, regions
+ * always counting: each by its strongest need, never above its carrier's.
  *
  * @throws {Error} A document is unknown.
  */
 export function collectReadings(
   body: InstructionDocument | DocumentReference,
+  owner: string,
   host: Pick<DocumentHost, "findDocument">,
-): InstructionReadings {
-  const readings: Record<string, ReadNeed> = {};
-  const placed = new Set<string>();
+): readonly DocumentReading[] {
+  const readings = new Map<string, DocumentReading>();
+  const visited = new Set<string>();
 
-  function resolve(document: InstructionDocument | DocumentReference) {
-    const found = isDocumentReference(document)
-      ? host.findDocument(document)
-      : document;
-
-    if (found === undefined) {
-      throw new Error("A document read or placed is unknown");
+  function resolve(
+    document: InstructionDocument | DocumentReference,
+    holder: string,
+  ) {
+    if (!isDocumentReference(document)) {
+      return { document, holder };
     }
 
-    return found;
+    const found = host.findDocument(document);
+
+    if (found === undefined) {
+      throw new Error(
+        `Unknown document "${document.document}" of ${document.package}`,
+      );
+    }
+
+    return { document: found, holder: document.package };
   }
 
-  function collect({ text, slots = {} }: InstructionDocument, under: ReadNeed) {
-    const visit = `${under} ${text}`;
+  function collect(
+    { document, holder }: ReturnType<typeof resolve>,
+    under: ReadNeed,
+  ) {
+    const visit = `${under} ${holder} ${document.text}`;
 
-    if (placed.has(visit)) {
+    if (visited.has(visit)) {
       return;
     }
 
-    placed.add(visit);
+    visited.add(visit);
 
-    for (const part of values(slots)) {
+    for (const part of values(document.slots ?? {})) {
       if (part.kind === "place") {
-        collect(resolve(part.document), under);
+        collect(resolve(part.document, holder), under);
       } else if (part.kind === "read") {
         const need = rank(part.need) > rank(under) ? part.need : under;
 
-        for (const document of part.documents) {
-          const found = resolve(document);
-          const known = readings[found.text];
+        for (const read of part.documents) {
+          const found = resolve(read, holder);
+          const { text } = found.document;
+          const location = `${found.holder} ${text}`;
+          const known = readings.get(location);
 
-          if (known === undefined || rank(need) < rank(known)) {
-            readings[found.text] = need;
+          if (known === undefined || rank(need) < rank(known.need)) {
+            readings.set(location, {
+              package: found.holder,
+              text,
+              need,
+            });
           }
 
           collect(found, need);
@@ -70,7 +85,7 @@ export function collectReadings(
     }
   }
 
-  collect(resolve(body), "always");
+  collect(resolve(body, owner), "always");
 
-  return readings;
+  return [...readings.values()];
 }

@@ -23,6 +23,8 @@ async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
 
   return createMetalbrainFacts({
     compass,
+    compassOption: source.describeOption("compass"),
+    syncCommand: source.syncCommand,
     wordCaps,
     outputLimit,
     codeFiles,

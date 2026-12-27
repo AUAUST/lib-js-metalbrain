@@ -12,6 +12,14 @@ export interface MetalbrainFacts {
    */
   readonly compass?: string | undefined;
   /**
+   * Where the project states its Compass, as instructions say it.
+   */
+  readonly compassOption: string;
+  /**
+   * The command, after `pnpm`, updating the project's instructions.
+   */
+  readonly syncCommand: string;
+  /**
    * Word cap of each kind of agent-written text.
    */
   readonly wordCaps: WordCaps;

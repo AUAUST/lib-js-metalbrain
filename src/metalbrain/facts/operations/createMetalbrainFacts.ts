@@ -11,6 +11,8 @@ import type {
  */
 export function createMetalbrainFacts({
   compass,
+  compassOption,
+  syncCommand,
   wordCaps,
   outputLimit,
   codeFiles,
@@ -34,6 +36,8 @@ export function createMetalbrainFacts({
 }): MetalbrainFacts {
   return {
     compass,
+    compassOption,
+    syncCommand,
     wordCaps,
     outputLimit,
     codeFiles,

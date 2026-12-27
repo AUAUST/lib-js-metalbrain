@@ -21,4 +21,5 @@ export { joinItems } from "#metalbrain/instructions/form/utils/joinItems.ts";
 export { joinPieces } from "#metalbrain/instructions/form/utils/joinPieces.ts";
 export { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
 export { readMetalbrainFact } from "#metalbrain/instructions/form/utils/readMetalbrainFact.ts";
+export { readStatedFact } from "#metalbrain/instructions/form/utils/readStatedFact.ts";
 // @end

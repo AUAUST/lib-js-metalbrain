@@ -8,10 +8,13 @@ export {
   renderInstruction,
 } from "#metalbrain/instructions/form";
 export type {
+  DefinitionHost,
   DocumentCondition,
   DocumentHost,
   DocumentPart,
+  DocumentReading,
   DocumentReference,
+  ExtensionReference,
   FactPart,
   InstructionDefinition,
   InstructionDocument,

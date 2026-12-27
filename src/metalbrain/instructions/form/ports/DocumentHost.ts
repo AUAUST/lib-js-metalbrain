@@ -1,6 +1,7 @@
-import type { FactValue } from "#metalbrain/facts";
+import type { FactDeclaration, FactValue } from "#metalbrain/facts";
 import type {
   DocumentReference,
+  ExtensionReference,
   FactPart,
   InstructionDocument,
 } from "#metalbrain/instructions/form/types";
@@ -23,15 +24,19 @@ export interface DocumentHost {
    */
   locate(text: string, owner: string): File;
   /**
-   * What the project states of a fact, none when it is unstated.
+   * What the package of a fact declares of it, none when it declares no such fact.
+   */
+  findFact(fact: FactPart): FactDeclaration | undefined;
+  /**
+   * What the project states of a declared fact, none when it is unstated.
    *
-   * @throws {Error} The fact or one of its arguments is unknown.
+   * @throws {Error} One of its arguments is unknown.
    */
   readFact(fact: FactPart): FactValue | undefined;
   /**
    * Whether the extension is active.
    */
-  hasExtension(name: string): boolean;
+  hasExtension(extension: ExtensionReference): boolean;
   /**
    * Whether the project holds the file.
    */

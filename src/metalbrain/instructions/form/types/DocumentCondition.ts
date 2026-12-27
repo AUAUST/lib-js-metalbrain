@@ -1,4 +1,5 @@
 import type { DocumentReference } from "#metalbrain/instructions/form/types/DocumentReference.ts";
+import type { ExtensionReference } from "#metalbrain/instructions/form/types/ExtensionReference.ts";
 import type { File } from "#types";
 
 /**
@@ -6,6 +7,6 @@ import type { File } from "#types";
  * installed document.
  */
 export type DocumentCondition =
-  | { readonly kind: "extension"; readonly name: string }
+  | ({ readonly kind: "extension" } & ExtensionReference)
   | { readonly kind: "file"; readonly file: File }
   | ({ readonly kind: "document" } & DocumentReference);

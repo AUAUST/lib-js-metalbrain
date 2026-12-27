@@ -5,7 +5,7 @@ import { describeThrown } from "#foundation/thrown";
 import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
 import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
 import type { FactDeclaration } from "#metalbrain/facts";
-import type { DocumentHost } from "#metalbrain/instructions/form/ports";
+import type { DefinitionHost } from "#metalbrain/instructions/form/ports";
 import type {
   DocumentNode,
   DocumentPart,
@@ -16,18 +16,24 @@ import type {
 } from "#metalbrain/instructions/form/types";
 
 function listFactProblems(
-  { package: declarer, name, args = [] }: FactPart,
-  declaration: FactDeclaration | undefined,
+  fact: FactPart,
+  host: DefinitionHost,
 ): readonly string[] {
+  const declaration = host.findFact(fact);
+
+  const { package: declarer, name, args = [] } = fact;
+
   if (declaration === undefined) {
     return [`names the fact "${name}", which ${declarer} does not declare`];
   }
 
   const { args: known = [] } = declaration;
 
-  const unknown = known === "agents"
-    ? []
-    : args.filter((arg) => !known.includes(arg));
+  const unknown = args.filter((arg) => {
+    return known === "agents"
+      ? !host.registersAgent(arg)
+      : !known.includes(arg);
+  });
 
   return unknown.length === 0
     ? []
@@ -65,7 +71,7 @@ function listSlotProblems(
           `{{${name}}} stands outside {{#${name}}}, while a project may leave its fact unstated`,
         ]
       : []),
-    ...(fact?.holds === "list" && isUnjoined
+    ...(fact !== undefined && fact.holds !== "text" && isUnjoined
       ? [`{{${name}}} places a list without a join`]
       : []),
   ];
@@ -116,37 +122,18 @@ function listNamedDocuments(
 }
 
 /**
- * Finds, in the check of the package `owner` defining an instruction, where its
- * definition and its texts disagree and which facts and documents it names that
- * none declares. The texts of other packages are theirs to check.
+ * Finds, in the check of the package `owner` defining an instruction, where
+ * its definition and its texts disagree and which facts, documents, extensions
+ * and agents it names that none declares. The texts of other packages are
+ * theirs to check.
  */
 export async function findDefinitionViolations(
   definition: InstructionDefinition,
   owner: string,
-  {
-    facts,
-    ...host
-  }: Pick<DocumentHost, "findDocument" | "readText"> & {
-    /**
-     * The facts each package declares, by its name.
-     */
-    readonly facts: Readonly<
-      Record<string, Readonly<Record<string, FactDeclaration>>>
-    >;
-  },
+  host: DefinitionHost,
 ): Promise<readonly string[]> {
   const violations: string[] = [];
   const visited = new Set<InstructionDocument>();
-
-  function findFact({ package: declarer, name }: FactPart) {
-    const declared = Object.hasOwn(facts, declarer)
-      ? facts[declarer]
-      : undefined;
-
-    return declared !== undefined && Object.hasOwn(declared, name)
-      ? declared[name]
-      : undefined;
-  }
 
   async function checkDocument(
     document: InstructionDocument | DocumentReference,
@@ -200,7 +187,7 @@ export async function findDefinitionViolations(
 
         const problems = listNodeProblems(node, part, {
           isStated: stated.has(name),
-          fact: part?.kind === "fact" ? findFact(part) : undefined,
+          fact: part?.kind === "fact" ? host.findFact(part) : undefined,
         });
 
         for (const problem of problems) {
@@ -228,9 +215,19 @@ export async function findDefinitionViolations(
 
     for (const part of values(slots)) {
       if (part.kind === "fact") {
-        for (const problem of listFactProblems(part, findFact(part))) {
+        for (const problem of listFactProblems(part, host)) {
           describe(problem);
         }
+      }
+
+      if (
+        part.kind === "condition" &&
+        part.test.kind === "extension" &&
+        !host.declaresExtension(part.test)
+      ) {
+        describe(
+          `tests the extension "${part.test.name}", which ${part.test.package} does not declare`,
+        );
       }
 
       for (const named of listNamedDocuments(part)) {
@@ -251,11 +248,11 @@ export async function findDefinitionViolations(
         continue;
       }
 
-      for (const problem of listFactProblems(path, findFact(path))) {
+      for (const problem of listFactProblems(path, host)) {
         describePaths(problem);
       }
 
-      if (findFact(path)?.holds === "text") {
+      if (host.findFact(path)?.holds === "text") {
         describePaths(`takes the fact "${path.name}", which holds no list`);
       }
     }

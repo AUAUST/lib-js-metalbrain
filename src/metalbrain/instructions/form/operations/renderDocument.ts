@@ -5,6 +5,7 @@ import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocum
 import { joinItems } from "#metalbrain/instructions/form/utils/joinItems.ts";
 import { joinPieces } from "#metalbrain/instructions/form/utils/joinPieces.ts";
 import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
+import { readStatedFact } from "#metalbrain/instructions/form/utils/readStatedFact.ts";
 import type { DocumentHost } from "#metalbrain/instructions/form/ports";
 import type {
   DocumentCondition,
@@ -16,10 +17,10 @@ import type {
   InstructionDocument,
 } from "#metalbrain/instructions/form/types";
 
-function readStated(fact: FactPart, host: DocumentHost) {
-  const value = host.readFact(fact);
+function isCode(fact: FactPart, host: DocumentHost): boolean {
+  const holds = host.findFact(fact)?.holds;
 
-  return value === undefined || value.length === 0 ? undefined : value;
+  return holds === "paths" || holds === "globs";
 }
 
 async function testCondition(
@@ -28,7 +29,7 @@ async function testCondition(
 ): Promise<boolean> {
   switch (test.kind) {
     case "extension": {
-      return host.hasExtension(test.name);
+      return host.hasExtension(test);
     }
     case "file": {
       return host.hasFile(test.file);
@@ -130,7 +131,7 @@ export async function renderDocument(
       }
 
       case "fact": {
-        const value = readStated(part, host);
+        const value = readStatedFact(part, host);
 
         if (value === undefined) {
           throw new Error(
@@ -138,9 +139,15 @@ export async function renderDocument(
           );
         }
 
-        return isString(value)
-          ? toPiece(value)
-          : toPiece(joinItems(value, part.join), part.join === "lines");
+        if (isString(value)) {
+          return toPiece(value);
+        }
+
+        const items = isCode(part, host)
+          ? value.map((item) => `\`${item}\``)
+          : value;
+
+        return toPiece(joinItems(items, part.join), part.join === "lines");
       }
 
       case "condition": {
@@ -154,7 +161,7 @@ export async function renderDocument(
 
     switch (part.kind) {
       case "fact": {
-        return readStated(part, host) !== undefined;
+        return readStatedFact(part, host) !== undefined;
       }
       case "condition": {
         return testCondition(part.test, host);

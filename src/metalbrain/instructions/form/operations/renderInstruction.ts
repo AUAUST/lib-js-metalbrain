@@ -1,6 +1,7 @@
 import { isString } from "@auaust/toolkit";
 
 import { renderDocument } from "#metalbrain/instructions/form/operations/renderDocument.ts";
+import { readStatedFact } from "#metalbrain/instructions/form/utils/readStatedFact.ts";
 import type { DocumentHost } from "#metalbrain/instructions/form/ports";
 import type { InstructionDefinition } from "#metalbrain/instructions/form/types";
 
@@ -13,7 +14,7 @@ function readPaths(
   }
 
   return definition.paths?.flatMap((path) => {
-    return isString(path) ? path : (host.readFact(path) ?? []);
+    return isString(path) ? path : (readStatedFact(path, host) ?? []);
   });
 }
 

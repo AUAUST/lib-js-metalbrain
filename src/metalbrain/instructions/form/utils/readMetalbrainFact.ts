@@ -8,8 +8,8 @@ import type { FactPart } from "#metalbrain/instructions/form/types";
 import type { AgentEntry } from "#metalbrain/instructions/ports";
 
 /**
- * What the project's `facts` and active `agents` state of a fact of metalbrain,
- * none when it is unstated.
+ * What the project's `facts` and registered `agents` state of a fact of
+ * metalbrain, none when it is unstated.
  *
  * @throws {Error} Metalbrain declares no such fact, or an argument names nothing.
  */
@@ -25,12 +25,21 @@ export function readMetalbrainFact(
      */
     readonly facts: Pick<
       MetalbrainFacts,
-      "codeFiles" | "compass" | "owners" | "wordCaps"
+      | "codeFiles"
+      | "compass"
+      | "compassOption"
+      | "owners"
+      | "syncCommand"
+      | "wordCaps"
     >;
     /**
-     * The agents `agent-limits` lists or names.
+     * Every registered agent: `agent-limits` holds the active ones and
+     * may name any.
      */
-    readonly agents: readonly AgentEntry[];
+    readonly agents: readonly {
+      readonly entry: AgentEntry;
+      readonly active: boolean;
+    }[];
     /**
      * Writes the table of the agents `agent-limits` holds.
      */
@@ -44,6 +53,14 @@ export function readMetalbrainFact(
   switch (name) {
     case "compass": {
       return facts.compass;
+    }
+
+    case "compass-option": {
+      return facts.compassOption;
+    }
+
+    case "sync-command": {
+      return facts.syncCommand;
     }
 
     case "owners": {
@@ -60,7 +77,9 @@ export function readMetalbrainFact(
 
     case "agent-limits": {
       const named = args.map((wanted) => {
-        const agent = agents.find((candidate) => candidate.name === wanted);
+        const agent = agents.find((candidate) => {
+          return candidate.entry.name === wanted;
+        });
 
         if (agent === undefined) {
           throw new Error(`Unknown agent "${wanted}" of the fact "${name}"`);
@@ -69,7 +88,11 @@ export function readMetalbrainFact(
         return agent;
       });
 
-      return renderAgentLimits(named.length === 0 ? agents : named);
+      return renderAgentLimits(
+        (named.length === 0 ? agents : named)
+          .filter(({ active }) => active)
+          .map(({ entry }) => entry),
+      );
     }
   }
 }

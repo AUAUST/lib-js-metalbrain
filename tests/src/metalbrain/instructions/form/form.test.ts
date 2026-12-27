@@ -12,16 +12,26 @@ import {
   readMetalbrainFact,
   renderDocument,
   renderInstruction,
+  type DefinitionHost,
   type DocumentHost,
   type DocumentPart,
 } from "@auaust/metalbrain/instructions/form";
+import { hasOwn } from "@auaust/toolkit/object";
+import type { FactDeclaration } from "@auaust/metalbrain/facts";
 
 const own = "@auaust/metalbrain";
+const other = "@fixture/other";
 
 function createHost(
   texts: Readonly<Record<string, string>>,
-  owners: readonly string[] = [],
-): DocumentHost {
+  {
+    owners = [],
+    compass,
+  }: {
+    readonly owners?: readonly string[] | undefined;
+    readonly compass?: string | undefined;
+  } = {},
+): DocumentHost & DefinitionHost {
   return {
     async readText(text) {
       return texts[text] ?? "";
@@ -29,28 +39,51 @@ function createHost(
     findDocument({ document }) {
       return document === "guide" ? { text: "shared/guide" } : undefined;
     },
-    locate: (text) => `.agents/${text}.md`,
+    locate: (text, owner) => {
+      return owner === own ? `.agents/${text}.md` : `.agents/other/${text}.md`;
+    },
+    findFact({ package: declarer, name }) {
+      const declared: Readonly<
+        Record<string, FactDeclaration>
+      > = metalbrainFacts;
+
+      return declarer === own && hasOwn(declared, name)
+        ? declared[name]
+        : undefined;
+    },
     readFact(fact) {
       return readMetalbrainFact(fact, {
         facts: {
           owners,
+          compass,
+          compassOption: "`compass` in `metalbrain.config.ts`",
+          syncCommand: "metalbrain sync",
           codeFiles: undefined,
           wordCaps: { ...defaultWordCaps, mode: "warn" },
         },
-        agents: [
-          {
-            kind: "agent",
-            name: "worker",
-            category: "fixture",
-            description: "",
-          },
-        ],
+        agents: ["worker", "resting"].map((name) => {
+          return {
+            entry: {
+              kind: "agent",
+              name,
+              category: "fixture",
+              description: "",
+            },
+            active: name === "worker",
+          };
+        }),
         renderAgentLimits: (agents) => agents.map(({ name }) => name).join(),
       });
     },
-    hasExtension: (name) => name === "on",
+    hasExtension: ({ name }) => name === "on",
     hasFile: async (file) => file === "present.md",
     hasDocument: ({ document }) => document === "guide",
+    registersAgent: (name) => {
+      return name === "worker" || name === "resting";
+    },
+    declaresExtension: ({ package: declarer, name }) => {
+      return declarer === own && (name === "on" || name === "off");
+    },
   };
 }
 
@@ -62,7 +95,7 @@ function render(
   return renderDocument(
     { text: "body", slots },
     own,
-    createHost({ body: text }, owners),
+    createHost({ body: text }, { owners }),
   );
 }
 
@@ -77,10 +110,7 @@ function check(text: string, slots: Readonly<Record<string, DocumentPart>>) {
       body: { text: "body", slots },
     }),
     own,
-    {
-      ...createHost({ body: text }),
-      facts: { [own]: metalbrainFacts },
-    },
+    createHost({ body: text }),
   );
 }
 
@@ -92,12 +122,20 @@ const ownersFact = {
 
 const on = {
   kind: "condition",
-  test: { kind: "extension", name: "on" },
+  test: {
+    kind: "extension",
+    package: own,
+    name: "on",
+  },
 } as const satisfies DocumentPart;
 
 const off = {
   kind: "condition",
-  test: { kind: "extension", name: "off" },
+  test: {
+    kind: "extension",
+    package: own,
+    name: "off",
+  },
 } as const satisfies DocumentPart;
 
 test.each([
@@ -243,13 +281,163 @@ test("what a document reads follows from its slots, by its strongest need", () =
           },
         },
       },
+      own,
       createHost({}),
     ),
-  ).toEqual({
-    "shared/nested": "condition",
-    "shared/leaf": "always",
-    "shared/guide": "sessions",
+  ).toEqual([
+    {
+      package: own,
+      text: "shared/nested",
+      need: "condition",
+    },
+    {
+      package: own,
+      text: "shared/leaf",
+      need: "always",
+    },
+    {
+      package: own,
+      text: "shared/guide",
+      need: "sessions",
+    },
+  ]);
+});
+
+test("one slot reads two packages' documents of one name", async () => {
+  const slots = {
+    guides: {
+      kind: "read",
+      documents: [
+        { package: own, document: "guide" },
+        { package: other, document: "guide" },
+      ],
+      need: "always",
+      join: "and",
+    },
+  } as const;
+
+  await expect(render("Read {{guides}}.", slots)).resolves.toBe(
+    "Read `.agents/shared/guide.md` and `.agents/other/shared/guide.md`.",
+  );
+
+  expect(collectReadings({ text: "body", slots }, own, createHost({}))).toEqual(
+    [
+      {
+        package: own,
+        text: "shared/guide",
+        need: "always",
+      },
+      {
+        package: other,
+        text: "shared/guide",
+        need: "always",
+      },
+    ],
+  );
+});
+
+test("listed globs read as code, a single text bare", async () => {
+  await expect(
+    render("Matching {{globs}}, by {{command}}.", {
+      globs: {
+        kind: "fact",
+        package: own,
+        name: "code-files",
+        join: "or",
+      },
+      command: {
+        kind: "fact",
+        package: own,
+        name: "sync-command",
+      },
+    }),
+  ).resolves.toBe("Matching `**/*`, by metalbrain sync.");
+});
+
+test.each([
+  ["Does things.", "Does things."],
+  [
+    undefined,
+    "The project states no Compass yet. In the main session, before acting on the first request, draft with the user a paragraph stating what the project does, set it as `compass` in `metalbrain.config.ts`, then run `pnpm metalbrain sync`.",
+  ],
+])("the Compass section states the Compass %j", async (compass, body) => {
+  const section = defineInstruction({
+    kind: "section",
+    name: "compass",
+    category: "fixture",
+    title: "Compass",
+    description: "What the project does.",
+    body: {
+      text: "body",
+      slots: {
+        compass: {
+          kind: "fact",
+          package: own,
+          name: "compass",
+        },
+        option: {
+          kind: "fact",
+          package: own,
+          name: "compass-option",
+        },
+        sync: {
+          kind: "fact",
+          package: own,
+          name: "sync-command",
+        },
+      },
+    },
   });
+
+  const host = createHost(
+    {
+      body: "## Compass\n\n{{#compass}}{{compass}}{{/compass}}{{^compass}}The project states no Compass yet. In the main session, before acting on the first request, draft with the user a paragraph stating what the project does, set it as {{option}}, then run `pnpm {{sync}}`.{{/compass}}",
+    },
+    {
+      compass,
+    },
+  );
+
+  await expect(findDefinitionViolations(section, own, host)).resolves.toEqual(
+    [],
+  );
+
+  await expect(renderInstruction(section, own, host)).resolves.toEqual({
+    frontmatter: undefined,
+    body: `## Compass\n\n${body}`,
+  });
+});
+
+test("a skill and an agent state their name and description", async () => {
+  const stated = {
+    name: "sample",
+    category: "fixture",
+    description: "Samples.",
+    body: { text: "body" },
+  } as const;
+
+  const host = createHost({ body: "Text." });
+
+  const rendered = {
+    frontmatter: { name: "sample", description: "Samples." },
+    body: "Text.",
+  };
+
+  await expect(
+    renderInstruction(
+      {
+        ...stated,
+        kind: "skill",
+        title: "Sample",
+      },
+      own,
+      host,
+    ),
+  ).resolves.toEqual(rendered);
+
+  await expect(
+    renderInstruction({ ...stated, kind: "agent" }, own, host),
+  ).resolves.toEqual(rendered);
 });
 
 test("a rule takes its globs from facts and is left out without any", async () => {
@@ -288,6 +476,19 @@ test("a rule takes its globs from facts and is left out without any", async () =
   await expect(
     renderInstruction({ ...rule, paths: [ownersFact] }, own, host),
   ).resolves.toBeUndefined();
+});
+
+test("agent limits leave an inactive agent out", async () => {
+  await expect(
+    render("{{limits}}", {
+      limits: {
+        kind: "fact",
+        package: own,
+        name: "agent-limits",
+        args: ["resting", "worker"],
+      },
+    }),
+  ).resolves.toBe("worker");
 });
 
 test("an unknown argument of a fact is refused", async () => {
@@ -366,6 +567,32 @@ test.each<[string, Readonly<Record<string, DocumentPart>>, string]>([
       },
     },
     `body: names the document "nothing", which ${own} does not publish`,
+  ],
+  [
+    "{{limits}}",
+    {
+      limits: {
+        kind: "fact",
+        package: own,
+        name: "agent-limits",
+        args: ["resting", "nobody"],
+      },
+    },
+    'body: gives the fact "agent-limits" the unknown nobody',
+  ],
+  [
+    "{{#x}}Text.{{/x}}",
+    {
+      x: {
+        kind: "condition",
+        test: {
+          kind: "extension",
+          package: other,
+          name: "on",
+        },
+      },
+    },
+    `body: tests the extension "on", which ${other} does not declare`,
   ],
 ])("the check refuses %j", async (text, slots, violation) => {
   await expect(check(text, slots)).resolves.toEqual([violation]);

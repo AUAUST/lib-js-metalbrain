@@ -15,9 +15,14 @@ export interface HostChecks {
    */
   readonly recordRun: HostCheck;
   /**
-   * PreToolUse, blocking: denies a tool call the host's guards refuse.
+   * PreToolUse, blocking: denies a tool call the host's guards refuse, and
+   * records what a dispatched agent's shell call starts from.
    */
   readonly guardToolUse: HostCheck;
+  /**
+   * PostToolUse on shell calls: records the files the call changed.
+   */
+  readonly settleShellCall: HostCheck;
   /**
    * PostToolUse: notices a shell output past the host's output limit.
    */
@@ -27,8 +32,8 @@ export interface HostChecks {
    */
   readonly lintEdit: HostCheck;
   /**
-   * Stop, blocking: refuses a gated agent's first stop on a tree failing
-   * the host's gate.
+   * Stop, blocking: refuses a gated agent's first stop when the files its run
+   * changed fail the host's gate.
    */
   readonly gateStop: HostCheck;
 }

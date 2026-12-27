@@ -55,6 +55,7 @@
     "#metalbrain/backlog/constants",
     "#metalbrain/claude",
     "#metalbrain/claude/checks",
+    "#metalbrain/claude/checks/types",
     "#metalbrain/claude/constants",
     "#metalbrain/claude/hooks",
     "#metalbrain/claude/hooks/constants",

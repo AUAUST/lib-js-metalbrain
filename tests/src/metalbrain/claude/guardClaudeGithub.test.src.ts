@@ -36,11 +36,18 @@ test("routes `gh api` issue reads to the issue gate", async () => {
     ".config/metalbrain.mjs": "export default {};",
   });
 
-  const verdict = await guardToolUse(claudeHost, {
-    tool_name: "Bash",
-    cwd: project.root,
-    tool_input: { command: "gh api repos/o/r/issues/5/sub_issues" },
-  });
+  const verdict = await guardToolUse(
+    claudeHost,
+    {
+      tool_name: "Bash",
+      cwd: project.root,
+      tool_input: { command: "gh api repos/o/r/issues/5/sub_issues" },
+    },
+    {
+      root: project.root,
+      time: 0,
+    },
+  );
 
   expect(verdict).toEqual({
     decision: "deny",

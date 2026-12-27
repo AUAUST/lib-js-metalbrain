@@ -4,6 +4,7 @@ export { listChangedPaths } from "#metalbrain/git/operations/listChangedPaths.ts
 export { listUnsharedPaths } from "#metalbrain/git/operations/listUnsharedPaths.ts";
 export { resolveCommit } from "#metalbrain/git/operations/resolveCommit.ts";
 export { runGit } from "#metalbrain/git/operations/runGit.ts";
+export { stampUncommittedFiles } from "#metalbrain/git/operations/stampUncommittedFiles.ts";
 // @end
 
 // @barrel utils

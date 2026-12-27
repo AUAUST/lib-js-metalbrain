@@ -5,11 +5,14 @@ import {
   trappedPrograms,
 } from "#metalbrain/runtimes/constants";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
+import type { HookContext } from "#metalbrain/hooks";
 import type { BinaryTrap, HookVerdict } from "#metalbrain/runtimes";
 
 const payloadSchema = looseObject({
   cwd: string(),
   tool_name: string(),
+  agent_id: optional(string()),
+  agent_type: optional(string()),
   tool_input: looseObject({
     command: optional(string()),
   }),
@@ -74,22 +77,39 @@ async function guardBash(
 }
 
 /**
- * PreToolUse on Bash, Agent, Task and SendMessage: runs the guards the tool
- * call needs, each loaded only when its tool or command calls it, and returns
- * the first denial or notice.
+ * PreToolUse on Bash, Agent, Task and SendMessage: runs the guards the tool call
+ * needs, loading each only then, and returns the first denial or notice. Opens
+ * each shell call an agent's run may make, to tell the files it changes.
  */
 export async function guardToolUse(
   host: ClaudeHost,
   payload: unknown,
+  { root }: HookContext,
 ): Promise<HookVerdict | undefined> {
   const {
     cwd,
     tool_name: tool,
+    agent_id: agent,
+    agent_type: role,
     tool_input: { command = "" },
   } = parse(payloadSchema, payload);
 
   if (tool === "Bash") {
-    return guardBash(host, payload, { cwd, command });
+    const verdict = await guardBash(host, payload, { cwd, command });
+
+    if (
+      verdict?.decision !== "deny" &&
+      (agent !== undefined || role !== undefined)
+    ) {
+      const [{ openShellCall }, { parseToolPayload }] = await Promise.all([
+        import("#metalbrain/claude/checks/operations/openShellCall.ts"),
+        import("#metalbrain/claude/hooks"),
+      ]);
+
+      await openShellCall(root, parseToolPayload(payload), cwd);
+    }
+
+    return verdict;
   }
 
   if (tool === "Agent" || tool === "Task") {

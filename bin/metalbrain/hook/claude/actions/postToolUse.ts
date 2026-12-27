@@ -4,8 +4,21 @@ import {
   readHookPayload,
   shareReport,
 } from "#metalbrain/claude/hooks";
-import { resolveMainWorktree } from "#metalbrain/hooks";
+import { resolveMainWorktree, type HookContext } from "#metalbrain/hooks";
 import type { HookHost } from "#metalbrain/commands";
+
+async function settleShellCall(
+  { loadClaude }: HookHost,
+  payload: unknown,
+  context: HookContext,
+): Promise<void> {
+  const [
+    { createClaudeChecks },
+    claude,
+  ] = await Promise.all([import("#metalbrain/claude/checks"), loadClaude()]);
+
+  await createClaudeChecks(claude).settleShellCall(payload, context);
+}
 
 export default async function (
   host: HookHost,
@@ -21,14 +34,19 @@ export default async function (
 
   const time = Date.now();
 
-  const payload = parseToolPayload(await readHookPayload());
+  const input = await readHookPayload();
+
+  const payload = parseToolPayload(input);
 
   const project = process.cwd();
 
   const root = await resolveMainWorktree(project);
 
+  const context = { root, time };
+
   await Promise.all([
-    logToolCall(payload, { root, time }),
+    logToolCall(payload, context),
     shareReport(payload, project),
+    payload.tool === "Bash" ? settleShellCall(host, input, context) : undefined,
   ]);
 }

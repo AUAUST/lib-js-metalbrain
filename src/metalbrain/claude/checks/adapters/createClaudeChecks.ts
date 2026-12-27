@@ -23,12 +23,20 @@ export function createClaudeChecks(host: ClaudeHost): HostChecks {
       await recordRun(host, payload, context);
     },
 
-    async guardToolUse(payload) {
+    async guardToolUse(payload, context) {
       const {
         guardToolUse,
       } = await import("#metalbrain/claude/checks/operations/guardToolUse.ts");
 
-      return guardToolUse(host, payload);
+      return guardToolUse(host, payload, context);
+    },
+
+    async settleShellCall(payload, context) {
+      const {
+        settleShellCall,
+      } = await import("#metalbrain/claude/checks/operations/settleShellCall.ts");
+
+      await settleShellCall(payload, context);
     },
 
     async limitOutput(payload) {
@@ -47,12 +55,12 @@ export function createClaudeChecks(host: ClaudeHost): HostChecks {
       return lintEdit(host, payload);
     },
 
-    async gateStop(payload) {
+    async gateStop(payload, context) {
       const {
         gateStop,
       } = await import("#metalbrain/claude/checks/operations/gateStop.ts");
 
-      return gateStop(host, payload);
+      return gateStop(host, payload, context);
     },
   };
 }

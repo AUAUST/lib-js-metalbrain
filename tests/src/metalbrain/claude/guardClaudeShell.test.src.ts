@@ -9,14 +9,23 @@ import type { BinaryTrapFinder } from "#metalbrain/runtimes";
 const { claudeHost } = createOwnHosts(createTestReporter);
 
 function guard(command: string, host = claudeHost) {
-  return guardToolUse(host, {
-    cwd: createTemporaryProject({
-      ".git/HEAD": "",
-      ".config/metalbrain.mjs": "export default {};",
-    }).root,
-    tool_name: "Bash",
-    tool_input: { command },
+  const { root } = createTemporaryProject({
+    ".git/HEAD": "",
+    ".config/metalbrain.mjs": "export default {};",
   });
+
+  return guardToolUse(
+    host,
+    {
+      cwd: root,
+      tool_name: "Bash",
+      tool_input: { command },
+    },
+    {
+      root,
+      time: 0,
+    },
+  );
 }
 
 function createSkiffTrap() {

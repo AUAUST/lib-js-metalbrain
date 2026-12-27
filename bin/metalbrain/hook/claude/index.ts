@@ -68,7 +68,7 @@ export function createClaude(host: HookHost): CommandDeclaration {
       }),
       command({
         name: "Stop",
-        description: "Record the stopped session's run under the main worktree's agent stats, with the runs it ended without a stop, reading Claude's Stop payload from stdin; instead, with `gateStop` from a gated agent's frontmatter, block its first stop on a tree failing the worktree gate.",
+        description: "Record the stopped session's run under the main worktree's agent stats, with the runs it ended without a stop, reading Claude's Stop payload from stdin; instead, with `gateStop` from a gated agent's frontmatter, block its first stop when the uncommitted files its run changed fail the project's gate.",
         arguments: [
           argument({
             name: "check",

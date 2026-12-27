@@ -1,5 +1,5 @@
 import type { AgentRun, BinaryTrap } from "#metalbrain/runtimes";
-import type { Directory } from "#types";
+import type { Directory, Files } from "#types";
 
 /**
  * The guards only the program hosting metalbrain can give its hooks, each optional
@@ -22,11 +22,15 @@ export interface HookGuards {
    */
   listBinaryTraps?(): readonly BinaryTrap[] | Promise<readonly BinaryTrap[]>;
   /**
-   * Why `run`, working in `directory`, may not stop yet, or `undefined` when it
-   * may. Without it, every run stops.
+   * Why `run`, working in `directory`, may not stop yet, or `undefined` when
+   * it may. `files` are the absolute paths of the uncommitted files the run
+   * changed itself, never empty: another run's are no reason to refuse it.
+   * Without it, every run stops.
    */
   checkStop?(
     directory: Directory,
-    run: Pick<AgentRun, "runtime" | "session" | "agent">,
+    run: Pick<AgentRun, "runtime" | "session" | "agent"> & {
+      readonly files: Files;
+    },
   ): string | undefined | Promise<string | undefined>;
 }

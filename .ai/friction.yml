@@ -167,3 +167,13 @@ entries:
     tried: reading project maps, sources and mentions in unbounded batches
     stopped: the output hook warned on five calls; bounded later ones
     created: 2026-12-27T15:42:20Z
+  - id: FR-e74932
+    subject: running the checkout CLI in a scratch clone
+    tried: pnpm metalbrain in a clone with symlinked node_modules
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; called node_modules/.bin/metalbrain directly
+    created: 2026-12-27T18:41:28Z
+  - id: FR-92d6bf
+    subject: zsh alias clashing with a shell function name
+    tried: defining p() in a Bash call
+    stopped: user alias p broke the parse; moved the script to a bash file
+    created: 2026-12-27T18:41:31Z

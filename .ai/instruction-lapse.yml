@@ -36,3 +36,8 @@ entries:
     happened: printed whole files and typecheck logs past 10k characters in most reading calls
     expected: output bounded to the lines the next edit needs
     created: 2026-12-27T08:30:56Z
+  - id: IL-06b174
+    subject: issue read and npm view past the project's commands
+    happened: ran gh issue view and npm view, both refused by hooks
+    expected: pnpm metalbrain planning issue read and pnpm view
+    created: 2026-12-27T14:23:12Z

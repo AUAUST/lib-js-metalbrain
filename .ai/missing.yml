@@ -9,3 +9,8 @@ entries:
     need: nexus asks each tool for a package version, root and modules by subpath
     instead: src/foundation/data/operations/findInstalledPackage.ts, near identical in engrenage
     created: 2026-12-27T08:30:59Z
+  - id: MI-13ceab
+    subject: public API comparison between a release and the build
+    need: finding contract changes no changeset states; `ProjectSource.loadFindings` was one
+    instead: a throwaway script comparing exported types with the TypeScript checker
+    created: 2026-12-27T14:23:14Z

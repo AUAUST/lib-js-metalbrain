@@ -181,9 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@auaust/nexus': link:../nexus
-
 importers:
 
   .:
@@ -192,8 +189,8 @@ importers:
         specifier: ^0.2.1
         version: 0.2.1
       '@auaust/nexus':
-        specifier: link:../nexus
-        version: link:../nexus
+        specifier: ~0.0.1
+        version: 0.0.1(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
       '@standard-schema/spec':
         specifier: ^1.1.0
         version: 1.1.0
@@ -365,6 +362,15 @@ packages:
       eslint: ^10.0.0
     peerDependenciesMeta:
       eslint:
+        optional: true
+
+  '@auaust/nexus@0.0.1':
+    resolution: {integrity: sha512-uBr5Jp05fR2KrC8NTNcOx68bdz/ypuODJP1y1jfjXFujIdareJaUjtbeVMGM9RxOE8NXSozIjqTy2lleIZxWfQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      valibot: ^1.6.0
+    peerDependenciesMeta:
+      valibot:
         optional: true
 
   '@auaust/toolkit@0.10.1':
@@ -2594,6 +2600,19 @@ snapshots:
       - magicast
       - supports-color
       - typescript
+
+  '@auaust/nexus@0.0.1(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))':
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      c12: 4.0.0-rc.3(jiti@2.7.0)(magicast@0.5.5)
+      leven: 4.1.0
+    optionalDependencies:
+      valibot: 1.6.0(typescript@6.0.3)
+    transitivePeerDependencies:
+      - dotenv
+      - giget
+      - jiti
+      - magicast
 
   '@auaust/toolkit@0.10.1': {}
 

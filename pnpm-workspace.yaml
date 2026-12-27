@@ -4,6 +4,4 @@ allowBuilds:
   "unrs-resolver": true
 minimumReleaseAgeExclude:
   - "@auaust/*"
-overrides:
-  "@auaust/nexus": link:../nexus
 verifyDepsBeforeRun: error

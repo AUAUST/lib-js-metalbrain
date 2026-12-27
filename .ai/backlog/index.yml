@@ -37,6 +37,7 @@ agent-instructions:
     - BL-1d9675
     - BL-ff9ef4
     - BL-f2f08d
+    - BL-55ed1d
 agents:
   purpose: "Agent runtimes: hooks, guards, dispatch, models and run records."
   entries:

@@ -4,6 +4,7 @@ import type { InstructionContribution } from "#metalbrain/instructions/types/Ins
 
 interface Source {
   readonly name: string;
+  readonly package?: { readonly name: string };
   readonly root?: URL;
   readonly when?: unknown;
 }

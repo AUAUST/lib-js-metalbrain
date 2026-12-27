@@ -21,6 +21,7 @@ export type * from "#metalbrain/instructions/types/Load.ts";
 export type * from "#metalbrain/instructions/types/LoadActivation.ts";
 export type * from "#metalbrain/instructions/types/LoadPlan.ts";
 export type * from "#metalbrain/instructions/types/LoadReader.ts";
+export type * from "#metalbrain/instructions/types/PublishedDocument.ts";
 export type * from "#metalbrain/instructions/types/ReaderFiles.ts";
 export type * from "#metalbrain/instructions/types/ReadNeed.ts";
 export type * from "#metalbrain/instructions/types/RegisteredInstruction.ts";

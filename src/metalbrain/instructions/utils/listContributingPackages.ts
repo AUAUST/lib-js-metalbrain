@@ -1,6 +1,7 @@
 import { filterMap } from "@auaust/toolkit/array";
 
 import { shipsOthersFlag } from "#metalbrain/instructions/constants";
+import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
 import type { ContributingPackage } from "#metalbrain/facts";
 
 /**
@@ -16,18 +17,17 @@ export function listContributingPackages(
     readonly isPartial?: boolean;
   }[],
 ): readonly ContributingPackage[] {
-  return filterMap(
-    extensions,
-    ({ name, package: declarer, root, flags = [], isPartial = false }) => {
-      return root === undefined
-        ? undefined
-        : {
-            root,
-            name: declarer?.name ?? name,
-            extensions: { [name]: true },
-            shipsOthers: flags.includes(shipsOthersFlag),
-            isPartial,
-          };
-    },
-  );
+  return filterMap(extensions, (extension) => {
+    const { name, root, flags = [], isPartial = false } = extension;
+
+    return root === undefined
+      ? undefined
+      : {
+          root,
+          name: getPackageName(extension),
+          extensions: { [name]: true },
+          shipsOthers: flags.includes(shipsOthersFlag),
+          isPartial,
+        };
+  });
 }

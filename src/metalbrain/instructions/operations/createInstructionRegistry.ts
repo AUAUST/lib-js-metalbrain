@@ -22,6 +22,7 @@ import { readMarkdownText } from "#metalbrain/instructions/operations/readMarkdo
 import { createPathResolver } from "#metalbrain/instructions/utils/createPathResolver.ts";
 import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
+import { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/leaveOutUnresolvedInstructions.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
@@ -29,6 +30,7 @@ import type {
   ContributedInstruction,
   InstructionReadings,
   InstructionRegistry,
+  PublishedDocument,
   RegisteredInstruction,
 } from "#metalbrain/instructions/types";
 import type { File } from "#types";
@@ -163,7 +165,8 @@ function collectRuleReadings(
  * sharing an inactive skill's body being inactive too. An inactive contribution
  * without a body is left out. Rules join the `readings` of their `readers`,
  * inactive ones included. `readings` and `readers` name entries by their current
- * names, whichever they were written with.
+ * names, whichever they were written with. A definition naming what the project
+ * does not know is left out, as if its package did not contribute it.
  *
  * @throws {Error} Two applied entries of a kind share a name or a former one,
  * an entry's package ships no body for it, an agent sharing a body declares
@@ -171,7 +174,8 @@ function collectRuleReadings(
  */
 export async function createInstructionRegistry({
   facts,
-  contributions,
+  contributions: contributed,
+  documents = [],
 }: {
   /**
    * Values the entries' conditions are evaluated against.
@@ -181,8 +185,17 @@ export async function createInstructionRegistry({
    * Entries extensions register, each with the package shipping its body.
    */
   contributions: readonly ContributedInstruction[];
+  /**
+   * Documents packages publish, which definitions may name.
+   */
+  documents?: readonly PublishedDocument[];
 }): Promise<InstructionRegistry> {
   const { root } = facts.fragments.metalbrain;
+
+  const { contributions, partial } = leaveOutUnresolvedInstructions(
+    contributed,
+    { declared: facts.fragments.declared, published: documents },
+  );
 
   const registered: readonly {
     readonly entry: InstructionEntry;
@@ -244,7 +257,11 @@ export async function createInstructionRegistry({
       .map(({ entry, origin }) => locate(origin, getInstructionPath(entry))),
   );
 
-  const registeredBodies = new Set<string>();
+  const registeredBodies = new Set(
+    documents.flatMap(({ origin, document }) => {
+      return listDefinedTexts(document).map((text) => locate(origin, text));
+    }),
+  );
 
   const names = new Map<string, string>();
 
@@ -312,7 +329,10 @@ export async function createInstructionRegistry({
 
     const read = definition === undefined
       ? readMarkdownText(entry, found.file, origin)
-      : readDefinedText(entry, definition, found);
+      : readDefinedText(entry, definition, {
+          ...found,
+          published: documents,
+        });
 
     return {
       ...read,
@@ -345,6 +365,7 @@ export async function createInstructionRegistry({
       return (
         checkedOrigins.has(origin) &&
         !facts.fragments.unchecked.has(origin) &&
+        !partial.has(origin) &&
         !registeredBodies.has(location)
       );
     })

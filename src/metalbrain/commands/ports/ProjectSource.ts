@@ -9,7 +9,10 @@ import type {
 import type { HostFunctions } from "#metalbrain/config";
 import type { ContributingPackage, MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
-import type { ContributedInstruction } from "#metalbrain/instructions";
+import type {
+  ContributedInstruction,
+  PublishedDocument,
+} from "#metalbrain/instructions";
 import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Directory, Globs } from "#types";
@@ -96,6 +99,10 @@ export interface ProjectSource {
   loadContributions(): Promise<{
     readonly packages: readonly ContributingPackage[];
     readonly instructions: readonly ContributedInstruction[];
+    /**
+     * Every document they publish, none without it.
+     */
+    readonly documents?: readonly PublishedDocument[];
   }>;
   /**
    * What the project's options and extensions state that metalbrain accepts

@@ -10,6 +10,7 @@ export {
 export type {
   DefinitionHost,
   DocumentCondition,
+  DocumentDefinition,
   DocumentHost,
   DocumentPart,
   DocumentReading,

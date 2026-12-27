@@ -18,6 +18,7 @@ export { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTem
 export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
 export { installAgentsFile } from "#metalbrain/instructions/operations/installAgentsFile.ts";
 export { listContributedInstructions } from "#metalbrain/instructions/operations/listContributedInstructions.ts";
+export { listPublishedDocuments } from "#metalbrain/instructions/operations/listPublishedDocuments.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";
 export { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
@@ -53,15 +54,19 @@ export { createSkillFileFiller } from "#metalbrain/instructions/utils/createSkil
 export { createWordCapsFiller } from "#metalbrain/instructions/utils/createWordCapsFiller.ts";
 export { fillOwners } from "#metalbrain/instructions/utils/fillOwners.ts";
 export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
+export { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 export { formatLoads } from "#metalbrain/instructions/utils/formatLoads.ts";
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 export { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 export { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
+export { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
 export { getTextsSubpath } from "#metalbrain/instructions/utils/getTextsSubpath.ts";
 export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
+export { isWithdrawnReference } from "#metalbrain/instructions/utils/isWithdrawnReference.ts";
 export { leaveOutUnknownEntries } from "#metalbrain/instructions/utils/leaveOutUnknownEntries.ts";
+export { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/leaveOutUnresolvedInstructions.ts";
 export { listContributingPackages } from "#metalbrain/instructions/utils/listContributingPackages.ts";
 export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints.ts";
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
@@ -70,6 +75,7 @@ export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenc
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
 export { listTextSections } from "#metalbrain/instructions/utils/listTextSections.ts";
 export { listUnknownKinds } from "#metalbrain/instructions/utils/listUnknownKinds.ts";
+export { listUnknownNames } from "#metalbrain/instructions/utils/listUnknownNames.ts";
 export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";
 export { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
 export { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";

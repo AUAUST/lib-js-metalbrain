@@ -13,6 +13,10 @@ export interface ContributedInstruction {
   readonly definition?: InstructionDefinition;
   readonly origin: URL;
   /**
+   * Name of the package, which messages name the entry's origin by.
+   */
+  readonly package?: string;
+  /**
    * Whether the host applies the entry to the project, `true` without it; an
    * inactive entry stays registered, installed nowhere.
    */

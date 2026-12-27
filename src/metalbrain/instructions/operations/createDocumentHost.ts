@@ -2,27 +2,27 @@ import { readFile } from "node:fs/promises";
 import { posix } from "node:path";
 
 import { filterMap } from "@auaust/toolkit/array";
-import { hasOwn } from "@auaust/toolkit/object";
 
-import { metalbrainFacts } from "#metalbrain/facts/constants";
-import { metalbrainPackage } from "#metalbrain/instructions/constants";
 import {
+  findMetalbrainFact,
   readMetalbrainFact,
   type DocumentHost,
 } from "#metalbrain/instructions/form";
 import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
+import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
-import type { FactDeclaration, MetalbrainFacts } from "#metalbrain/facts";
+import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentEntry } from "#metalbrain/instructions/ports";
 import type {
   InstructionRegistry,
+  PublishedDocument,
   SkillRendering,
 } from "#metalbrain/instructions/types";
 
 /**
- * What a project answers the definitions installed in it, for a reader in the
- * directory of `skill`.
+ * What a project answers the definitions installed in it, naming the documents
+ * `published` there, for a reader in the directory of `skill`.
  */
 export function createDocumentHost(
   {
@@ -36,7 +36,13 @@ export function createDocumentHost(
     readonly filesystem: Pick<Filesystem, "exists">;
     renderAgentLimits(agents: readonly AgentEntry[]): string;
   },
-  skill?: Pick<SkillRendering, "directory" | "skill">,
+  {
+    published,
+    skill,
+  }: {
+    readonly published: readonly PublishedDocument[];
+    readonly skill?: Pick<SkillRendering, "directory" | "skill"> | undefined;
+  },
 ): DocumentHost {
   const agents = filterMap(instructions, ({ entry, active }) => {
     return entry.kind === "agent" ? { entry, active } : undefined;
@@ -44,21 +50,51 @@ export function createDocumentHost(
 
   return {
     async readText(text, owner) {
-      const shipping = instructions.find(({ reference }) => {
-        return readPackageName(reference) === owner;
-      });
+      const shipping = (
+        published.find((document) => document.package === owner) ??
+        instructions.find(({ reference }) => {
+          return readPackageName(reference) === owner;
+        })
+      );
 
       if (shipping === undefined) {
-        throw new Error(`${owner} contributes no instruction`);
+        throw new Error(`${owner} contributes no instruction nor document`);
       }
 
       const { file } = await findTextFile(shipping.origin, text);
 
       return readFile(file, "utf-8");
     },
-    // @debt no package publishes a document yet, so naming one stops the sync (#50)
-    findDocument() {},
-    hasDocument() {
+    findDocument(reference) {
+      return findPublishedDocument(published, reference);
+    },
+    async hasDocument(reference) {
+      const document = findPublishedDocument(published, reference);
+
+      if (document === undefined) {
+        return false;
+      }
+
+      for (const { entry, active, listSupporting } of instructions) {
+        if (entry.kind !== "skill" || !active) {
+          continue;
+        }
+
+        const supporting = await listSupporting();
+
+        const isRead = supporting.some(({ text }) => {
+          return (
+            "document" in text &&
+            text.package === reference.package &&
+            text.document.text === document.text
+          );
+        });
+
+        if (isRead) {
+          return true;
+        }
+      }
+
       return false;
     },
     locate(text) {
@@ -71,15 +107,7 @@ export function createDocumentHost(
 
       return `${skill.directory}/${skill.skill}/${posix.basename(text)}.md`;
     },
-    findFact({ package: owner, name }) {
-      const declared: Readonly<
-        Record<string, FactDeclaration>
-      > = metalbrainFacts;
-
-      return owner === metalbrainPackage && hasOwn(declared, name)
-        ? declared[name]
-        : undefined;
-    },
+    findFact: findMetalbrainFact,
     readFact(fact) {
       return readMetalbrainFact(fact, {
         facts,

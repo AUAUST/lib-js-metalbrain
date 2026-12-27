@@ -10,12 +10,16 @@ import type { ProjectSource } from "#metalbrain/commands/ports";
 async function buildRegistry(
   source: ProjectSource,
 ): Promise<InstructionRegistry> {
-  const [facts, { instructions }] = await Promise.all([
+  const [facts, { instructions, documents = [] }] = await Promise.all([
     loadMetalbrainFacts(source),
     source.loadContributions(),
   ]);
 
-  return createInstructionRegistry({ facts, contributions: instructions });
+  return createInstructionRegistry({
+    facts,
+    contributions: instructions,
+    documents,
+  });
 }
 
 /**

@@ -1,5 +1,6 @@
 import { addRuleCommand } from "#metalbrain/commands/constants";
 import { checkProjectAgents } from "#metalbrain/commands/operations/checkProjectAgents.ts";
+import { listUnresolvedFindings } from "#metalbrain/commands/operations/listUnresolvedFindings.ts";
 import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 import { getMissingDefaultRules } from "#metalbrain/instructions";
 import {
@@ -21,7 +22,11 @@ const levels = {
 async function reportFindings(source: ProjectSource): Promise<void> {
   const { reporter } = source;
 
-  for (const { severity, message } of await source.loadFindings()) {
+  const stated = await source.loadFindings();
+
+  const unresolved = await listUnresolvedFindings(source);
+
+  for (const { severity, message } of [...stated, ...unresolved]) {
     reporter[severity === "notice" ? "info" : "warn"](message);
   }
 }

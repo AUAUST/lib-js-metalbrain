@@ -29,6 +29,7 @@ import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
 import type {
+  DocumentDefinition,
   DocumentPart,
   DocumentReference,
   FactPart,
@@ -330,18 +331,20 @@ const documentReference = object({
   document: string(),
 } satisfies Record<keyof DocumentReference, unknown>);
 
-const instructionDocument: GenericSchema<
-  unknown,
-  InstructionDocument
-> = object({
+const documentFields = {
   text: string(),
   slots: optional(
     record(
       string(),
-      lazy(() => documentPart),
+      lazy((): GenericSchema<unknown, DocumentPart> => documentPart),
     ),
   ),
-} satisfies Record<keyof InstructionDocument, unknown>);
+} satisfies Record<keyof InstructionDocument, unknown>;
+
+const instructionDocument: GenericSchema<
+  unknown,
+  InstructionDocument
+> = object(documentFields);
 
 const namedDocument: GenericSchema<
   unknown,
@@ -412,6 +415,12 @@ const instructionDefinition: GenericSchema<
   } satisfies EntryFields<DefinitionOf<"agent">>),
 ]);
 
+const documentDefinition: GenericSchema<unknown, DocumentDefinition> = object({
+  kind: literal("document"),
+  name: string(),
+  ...documentFields,
+} satisfies EntryFields<DocumentDefinition>);
+
 // @debt a package can state `former` itself, which goes with the marker texts once engrenage and protomatic define theirs
 const formerInstruction = object({
   kind: picklist(["section", "rule", "skill", "agent"]),
@@ -420,16 +429,22 @@ const formerInstruction = object({
 } satisfies Record<keyof FormerInstruction, unknown>);
 
 /**
- * Shape of each entry of the `agents.instructions` slot: a definition, or an
- * entry upgraded from the former form.
+ * Shape of each entry of the `agents.instructions` slot: a definition, a document
+ * published by name, or an entry upgraded from the former form.
  */
 export const instructionContribution: StandardSchemaV1<
   unknown,
   InstructionContribution
 > = lazy((input): GenericSchema<unknown, InstructionContribution> => {
-  return isPlainObject(input) && "former" in input
-    ? formerInstruction
-    : instructionDefinition;
+  if (!isPlainObject(input)) {
+    return instructionDefinition;
+  }
+
+  if ("former" in input) {
+    return formerInstruction;
+  }
+
+  return input.kind === "document" ? documentDefinition : instructionDefinition;
 });
 
 /**
@@ -442,6 +457,7 @@ export const instructionVersion = "2.0";
  * the package holding that extension stated in its `package`.
  */
 export const instructionSlot = freeze({
+  // @debt nexus holds names unique across packages, so two publishing documents of one name stop the sync, though references name the package
   nameScope: "kind",
   packages: agentsPackageSource,
   version: instructionVersion,

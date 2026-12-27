@@ -81,7 +81,7 @@ function createHost(
         : name === "on";
     },
     hasFile: async (file) => file === "present.md",
-    hasDocument: ({ document }) => document === "guide",
+    hasDocument: async ({ document }) => document === "guide",
     registersAgent: (name) => {
       return name === "worker" || name === "resting";
     },

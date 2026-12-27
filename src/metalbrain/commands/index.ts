@@ -24,6 +24,7 @@ export { hintInstructions } from "#metalbrain/commands/operations/hintInstructio
 export { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 export { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";
 export { listGeneratedRules } from "#metalbrain/commands/operations/listGeneratedRules.ts";
+export { listUnresolvedFindings } from "#metalbrain/commands/operations/listUnresolvedFindings.ts";
 export { loadFragmentRenderer } from "#metalbrain/commands/operations/loadFragmentRenderer.ts";
 export { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 export { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";

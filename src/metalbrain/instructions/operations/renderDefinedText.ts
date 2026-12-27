@@ -19,6 +19,6 @@ export function renderDefinedText(
   return renderDocument(
     text.document,
     text.package,
-    createDocumentHost(project, skill),
+    createDocumentHost(project, { published: text.published, skill }),
   );
 }

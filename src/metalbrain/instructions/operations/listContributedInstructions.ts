@@ -2,6 +2,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import type { RegisteredEntry } from "@auaust/nexus/extensions";
 
 import { createDefinedEntry } from "#metalbrain/instructions/utils/createDefinedEntry.ts";
+import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
 import type {
   ContributedInstruction,
   InstructionContribution,
@@ -11,10 +12,12 @@ import type {
 function readContribution({
   entry,
   formerNames,
-}: RegisteredEntry<unknown, InstructionContribution>): Pick<
-  ContributedInstruction,
-  "definition" | "entry"
-> {
+}: RegisteredEntry<unknown, InstructionContribution>):
+  Pick<ContributedInstruction, "definition" | "entry"> | undefined {
+  if (entry.kind === "document") {
+    return;
+  }
+
   const names = formerNames === undefined ? {} : { formerNames };
 
   return "former" in entry
@@ -28,8 +31,8 @@ function readContribution({
 }
 
 /**
- * Every instruction `registry` holds, each shipped under its extension's root,
- * inactive with it in `scope` or once left out.
+ * Every instruction `registry` holds, documents aside, each shipped under its
+ * extension's root, inactive with it in `scope` or once left out.
  *
  * @throws {Error} An active extension contributes one but declares no root.
  */
@@ -59,13 +62,15 @@ export async function listContributedInstructions<Scope>(
     registry.leftOut("agents.instructions"),
     (contribution) => {
       const { root } = contribution.extension;
+      const read = readContribution(contribution);
 
-      return root === undefined
+      return root === undefined || read === undefined
         ? []
         : [
             {
-              ...readContribution(contribution),
+              ...read,
               origin: root,
+              package: getPackageName(contribution.extension),
               active: false,
             },
           ];
@@ -76,6 +81,11 @@ export async function listContributedInstructions<Scope>(
     const { entry, extension } = contribution;
 
     const active = activeExtensions.has(extension);
+    const read = readContribution(contribution);
+
+    if (read === undefined) {
+      return [];
+    }
 
     if (extension.root === undefined) {
       if (!active) {
@@ -89,8 +99,9 @@ export async function listContributedInstructions<Scope>(
 
     return [
       {
-        ...readContribution(contribution),
+        ...read,
         origin: extension.root,
+        package: getPackageName(extension),
         active,
         standing: (
           extension.when === undefined && extension.root.href === ownRoot.href

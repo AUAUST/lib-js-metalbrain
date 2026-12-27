@@ -3,6 +3,7 @@ import { keys, values } from "@auaust/toolkit/object";
 
 import { describeThrown } from "#foundation/thrown";
 import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
+import { listUnknownArguments } from "#metalbrain/instructions/form/utils/listUnknownArguments.ts";
 import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
 import type { FactDeclaration } from "#metalbrain/facts";
 import type { DefinitionHost } from "#metalbrain/instructions/form/ports";
@@ -21,18 +22,14 @@ function listFactProblems(
 ): readonly string[] {
   const declaration = host.findFact(fact);
 
-  const { package: declarer, name, args = [] } = fact;
+  const { package: declarer, name } = fact;
 
   if (declaration === undefined) {
     return [`names the fact "${name}", which ${declarer} does not declare`];
   }
 
-  const { args: known = [] } = declaration;
-
-  const unknown = args.filter((arg) => {
-    return known === "agents"
-      ? !host.registersAgent(arg)
-      : !known.includes(arg);
+  const unknown = listUnknownArguments(fact, declaration, (agent) => {
+    return host.registersAgent(agent);
   });
 
   return unknown.length === 0

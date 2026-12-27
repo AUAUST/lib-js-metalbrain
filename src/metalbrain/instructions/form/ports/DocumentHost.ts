@@ -45,5 +45,5 @@ export interface DocumentHost {
   /**
    * Whether the document installs in the project.
    */
-  hasDocument(reference: DocumentReference): boolean;
+  hasDocument(reference: DocumentReference): Promise<boolean>;
 }

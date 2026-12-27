@@ -6,6 +6,7 @@ import { isError } from "@auaust/toolkit/error";
 import {
   getRegisteredTemplates,
   getSharedFiles,
+  isWithdrawnReference,
   parseInstruction,
   resolveAgentReference,
   resolveSnippet,
@@ -151,15 +152,19 @@ export function createReferenceFiller({
 
     const defined = definitions.get(reference);
 
+    const isWithdrawn = isWithdrawnReference(reference, instructions);
+
     if (
-      defined !== undefined &&
+      (defined !== undefined || isWithdrawn) &&
       (await resolveSnippet(
         (...paths) => resolve(root, ...paths),
         snippetsDir,
         reference,
       )) === null
     ) {
-      return { body: await renderer.renderText(defined, skill) };
+      return defined === undefined
+        ? { unresolved: `No instruction installs "${reference}" in ${file}` }
+        : { body: await renderer.renderText(defined, skill) };
     }
 
     let source: File;

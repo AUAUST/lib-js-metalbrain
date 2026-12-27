@@ -20,6 +20,7 @@ import {
   collectContributors,
   listContributedInstructions,
   listContributingPackages,
+  listPublishedDocuments,
 } from "#metalbrain/instructions";
 import {
   contributionSlots,
@@ -241,6 +242,7 @@ export async function createConfigSource(
           scope: undefined,
           ownRoot: textPackage.root,
         }),
+        documents: listPublishedDocuments(registry),
       };
     },
     async loadFindings() {

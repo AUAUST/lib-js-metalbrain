@@ -4,16 +4,18 @@ import {
   collectReadDocuments,
   type InstructionDefinition,
 } from "#metalbrain/instructions/form";
+import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type { PublishedDocument } from "#metalbrain/instructions/types";
 import type { File } from "#types";
 
 /**
  * What the registry answers of an entry a package defines, its body's text found.
  *
- * @throws {Error} It names a document of another package.
+ * @throws {Error} It names a document no package publishes.
  */
 export function readDefinedText(
   entry: InstructionEntry,
@@ -21,12 +23,20 @@ export function readDefinedText(
   {
     file: source,
     specifier,
-  }: { readonly file: File; readonly specifier: string },
+    published,
+  }: {
+    readonly file: File;
+    readonly specifier: string;
+    /**
+     * Every document the project's packages publish.
+     */
+    readonly published: readonly PublishedDocument[];
+  },
 ) {
   const owner = readPackageName(specifier);
 
   const documents = collectReadDocuments(definition.body, owner, {
-    findDocument: () => {},
+    findDocument: (reference) => findPublishedDocument(published, reference),
   });
 
   function getPath(text: string) {
@@ -36,7 +46,11 @@ export function readDefinedText(
   }
 
   return {
-    text: { document: definition.body, package: owner },
+    text: {
+      document: definition.body,
+      package: owner,
+      published,
+    },
     documentReadings: Object.fromEntries(
       documents.map(({ text, need }) => {
         return [getPath(text), need];
@@ -57,7 +71,11 @@ export function readDefinedText(
             name: `${basename(read.text)}.md`,
             source,
             reference: formatTextReference(owner, `${getPath(read.text)}.md`),
-            text: { document: read.document, package: read.package },
+            text: {
+              document: read.document,
+              package: read.package,
+              published,
+            },
           };
         }),
       );

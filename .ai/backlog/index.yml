@@ -130,6 +130,9 @@ instruction-files:
     - BL-2ebb5e
     - BL-8516da
     - BL-5098d4
+    - BL-1988c0
+    - BL-1d16fa
+    - BL-59a226
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:

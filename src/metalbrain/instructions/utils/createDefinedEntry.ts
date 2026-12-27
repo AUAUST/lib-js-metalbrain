@@ -14,7 +14,7 @@ function refuseTable(): never {
 
 /**
  * The registry entry of a definition: what it states but its texts, its globs
- * read from the facts.
+ * read from the facts, a rule whose globs resolve to none not applying.
  */
 export function createDefinedEntry(
   definition: InstructionDefinition,
@@ -29,21 +29,27 @@ export function createDefinedEntry(
 
   const { paths } = definition;
 
+  const rule = omit(definition, "body", "title", "description", "paths");
+
+  if (paths === undefined) {
+    return rule;
+  }
+
+  function readPaths(facts: MetalbrainFacts): readonly string[] {
+    return (paths ?? []).flatMap((path) => {
+      return isString(path)
+        ? path
+        : (readMetalbrainFact(path, {
+            facts,
+            agents: [],
+            renderAgentLimits: refuseTable,
+          }) ?? []);
+    });
+  }
+
   return {
-    ...omit(definition, "body", "title", "description", "paths"),
-    paths: (
-      paths &&
-      ((facts: MetalbrainFacts) => {
-        return paths.flatMap((path) => {
-          return isString(path)
-            ? path
-            : (readMetalbrainFact(path, {
-                facts,
-                agents: [],
-                renderAgentLimits: refuseTable,
-              }) ?? []);
-        });
-      })
-    ),
+    ...rule,
+    paths: readPaths,
+    when: (facts) => readPaths(facts).length > 0,
   };
 }

@@ -2,9 +2,11 @@ import { basename } from "node:path";
 
 import { sharedFilesKind } from "#metalbrain/instructions/constants";
 import {
-  collectReadDocuments,
+  collectReadings,
+  listDefinedTexts,
   type InstructionDefinition,
 } from "#metalbrain/instructions/form";
+import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
@@ -12,32 +14,38 @@ import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.
 import { readsBesideSkill } from "#metalbrain/instructions/utils/readsBesideSkill.ts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type { PublishedDocument } from "#metalbrain/instructions/types";
-import type { File } from "#types";
 
 /**
- * What the registry answers of an entry a package defines, its body's text found.
+ * What the registry answers of an entry a package defines, nothing when the
+ * package ships no text of its body.
  *
  * @throws {Error} It names a document no package publishes.
  */
-export function readDefinedText(
+export async function readDefinedText(
   entry: InstructionEntry,
   definition: InstructionDefinition,
   {
-    file: source,
-    specifier,
+    origin,
     published,
   }: {
-    readonly file: File;
-    readonly specifier: string;
+    readonly origin: URL;
     /**
      * Every document the project's packages publish.
      */
     readonly published: readonly PublishedDocument[];
   },
 ) {
+  const found = await findTextFile(origin, definition.body.text);
+
+  if (found === undefined) {
+    return;
+  }
+
+  const { file: source, specifier } = found;
+
   const owner = readPackageName(specifier);
 
-  const documents = collectReadDocuments(definition.body, owner, {
+  const documents = collectReadings(definition.body, owner, {
     findDocument: (reference) => findPublishedDocument(published, reference),
   });
 
@@ -50,6 +58,9 @@ export function readDefinedText(
   }
 
   return {
+    source,
+    reference: formatTextReference(owner, `${getInstructionPath(entry)}.md`),
+    texts: listDefinedTexts(definition.body),
     text: {
       document: definition.body,
       package: owner,

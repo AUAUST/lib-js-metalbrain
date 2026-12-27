@@ -236,3 +236,8 @@ entries:
     tried: gh issue view
     stopped: hook refused; used planning issue read
     created: 2026-12-27T22:17:49Z
+  - id: FR-6bc0fa
+    subject: cat of many files exceeds the output cap
+    tried: read whole domains in one cat
+    stopped: output saved to a file, reread by Read
+    created: 2026-12-27T22:29:56Z

@@ -284,3 +284,26 @@ entries:
     facts:
       - hasDocument counts a reader once a block names it, and agents skills add renders before writing that block (worker run, 249584a)
     created: 2026-12-27T22:22:11Z
+  - id: BL-1988c0
+    title: A definition reading a document left out for an unknown kind is told to update the publisher, not metalbrain
+    sites:
+      - src/metalbrain/instructions/utils/listUnknownNames.ts
+      - src/metalbrain/instructions/utils/leaveOutUnknownEntries.ts
+    want: The warning names the package whose update brings the document back
+    created: 2026-12-27T22:29:59Z
+  - id: BL-1d16fa
+    title: Reading loads are unverified for instructions defined in code
+    sites:
+      - src/metalbrain/instructions/operations/createLoadPlan.ts
+    why: No test covers a definition reading a shared document in the load plan and word caps
+    created: 2026-12-27T22:30:02Z
+  - id: BL-59a226
+    title: A file clash between documents stops the sync without saying what to turn off
+    sites:
+      - src/metalbrain/instructions/operations/refuseFileClashes.ts
+    want:
+      - the message names the instructions reading each document and the choice that turns one off
+      - a rule the project never installed does not count
+    facts:
+      - refuseFileClashes reads the registry, which holds active instructions, installed or not (read, 20bd90c)
+    created: 2026-12-27T22:32:22Z

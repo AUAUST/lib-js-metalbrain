@@ -18,6 +18,7 @@ export { getRegisteredTemplates } from "#metalbrain/instructions/operations/getR
 export { getRuleReferences } from "#metalbrain/instructions/operations/getRuleReferences.ts";
 export { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
+export { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts";
 export { installAgentsFile } from "#metalbrain/instructions/operations/installAgentsFile.ts";
 export { listContributedInstructions } from "#metalbrain/instructions/operations/listContributedInstructions.ts";
 export { listInstalledReferences } from "#metalbrain/instructions/operations/listInstalledReferences.ts";

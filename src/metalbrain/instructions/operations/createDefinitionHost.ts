@@ -8,7 +8,7 @@ import {
   findMetalbrainFact,
   type DefinitionHost,
 } from "#metalbrain/instructions/form";
-import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
+import { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts";
 import { listPublishedDocuments } from "#metalbrain/instructions/operations/listPublishedDocuments.ts";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
@@ -61,9 +61,7 @@ export function createDefinitionHost<Rule extends { readonly name: string }>(
         throw new Error(`${owner} ships no text`);
       }
 
-      const { file } = await findTextFile(root, text);
-
-      return readFile(file, "utf-8");
+      return readFile(await getTextFile(root, text), "utf-8");
     },
     findDocument(reference) {
       return findPublishedDocument(documents, reference);

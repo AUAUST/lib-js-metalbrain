@@ -11,7 +11,6 @@ import {
   findDefinitionViolations,
   readMetalbrainFact,
   renderDocument,
-  renderInstruction,
   type DefinitionHost,
   type DocumentHost,
   type DocumentPart,
@@ -289,7 +288,7 @@ test("what a document reads follows from its slots, by its strongest need", () =
       own,
       createHost({}),
     ),
-  ).toEqual([
+  ).toMatchObject([
     {
       package: own,
       text: "shared/nested",
@@ -325,20 +324,20 @@ test("one slot reads two packages' documents of one name", async () => {
     "Read `.agents/shared/guide.md` and `.agents/other/shared/guide.md`.",
   );
 
-  expect(collectReadings({ text: "body", slots }, own, createHost({}))).toEqual(
-    [
-      {
-        package: own,
-        text: "shared/guide",
-        need: "always",
-      },
-      {
-        package: other,
-        text: "shared/guide",
-        need: "always",
-      },
-    ],
-  );
+  expect(
+    collectReadings({ text: "body", slots }, own, createHost({})),
+  ).toMatchObject([
+    {
+      package: own,
+      text: "shared/guide",
+      need: "always",
+    },
+    {
+      package: other,
+      text: "shared/guide",
+      need: "always",
+    },
+  ]);
 });
 
 test("listed globs read as code, a single text bare", async () => {
@@ -407,80 +406,9 @@ test.each([
     [],
   );
 
-  await expect(renderInstruction(section, own, host)).resolves.toEqual({
-    frontmatter: undefined,
-    body: `## Compass\n\n${body}`,
-  });
-});
-
-test("a skill and an agent state their name and description", async () => {
-  const stated = {
-    name: "sample",
-    category: "fixture",
-    description: "Samples.",
-    body: { text: "body" },
-  } as const;
-
-  const host = createHost({ body: "Text." });
-
-  const rendered = {
-    frontmatter: { name: "sample", description: "Samples." },
-    body: "Text.",
-  };
-
-  await expect(
-    renderInstruction(
-      {
-        ...stated,
-        kind: "skill",
-        title: "Sample",
-      },
-      own,
-      host,
-    ),
-  ).resolves.toEqual(rendered);
-
-  await expect(
-    renderInstruction({ ...stated, kind: "agent" }, own, host),
-  ).resolves.toEqual(rendered);
-});
-
-test("a rule takes its globs from facts and is left out without any", async () => {
-  const rule = {
-    kind: "rule",
-    name: "sample",
-    category: "fixture",
-    title: "Sample",
-    description: "Samples.",
-    body: { text: "body" },
-  } as const;
-
-  const host = createHost({ body: "Text." });
-
-  await expect(
-    renderInstruction(
-      {
-        ...rule,
-        paths: [
-          "docs/**",
-          {
-            kind: "fact",
-            package: own,
-            name: "code-files",
-          },
-        ],
-      },
-      own,
-      host,
-    ),
-  ).resolves.toEqual({
-    frontmatter: { paths: ["docs/**", "**/*"] },
-    body: "Text.",
-  });
-
-  await expect(
-    renderInstruction({ ...rule, paths: [ownersFact] }, own, host),
-  ).resolves.toBeUndefined();
+  await expect(renderDocument(section.body, own, host)).resolves.toBe(
+    `## Compass\n\n${body}`,
+  );
 });
 
 test("agent limits leave an inactive agent out", async () => {

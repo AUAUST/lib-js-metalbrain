@@ -9,7 +9,8 @@ import {
 } from "#metalbrain/commands";
 import { agentFileParts } from "#metalbrain/commands/constants";
 import { listUnresolvedFindings } from "#metalbrain/commands/operations/listUnresolvedFindings.ts";
-import { addAgentRules } from "#metalbrain/instructions";
+import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+import { addAgentRules, createDefinedEntry } from "#metalbrain/instructions";
 import { addAgentSkills } from "#metalbrain/runtimes";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -220,6 +221,7 @@ test("definitions a package contributes install, update and go with their slots 
 
   expect(installed).not.toContain("Absent.");
   expect(project.read(details)).toContain("Be detailed.");
+  expect(project.read(helper)).toContain("name: helper\ndescription: Helps.");
   expect(project.read(helper)).toContain("Present.");
 
   expect(project.read(rule)).toMatch(
@@ -252,6 +254,115 @@ test("definitions a package contributes install, update and go with their slots 
   for (const file of [skill, details, helper, rule]) {
     expect(() => without.read(file), file).toThrow("ENOENT");
   }
+});
+
+test("a rule whose globs resolve to none does not apply", async () => {
+  const { source } = await sync(createProject());
+
+  const facts = await loadMetalbrainFacts(source);
+
+  const { when } = createDefinedEntry({
+    ...described,
+    kind: "rule",
+    name: "owned",
+    paths: [
+      {
+        kind: "fact",
+        package: metalbrain,
+        name: "owners",
+      },
+    ],
+    body: {
+      text: "rules/subject",
+    },
+  });
+
+  expect(when?.(facts)).toBe(true);
+  expect(when?.({ ...facts, owners: [] })).toBe(false);
+});
+
+test("an instruction turned off needs no text", async () => {
+  const project = createProject({
+    entries: [
+      ...definitions,
+      {
+        ...described,
+        kind: "rule",
+        name: "textless",
+        body: { text: "rules/textless" },
+      },
+    ],
+    choices: {
+      "agent/idle": false,
+      "rule/textless": false,
+    },
+  });
+
+  await expect(sync(project)).resolves.toBeDefined();
+});
+
+test("a condition holds for documents installed for instructions written with markers", async () => {
+  function testInstalled(document: string) {
+    return {
+      kind: "condition",
+      test: { kind: "document", ...reference(document, metalbrain) },
+    };
+  }
+
+  const project = createProject({
+    entries: [
+      ...definitions.filter(({ kind }) => kind !== "section"),
+      {
+        ...described,
+        kind: "section",
+        name: "subject",
+        body: {
+          text: "sections/subject",
+          slots: {
+            handoffs: testInstalled("handoffs"),
+            analysis: testInstalled("analysis"),
+            delivery: testInstalled("delivery"),
+          },
+        },
+      },
+    ],
+    texts: {
+      "sections/subject.md": "Has{{#handoffs}} handoffs{{/handoffs}}{{#analysis}} analysis{{/analysis}}{{#delivery}} delivery{{/delivery}}.\n",
+    },
+  });
+
+  const { source, inputs } = await sync(project);
+
+  await addAgentSkills(inputs, ["analysis"]);
+
+  await writeInstructionFiles(source, agentFileParts);
+
+  await source.settleWrites();
+
+  expect(project.read("AGENTS.md")).toContain("Has handoffs analysis.");
+});
+
+test("one text read with its slots filled in two ways is refused", async () => {
+  function readFilled(value: string) {
+    return {
+      text: "documents/filled",
+      slots: {
+        word: { kind: "value", value },
+      },
+    };
+  }
+
+  const project = createProject({
+    entries: [
+      ...definitions.filter(({ kind }) => kind !== "section"),
+      createSectionReader(readFilled("one"), readFilled("two")),
+    ],
+    texts: { "documents/filled.md": "{{word}}\n" },
+  });
+
+  await expect(sync(project)).rejects.toThrow(
+    `documents/filled of ${name} would install as filled.md in .claude/shared with its slots filled in two ways`,
+  );
 });
 
 const publisher = "@fixtures/publisher";

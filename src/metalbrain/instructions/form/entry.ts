@@ -5,7 +5,6 @@ export {
   findDefinitionViolations,
   readMetalbrainFact,
   renderDocument,
-  renderInstruction,
 } from "#metalbrain/instructions/form";
 export type {
   DefinitionHost,

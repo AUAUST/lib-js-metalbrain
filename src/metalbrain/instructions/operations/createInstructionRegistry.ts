@@ -15,17 +15,14 @@ import {
   listDefinedTexts,
   type InstructionDefinition,
 } from "#metalbrain/instructions/form";
-import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
 import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import { readDefinedText } from "#metalbrain/instructions/operations/readDefinedText.ts";
 import { readMarkdownText } from "#metalbrain/instructions/operations/readMarkdownText.ts";
 import { refuseFileClashes } from "#metalbrain/instructions/operations/refuseFileClashes.ts";
 import { createPathResolver } from "#metalbrain/instructions/utils/createPathResolver.ts";
-import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 import { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/leaveOutUnresolvedInstructions.ts";
 import { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
-import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
@@ -74,11 +71,11 @@ async function listShipped(origins: readonly URL[]) {
  */
 function shareBody(
   entry: InstructionEntry,
-  { body }: InstructionDefinition,
+  definition: InstructionDefinition | undefined,
   origin: URL,
   contributions: readonly ContributedInstruction[],
 ): InstructionEntry {
-  if (entry.kind !== "agent") {
+  if (definition === undefined || entry.kind !== "agent") {
     return entry;
   }
 
@@ -86,26 +83,13 @@ function shareBody(
     return (
       candidate.entry.kind === "skill" &&
       candidate.origin.href === origin.href &&
-      isDeepStrictEqual(candidate.definition?.body, body)
+      isDeepStrictEqual(candidate.definition?.body, definition.body)
     );
   });
 
   return skill === undefined
     ? entry
     : { ...entry, body: getInstructionPath(skill.entry) };
-}
-
-async function findDefinedText(
-  origin: URL,
-  { body }: InstructionDefinition,
-  path: string,
-) {
-  const { file, specifier } = await findTextFile(origin, body.text);
-
-  return {
-    file,
-    specifier: formatTextReference(readPackageName(specifier), `${path}.md`),
-  };
 }
 
 function settleNames<Entry extends InstructionEntry>(
@@ -220,9 +204,7 @@ export async function createInstructionRegistry({
     ...contributions.map(
       ({ entry, definition, origin, active = true, standing = false }) => {
         return {
-          entry: definition === undefined
-            ? entry
-            : shareBody(entry, definition, origin, contributions),
+          entry: shareBody(entry, definition, origin, contributions),
           definition,
           origin,
           contributed: !standing,
@@ -282,9 +264,12 @@ export async function createInstructionRegistry({
     const body = getInstructionPath(entry);
     const location = locate(origin, body);
 
-    const found = definition === undefined
-      ? shipped.get(location)
-      : await findDefinedText(origin, definition, body);
+    const read = definition === undefined
+      ? readMarkdownText(entry, shipped.get(location), origin)
+      : await readDefinedText(entry, definition, {
+          origin,
+          published: documents,
+        });
 
     if (applied) {
       const first = names.get(`${kind} ${name}`);
@@ -308,46 +293,28 @@ export async function createInstructionRegistry({
       }
     }
 
-    if (found === undefined) {
+    if (read === undefined) {
       if (!applied) {
         return;
       }
 
       throw new Error(
-        `Agent ${kind} "${name}" has no text ${body}.md exported by ${origin.href}`,
+        `Agent ${kind} "${name}" has no text ${definition?.body.text ?? body}.md exported by ${origin.href}`,
       );
     }
 
-    for (const text of definition === undefined
-      ? [body]
-      : listDefinedTexts(definition.body)) {
+    const { texts, ...instruction } = read;
+
+    for (const text of texts) {
       registeredBodies.add(locate(origin, text));
     }
 
-    const settled = settlePaths(settleNames(entry, resolvePath), facts);
-
-    const isUnmatched = (
-      definition !== undefined &&
-      settled.kind === "rule" &&
-      settled.paths?.length === 0
-    );
-
-    const read = definition === undefined
-      ? readMarkdownText(entry, found.file, origin)
-      : readDefinedText(entry, definition, {
-          ...found,
-          published: documents,
-        });
-
     return {
-      ...read,
-      entry: settled,
-      source: found.file,
-      reference: found.specifier,
+      ...instruction,
+      entry: settlePaths(settleNames(entry, resolvePath), facts),
       origin,
       active: (
         applied &&
-        !isUnmatched &&
         !inactiveSkills.has(location) &&
         (entry.when?.(facts) ?? true)
       ),

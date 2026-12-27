@@ -3,13 +3,16 @@ import { posix } from "node:path";
 
 import { filterMap } from "@auaust/toolkit/array";
 
-import { mainSharedDirectory } from "#metalbrain/instructions/constants";
+import {
+  mainSharedDirectory,
+  mainSharedFiles,
+} from "#metalbrain/instructions/constants";
 import {
   findMetalbrainFact,
   readMetalbrainFact,
   type DocumentHost,
 } from "#metalbrain/instructions/form";
-import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
+import { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 import type { BlockFillers } from "#foundation/blocks";
@@ -22,6 +25,10 @@ import type {
   SkillRendering,
 } from "#metalbrain/instructions/types";
 import type { File } from "#types";
+
+function getFileName(text: string): string {
+  return `${posix.basename(text)}.md`;
+}
 
 /**
  * What a project answers the definitions installed in it, naming the documents
@@ -66,15 +73,21 @@ export function createDocumentHost(
       ? mainSharedDirectory
       : `${skill.directory}/${skill.skill}`;
 
-    return `${directory}/${posix.basename(text)}.md`;
+    return `${directory}/${getFileName(text)}`;
+  }
+
+  function isWrittenWithMarkers(text: string, owner: string) {
+    return published.some(({ package: publisher, document, hasMarkers }) => {
+      return (
+        hasMarkers === true && publisher === owner && document.text === text
+      );
+    });
   }
 
   return {
     async readText(text, owner) {
-      const own = published.filter((document) => document.package === owner);
-
       const shipping = (
-        own.at(0) ??
+        published.find((document) => document.package === owner) ??
         instructions.find(({ reference }) => {
           return readPackageName(reference) === owner;
         })
@@ -84,15 +97,9 @@ export function createDocumentHost(
         throw new Error(`${owner} contributes no instruction nor document`);
       }
 
-      const { file } = await findTextFile(shipping.origin, text);
+      const file = await getTextFile(shipping.origin, text);
 
-      const hasMarkers = own.some((published) => {
-        return (
-          published.hasMarkers === true && published.document.text === text
-        );
-      });
-
-      return hasMarkers
+      return isWrittenWithMarkers(text, owner)
         ? renderMarkers(file, {
             "shared-file": (name = "") => {
               return `\`${locate(posix.basename(name, ".md"))}\``;
@@ -110,15 +117,30 @@ export function createDocumentHost(
         return false;
       }
 
+      const hasMarkers = isWrittenWithMarkers(document.text, reference.package);
+
+      if (
+        hasMarkers &&
+        mainSharedFiles.some((name) => name === getFileName(document.text))
+      ) {
+        return true;
+      }
+
       const installed = await listInstalled?.();
 
       for (const {
         active,
         reference: reader,
+        readings,
+        text: read,
         listSupporting,
       } of instructions) {
         if (!active || installed?.has(reader) === false) {
           continue;
+        }
+
+        if (hasMarkers && "source" in read && document.text in readings) {
+          return true;
         }
 
         const supporting = await listSupporting();

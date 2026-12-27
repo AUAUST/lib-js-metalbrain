@@ -42,3 +42,8 @@ entries:
     happened: ran gh issue view and npm view, both refused by hooks
     expected: pnpm metalbrain planning issue read and pnpm view
     created: 2026-12-27T14:23:12Z
+  - id: IL-663345
+    subject: role installed under its former name
+    happened: shape and walking ask for a reviewer, while this checkout installs only merger, its former name
+    expected: the role a skill dispatches is installed under the name it uses
+    created: 2026-12-27T22:23:18Z

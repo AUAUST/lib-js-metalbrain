@@ -173,13 +173,11 @@ export async function findReadingViolations({
       return [];
     }
 
-    const linked = new Set<string>();
+    const readings = keys(valued);
 
-    if ("document" in text) {
-      for (const path of keys(valued)) {
-        linked.add(path);
-      }
-    } else {
+    const linked = new Set("document" in text ? readings : []);
+
+    if (!("document" in text)) {
       const {
         body,
       } = parseInstruction(await readFile(source, "utf-8"), source);
@@ -189,8 +187,6 @@ export async function findReadingViolations({
         linked,
       );
     }
-
-    const readings = keys(valued);
 
     function describe(paths: readonly string[], problem: string) {
       return paths.map((path) => `${reference}: ${path}: ${problem}`);

@@ -5,6 +5,7 @@ import { metalbrainPackage } from "#metalbrain/instructions/constants";
 import {
   findMetalbrainFact,
   isDocumentReference,
+  listNamedDocuments,
   listUnknownArguments,
   type DocumentCondition,
   type DocumentReference,
@@ -133,36 +134,14 @@ export function listUnknownNames(
     visited.add(document);
 
     for (const part of values(document.slots ?? {})) {
-      switch (part.kind) {
-        case "fact": {
-          checkFact(part);
+      if (part.kind === "fact") {
+        checkFact(part);
+      } else if (part.kind === "condition") {
+        checkCondition(part.test);
+      }
 
-          break;
-        }
-
-        case "condition": {
-          checkCondition(part.test);
-
-          break;
-        }
-
-        case "place": {
-          checkDocument(part.document);
-
-          break;
-        }
-
-        case "read": {
-          for (const read of part.documents) {
-            checkDocument(read);
-          }
-
-          break;
-        }
-
-        case "value": {
-          break;
-        }
+      for (const inner of listNamedDocuments(part)) {
+        checkDocument(inner);
       }
     }
   }

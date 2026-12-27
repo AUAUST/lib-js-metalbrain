@@ -1,11 +1,11 @@
 import { isString } from "@auaust/toolkit";
 
 import { describeThrown } from "#foundation/thrown";
-import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
 import { joinItems } from "#metalbrain/instructions/form/utils/joinItems.ts";
 import { joinPieces } from "#metalbrain/instructions/form/utils/joinPieces.ts";
 import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
 import { readStatedFact } from "#metalbrain/instructions/form/utils/readStatedFact.ts";
+import { resolveDocument } from "#metalbrain/instructions/form/utils/resolveDocument.ts";
 import type { DocumentHost } from "#metalbrain/instructions/form/ports";
 import type {
   DocumentCondition,
@@ -61,23 +61,10 @@ export async function renderDocument(
   host: DocumentHost,
   placing: readonly string[] = [],
 ): Promise<string> {
-  function resolve(found: InstructionDocument | DocumentReference) {
-    if (!isDocumentReference(found)) {
-      return { ...found, owner };
-    }
-
-    const published = host.findDocument(found);
-
-    if (published === undefined) {
-      throw new Error(
-        `Unknown document "${found.document}" of ${found.package}`,
-      );
-    }
-
-    return { ...published, owner: found.package };
-  }
-
-  const { text, slots = {}, owner: holder } = resolve(document);
+  const {
+    document: { text, slots = {} },
+    holder,
+  } = resolveDocument(document, owner, host);
 
   const location = `${holder}/${text}`;
 
@@ -124,19 +111,9 @@ export async function renderDocument(
 
       case "read": {
         const paths = part.documents.map((read) => {
-          const found = isDocumentReference(read)
-            ? host.findDocument(read)
-            : read;
+          const found = resolveDocument(read, holder, host);
 
-          if (found === undefined) {
-            throw new Error(
-              isDocumentReference(read)
-                ? `Unknown document "${read.document}" of ${read.package}`
-                : `{{${name}}} reads an unknown document`,
-            );
-          }
-
-          return `\`${host.locate(found.text, isDocumentReference(read) ? read.package : holder)}\``;
+          return `\`${host.locate(found.document.text, found.holder)}\``;
         });
 
         return toPiece(joinItems(paths, part.join), part.join === "lines");

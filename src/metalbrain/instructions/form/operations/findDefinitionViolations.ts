@@ -3,6 +3,7 @@ import { keys, values } from "@auaust/toolkit/object";
 
 import { describeThrown } from "#foundation/thrown";
 import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
+import { listNamedDocuments } from "#metalbrain/instructions/form/utils/listNamedDocuments.ts";
 import { listUnknownArguments } from "#metalbrain/instructions/form/utils/listUnknownArguments.ts";
 import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
 import type { FactDeclaration } from "#metalbrain/facts";
@@ -111,30 +112,6 @@ function listNodeProblems(
     : listSlotProblems(name, part, fact, isStated);
 }
 
-function listNamedDocuments(
-  part: DocumentPart,
-): readonly (InstructionDocument | DocumentReference)[] {
-  switch (part.kind) {
-    case "place": {
-      return [part.document];
-    }
-
-    case "read": {
-      return part.documents;
-    }
-
-    case "condition": {
-      return part.test.kind === "document"
-        ? [{ package: part.test.package, document: part.test.document }]
-        : [];
-    }
-
-    default: {
-      return [];
-    }
-  }
-}
-
 /**
  * Finds, in the check of the package `owner` defining an instruction or
  * publishing a document, where its definition and its texts disagree and which
@@ -149,18 +126,23 @@ export async function findDefinitionViolations(
   const violations: string[] = [];
   const visited = new Set<InstructionDocument>();
 
+  function checkReference(
+    reference: DocumentReference,
+    report: (problem: string) => void,
+  ) {
+    if (host.findDocument(reference) === undefined) {
+      report(
+        `names the document "${reference.document}", ${describeLack(reference.package, "publish", host)}`,
+      );
+    }
+  }
+
   async function checkDocument(
     document: InstructionDocument | DocumentReference,
     report: (problem: string) => void,
   ): Promise<void> {
     if (isDocumentReference(document)) {
-      if (host.findDocument(document) === undefined) {
-        report(
-          `names the document "${document.document}", ${describeLack(document.package, "publish", host)}`,
-        );
-      }
-
-      return;
+      return void checkReference(document, report);
     }
 
     if (visited.has(document)) {
@@ -242,6 +224,10 @@ export async function findDefinitionViolations(
         describe(
           `tests the extension "${part.test.name}", ${describeLack(part.test.package, "declare", host)}`,
         );
+      }
+
+      if (part.kind === "condition" && part.test.kind === "document") {
+        checkReference(part.test, describe);
       }
 
       for (const named of listNamedDocuments(part)) {

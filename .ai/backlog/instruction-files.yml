@@ -31,7 +31,9 @@ entries:
       - data/metalbrain/sections/analysis.md:38
       - data/metalbrain/sections/analysis.md:44
     why: "`@shared-file` renders only in a skill, so section pointers name one skill's copy in `@file` blocks: the analysis method's Claude-only, `dispatching.md`'s lost without the shape skill."
-    want: a section-level filler rendering the installed path of a shared file for the reading runtime.
+    want: "the three pointers read shared documents through the form once #38 moves the sections"
+    facts:
+      - a section defined in the form reads a shared document at one path for every runtime (test, 611eba6)
     created: 2026-11-22T00:00:00Z
   - id: BL-77e41f
     title: No check warns on instruction sentences whose condition or scope hangs on a participle or absolute phrase
@@ -260,3 +262,11 @@ entries:
     facts:
       - nexus 0.0.1 refuses two entries of one name in a kind across packages (run in a test, aad9efc)
     created: 2026-12-27T21:57:21Z
+  - id: BL-2ebb5e
+    title: A package shipping a shared file named as another package does stops the sync
+    sites:
+      - src/metalbrain/instructions/operations/getSharedFiles.ts
+    why: Documents published by name need no unique file name, yet texts kept in shared/ do
+    facts:
+      - getSharedFiles throws when two origins ship a shared/ file of one name (read, 611eba6)
+    created: 2026-12-27T22:10:28Z

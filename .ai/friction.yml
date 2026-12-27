@@ -6,6 +6,7 @@ taps:
   - {id: FR-a8ffe1, at: 2026-12-27T01:28:34Z, note: "echo of an unquoted run of = refused in an analyser, 2026-12-27"}
   - {id: FR-a8ffe1, at: 2026-12-27T10:04:50Z, note: separator of five = signs in a chain}
   - {id: FR-564140, at: 2026-12-27T10:04:52Z, note: same unquoted --include glob}
+  - {id: FR-a48db1, at: 2026-12-27T19:13:50Z, note: gh issue view refused by the hook}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh
@@ -177,3 +178,8 @@ entries:
     tried: defining p() in a Bash call
     stopped: user alias p broke the parse; moved the script to a bash file
     created: 2026-12-27T18:41:31Z
+  - id: FR-1d7226
+    subject: zsh = expansion of separator words
+    tried: echo ===== between outputs in one command
+    stopped: the shell-trap hook refused it; quoted dashes instead
+    created: 2026-12-27T19:13:39Z

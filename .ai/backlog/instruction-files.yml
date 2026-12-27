@@ -33,12 +33,6 @@ entries:
     why: "`@shared-file` renders only in a skill, so section pointers name one skill's copy in `@file` blocks: the analysis method's Claude-only, `dispatching.md`'s lost without the shape skill."
     want: a section-level filler rendering the installed path of a shared file for the reading runtime.
     created: 2026-11-22T00:00:00Z
-  - id: BL-296afd
-    title: Instruction text is Markdown markers and fillers, not typed sections
-    why: about 110 markers (@shared, @file, @extension, @skill-file, @agent-limits) compose 33k words; agents and skills share one source; fillers take LoadedConfig instead of facts; command usage in prose drifts from registration
-    want: "After AUAUST/lib-js-engrenage#1305: sections typed and shared as values, commands owning their usage; no paragraph-level syntax tree, no class inheritance of content"
-    done: "Taken up by the work following AUAUST/lib-js-engrenage#1305"
-    created: 2026-11-22T00:00:00Z
   - id: BL-77e41f
     title: No check warns on instruction sentences whose condition or scope hangs on a participle or absolute phrase
     sites:
@@ -221,33 +215,6 @@ entries:
     facts:
       - "With skills/merging renamed in source, gate --worktree failed sync --check on 2026-12-26: no skill reviewing, merging.md unresolved."
     created: 2026-12-26T18:09:02Z
-  - id: BL-30e028
-    title: Instructions are written in Markdown and restated in constants
-    sites:
-      - src/metalbrain/instructions/builtins/skills/constants.ts
-      - src/metalbrain/instructions/builtins/agents/constants.ts
-      - src/metalbrain/planning/constants.ts
-    why: What a skill reads is stated as links in its text and again as readings, so each change is made twice
-    want:
-      - Sections are composable objects, agents are code, and Markdown is the output, never the input
-      - An object accepts raw Markdown as a block, so contributed Markdown stays usable
-    facts:
-      - A check compares the links of a text with its readings, reporting each difference (findReadingViolations.ts, 2026-12-26)
-    leads:
-      - With a raw Markdown block, one upgrade could carry every contributed text over; untried, links and reference blocks may need more (nexus shaping, 2026-12-26)
-      - "Extendo is the model: declarations as objects, composed in code (nexus shaping, 2026-12-26)"
-    created: 2026-12-26T21:39:27Z
-  - id: BL-25c497
-    title: A contributed rule names the skills reading it, so renaming a skill breaks its contributors
-    sites:
-      - src/metalbrain/instructions/ports/RuleEntry.ts
-    why: A contributor knows whom a rule concerns, not which skills do that work
-    want: Metalbrain publishes audiences, such as whoever changes code, and decides which skills each holds
-    facts:
-      - Renaming merging to reviewing in 0.3.0 changed reader lists in two engrenage files, ten names in all (engrenage db5573ade)
-    leads:
-      - Needs neither nexus nor the redesign of instructions as objects; the audiences are not designed (nexus shaping, 2026-12-26)
-    created: 2026-12-26T21:39:30Z
   - id: BL-55e0e7
     title: A rule naming an unknown reader registers without an error
     sites:

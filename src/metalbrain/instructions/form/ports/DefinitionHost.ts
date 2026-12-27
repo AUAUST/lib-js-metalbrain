@@ -10,6 +10,10 @@ export interface DefinitionHost extends Pick<
   "findDocument" | "findFact" | "readText"
 > {
   /**
+   * Whether the check knows the package, one missing where it runs unknown to it.
+   */
+  holdsPackage(name: string): boolean;
+  /**
    * Whether a package registers an agent of the name.
    */
   registersAgent(name: string): boolean;

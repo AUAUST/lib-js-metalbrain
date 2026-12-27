@@ -66,6 +66,7 @@ export function leaveOutUnresolvedInstructions(
 
         findings.push({
           key: `unknown-name ${source} ${entry.kind}/${entry.name}`,
+          source,
           severity: "warning",
           message: `The agent ${entry.kind} "${entry.name}" of ${source} is left out, naming the unknown ${names}. ${[...remedies].join(" ")}`,
         });

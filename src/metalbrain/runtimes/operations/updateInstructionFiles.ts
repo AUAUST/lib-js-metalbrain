@@ -9,8 +9,8 @@ import {
   getSharedFiles,
   isOrphanedReference,
   isSkillFileReference,
+  listInstalledReferences,
   listReferenceFiles,
-  listReferences,
   listStaleSkillFiles,
   readInstructionPath,
   readsBesideSkill,
@@ -34,6 +34,7 @@ import { writeRecordIndex } from "#metalbrain/records";
 import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles.ts";
+import { listPlacedGlobs } from "#metalbrain/runtimes/utils/listPlacedGlobs.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
@@ -136,15 +137,10 @@ async function listReadDocuments(
   instructions: InstructionRegistry,
   instructionFiles: Globs,
 ): Promise<readonly SupportingText[]> {
-  const files = await listReferenceFiles({ filesystem, instructionFiles });
-
-  const contents = await Promise.all(
-    files.map((file) => filesystem.read(file)),
-  );
-
-  const installed = new Set(
-    contents.flatMap((content = "") => listReferences(content)),
-  );
+  const installed = await listInstalledReferences({
+    filesystem,
+    instructionFiles,
+  });
 
   const read = await Promise.all(
     instructions
@@ -226,22 +222,6 @@ async function installSharedFiles(config: {
       createInstructionFile({ reference, body: await render() }),
     );
   }
-}
-
-/**
- * Globs of the files sync places or empties whatever the instruction files
- * the project lists.
- */
-function listPlacedGlobs(runtimes: readonly AgentRuntime[]): Globs {
-  return [
-    `${rulesDirectory}/**/*.md`,
-    ...runtimes.flatMap(({ skills, agents }) => {
-      return [
-        ...(skills === undefined ? [] : [`${skills}/*/*.md`]),
-        ...(agents === undefined ? [] : [`${agents}/*.md`]),
-      ];
-    }),
-  ];
 }
 
 /**

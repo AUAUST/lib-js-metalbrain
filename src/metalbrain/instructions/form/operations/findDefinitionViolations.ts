@@ -8,6 +8,7 @@ import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument
 import type { FactDeclaration } from "#metalbrain/facts";
 import type { DefinitionHost } from "#metalbrain/instructions/form/ports";
 import type {
+  DocumentDefinition,
   DocumentNode,
   DocumentPart,
   DocumentReference,
@@ -15,6 +16,20 @@ import type {
   InstructionDefinition,
   InstructionDocument,
 } from "#metalbrain/instructions/form/types";
+
+/**
+ * Why the package `owner` answers nothing of a name: it is unknown itself, or
+ * lacks the name, as `lack` says it.
+ */
+function describeLack(
+  owner: string,
+  lack: string,
+  host: DefinitionHost,
+): string {
+  return host.holdsPackage(owner)
+    ? `which ${owner} does not ${lack}`
+    : `of ${owner}, which is not installed or not named to the check`;
+}
 
 function listFactProblems(
   fact: FactPart,
@@ -25,7 +40,9 @@ function listFactProblems(
   const { package: declarer, name } = fact;
 
   if (declaration === undefined) {
-    return [`names the fact "${name}", which ${declarer} does not declare`];
+    return [
+      `names the fact "${name}", ${describeLack(declarer, "declare", host)}`,
+    ];
   }
 
   const unknown = listUnknownArguments(fact, declaration, (agent) => {
@@ -119,13 +136,13 @@ function listNamedDocuments(
 }
 
 /**
- * Finds, in the check of the package `owner` defining an instruction, where
- * its definition and its texts disagree and which facts, documents, extensions
- * and agents it names that none declares. The texts of other packages are
- * theirs to check.
+ * Finds, in the check of the package `owner` defining an instruction or
+ * publishing a document, where its definition and its texts disagree and which
+ * facts, documents, extensions and agents it names that none declares. The texts
+ * of other packages are theirs to check.
  */
 export async function findDefinitionViolations(
-  definition: InstructionDefinition,
+  definition: InstructionDefinition | DocumentDefinition,
   owner: string,
   host: DefinitionHost,
 ): Promise<readonly string[]> {
@@ -139,7 +156,7 @@ export async function findDefinitionViolations(
     if (isDocumentReference(document)) {
       if (host.findDocument(document) === undefined) {
         report(
-          `names the document "${document.document}", which ${document.package} does not publish`,
+          `names the document "${document.document}", ${describeLack(document.package, "publish", host)}`,
         );
       }
 
@@ -223,7 +240,7 @@ export async function findDefinitionViolations(
         !host.declaresExtension(part.test)
       ) {
         describe(
-          `tests the extension "${part.test.name}", which ${part.test.package} does not declare`,
+          `tests the extension "${part.test.name}", ${describeLack(part.test.package, "declare", host)}`,
         );
       }
 
@@ -255,7 +272,10 @@ export async function findDefinitionViolations(
     }
   }
 
-  await checkDocument(definition.body, describePaths);
+  await checkDocument(
+    definition.kind === "document" ? definition : definition.body,
+    describePaths,
+  );
 
   return violations;
 }

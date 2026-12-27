@@ -9,6 +9,7 @@ export {
   createConfigProvider,
   createDisclosurePolicy,
   createReferenceContext,
+  findContributionViolations,
   hintInstructions,
   isProjectFile,
   listGeneratedRules,

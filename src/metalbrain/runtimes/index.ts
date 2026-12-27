@@ -48,6 +48,7 @@ export { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
 export { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 export { formatSkippedFiles } from "#metalbrain/runtimes/utils/formatSkippedFiles.ts";
 export { hasPreferredAgents } from "#metalbrain/runtimes/utils/hasPreferredAgents.ts";
+export { listPlacedGlobs } from "#metalbrain/runtimes/utils/listPlacedGlobs.ts";
 export { parseAgentRun } from "#metalbrain/runtimes/utils/parseAgentRun.ts";
 export { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
 export { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";

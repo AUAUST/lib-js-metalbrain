@@ -14,6 +14,7 @@ import { claudeAgentRuntime } from "#metalbrain/claude";
 import { ownAgents, planningFeature } from "#metalbrain/commands/constants";
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
+import { createPlanningContributor } from "#metalbrain/commands/utils/createPlanningContributor.ts";
 import { listVisibilities } from "#metalbrain/commands/utils/listVisibilities.ts";
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
 import {
@@ -22,15 +23,7 @@ import {
   listContributingPackages,
   listPublishedDocuments,
 } from "#metalbrain/instructions";
-import {
-  contributionSlots,
-  instructionVersion,
-} from "#metalbrain/instructions/constants";
-import { generatePlanningSheetRules, gitReader } from "#metalbrain/planning";
-import {
-  planningInstructions,
-  planningSheetRule,
-} from "#metalbrain/planning/constants";
+import { gitReader } from "#metalbrain/planning";
 import { selectPreferredAgents, type AgentRuntime } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
@@ -95,38 +88,7 @@ export async function createConfigSource(
     ] = await Promise.all([config.loadGithub(), config.loadExtensions()]);
 
     return collectContributors<HostRuleGenerator>(
-      [
-        {
-          name: planningFeature,
-          package: {
-            name: textPackage.name,
-            version: textPackage.version,
-          },
-          root: textPackage.root,
-          when: planning,
-          owns: {
-            slots: contributionSlots,
-          },
-          contributes: {
-            "agents.instructions": {
-              version: instructionVersion,
-              entries: map(planningInstructions, (entry) => {
-                return {
-                  kind: entry.kind,
-                  name: entry.name,
-                  former: entry,
-                };
-              }),
-            },
-            "agents.rules": [
-              {
-                name: planningSheetRule,
-                generate: generatePlanningSheetRules,
-              },
-            ],
-          },
-        },
-      ],
+      [createPlanningContributor(textPackage, planning)],
       {
         root,
         source: configFile,

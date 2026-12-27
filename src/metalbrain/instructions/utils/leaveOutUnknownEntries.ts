@@ -59,6 +59,7 @@ export function leaveOutUnknownEntries(
 
     findings.push({
       key: `unknown-kind ${source} ${kind}/${entry.name}`,
+      source,
       severity: "warning",
       message: `The agent ${kind} "${entry.name}" of ${source} is left out, holding the unknown kind ${kinds}. Update ${metalbrainPackage}.`,
     });

@@ -270,3 +270,17 @@ entries:
     facts:
       - getSharedFiles throws when two origins ship a shared/ file of one name (read, 611eba6)
     created: 2026-12-27T22:10:28Z
+  - id: BL-8516da
+    title: A package's own check misses two documents installing under one file name
+    sites:
+      - src/metalbrain/instructions/operations/refuseFileClashes.ts
+      - src/metalbrain/instructions/operations/findContributorViolations.ts
+    why: Only a project sync refuses them, so the contributor learns it from its users
+    created: 2026-12-27T22:19:51Z
+  - id: BL-5098d4
+    title: A skill testing a document only it reads renders the condition false when added, true from the next sync
+    sites:
+      - src/metalbrain/instructions/operations/createDocumentHost.ts
+    facts:
+      - hasDocument counts a reader once a block names it, and agents skills add renders before writing that block (worker run, 249584a)
+    created: 2026-12-27T22:22:11Z

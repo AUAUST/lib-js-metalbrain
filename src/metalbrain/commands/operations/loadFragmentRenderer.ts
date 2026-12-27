@@ -5,16 +5,25 @@ import { loadInstructionRegistry } from "#metalbrain/commands/operations/loadIns
 import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
 import { loadOwnFillers } from "#metalbrain/commands/operations/loadOwnFillers.ts";
 import { builtInFillers } from "#metalbrain/instructions/constants";
-import { createFragmentRenderer } from "#metalbrain/runtimes";
+import { createFragmentRenderer, listPlacedGlobs } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { FragmentRenderer } from "#metalbrain/instructions";
 
 async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
-  const [facts, instructions, own, hosted = {}] = await Promise.all([
+  const [
+    facts,
+    instructions,
+    own,
+    hosted = {},
+    { instructionFiles },
+    runtimes,
+  ] = await Promise.all([
     loadMetalbrainFacts(source),
     loadInstructionRegistry(source),
     loadOwnFillers(source),
     source.host.listFillers?.(),
+    source.loadAgents(),
+    source.loadRuntimes(),
   ]);
 
   const reserved = new Set<string>(builtInFillers);
@@ -32,6 +41,7 @@ async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
     instructions,
     fillers: { ...hosted, ...own },
     filesystem: source.filesystem,
+    instructionFiles: [...instructionFiles, ...listPlacedGlobs(runtimes)],
   });
 }
 

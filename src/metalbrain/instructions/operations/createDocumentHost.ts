@@ -32,12 +32,17 @@ export function createDocumentHost(
     facts,
     instructions,
     filesystem,
+    listInstalled,
     renderAgentLimits,
     renderMarkers,
   }: {
     readonly facts: MetalbrainFacts;
     readonly instructions: InstructionRegistry;
     readonly filesystem: Pick<Filesystem, "exists">;
+    /**
+     * The references of the instructions installed, every active one without it.
+     */
+    listInstalled?: (() => Promise<ReadonlySet<string>>) | undefined;
     renderAgentLimits(agents: readonly AgentEntry[]): string;
     /**
      * Renders a text written with markers, `fillers` added to the project's.
@@ -105,8 +110,14 @@ export function createDocumentHost(
         return false;
       }
 
-      for (const { active, listSupporting } of instructions) {
-        if (!active) {
+      const installed = await listInstalled?.();
+
+      for (const {
+        active,
+        reference: reader,
+        listSupporting,
+      } of instructions) {
+        if (!active || installed?.has(reader) === false) {
           continue;
         }
 

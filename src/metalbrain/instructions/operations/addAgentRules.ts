@@ -1,14 +1,18 @@
 import { values } from "@auaust/toolkit/object";
 
-import { attributionRules } from "#metalbrain/instructions/constants";
+import {
+  attributionRules,
+  mainSharedDirectory,
+} from "#metalbrain/instructions/constants";
 import { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
+import { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type { FragmentRenderer } from "#metalbrain/instructions/ports";
 import type { InstructionRegistry } from "#metalbrain/instructions/types";
 
 /**
- * Writes the named rule templates the project lacks.
+ * Writes the named rule templates the project lacks, with the documents they read.
  *
  * @throws {Error} A name is unknown or follows the `attribution` option.
  */
@@ -62,9 +66,29 @@ export async function addAgentRules(
     renderer,
   });
 
-  for (const { name, file, content } of missing) {
-    if (names.includes(name)) {
-      await filesystem.write(file, content);
+  for (const { name, file, reference, content } of missing) {
+    if (!names.includes(name)) {
+      continue;
+    }
+
+    await filesystem.write(file, content);
+
+    const rule = instructions.find((candidate) => {
+      return candidate.reference === reference;
+    });
+
+    for (const read of (await rule?.listSupporting()) ?? []) {
+      const installed = `${mainSharedDirectory}/${read.name}`;
+
+      if (!(await filesystem.exists(installed))) {
+        await filesystem.write(
+          installed,
+          createInstructionFile({
+            reference: read.reference,
+            body: await renderer.renderText(read.text),
+          }),
+        );
+      }
     }
   }
 }

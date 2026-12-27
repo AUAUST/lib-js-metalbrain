@@ -5,6 +5,7 @@ import {
   createWordCapsFiller,
   fillOwners,
   getSharedFiles,
+  listInstalledReferences,
   parseInstruction,
   renderDefinedText,
   renderFragment,
@@ -19,7 +20,7 @@ import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.
 import type { BlockFillers } from "#foundation/blocks";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
-import type { File } from "#types";
+import type { File, Globs } from "#types";
 
 function createAgentLimitsFiller(
   instructions: InstructionRegistry,
@@ -48,11 +49,17 @@ export function createFragmentRenderer({
   instructions,
   fillers: contributed,
   filesystem,
+  instructionFiles,
 }: {
   facts: MetalbrainFacts;
   instructions: InstructionRegistry;
   fillers: BlockFillers;
   filesystem: Filesystem;
+  /**
+   * Globs of the files holding installed instructions, which a definition testing
+   * a document's installation reads; every active one counts without them.
+   */
+  instructionFiles?: Globs | undefined;
 }): FragmentRenderer {
   const fillers: BlockFillers = {
     ...contributed,
@@ -159,6 +166,12 @@ export function createFragmentRenderer({
           facts,
           instructions,
           filesystem,
+          listInstalled: (
+            instructionFiles &&
+            (() => {
+              return listInstalledReferences({ filesystem, instructionFiles });
+            })
+          ),
           renderAgentLimits,
           renderMarkers,
         },

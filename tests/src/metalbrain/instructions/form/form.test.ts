@@ -36,6 +36,7 @@ function createHost(
     async readText(text) {
       return texts[text] ?? "";
     },
+    holdsPackage: () => true,
     findDocument({ document }) {
       return document === "guide" ? { text: "shared/guide" } : undefined;
     },

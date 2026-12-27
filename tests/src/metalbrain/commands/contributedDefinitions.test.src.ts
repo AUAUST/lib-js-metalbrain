@@ -570,6 +570,120 @@ test("documents a section and a rule read install once in the shared folder, and
   expect(without.read(`${shared}/handoffs.md`)).toContain("# ");
 });
 
+test("a rule added brings the documents it reads, which a condition holds for only from then on", async () => {
+  const method = {
+    kind: "read",
+    need: "always",
+    documents: [reference("method")],
+  };
+
+  const project = createProject({
+    entries: [
+      ...withoutSection,
+      {
+        ...described,
+        kind: "section",
+        name: "subject",
+        body: {
+          text: "sections/subject",
+          slots: {
+            installed: {
+              kind: "condition",
+              test: { kind: "document", ...reference("method") },
+            },
+          },
+        },
+      },
+      {
+        ...described,
+        kind: "rule",
+        name: "steps",
+        body: {
+          text: "rules/steps",
+          slots: { method },
+        },
+      },
+    ],
+    texts: {
+      "rules/steps.md": "Follow {{method}}.\n",
+      "sections/subject.md": "{{#installed}}\nInstalled.\n{{/installed}}\n{{^installed}}\nElsewhere.\n{{/installed}}\n",
+    },
+    others: publishing,
+  });
+
+  const before = await sync(project);
+
+  await writeInstructionFiles(before.source, agentFileParts);
+
+  await before.source.settleWrites();
+
+  expect(project.read("AGENTS.md")).toContain("Elsewhere.");
+  expect(() => project.read(`${shared}/method.md`)).toThrow("ENOENT");
+
+  const added = await sync(project);
+
+  await addAgentRules(added.inputs, ["steps"]);
+
+  await added.source.settleWrites();
+
+  expect(project.read(`${shared}/method.md`)).toContain("Method: in steps.");
+
+  const after = await sync(project);
+
+  await writeInstructionFiles(after.source, agentFileParts);
+
+  await after.source.settleWrites();
+
+  expect(project.read("AGENTS.md")).toContain("Installed.");
+
+  const again = await sync(project);
+
+  await writeInstructionFiles(again.source, agentFileParts);
+
+  expect(await again.source.checkWrites()).toBe(false);
+});
+
+test("an agent with a body of its own reads a document in the shared folder", async () => {
+  const project = createProject({
+    choices: {},
+    entries: [
+      ...definitions.filter(({ name }) => name !== "idle"),
+      {
+        kind: "agent",
+        name: "idle",
+        category: "fixture",
+        description: "Idles.",
+        body: {
+          text: "agents/idle",
+          slots: {
+            method: {
+              kind: "read",
+              need: "always",
+              documents: [reference("method")],
+            },
+          },
+        },
+      },
+    ],
+    texts: {
+      "agents/idle.md": "Read {{method}}.\n",
+    },
+    others: publishing,
+  });
+
+  const { source } = await sync(project);
+
+  await writeInstructionFiles(source, agentFileParts);
+
+  await source.settleWrites();
+
+  expect(project.read(".claude/agents/idle.md")).toContain(
+    `Read \`${shared}/method.md\`.`,
+  );
+
+  expect(project.read(`${shared}/method.md`)).toContain("Method: in steps.");
+});
+
 test("a skill reads and places metalbrain's documents beside it", async () => {
   const project = createProject({
     choices: {},

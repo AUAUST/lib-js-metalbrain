@@ -1,11 +1,13 @@
 // @barrel operations
 export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules.ts";
 export { collectContributors } from "#metalbrain/instructions/operations/collectContributors.ts";
+export { createDefinitionHost } from "#metalbrain/instructions/operations/createDefinitionHost.ts";
 export { createDocumentHost } from "#metalbrain/instructions/operations/createDocumentHost.ts";
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 export { createLoadPlan } from "#metalbrain/instructions/operations/createLoadPlan.ts";
 export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
 export { findCitationViolations } from "#metalbrain/instructions/operations/findCitationViolations.ts";
+export { findContributorViolations } from "#metalbrain/instructions/operations/findContributorViolations.ts";
 export { findMissingFragmentFiles } from "#metalbrain/instructions/operations/findMissingFragmentFiles.ts";
 export { findReadingViolations } from "#metalbrain/instructions/operations/findReadingViolations.ts";
 export { findTableCellViolations } from "#metalbrain/instructions/operations/findTableCellViolations.ts";
@@ -18,6 +20,7 @@ export { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTem
 export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
 export { installAgentsFile } from "#metalbrain/instructions/operations/installAgentsFile.ts";
 export { listContributedInstructions } from "#metalbrain/instructions/operations/listContributedInstructions.ts";
+export { listInstalledReferences } from "#metalbrain/instructions/operations/listInstalledReferences.ts";
 export { listPublishedDocuments } from "#metalbrain/instructions/operations/listPublishedDocuments.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";

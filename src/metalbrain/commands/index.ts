@@ -20,6 +20,7 @@ export { checkAgentFiles } from "#metalbrain/commands/operations/checkAgentFiles
 export { checkProjectAgents } from "#metalbrain/commands/operations/checkProjectAgents.ts";
 export { createReferenceContext } from "#metalbrain/commands/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#metalbrain/commands/operations/dispatchAgent.ts";
+export { findContributionViolations } from "#metalbrain/commands/operations/findContributionViolations.ts";
 export { hintInstructions } from "#metalbrain/commands/operations/hintInstructions.ts";
 export { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 export { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";

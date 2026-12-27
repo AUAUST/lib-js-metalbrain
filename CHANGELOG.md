@@ -1,5 +1,38 @@
 # @auaust/metalbrain
 
+## 0.4.0
+
+### Minor Changes
+
+- Change! config loading to refuse two config files differing only by extension, such as `metalbrain.js` beside `metalbrain.ts`, instead of silently reading the first (17ba73d50)
+  - Migrate: Delete the file the error names that the project does not use.
+- Change a field no instruction takes, in a listed package's entry, to be left out and named by `sync` and `agents check`, instead of being kept, or refused on an agent (17ba73d50)
+- Change the errors on a package's instructions to name both packages, their versions and the one to update (17ba73d50)
+- Add to what `sync` and `agents check` print the notices and warnings on extensions: former names still written, upgraded contributions, fields and keys ignored (17ba73d50)
+- Add packages stating the version their instructions are written for, as `{ version, entries }`, and `formerNames` on an instruction, by which configs may still name it (17ba73d50)
+- Add `instructionSlot` in `@auaust/metalbrain/instructions/constants`, the `agents.instructions` slot for another program to offer as metalbrain declares it (17ba73d50)
+- Add `formerNames` on an instruction to what `sync` follows: installed files referencing a former name move to the current one instead of being removed, its word cap with them, and `readings` and `readers` of any package reach it (8307c5ee1)
+- Change! `updateInstructionFiles` of `@auaust/metalbrain/runtimes` to need `instructionFiles` in its `agents` (8307c5ee1)
+  - Migrate: Pass the resolved `agents`, or the globs of the project's instruction files.
+- Change! `settleWordCaps` of `@auaust/metalbrain/instructions` to need the instruction registry, whose former names it follows (8307c5ee1)
+  - Migrate: Pass as its third argument the registry `createInstructionRegistry` gives.
+- Change! `loadConfig` to take the start directory alone, the config it gives stating its options' warnings in `findings()` (dbd6cb008)
+  - Migrate: Drop the second argument of `loadConfig`, and print what `findings()` gives once the options are loaded where its reporter printed them.
+- Change! `declareAgentOptions`, `declareClaudeOptions` and `declarePlanningOptions` to give declarations of `@auaust/nexus/options` (dbd6cb008)
+  - Migrate: Compose them with `declareObject` of `@auaust/nexus/options`, and read them with its `readOptions`.
+- Change! `ProjectSource` of `@auaust/metalbrain/commands` to need `loadFindings`, which `sync` and `agents check` print (dbd6cb008)
+  - Migrate: Give each source you write yourself a `loadFindings` resolving to `{ key, severity, message }` entries, or to an empty list.
+- Change! options taking an object, such as `wordCaps`, `github` or `github.repositories`, to refuse an empty array or a class instance instead of accepting it (dbd6cb008)
+  - Migrate: Write each as a plain object, or leave it out when it states nothing.
+- Change the errors on options to list each mistake as the config file, the option's whole path and the reason (dbd6cb008)
+- Change the error on a config written for 0.1.0 to ask, for each repository, for its visibility and to name where to state it (dbd6cb008)
+- Change the warnings on options, such as a list stating an item twice, to print once in `sync` and `agents check` alone, instead of in every command and hook (dbd6cb008)
+
+### Patch Changes
+
+- Fix `sync` failing on an instruction that names a file a checkout may lack, such as the run record of the `depop` skill or the scratchpad of `curation`; list a path that must exist although git ignores it in `citations.lasting` (1f6b71b03)
+- Change the instructions to have agents keep code upgrading input written for a contract's former version while a known consumer needs it, and remove it once none does (eb3a4a6d6)
+
 ## 0.3.0
 
 ### Minor Changes

@@ -1,5 +1,6 @@
+import type { ExtensionShape } from "@auaust/nexus/extensions";
+
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
-import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
 
 /**
  * What contributes instructions to a project, and rules of the shape `Rule`;
@@ -8,11 +9,11 @@ import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
 export interface Contributor<
   Rule extends { readonly name: string } = { readonly name: string },
 > extends ExtensionShape<
-  { readonly slots?: Readonly<Record<string, SlotDeclaration>> },
   {
     "agents.instructions": InstructionEntry;
     "agents.rules": Rule;
   },
+  object,
   boolean
 > {
   /**

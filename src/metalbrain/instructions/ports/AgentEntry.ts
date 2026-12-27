@@ -20,37 +20,39 @@ export interface AgentEntry extends InstructionMetadata {
    * without it. An agent sharing a skill's body applies only where the skill
    * does and takes its `readings`, declaring none.
    */
-  readonly body?: string;
+  readonly body?: string | undefined;
   /**
    * The agent's default reasoning effort.
    */
-  readonly effort?: string;
+  readonly effort?: string | undefined;
   /**
    * The reasoning effort by issue complexity, overriding `effort` for a
    * dispatch naming it.
    */
-  readonly efforts?: {
-    readonly trivial?: string;
-    readonly involved?: string;
-    readonly complex?: string;
-  };
+  readonly efforts?:
+    | {
+        readonly trivial?: string | undefined;
+        readonly involved?: string | undefined;
+        readonly complex?: string | undefined;
+      }
+    | undefined;
   /**
    * What each runtime alone understands of the agent, by the runtime's name,
    * such as its model and tools; validated by that runtime once it writes
    * the agent's file.
    */
-  readonly runtimes?: Readonly<Record<string, object>>;
+  readonly runtimes?: Readonly<Record<string, object>> | undefined;
   /**
    * Whether the stop gate blocks the agent's first stop on a failing tree.
    */
-  readonly gate?: boolean;
+  readonly gate?: boolean | undefined;
   /**
    * How far the agent digs without a brief's `Thoroughness:` line;
    * `standard` without it.
    */
-  readonly thoroughness?: string;
+  readonly thoroughness?: string | undefined;
   /**
    * The context size up to which the agent is resumed rather than started fresh.
    */
-  readonly ceiling?: number;
+  readonly ceiling?: number | undefined;
 }

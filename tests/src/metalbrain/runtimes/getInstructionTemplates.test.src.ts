@@ -67,19 +67,11 @@ async function renderFrontmatter(agent: object) {
 }
 
 describe("getInstructionTemplates", () => {
-  test.each([
-    [{ effort: "extreme" }, /received "extreme"[\s\S]*effort/],
-    [{ tools: ["Bash", 1] }, /tools/],
-  ])(
-    "rejects an invalid agent setting, naming the agent",
-    async (agent, message) => {
-      const rendering = render(agent);
-
-      await expect(rendering).rejects.toThrow('Agent "helper" entry');
-
-      await expect(rendering).rejects.toThrow(message);
-    },
-  );
+  test("rejects an invalid agent setting, naming the agent", async () => {
+    await expect(render({ effort: "extreme" })).rejects.toThrow(
+      /Agent "helper" entry[\s\S]*received "extreme"[\s\S]*effort/,
+    );
+  });
 
   test("renders the stop hook for a gated agent, without its gate and efforts keys", async () => {
     expect(

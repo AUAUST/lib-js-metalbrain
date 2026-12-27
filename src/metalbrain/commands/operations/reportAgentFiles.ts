@@ -2,7 +2,11 @@ import { addRuleCommand } from "#metalbrain/commands/constants";
 import { checkProjectAgents } from "#metalbrain/commands/operations/checkProjectAgents.ts";
 import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 import { getMissingDefaultRules } from "#metalbrain/instructions";
-import { formatAgentCheck, type AgentCheckFinding } from "#metalbrain/runtimes";
+import {
+  formatAgentCheck,
+  hasPreferredAgents,
+  type AgentCheckFinding,
+} from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { AgentFileReport } from "#metalbrain/commands/types";
 
@@ -13,6 +17,14 @@ const levels = {
   "configured": "info",
   "runtime-unverified": "info",
 } as const satisfies Record<AgentCheckFinding["status"], "warn" | "info">;
+
+async function reportFindings(source: ProjectSource): Promise<void> {
+  const { reporter } = source;
+
+  for (const { severity, message } of await source.loadFindings()) {
+    reporter[severity === "notice" ? "info" : "warn"](message);
+  }
+}
 
 async function reportIntegration(source: ProjectSource): Promise<void> {
   const { reporter } = source;
@@ -53,20 +65,27 @@ async function reportMissingCompass(source: ProjectSource): Promise<void> {
 const reporters: Readonly<
   Record<AgentFileReport, (source: ProjectSource) => Promise<void>>
 > = {
+  "findings": reportFindings,
   "integration": reportIntegration,
   "missing-rules": reportMissingRules,
   "missing-compass": reportMissingCompass,
 };
 
 /**
- * Reports each of `reports` through `source`'s reporter, warning only on what
- * needs action in the integration of the preferred agents.
+ * Reports each of `reports` through `source`'s reporter, only its findings
+ * without a preferred agent, warning only on what needs action.
  */
 export async function reportAgentFiles(
   source: ProjectSource,
   reports: readonly AgentFileReport[],
 ): Promise<void> {
-  for (const report of reports) {
+  const agents = await source.loadAgents();
+
+  const applied = hasPreferredAgents(agents)
+    ? reports
+    : reports.filter((report) => report === "findings");
+
+  for (const report of applied) {
     await reporters[report](source);
   }
 }

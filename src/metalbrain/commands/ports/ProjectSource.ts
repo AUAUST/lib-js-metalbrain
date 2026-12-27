@@ -1,7 +1,11 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
 import type { HookGuards } from "#metalbrain/claude";
-import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
+import type {
+  ProjectFinding,
+  SourceAgents,
+  SourceOption,
+} from "#metalbrain/commands/types";
 import type { HostFunctions } from "#metalbrain/config";
 import type { ContributingPackage, MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
@@ -93,6 +97,11 @@ export interface ProjectSource {
     readonly packages: readonly ContributingPackage[];
     readonly instructions: readonly ContributedInstruction[];
   }>;
+  /**
+   * What the project's extensions state that metalbrain accepts though its user
+   * may have to act on it, each once.
+   */
+  loadFindings(): Promise<readonly ProjectFinding[]>;
   /**
    * Every runtime the project's agents may run in, metalbrain's own included.
    */

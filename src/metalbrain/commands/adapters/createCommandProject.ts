@@ -126,6 +126,13 @@ export function createCommandProject(source: ProjectSource): CommandProject {
 
       return checkProjectAgents(source);
     },
+    async reportFindings() {
+      const {
+        reportAgentFiles,
+      } = await import("#metalbrain/commands/operations/reportAgentFiles.ts");
+
+      await reportAgentFiles(source, ["findings"]);
+    },
     async dispatchAgent(client, dispatch) {
       const {
         dispatchAgent,

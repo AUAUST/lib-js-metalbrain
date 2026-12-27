@@ -13,5 +13,5 @@ export interface SkillEntry extends InstructionMetadata {
    * Whether only the user or a dispatching skill invokes the skill, or the model
    * also invokes it on its own; implicit without it.
    */
-  readonly invocation?: "explicit" | "implicit";
+  readonly invocation?: "explicit" | "implicit" | undefined;
 }

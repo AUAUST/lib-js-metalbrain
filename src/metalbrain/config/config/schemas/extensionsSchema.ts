@@ -1,9 +1,12 @@
 import { array, lazy, type GenericSchema } from "valibot";
 
+import {
+  libraryChoicesSchema,
+  packageNameSchema,
+} from "@auaust/nexus/extensions/schemas";
 import { isPlainObject } from "@auaust/toolkit";
 
 import { declare } from "#foundation/options";
-import { libraryChoicesSchema, packageNameSchema } from "#nexus/extensions";
 import type {
   ExtensionsOption,
   PackageChoices,

@@ -1,4 +1,5 @@
-import type { ExtensionChoice } from "#nexus/extensions";
+import type { ExtensionChoice } from "@auaust/nexus/extensions";
+
 import type { PackageName } from "#types";
 
 /**

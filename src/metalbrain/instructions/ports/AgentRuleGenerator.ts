@@ -1,7 +1,8 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
 import type { DirectoryDescription } from "#metalbrain/instructions/ports/DirectoryDescription.ts";
 import type { GeneratedRule } from "#metalbrain/instructions/ports/GeneratedRule.ts";
-import type { EntryShape } from "#nexus/extensions";
 import type { Directory } from "#types";
 
 /**

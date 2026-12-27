@@ -1,8 +1,9 @@
+import type { RegisteredEntry } from "@auaust/nexus/extensions";
+
 import { loadLazy } from "#foundation/modules";
 import { builtInFillers } from "#metalbrain/instructions/constants";
 import type { BlockFillers } from "#foundation/blocks";
 import type { AgentFiller } from "#metalbrain/instructions/ports";
-import type { Contribution } from "#nexus/extensions";
 
 /**
  * The contributed fillers, each bound to the host's input.
@@ -11,7 +12,7 @@ import type { Contribution } from "#nexus/extensions";
  * the same name.
  */
 export function bindAgentFillers<Host>(
-  contributions: readonly Contribution<
+  contributions: readonly RegisteredEntry<
     { readonly name: string },
     AgentFiller<Host>
   >[],

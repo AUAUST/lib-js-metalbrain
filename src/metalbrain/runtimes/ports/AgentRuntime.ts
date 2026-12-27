@@ -1,10 +1,11 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
 import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
 import type { RuntimeFiles } from "#metalbrain/runtimes/ports/RuntimeFiles.ts";
 import type { RuntimeFrontmatter } from "#metalbrain/runtimes/ports/RuntimeFrontmatter.ts";
 import type { RuntimeSettingsCheck } from "#metalbrain/runtimes/ports/RuntimeSettingsCheck.ts";
 import type { RuntimeVariables } from "#metalbrain/runtimes/types";
-import type { EntryShape } from "#nexus/extensions";
 import type { Directory, File } from "#types";
 
 /**

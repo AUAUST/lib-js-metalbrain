@@ -1,13 +1,12 @@
-import { map } from "@auaust/toolkit/array";
-
-import { findInstalledPackage, type ExportLocator } from "#foundation/data";
 import {
   collectExtensions,
   loadListedPackage,
   readListedExtensions,
   type ListedOption,
   type Registry,
-} from "#nexus/extensions";
+} from "@auaust/nexus/extensions";
+
+import { findInstalledPackage, type ExportLocator } from "#foundation/data";
 import type { Contributor } from "#metalbrain/instructions/types";
 import type { Directory } from "#types";
 
@@ -36,12 +35,12 @@ export async function collectContributors<
 ): Promise<Registry<Contributor<Rule>>> {
   const { extensions: names, choices } = readListedExtensions<never>(listed, {
     source,
-    builtins: map(builtins, ({ name }) => name),
+    builtins,
   });
 
   const packages = await Promise.all(
     names.map(async (name) => {
-      return loadListedPackage(name, {
+      const listedPackage = await loadListedPackage(name, {
         find: (installed) => {
           return findInstalledPackage(installed, {
             root,
@@ -53,11 +52,12 @@ export async function collectContributors<
         extensions: builtins,
         statement: choices.get(name)?.statement,
       });
+
+      return { ...listedPackage, root: new URL(listedPackage.root) };
     }),
   );
 
   return collectExtensions<Contributor<Rule>>([...builtins, ...packages], {
-    slotKind: "slots",
     choices,
     isActive: ({ when = true }) => when,
   });

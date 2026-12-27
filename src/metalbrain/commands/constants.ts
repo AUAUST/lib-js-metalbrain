@@ -82,6 +82,7 @@ export const agentFileChecks = freeze([
  * What metalbrain's sync reports without failing, in the order it does.
  */
 export const agentFileReports = freeze([
+  "findings",
   "integration",
   "missing-rules",
   "missing-compass",

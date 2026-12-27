@@ -187,7 +187,7 @@ describe("the packages metalbrain's config lists", () => {
         extensions: [name],
         instructions: [{ kind: "rules", name: "subject" }],
       },
-      /"subject" from @fixtures\/subject in slot "agents\.instructions"/u,
+      /@fixtures\/subject [\s\S]*`agents\.instructions`[\s\S]*entry 1 is refused, `kind`/u,
     ],
     [
       "a choice on an entry the package lacks",

@@ -152,13 +152,11 @@ export async function checkAgentFiles(
     reports?: readonly AgentFileReport[];
   } = {},
 ): Promise<readonly AgentFileFailure[]> {
-  if (!hasPreferredAgents(await source.loadAgents())) {
-    return [];
-  }
+  const agents = await source.loadAgents();
 
   const failures: AgentFileFailure[] = [];
 
-  for (const check of checks) {
+  for (const check of hasPreferredAgents(agents) ? checks : []) {
     try {
       await runs[check](source, await loadInstructionInputs(source));
     } catch (error) {

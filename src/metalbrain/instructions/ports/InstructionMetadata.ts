@@ -1,6 +1,7 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionReadings } from "#metalbrain/instructions/types";
-import type { EntryShape } from "#nexus/extensions";
 
 /**
  * What every instruction registry entry declares about its Markdown body, the
@@ -18,15 +19,15 @@ export interface InstructionMetadata extends EntryShape {
   /**
    * Whether init and selection prompts select the instruction by default.
    */
-  readonly default?: boolean;
+  readonly default?: boolean | undefined;
   /**
    * Each document the body links and each rule its readers always load beyond
    * it; a rule has readers of its own, so it values what its text links itself.
    */
-  readonly readings?: InstructionReadings;
+  readonly readings?: InstructionReadings | undefined;
   /**
    * Whether the instruction applies to the project the facts describe; it always
    * applies without one.
    */
-  when?(facts: MetalbrainFacts): boolean;
+  readonly when?: ((facts: MetalbrainFacts) => boolean) | undefined;
 }

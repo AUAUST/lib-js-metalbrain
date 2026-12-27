@@ -10,6 +10,8 @@ export default async function (host: CommandHost): Promise<void> {
 
   const findings = await project.checkAgents();
 
+  await project.reportFindings();
+
   for (const finding of findings) {
     reporter.log(formatAgentCheck(finding));
   }

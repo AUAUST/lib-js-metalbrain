@@ -1,4 +1,5 @@
-import { createConfigLoader } from "#foundation/config";
+import { createConfigLoader } from "@auaust/nexus/config";
+
 import { findCheckout } from "#metalbrain/hooks";
 import type { WarningContext } from "#foundation/options";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
@@ -16,9 +17,7 @@ function createRootCheck(start: Directory) {
 
 const loader = createConfigLoader({
   name: "metalbrain",
-  forms: ["root", "directory"],
   createRootCheck,
-  missing: () => {},
 });
 
 /**
@@ -26,7 +25,8 @@ const loader = createConfigLoader({
  * the Git root, or in `start` alone outside a repository; `undefined` when there
  * is none. Its options are checked once loaded, warning through `context`.
  *
- * @throws {Error} The file fails to import, or exports no object.
+ * @throws {Error} The file fails to import or exports no object, or a directory
+ * holds several of the config's files.
  */
 export async function loadConfig(
   start: Directory,

@@ -1,19 +1,22 @@
-import { realpath } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
+import { isString } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
+import type { InstalledPackage } from "@auaust/nexus/extensions";
 
 import { findInstalledManifest } from "#foundation/data/operations/findInstalledManifest.ts";
 import { createResolutionBase } from "#foundation/data/utils/createResolutionBase.ts";
+import { parseJson } from "#foundation/json";
 import { describeThrown } from "#foundation/thrown";
-import type { ExportLocator, InstalledPackage } from "#foundation/data/types";
+import type { ExportLocator } from "#foundation/data/types";
 import type { Directory, PackageName } from "#types";
 
 /**
  * The package `name` as the project at `root` resolves it, symlinks followed,
- * `source` being the config naming it in errors; `undefined` when it is not
- * installed. `locateExport` answers the module to load in place of the one the
- * package exports at a path; `selfReference` is that of `findInstalledManifest`.
+ * at version `0.0.0` when it states none; `undefined` when it is not installed.
+ * `source` is the config errors name; `locateExport` answers the module to load
+ * in place of a package's; `selfReference` is that of `findInstalledManifest`.
  */
 export async function findInstalledPackage(
   name: PackageName,
@@ -71,15 +74,20 @@ export async function findInstalledPackage(
     return {
       package: name,
       specifier,
-      loadModule,
       async load() {
         return get(await loadModule(), "default");
       },
     };
   }
 
+  const version = get(
+    parseJson(await readFile(manifest, "utf-8"), manifest),
+    "version",
+  );
+
   return {
-    root: new URL(".", pathToFileURL(await realpath(manifest))),
+    version: isString(version) ? version : "0.0.0",
+    root: new URL(".", pathToFileURL(await realpath(manifest))).href,
     locate,
   };
 }

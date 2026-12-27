@@ -94,6 +94,10 @@ export async function createConfigSource(
       [
         {
           name: planningFeature,
+          package: {
+            name: textPackage.name,
+            version: textPackage.version,
+          },
           root: textPackage.root,
           when: planning,
           owns: {
@@ -226,6 +230,11 @@ export async function createConfigSource(
           ownRoot: textPackage.root,
         }),
       };
+    },
+    async loadFindings() {
+      const { findings } = await loadContributors();
+
+      return findings;
     },
     loadRuntimes() {
       return Promise.resolve(map(ownAgents, ({ name }) => runtimes[name]));

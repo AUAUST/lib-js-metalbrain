@@ -17,11 +17,12 @@ export interface RuleEntry extends InstructionMetadata {
    */
   readonly paths?:
     | readonly string[]
-    | ((facts: MetalbrainFacts) => readonly string[] | undefined);
+    | ((facts: MetalbrainFacts) => readonly string[] | undefined)
+    | undefined;
   /**
    * Each entry whose readers read the rule, by its path among a package's texts
    * without `.md`, such as `skills/implement`, with when they read it: it counts
    * as in that entry's `readings`, which prevail where they value the rule too.
    */
-  readonly readers?: Readonly<Record<string, ReadNeed>>;
+  readonly readers?: Readonly<Record<string, ReadNeed>> | undefined;
 }

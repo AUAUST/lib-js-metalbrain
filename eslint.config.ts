@@ -19,9 +19,6 @@ export default defineEslintConfig.at(import.meta.url)(
       "src/metalbrain/runtimes/operations/getInstructionTemplates.ts",
       "src/metalbrain/runtimes/operations/placeSkillFiles.ts",
       "src/metalbrain/runtimes/operations/updateInstructionFiles.ts",
-      "src/nexus/extensions/utils/collectExtensions.ts",
-      "src/nexus/extensions/utils/loadPackageContributions.ts",
-      "src/nexus/extensions/utils/orderListSlot.ts",
     ],
     rules: {
       "engrenage/cognitive-complexity": "off", // @debt functions copied from engrenage, which turns the rule off everywhere; refactor them, then drop their files here
@@ -48,8 +45,6 @@ export default defineEslintConfig.at(import.meta.url)(
       "src/metalbrain/planning/issues/reads/factories/createIssueCache.ts",
       "src/metalbrain/runtimes/operations/checkAgents.ts",
       "src/metalbrain/runtimes/utils/formatAgentRuns.ts",
-      "src/nexus/extensions/utils/collectExtensions.ts",
-      "src/nexus/extensions/utils/createRegistry.ts",
     ],
     rules: {
       "engrenage/max-lines-per-function": "off", // @debt functions copied from engrenage, which turns the rule off everywhere; refactor them, then drop their files here

@@ -1,22 +1,35 @@
 import {
   array,
   boolean,
-  function_,
+  custom,
+  literal,
   looseObject,
+  number,
+  object,
   optional,
   picklist,
   record,
   string,
   union,
+  variant,
 } from "valibot";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
+import type {
+  PackageSource,
+  SlotDeclaration,
+  StandardSchemaV1,
+} from "@auaust/nexus/extensions";
 
 import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
+import type {
+  InstructionEntry,
+  RuleEntry,
+} from "#metalbrain/instructions/ports";
 import type { InstructionKind } from "#metalbrain/instructions/types";
-import type { ListSlotDeclaration, PackageSource } from "#nexus/extensions";
 import type { Directory, File, Globs } from "#types";
 
 // @debt repeats the marker form `toBlockSyntax` derives from a comment syntax, which this layer below `project` cannot reach
@@ -192,34 +205,83 @@ export const agentsPackageSource = freeze({
   flags: [shipsOthersFlag],
 } as const) satisfies PackageSource;
 
-// @debt restates the `InstructionEntry` port as a schema, typed as the slot's own `entry` to pass batiment/readonly-constants
-/**
- * Shape of each entry contributed to the `agents.instructions` slot.
- */
-export const instructionEntry: NonNullable<
-  ListSlotDeclaration["entry"]
-> = looseObject({
-  kind: picklist(["section", "rule", "skill", "agent"]),
+const metadata = {
   name: string(),
   category: string(),
   default: optional(boolean()),
-  when: optional(function_()),
-  paths: optional(union([array(string()), function_()])),
-  invocation: optional(picklist(["explicit", "implicit"])),
-  description: optional(string()),
-  body: optional(string()),
+  when: optional(
+    custom<NonNullable<InstructionEntry["when"]>>(
+      isFunction,
+      "Expected a function",
+    ),
+  ),
   readings: optional(record(string(), picklist(readNeeds))),
-  readers: optional(record(string(), picklist(readNeeds))),
-});
+};
+
+/**
+ * Shape of each entry contributed to the `agents.instructions` slot.
+ */
+export const instructionEntry: StandardSchemaV1<
+  unknown,
+  InstructionEntry
+> = variant("kind", [
+  object({
+    ...metadata,
+    kind: literal("section"),
+  }),
+  object({
+    ...metadata,
+    kind: literal("rule"),
+    paths: optional(
+      union([
+        array(string()),
+        custom<Extract<RuleEntry["paths"], (...args: never) => unknown>>(
+          isFunction,
+          "Expected a function",
+        ),
+      ]),
+    ),
+    readers: optional(record(string(), picklist(readNeeds))),
+  }),
+  object({
+    ...metadata,
+    kind: literal("skill"),
+    invocation: optional(picklist(["explicit", "implicit"])),
+  }),
+  object({
+    ...metadata,
+    kind: literal("agent"),
+    description: string(),
+    body: optional(string()),
+    effort: optional(string()),
+    efforts: optional(
+      object({
+        trivial: optional(string()),
+        involved: optional(string()),
+        complex: optional(string()),
+      }),
+    ),
+    runtimes: optional(record(string(), looseObject({}))),
+    gate: optional(boolean()),
+    thoroughness: optional(string()),
+    ceiling: optional(number()),
+  }),
+]);
+
+/**
+ * The `agents.instructions` slot, for any extension opening it to state as is,
+ * the package holding that extension stated in its `package`.
+ */
+export const instructionSlot = freeze({
+  nameScope: "kind",
+  packages: agentsPackageSource,
+  entry: instructionEntry,
+} as const) satisfies SlotDeclaration<InstructionEntry>;
 
 /**
  * The slots a config's `extensions` choose among.
  */
 export const contributionSlots = freeze({
-  "agents.instructions": {
-    nameScope: "kind",
-    packages: agentsPackageSource,
-    entry: instructionEntry,
-  },
+  "agents.instructions": instructionSlot,
   "agents.rules": {},
 } as const);

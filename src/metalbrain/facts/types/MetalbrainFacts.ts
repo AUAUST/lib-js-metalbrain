@@ -8,6 +8,10 @@ import type { Globs } from "#types";
  */
 export interface MetalbrainFacts {
   /**
+   * What the project does and seeks, `undefined` until it states it.
+   */
+  readonly compass?: string | undefined;
+  /**
    * Word cap of each kind of agent-written text.
    */
   readonly wordCaps: WordCaps;

@@ -8,6 +8,9 @@ taps:
   - {id: FR-564140, at: 2026-12-27T10:04:52Z, note: same unquoted --include glob}
   - {id: FR-a48db1, at: 2026-12-27T19:13:50Z, note: gh issue view refused by the hook}
   - {id: FR-564140, at: 2026-12-27T19:36:26Z, note: unquoted --include glob in zsh}
+  - {id: FR-a8ffe1, at: 2026-12-27T20:42:00Z, note: zsh-only words in Bash commands}
+  - {id: FR-a48db1, at: 2026-12-27T20:45:31Z, note: gh issue view refused again in shape}
+  - {id: FR-a8ffe1, at: 2026-12-27T20:45:34Z, note: echo of a bare =====word expanded by zsh}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh
@@ -194,3 +197,13 @@ entries:
     tried: pnpm engrenage prettier to format changed files
     stopped: hung until killed; passed --write, the files and </dev/null
     created: 2026-12-27T19:47:27Z
+  - id: FR-0cab5c
+    subject: grep -E bounded repetition
+    tried: grep -oE with .{0,N} context over many files
+    stopped: regex complexity limit in the wrapped grep; used grep -F and cut
+    created: 2026-12-27T20:40:47Z
+  - id: FR-a9a885
+    subject: Homebrew upgrade during a run breaks Node
+    tried: running the worktree gate while Homebrew upgraded packages
+    stopped: simdjson was replaced before node@24, so Node failed to load for some minutes; waited for the upgrade to finish
+    created: 2026-12-27T20:58:28Z

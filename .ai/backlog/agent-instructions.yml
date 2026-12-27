@@ -291,3 +291,7 @@ entries:
       - "Suggested: a session needing cross-repository work knows its situation. A walk dispatches automatically; any other dispatcher may ask whether the user relays prompts between sessions"
       - "A shaping session on a rolling wave, both sides still being worked out, passes prompts: the user is usually present and answers each side at once"
     created: 2026-12-27T14:08:30Z
+  - id: BL-1285bf
+    title: A worker report opening with `Blocked:` has no handling in shape, nor in a walk, which handles it only from debuggers
+    want: Each dispatcher knows what to do with every opening its agents may send
+    created: 2026-12-27T20:05:56Z

@@ -1,5 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import type { FactDeclaration } from "#metalbrain/facts/types";
+
 /**
  * Kinds of agent-written text with a word cap.
  */
@@ -39,3 +41,20 @@ export const defaultWordCaps = freeze({
  * it, when the config sets no limit.
  */
 export const defaultOutputLimit = 10_000;
+
+/**
+ * Globs of a project's code when nothing states them: every file.
+ */
+export const defaultCodeFiles = freeze(["**/*"] as const);
+
+/**
+ * The facts metalbrain resolves for the instructions of any package, by the name
+ * a definition gives them.
+ */
+export const metalbrainFacts = freeze({
+  "compass": { holds: "text", isOptional: true },
+  "owners": { holds: "list", isOptional: true },
+  "word-caps": { holds: "text", args: wordCapKinds },
+  "agent-limits": { holds: "text", args: "agents" },
+  "code-files": { holds: "list" },
+} as const satisfies Readonly<Record<string, FactDeclaration>>);

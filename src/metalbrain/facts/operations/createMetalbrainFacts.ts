@@ -10,6 +10,7 @@ import type {
  * states and the active extensions.
  */
 export function createMetalbrainFacts({
+  compass,
   wordCaps,
   outputLimit,
   codeFiles,
@@ -32,6 +33,7 @@ export function createMetalbrainFacts({
   packages: readonly ContributingPackage[];
 }): MetalbrainFacts {
   return {
+    compass,
     wordCaps,
     outputLimit,
     codeFiles,

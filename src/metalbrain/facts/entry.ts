@@ -4,6 +4,8 @@ export {
 } from "#metalbrain/facts";
 export type {
   ContributingPackage,
+  FactDeclaration,
+  FactValue,
   FragmentSources,
   MetalbrainFacts,
   MetalbrainPackage,

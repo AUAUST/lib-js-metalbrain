@@ -8,7 +8,7 @@ import type { ProjectSource } from "#metalbrain/commands/ports";
 
 async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
   const [
-    { wordCaps, outputLimit },
+    { compass, wordCaps, outputLimit },
     codeFiles,
     { packages },
     features,
@@ -22,6 +22,7 @@ async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
   ]);
 
   return createMetalbrainFacts({
+    compass,
     wordCaps,
     outputLimit,
     codeFiles,

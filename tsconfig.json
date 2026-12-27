@@ -37,6 +37,9 @@
       "@auaust/metalbrain/instructions/constants": [
         "./src/metalbrain/instructions/constants.ts"
       ],
+      "@auaust/metalbrain/instructions/form": [
+        "./src/metalbrain/instructions/form/entry.ts"
+      ],
       "@auaust/metalbrain/kinds": ["./src/metalbrain/kinds/entry.ts"],
       "@auaust/metalbrain/kinds/constants": [
         "./src/metalbrain/kinds/constants.ts"

@@ -1,6 +1,5 @@
 import { wordCapKinds } from "#metalbrain/facts/constants";
 import { wordCapLabels } from "#metalbrain/instructions/constants";
-import type { BlockFillers } from "#foundation/blocks";
 import type { WordCapKind, WordCaps } from "#metalbrain/facts";
 
 function isWordCapKind(kind: string): kind is WordCapKind {
@@ -11,7 +10,9 @@ function isWordCapKind(kind: string): kind is WordCapKind {
  * Fills a block with a table of the word caps of the kinds it names, in the order
  * given, or of every kind when it names none.
  */
-export function createWordCapsFiller(wordCaps: WordCaps): BlockFillers[string] {
+export function createWordCapsFiller(
+  wordCaps: WordCaps,
+): (...kinds: readonly string[]) => string {
   return (...kinds) => {
     const unknown = kinds.filter((kind) => !isWordCapKind(kind));
 

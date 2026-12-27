@@ -1,0 +1,4 @@
+{
+  "specifier": "instructions/form",
+  "purpose": "The form instructions are defined in: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts."
+}

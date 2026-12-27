@@ -47,3 +47,8 @@ entries:
     happened: shape and walking ask for a reviewer, while this checkout installs only merger, its former name
     expected: the role a skill dispatches is installed under the name it uses
     created: 2026-12-27T22:23:18Z
+  - id: IL-014f69
+    subject: thoroughness limit exceeded
+    happened: whole files of both checkouts read in few calls, passing the standard limit before settling
+    expected: signatures and call sites read first, bodies only where a finding needs them
+    created: 2026-12-27T22:41:05Z

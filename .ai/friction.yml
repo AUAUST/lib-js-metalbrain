@@ -241,3 +241,13 @@ entries:
     tried: read whole domains in one cat
     stopped: output saved to a file, reread by Read
     created: 2026-12-27T22:29:56Z
+  - id: FR-d08cca
+    subject: issue drafts writing references another way than read prints them
+    tried: replacing text in claimed drafts as `issue read` prints it
+    stopped: drafts hold `#{engrenage.1429}` where read prints the full name; matched the draft text instead
+    created: 2026-12-27T22:36:58Z
+  - id: FR-0aab11
+    subject: zsh traps in search commands
+    tried: unquoted --include globs and an echo of equal signs
+    stopped: zsh refused each; rerun quoted
+    created: 2026-12-27T22:41:00Z

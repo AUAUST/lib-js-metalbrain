@@ -118,6 +118,35 @@ describe("the packages metalbrain's config lists", () => {
     );
   });
 
+  test("are left out alone, with a warning, in a version metalbrain does not read", async () => {
+    const project = createProject({
+      extensions: [
+        name,
+        {
+          [name]: {
+            "agents.instructions": { guide: false },
+          },
+        },
+      ],
+      planning: true,
+      instructions: {
+        version: "3.0",
+        entries,
+      },
+    });
+
+    const active = await listActive(project);
+
+    expect(active).toContain("skill/planning");
+    expect(active).not.toContain("rule/subject");
+
+    const findings = await (await loadSource(project)).loadFindings();
+
+    expect(findings.map(({ message }) => message)).toEqual([
+      expect.stringMatching(/version 3\.0.*Update @auaust\/metalbrain\.$/u),
+    ]);
+  });
+
   test("stop on a former name two instructions claim until one is left out", async () => {
     const instructions = [
       {

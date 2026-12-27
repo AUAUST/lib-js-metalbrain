@@ -1,6 +1,6 @@
 import type { ExtensionShape } from "@auaust/nexus/extensions";
 
-import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type { InstructionContribution } from "#metalbrain/instructions/types/InstructionContribution.ts";
 
 /**
  * What contributes instructions to a project, and rules of the shape `Rule`;
@@ -10,7 +10,7 @@ export interface Contributor<
   Rule extends { readonly name: string } = { readonly name: string },
 > extends ExtensionShape<
   {
-    "agents.instructions": InstructionEntry;
+    "agents.instructions": InstructionContribution;
     "agents.rules": Rule;
   },
   object,

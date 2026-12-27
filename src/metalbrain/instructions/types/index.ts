@@ -3,10 +3,12 @@
 export type * from "#metalbrain/instructions/types/BrokenCitation.ts";
 export type * from "#metalbrain/instructions/types/ContributedInstruction.ts";
 export type * from "#metalbrain/instructions/types/Contributor.ts";
+export type * from "#metalbrain/instructions/types/FormerInstruction.ts";
 export type * from "#metalbrain/instructions/types/FragmentConditions.ts";
 export type * from "#metalbrain/instructions/types/GeneratedFrontmatter.ts";
 export type * from "#metalbrain/instructions/types/HarnessFiles.ts";
 export type * from "#metalbrain/instructions/types/HintPattern.ts";
+export type * from "#metalbrain/instructions/types/InstructionContribution.ts";
 export type * from "#metalbrain/instructions/types/InstructionHint.ts";
 export type * from "#metalbrain/instructions/types/InstructionKind.ts";
 export type * from "#metalbrain/instructions/types/InstructionOrigin.ts";

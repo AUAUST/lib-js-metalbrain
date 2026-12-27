@@ -1,6 +1,6 @@
 import type { RegisteredEntry } from "@auaust/nexus/extensions";
 
-import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type { InstructionContribution } from "#metalbrain/instructions/types/InstructionContribution.ts";
 
 interface Source {
   readonly name: string;
@@ -8,7 +8,10 @@ interface Source {
   readonly when?: unknown;
 }
 
-type Contributions = readonly RegisteredEntry<Source, InstructionEntry>[];
+type Contributions = readonly RegisteredEntry<
+  Source,
+  InstructionContribution
+>[];
 
 /**
  * The registry of extensions, read for the instructions they contribute.

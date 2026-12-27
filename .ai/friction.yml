@@ -208,3 +208,8 @@ entries:
     tried: running the worktree gate while Homebrew upgraded packages
     stopped: simdjson was replaced before node@24, so Node failed to load for some minutes; waited for the upgrade to finish
     created: 2026-12-27T20:58:28Z
+  - id: FR-abb005
+    subject: nexus refused contribution
+    tried: reading an unread slot version, expecting a warning as readContribution returns
+    stopped: collectExtensions throws on any refusal; collected again without the package
+    created: 2026-12-27T21:22:56Z

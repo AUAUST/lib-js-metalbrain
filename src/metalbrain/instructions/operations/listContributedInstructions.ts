@@ -4,14 +4,33 @@ import type { RegisteredEntry } from "@auaust/nexus/extensions";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,
+  FormerInstruction,
+  InstructionContribution,
   InstructionSlot,
 } from "#metalbrain/instructions/types";
+
+// @debt a definition stops the sync until sync installs the form (#45)
+function readFormer(
+  contribution: RegisteredEntry<unknown, InstructionContribution>,
+): RegisteredEntry<unknown, FormerInstruction> {
+  const { entry } = contribution;
+
+  if (!("former" in entry)) {
+    throw new Error(
+      `The agent ${entry.kind} "${entry.name}" is contributed as a definition, which sync does not install yet`,
+    );
+  }
+
+  return { ...contribution, entry };
+}
 
 function restoreNames({
   entry,
   formerNames,
-}: RegisteredEntry<unknown, InstructionEntry>): InstructionEntry {
-  return formerNames === undefined ? entry : { ...entry, formerNames };
+}: RegisteredEntry<unknown, FormerInstruction>): InstructionEntry {
+  const { former } = entry;
+
+  return formerNames === undefined ? former : { ...former, formerNames };
 }
 
 /**
@@ -51,7 +70,7 @@ export async function listContributedInstructions<Scope>(
         ? []
         : [
             {
-              entry: restoreNames(contribution),
+              entry: restoreNames(readFormer(contribution)),
               origin: root,
               active: false,
             },
@@ -76,7 +95,7 @@ export async function listContributedInstructions<Scope>(
 
     return [
       {
-        entry: restoreNames(contribution),
+        entry: restoreNames(readFormer(contribution)),
         origin: extension.root,
         active,
         standing: (

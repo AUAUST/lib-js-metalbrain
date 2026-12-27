@@ -21,7 +21,10 @@ import {
   listContributedInstructions,
   listContributingPackages,
 } from "#metalbrain/instructions";
-import { contributionSlots } from "#metalbrain/instructions/constants";
+import {
+  contributionSlots,
+  instructionVersion,
+} from "#metalbrain/instructions/constants";
 import { generatePlanningSheetRules, gitReader } from "#metalbrain/planning";
 import {
   planningInstructions,
@@ -104,7 +107,16 @@ export async function createConfigSource(
             slots: contributionSlots,
           },
           contributes: {
-            "agents.instructions": planningInstructions,
+            "agents.instructions": {
+              version: instructionVersion,
+              entries: map(planningInstructions, (entry) => {
+                return {
+                  kind: entry.kind,
+                  name: entry.name,
+                  former: entry,
+                };
+              }),
+            },
             "agents.rules": [
               {
                 name: planningSheetRule,

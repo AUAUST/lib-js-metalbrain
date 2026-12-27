@@ -2,6 +2,7 @@ import {
   array,
   boolean,
   custom,
+  lazy,
   literal,
   looseObject,
   number,
@@ -12,9 +13,10 @@ import {
   string,
   union,
   variant,
+  type GenericSchema,
 } from "valibot";
 
-import { isFunction } from "@auaust/toolkit";
+import { isFunction, isPlainObject, isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 import type {
   EntryShape,
@@ -27,6 +29,13 @@ import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
 import type {
+  DocumentPart,
+  DocumentReference,
+  FactPart,
+  InstructionDefinition,
+  InstructionDocument,
+} from "#metalbrain/instructions/form";
+import type {
   AgentEntry,
   InstructionEntry,
   InstructionMetadata,
@@ -34,7 +43,11 @@ import type {
   SectionEntry,
   SkillEntry,
 } from "#metalbrain/instructions/ports";
-import type { InstructionKind } from "#metalbrain/instructions/types";
+import type {
+  FormerInstruction,
+  InstructionContribution,
+  InstructionKind,
+} from "#metalbrain/instructions/types";
 import type { Directory, File, Globs } from "#types";
 
 // @debt repeats the marker form `toBlockSyntax` derives from a comment syntax, which this layer below `project` cannot reach
@@ -218,10 +231,19 @@ type EntryFields<Entry extends EntryShape> = Readonly<
   Record<Exclude<keyof Entry, Exclude<keyof EntryShape, "name">>, unknown>
 >;
 
-const metadata = {
+type DefinitionOf<Kind extends InstructionKind> = Extract<
+  InstructionDefinition,
+  { readonly kind: Kind }
+>;
+
+const described = {
   name: string(),
   category: string(),
   default: optional(boolean()),
+};
+
+const metadata = {
+  ...described,
   when: optional(
     custom<NonNullable<InstructionEntry["when"]>>(
       isFunction,
@@ -231,13 +253,27 @@ const metadata = {
   readings: optional(record(string(), picklist(readNeeds))),
 } satisfies EntryFields<InstructionMetadata>;
 
-/**
- * Shape of each entry contributed to the `agents.instructions` slot.
- */
-export const instructionEntry: StandardSchemaV1<
-  unknown,
-  InstructionEntry
-> = variant("kind", [
+const ruleReaders = optional(record(string(), picklist(readNeeds)));
+
+const skillInvocation = optional(picklist(["explicit", "implicit"]));
+
+const agentFields = {
+  description: string(),
+  effort: optional(string()),
+  efforts: optional(
+    object({
+      trivial: optional(string()),
+      involved: optional(string()),
+      complex: optional(string()),
+    }),
+  ),
+  runtimes: optional(record(string(), looseObject({}))),
+  gate: optional(boolean()),
+  thoroughness: optional(string()),
+  ceiling: optional(number()),
+};
+
+const formerEntry: GenericSchema<unknown, InstructionEntry> = variant("kind", [
   object({
     ...metadata,
     kind: literal("section"),
@@ -254,32 +290,152 @@ export const instructionEntry: StandardSchemaV1<
         ),
       ]),
     ),
-    readers: optional(record(string(), picklist(readNeeds))),
+    readers: ruleReaders,
   } satisfies EntryFields<RuleEntry>),
   object({
     ...metadata,
     kind: literal("skill"),
-    invocation: optional(picklist(["explicit", "implicit"])),
+    invocation: skillInvocation,
   } satisfies EntryFields<SkillEntry>),
   object({
     ...metadata,
+    ...agentFields,
     kind: literal("agent"),
-    description: string(),
     body: optional(string()),
-    effort: optional(string()),
-    efforts: optional(
-      object({
-        trivial: optional(string()),
-        involved: optional(string()),
-        complex: optional(string()),
-      }),
-    ),
-    runtimes: optional(record(string(), looseObject({}))),
-    gate: optional(boolean()),
-    thoroughness: optional(string()),
-    ceiling: optional(number()),
   } satisfies EntryFields<AgentEntry>),
 ]);
+
+/**
+ * Shape of each entry whose body is a Markdown text written with markers, the
+ * former form of the `agents.instructions` slot.
+ */
+export const instructionEntry: StandardSchemaV1<
+  unknown,
+  InstructionEntry
+> = formerEntry;
+
+const named = { package: string(), name: string() };
+
+const listJoin = optional(picklist(["and", "or", "lines"]));
+
+const factPart = object({
+  ...named,
+  kind: literal("fact"),
+  args: optional(array(string())),
+  join: listJoin,
+} satisfies Record<keyof FactPart, unknown>);
+
+const documentReference = object({
+  package: string(),
+  document: string(),
+} satisfies Record<keyof DocumentReference, unknown>);
+
+const instructionDocument: GenericSchema<
+  unknown,
+  InstructionDocument
+> = object({
+  text: string(),
+  slots: optional(
+    record(
+      string(),
+      lazy(() => documentPart),
+    ),
+  ),
+} satisfies Record<keyof InstructionDocument, unknown>);
+
+const namedDocument: GenericSchema<
+  unknown,
+  InstructionDocument | DocumentReference
+> = lazy((input) => {
+  return isPlainObject(input) && "package" in input
+    ? documentReference
+    : instructionDocument;
+});
+
+const documentPart: GenericSchema<unknown, DocumentPart> = variant("kind", [
+  factPart,
+  object({ kind: literal("value"), value: string() }),
+  object({
+    kind: literal("read"),
+    documents: array(namedDocument),
+    need: picklist(readNeeds),
+    join: listJoin,
+  }),
+  object({ kind: literal("place"), document: namedDocument }),
+  object({
+    kind: literal("condition"),
+    test: variant("kind", [
+      object({ ...named, kind: literal("extension") }),
+      object({ kind: literal("file"), file: string() }),
+      object({ ...documentReference.entries, kind: literal("document") }),
+    ]),
+  }),
+]);
+
+const definition = {
+  ...described,
+  title: string(),
+  description: string(),
+  body: instructionDocument,
+};
+
+const instructionDefinition: GenericSchema<
+  unknown,
+  InstructionDefinition
+> = variant("kind", [
+  object({
+    ...definition,
+    kind: literal("section"),
+  } satisfies EntryFields<DefinitionOf<"section">>),
+  object({
+    ...definition,
+    kind: literal("rule"),
+    paths: optional(
+      array(
+        lazy((input): GenericSchema<unknown, string | FactPart> => {
+          return isString(input) ? string() : factPart;
+        }),
+      ),
+    ),
+    readers: ruleReaders,
+  } satisfies EntryFields<DefinitionOf<"rule">>),
+  object({
+    ...definition,
+    kind: literal("skill"),
+    invocation: skillInvocation,
+  } satisfies EntryFields<DefinitionOf<"skill">>),
+  object({
+    ...described,
+    ...agentFields,
+    kind: literal("agent"),
+    body: instructionDocument,
+  } satisfies EntryFields<DefinitionOf<"agent">>),
+]);
+
+// @debt a package can state `former` itself, which goes with the marker texts once engrenage and protomatic define theirs
+const formerInstruction = object({
+  kind: picklist(["section", "rule", "skill", "agent"]),
+  name: string(),
+  former: formerEntry,
+} satisfies Record<keyof FormerInstruction, unknown>);
+
+/**
+ * Shape of each entry of the `agents.instructions` slot: a definition, or an
+ * entry upgraded from the former form.
+ */
+export const instructionContribution: StandardSchemaV1<
+  unknown,
+  InstructionContribution
+> = lazy((input): GenericSchema<unknown, InstructionContribution> => {
+  return isPlainObject(input) && "former" in input
+    ? formerInstruction
+    : instructionDefinition;
+});
+
+/**
+ * Version of the instruction contract that definitions are written in.
+ */
+export const instructionVersion = "2.0";
 
 /**
  * The `agents.instructions` slot, for any extension opening it to state as is,
@@ -288,8 +444,23 @@ export const instructionEntry: StandardSchemaV1<
 export const instructionSlot = freeze({
   nameScope: "kind",
   packages: agentsPackageSource,
-  entry: instructionEntry,
-} as const) satisfies SlotDeclaration<InstructionEntry>;
+  version: instructionVersion,
+  former: [
+    {
+      entry: instructionEntry,
+      upgrade: (entry: InstructionEntry) => {
+        return {
+          value: {
+            kind: entry.kind,
+            name: entry.name,
+            former: entry,
+          } satisfies FormerInstruction,
+        };
+      },
+    },
+  ],
+  entry: instructionContribution,
+} as const) satisfies SlotDeclaration<InstructionContribution>;
 
 /**
  * The slots a config's `extensions` choose among.

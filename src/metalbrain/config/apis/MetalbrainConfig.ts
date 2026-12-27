@@ -1,3 +1,5 @@
+import type { Finding } from "@auaust/nexus/options";
+
 import type { HostFunctions } from "#metalbrain/config/ports";
 import type { MetalbrainOptions } from "#metalbrain/config/types";
 import type { Directory, File } from "#types";
@@ -21,6 +23,11 @@ export interface MetalbrainConfig {
    * @throws {Error} One is invalid or unknown.
    */
   validate(): Promise<void>;
+  /**
+   * What the options loaded so far state that is accepted though their author
+   * may have to act on it, each once.
+   */
+  findings(): readonly Finding[];
   /**
    * The options on agents, all but `github`, `extensions` and `host`.
    *

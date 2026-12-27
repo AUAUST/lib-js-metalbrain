@@ -234,7 +234,7 @@ export async function createConfigSource(
     async loadFindings() {
       const { findings } = await loadContributors();
 
-      return findings;
+      return [...config.findings(), ...findings];
     },
     loadRuntimes() {
       return Promise.resolve(map(ownAgents, ({ name }) => runtimes[name]));

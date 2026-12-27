@@ -1,9 +1,9 @@
 import { picklist, string } from "valibot";
 
+import { declare, declareObject } from "@auaust/nexus/options";
 import { map } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import { declare, declareObject } from "#foundation/options";
 import {
   closeReasonMeanings,
   fieldMeanings,

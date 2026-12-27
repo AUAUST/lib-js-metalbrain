@@ -1,6 +1,6 @@
 import type { GenericSchema, InferOutput } from "valibot";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 
 export function validateHookPayload<Schema extends GenericSchema>(
   schema: Schema,

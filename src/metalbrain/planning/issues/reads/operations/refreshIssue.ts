@@ -12,7 +12,7 @@ import {
 import { isString } from "@auaust/toolkit";
 import { record } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   readApiIssue,
   readApiRepository,

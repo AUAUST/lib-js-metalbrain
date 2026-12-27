@@ -1,3 +1,5 @@
+taps:
+  - {id: IL-f9ba29, at: 2026-12-27T08:31:09Z, note: unquoted globs in shell commands}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from
@@ -29,3 +31,8 @@ entries:
     happened: npm view typed for a registry lookup; the hook refused it, rerun through pnpm
     expected: every package manager command through pnpm
     created: 2026-12-26T17:26:04Z
+  - id: IL-7a23c0
+    subject: shell output past the output limit
+    happened: printed whole files and typecheck logs past 10k characters in most reading calls
+    expected: output bounded to the lines the next edit needs
+    created: 2026-12-27T08:30:56Z

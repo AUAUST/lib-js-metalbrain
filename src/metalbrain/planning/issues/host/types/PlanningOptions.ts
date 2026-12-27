@@ -1,4 +1,5 @@
-import type { OutputOf } from "#foundation/options";
+import type { OutputOf } from "@auaust/nexus/options";
+
 import type { declareContractNames } from "#metalbrain/planning/options";
 
 /**

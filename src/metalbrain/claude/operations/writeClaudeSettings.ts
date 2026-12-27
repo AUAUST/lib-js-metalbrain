@@ -11,7 +11,7 @@ import {
   type JsonValue,
 } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   claudeHiddenAttribution,
   claudeHookMarkers,

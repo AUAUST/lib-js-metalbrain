@@ -32,7 +32,7 @@ export function createConfigProvider({
   ): Promise<MetalbrainConfig | undefined> {
     const { loadConfig } = await import("#metalbrain/config");
 
-    const loaded = await loadConfig(directory, { reporter: getReporter() });
+    const loaded = await loadConfig(directory);
 
     if (loaded === undefined) {
       return;

@@ -20,6 +20,12 @@ function createProject(entry: object) {
     },
     files: {
       ".git/HEAD": "",
+      ".config/metalbrain.mjs": `export default {
+  preferred: ["claude"],
+  extensions: ["@fixtures/instructions"],
+  citations: { lasting: ["a.md", "a.md"] },
+};
+`,
     },
   });
 }
@@ -41,7 +47,7 @@ function countIn(output: string, text: string): number {
 }
 
 test(
-  "a field no instruction takes is named once by sync and agents check, by no other command or hook",
+  "a field no instruction takes and a repeated item are named once by sync and agents check, by no other command or hook",
   { timeout: binaryTimeout },
   () => {
     const { root } = createProject({ flavor: "sweet" });
@@ -50,6 +56,7 @@ test(
       const { output } = runExecutable(root, ["metalbrain", ...args]);
 
       expect(countIn(output, "`flavor`"), output).toBe(1);
+      expect(countIn(output, "citations.lasting"), output).toBe(1);
     }
 
     for (const { status, output } of [
@@ -58,6 +65,7 @@ test(
     ]) {
       expect(status, output).toBe(0);
       expect(output).not.toContain("`flavor`");
+      expect(output).not.toContain("citations.lasting");
     }
   },
 );

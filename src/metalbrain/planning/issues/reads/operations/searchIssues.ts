@@ -11,7 +11,7 @@ import {
 
 import { assemble } from "@auaust/toolkit/array";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   splitRepository,
   type GithubClient,

@@ -2,7 +2,7 @@ import { array, nullish, number, object, picklist, string } from "valibot";
 
 import { isArray } from "@auaust/toolkit";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   fetchLinkedIssues,
   splitRepository,

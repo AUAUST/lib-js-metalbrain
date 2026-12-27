@@ -17,12 +17,12 @@ src/  The published package, within the Compass.  (global roles: types constants
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
-│  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Prepare external processes: their binary, their arguments and the lock keeping two from running at once.
 │  ├─ references  Parse and render references to GitHub repositories, issues and local issue drafts, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
-│  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
+│  ├─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
+│  └─ validation  Validate data against a schema, naming each issue, and the schemas of paths and globs.
 └─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < git < instructions < runtimes < planning < claude < config < lint < commands  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.
    ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
    ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.

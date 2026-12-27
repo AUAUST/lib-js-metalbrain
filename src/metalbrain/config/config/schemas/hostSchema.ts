@@ -1,8 +1,8 @@
 import { custom, exactOptional } from "valibot";
 
+import { closedObjectSchema, declare } from "@auaust/nexus/options";
 import { isFunction } from "@auaust/toolkit";
 
-import { closedObjectSchema, declare } from "#foundation/options";
 import type { HostFunctions } from "#metalbrain/config/ports";
 
 function functionSchema<Name extends keyof HostFunctions>() {

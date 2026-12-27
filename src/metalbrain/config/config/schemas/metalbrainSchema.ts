@@ -1,4 +1,5 @@
-import { declare, declareObject, unset } from "#foundation/options";
+import { declare, declareObject, unset } from "@auaust/nexus/options";
+
 import { declareClaudeOptions } from "#metalbrain/claude";
 import { extensionsSchema } from "#metalbrain/config/config/schemas/extensionsSchema.ts";
 import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";

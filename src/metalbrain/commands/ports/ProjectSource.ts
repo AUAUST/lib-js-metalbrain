@@ -98,8 +98,8 @@ export interface ProjectSource {
     readonly instructions: readonly ContributedInstruction[];
   }>;
   /**
-   * What the project's extensions state that metalbrain accepts though its user
-   * may have to act on it, each once.
+   * What the project's options and extensions state that metalbrain accepts
+   * though its user may have to act on it, each once.
    */
   loadFindings(): Promise<readonly ProjectFinding[]>;
   /**

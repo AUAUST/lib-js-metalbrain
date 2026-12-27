@@ -10,6 +10,7 @@ export type * from "#metalbrain/config/types";
 
 // @barrel operations
 export { loadConfig } from "#metalbrain/config/operations/loadConfig.ts";
+export { readOwnPackage } from "#metalbrain/config/operations/readOwnPackage.ts";
 // @end
 
 // @barrel ports

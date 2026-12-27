@@ -16,11 +16,10 @@ import type { IssueShapeAudience } from "#metalbrain/planning/issues/contract/ty
 
 vi.stubEnv("GH_TOKEN", "t");
 
-const contractNames = declareContractNames("sync").resolve(
-  undefined,
-  {},
-  "contract",
-);
+const contractNames = declareContractNames("sync").resolve(undefined, {
+  context: {},
+  path: [],
+});
 
 const access = {
   repository: "o/r",

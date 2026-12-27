@@ -4,10 +4,6 @@ import { defineConfig, loadConfig } from "#metalbrain/config";
 import { createMetalbrainConfig } from "#metalbrain/config/factories/createMetalbrainConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
-const context = {
-  reporter: { warn: vi.fn() },
-};
-
 test("fills the options a config leaves unset, ignoring `package.json`", async () => {
   const project = createTemporaryProject({
     ".git/HEAD": "",
@@ -21,7 +17,7 @@ test("fills the options a config leaves unset, ignoring `package.json`", async (
     }),
   });
 
-  const config = await loadConfig(project.resolve("packages/site"), context);
+  const config = await loadConfig(project.resolve("packages/site"));
 
   expect(config).toMatchObject({
     root: project.root,
@@ -53,12 +49,12 @@ test("takes the nearest config, never one above the Git root", async () => {
   });
 
   expect(
-    await loadConfig(project.resolve("repository/source"), context),
+    await loadConfig(project.resolve("repository/source")),
   ).toBeUndefined();
 
-  expect(
-    await loadConfig(project.resolve("repository/nested"), context),
-  ).toMatchObject({ root: project.resolve("repository/nested") });
+  expect(await loadConfig(project.resolve("repository/nested"))).toMatchObject({
+    root: project.resolve("repository/nested"),
+  });
 });
 
 test("searches the start directory alone outside a repository", async () => {
@@ -67,7 +63,7 @@ test("searches the start directory alone outside a repository", async () => {
     "source/.gitkeep": "",
   });
 
-  expect(await loadConfig(project.resolve("source"), context)).toBeUndefined();
+  expect(await loadConfig(project.resolve("source"))).toBeUndefined();
 });
 
 test.each([
@@ -78,41 +74,124 @@ test.each([
   ],
   [
     '{ host: { format: "prettier" } }',
-    /metalbrain\.ts[\s\S]*function[\s\S]*host\.format/u,
+    /metalbrain\.ts: host\.format [\s\S]*function/u,
   ],
 ])("names the file and key of the invalid %s", async (input, message) => {
   const project = createTemporaryProject({
     ".config/metalbrain.ts": `export default ${input};\n`,
   });
 
-  const config = await loadConfig(project.root, context);
+  const config = await loadConfig(project.root);
 
   await expect(config?.validate()).rejects.toThrow(message);
 });
 
-test("warns of an option once, however often it is read", async () => {
-  const warn = vi.fn();
+test("lists every mistake of a config, each naming its file and option", async () => {
+  const project = createTemporaryProject({
+    ".config/metalbrain.ts": `export default {
+  outputLimit: "many",
+  citations: { lasting: [1] },
+  github: () => ({
+    planning: "on",
+    repositories: {
+      "my.app": { repository: "acme/app", visibility: "public" },
+      lib: { repository: "acme/lib", visibility: "secret" },
+    },
+  }),
+  extensions: ["./subject"],
+  host: { format: "prettier" },
+};
+`,
+  });
 
-  const config = createMetalbrainConfig(
-    {
+  const config = await loadConfig(project.root);
+
+  const { message } = await config!.validate().then(
+    () => {
+      return new Error("accepted");
+    },
+    (error: Error) => error,
+  );
+
+  for (const option of [
+    "outputLimit",
+    "citations.lasting.0",
+    "github.planning",
+    "github.repositories.lib.visibility",
+    "extensions.0",
+    "host.format",
+  ]) {
+    expect(message).toContain(
+      `${project.resolve(".config/metalbrain.ts")}: ${option} `,
+    );
+  }
+});
+
+test("refuses a short name no reference can hold, taking one that drops a repository", async () => {
+  function validate(repositories: object) {
+    return createMetalbrainConfig({
       root: "/project",
-      file: "/project/.config/metalbrain.ts",
+      file: "metalbrain.ts",
       input: {
-        citations: { lasting: ["a.md", "a.md"] },
+        outputLimit: "many",
+        github: { repositories },
+      },
+    }).validate();
+  }
+
+  await expect(
+    validate({
+      "my.app": { repository: "acme/app", visibility: "public" },
+    }),
+  ).rejects.toThrow(
+    /outputLimit[\s\S]*metalbrain\.ts: github\.repositories is invalid: Short name `my\.app`/u,
+  );
+
+  await expect(validate({ "my.app": false })).rejects.not.toThrow("my.app");
+});
+
+test("asks a config written for 0.1.0 for each repository's visibility", async () => {
+  const config = createMetalbrainConfig({
+    root: "/project",
+    file: "metalbrain.ts",
+    input: {
+      github: {
+        repositories: {
+          app: "acme/app",
+          lib: "https://github.com/acme/lib",
+          old: false,
+          kit: { repository: "acme/kit", visibility: "public" },
+        },
       },
     },
-    {
-      reporter: { warn },
-    },
+  });
+
+  await expect(config.loadGithub()).rejects.toThrow(
+    /metalbrain\.ts: github\.repositories\.app .*the visibility of `acme\/app`.*`github\.repositories\.app\.visibility`\n.*the visibility of `acme\/lib`.*`github\.repositories\.lib\.visibility`$/u,
   );
+});
+
+test("states an option's warning once, however often it is read", async () => {
+  const config = createMetalbrainConfig({
+    root: "/project",
+    file: "/project/.config/metalbrain.ts",
+    input: {
+      citations: { lasting: ["a.md", "a.md"] },
+    },
+  });
 
   await config.validate();
 
   await config.loadAgents();
 
-  await config.loadAgents();
-
-  expect(warn).toHaveBeenCalledOnce();
+  expect(config.findings()).toEqual([
+    expect.objectContaining({
+      severity: "warning",
+      message: expect.stringMatching(
+        /^\/project\/\.config\/metalbrain\.ts: citations\.lasting .*a\.md/u,
+      ),
+    }),
+  ]);
 });
 
 test("computes only the options asked for, each once", async () => {
@@ -120,18 +199,15 @@ test("computes only the options asked for, each once", async () => {
   const computeGithub = vi.fn();
   const format = vi.fn();
 
-  const config = createMetalbrainConfig(
-    {
-      root: "/project",
-      file: "/project/.config/metalbrain.ts",
-      input: defineConfig({
-        compass: computeCompass,
-        github: computeGithub,
-        host: { format },
-      }),
-    },
-    context,
-  );
+  const config = createMetalbrainConfig({
+    root: "/project",
+    file: "/project/.config/metalbrain.ts",
+    input: defineConfig({
+      compass: computeCompass,
+      github: computeGithub,
+      host: { format },
+    }),
+  });
 
   const host = await config.loadHost();
 

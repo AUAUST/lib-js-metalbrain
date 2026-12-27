@@ -11,7 +11,7 @@ import {
 } from "valibot";
 
 import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { readTextFile } from "#metalbrain/files";
 import type { File } from "#types";
 

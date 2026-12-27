@@ -4,7 +4,7 @@ import { array, looseObject, optional, string, union } from "valibot";
 
 import { isString } from "@auaust/toolkit";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   claudeAgentsDir,
   claudeFile,

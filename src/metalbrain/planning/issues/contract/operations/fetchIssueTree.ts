@@ -14,7 +14,7 @@ import {
   type InferOutput,
 } from "valibot";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   splitRepository,
   type GithubClient,

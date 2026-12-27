@@ -25,7 +25,7 @@ export async function loadHostedSource(
     readonly filesystem: Filesystem;
   },
 ): Promise<ProjectSource | undefined> {
-  const config = await loadConfig(root, options);
+  const config = await loadConfig(root);
 
   return config?.root === root
     ? createCheckedSource(config, options)

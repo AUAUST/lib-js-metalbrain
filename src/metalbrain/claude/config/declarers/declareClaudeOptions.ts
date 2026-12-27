@@ -1,6 +1,7 @@
 import { boolean, picklist } from "valibot";
 
-import { declare, unset } from "#foundation/options";
+import { declare, unset } from "@auaust/nexus/options";
+
 import {
   defaultSubagentCacheTtl,
   subagentCacheTtls,

@@ -1,8 +1,8 @@
 import { boolean, looseObject, optional } from "valibot";
 
 import { readJsonValue } from "#foundation/json";
-import { validate } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
+import { validate } from "#foundation/validation";
 import { claudeHooks, claudeSettingsFile } from "#metalbrain/claude/constants";
 import { hasHook } from "#metalbrain/claude/utils/hasHook.ts";
 import { readHookGroups } from "#metalbrain/claude/utils/readHookGroups.ts";

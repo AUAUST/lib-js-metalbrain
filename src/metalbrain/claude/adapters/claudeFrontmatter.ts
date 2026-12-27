@@ -1,6 +1,6 @@
 import { pick } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { claudeAgentSchema } from "#metalbrain/claude/config/schemas/claudeAgentSchema.ts";
 import {
   claudeAgentFrontmatterKeys,

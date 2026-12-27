@@ -2,8 +2,8 @@ import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options";
 import { parseStem } from "#foundation/references";
+import { validate } from "#foundation/validation";
 import { fetchIssue, isSameIssue } from "#metalbrain/planning/issues/contract";
 import { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDraft.ts";
 import { createManifestSchema } from "#metalbrain/planning/issues/drafts/utils/createManifestSchema.ts";

@@ -1,16 +1,18 @@
 import { boolean, nonEmpty, picklist, pipe, string } from "valibot";
 
-import { toArray } from "@auaust/toolkit/array";
-
 import {
   declare,
   declareList,
   declareObject,
+  unset,
+} from "@auaust/nexus/options";
+import { toArray } from "@auaust/toolkit/array";
+
+import {
   directorySchema,
   globSchema,
   globsSchema,
-  unset,
-} from "#foundation/options";
+} from "#foundation/validation";
 import { scratchpadFile } from "#metalbrain/backlog/constants";
 import {
   defaultOutputLimit,

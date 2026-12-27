@@ -17,9 +17,9 @@ import {
   type GenericSchema,
 } from "valibot";
 
+import { closedObjectSchema } from "@auaust/nexus/options";
 import { record } from "@auaust/toolkit/object";
 
-import { closedObjectSchema } from "#foundation/options";
 import { parseWorkReference } from "#foundation/references";
 import {
   findContractMeaning,

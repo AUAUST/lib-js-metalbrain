@@ -1,6 +1,6 @@
 import { array, optional, string } from "valibot";
 
-import { closedObjectSchema } from "#foundation/options";
+import { closedObjectSchema } from "@auaust/nexus/options";
 
 // @debt validates what an agent registry entry holds for Claude Code, which no option declares, so it sits outside its role's contract
 export const claudeAgentSchema = closedObjectSchema({

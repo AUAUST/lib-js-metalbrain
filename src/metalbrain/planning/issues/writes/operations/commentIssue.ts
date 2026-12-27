@@ -1,6 +1,6 @@
 import { number, object, string } from "valibot";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   isMissingResource,
   readApiIssue,

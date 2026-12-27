@@ -3,7 +3,9 @@ import { basename } from "node:path";
 
 import { string } from "valibot";
 
-import { closedObjectSchema, validate } from "#foundation/options";
+import { closedObjectSchema } from "@auaust/nexus/options";
+
+import { validate } from "#foundation/validation";
 import { instructionDirectories } from "#metalbrain/instructions/constants";
 import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";

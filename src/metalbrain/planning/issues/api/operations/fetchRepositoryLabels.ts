@@ -1,6 +1,6 @@
 import { array, nullish, number, object, string } from "valibot";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { splitRepository } from "#metalbrain/planning/issues/api/utils/splitRepository.ts";
 import type { GithubClient } from "#metalbrain/planning/issues/api/types";
 

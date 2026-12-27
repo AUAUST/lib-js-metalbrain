@@ -1,15 +1,18 @@
 import { looseObject, optional } from "valibot";
 
+import {
+  declareObject,
+  readOptions,
+  type Declaration,
+  type Finding,
+} from "@auaust/nexus/options";
 import { isFunction } from "@auaust/toolkit";
 import { cacheAsync, once } from "@auaust/toolkit/function";
 import { fromEntries, keys } from "@auaust/toolkit/object";
 
-import {
-  declareObject,
-  validate,
-  type WarningContext,
-} from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
+import { readOwnPackage } from "#metalbrain/config/operations/readOwnPackage.ts";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
 import type { Directory, File } from "#types";
 
@@ -38,24 +41,20 @@ async function loadSchema() {
 }
 
 /**
- * Creates the config `file` exports as `input`, its options warning through
- * `context` as they load.
+ * Creates the config `file` exports as `input`.
  *
  * @throws {Error} `input` is no object.
  * @confined
  */
-export function createMetalbrainConfig(
-  {
-    root,
-    file,
-    input,
-  }: {
-    readonly root: Directory;
-    readonly file: File;
-    readonly input: unknown;
-  },
-  context: WarningContext,
-): MetalbrainConfig {
+export function createMetalbrainConfig({
+  root,
+  file,
+  input,
+}: {
+  readonly root: Directory;
+  readonly file: File;
+  readonly input: unknown;
+}): MetalbrainConfig {
   const stated: Readonly<
     Record<string, unknown>
   > = validate(inputSchema, input, file);
@@ -82,28 +81,47 @@ export function createMetalbrainConfig(
     return fromEntries(values);
   }
 
+  const findings = new Map<string, Finding>();
+
+  /**
+   * What `declaration` makes of the values the file states under `names`.
+   *
+   * @effectful
+   */
+  async function read<Input, Output, Context>(
+    declaration: Declaration<Input, Output, Context>,
+    names: readonly string[],
+  ) {
+    const [
+      owner,
+      value,
+    ] = await Promise.all([readOwnPackage(), readValues(names)]);
+
+    return readOptions(declaration, {
+      owner,
+      sources: [
+        {
+          name: file,
+          kind: "statement",
+          value,
+        },
+      ],
+      report(finding) {
+        findings.set(finding.key, finding);
+      },
+    });
+  }
+
   /** @effectful */
   async function resolve(names: readonly string[]) {
-    const [
-      schema,
-      values,
-    ] = await Promise.all([loadSchema(), readValues(names)]);
+    const reading = await read(await loadSchema(), names);
 
-    return schema.resolve(
-      validate(schema.schema, values, file),
-      { ...context, repository: undefined },
-      file,
-    );
+    return reading.resolve({ repository: undefined });
   }
 
   /** @effectful */
   async function validateOptions() {
-    const [
-      { schema },
-      values,
-    ] = await Promise.all([loadSchema(), readValues(keys(stated))]);
-
-    validate(schema, values, file);
+    await read(await loadSchema(), keys(stated));
 
     await Promise.all([loadAgents(), loadGithub(), loadExtensions()]);
   }
@@ -145,19 +163,18 @@ export function createMetalbrainConfig(
 
   /** @effectful */
   async function loadHost() {
-    const { host } = hostKeySchema.resolve(
-      validate(hostKeySchema.schema, await readValues(["host"]), file),
-      context,
-      file,
-    );
+    const reading = await read(hostKeySchema, ["host"]);
 
-    return host;
+    return reading.resolve({}).host;
   }
 
   return {
     root,
     file,
     validate: validateOptions,
+    findings() {
+      return [...findings.values()];
+    },
     loadAgents,
     loadGithub,
     loadExtensions,

@@ -4,9 +4,9 @@ import {
   libraryChoicesSchema,
   packageNameSchema,
 } from "@auaust/nexus/extensions/schemas";
+import { declare } from "@auaust/nexus/options";
 import { isPlainObject } from "@auaust/toolkit";
 
-import { declare } from "#foundation/options";
 import type {
   ExtensionsOption,
   PackageChoices,

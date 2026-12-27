@@ -22,10 +22,10 @@ await launch(async () => {
       }),
     }),
     onError: reportFailure,
-    async resolveDebug(context) {
+    async resolveDebug() {
       const { loadConfig } = await import("#metalbrain/config");
 
-      await loadConfig(process.cwd(), context);
+      await loadConfig(process.cwd());
     },
   };
 });

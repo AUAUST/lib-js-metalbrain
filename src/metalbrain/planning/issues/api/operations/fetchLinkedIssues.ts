@@ -1,6 +1,6 @@
 import { array, number, object, picklist, string } from "valibot";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { readApiRepository } from "#metalbrain/planning/issues/api/utils/readApiRepository.ts";
 import { splitRepository } from "#metalbrain/planning/issues/api/utils/splitRepository.ts";
 import type {

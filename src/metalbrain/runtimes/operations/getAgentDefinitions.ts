@@ -1,4 +1,4 @@
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { agentSchema } from "#metalbrain/runtimes/config/schemas/agentSchema.ts";
 import type { InstructionRegistry } from "#metalbrain/instructions";
 import type { AgentDefinition } from "#metalbrain/runtimes/types";

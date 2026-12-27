@@ -31,11 +31,10 @@ import { runGit } from "#tests/helpers/runGit.ts";
 
 vi.stubEnv("GH_TOKEN", "t");
 
-const contractNames = declareContractNames("sync").resolve(
-  undefined,
-  {},
-  "contract",
-);
+const contractNames = declareContractNames("sync").resolve(undefined, {
+  context: {},
+  path: [],
+});
 
 const repositoryUrl = "https://api.github.com/repos/o/r";
 

@@ -145,3 +145,8 @@ entries:
     tried: planning issue create and check with "$1" and "$R" in one multi-step command
     stopped: hook refused the whole command, its earlier steps included; resent with literal refs
     created: 2026-12-27T01:41:46Z
+  - id: FR-9912ab
+    subject: comparing against an earlier commit extracted beside the checkout
+    tried: timed hooks of an extracted commit sharing the checkout node_modules
+    stopped: the dropped c12 was missing there, so hooks failed open and looked faster; gave the copy its own node_modules
+    created: 2026-12-27T08:30:58Z

@@ -4,3 +4,8 @@ entries:
     need: moving metalbrain entries out of the engrenage backlog
     instead: a hand-copy plan in .ai/reports/analyser-migration.md
     created: 2026-12-25T21:55:28Z
+  - id: MI-cc9798
+    subject: finding an installed package for the extension registry
+    need: nexus asks each tool for a package version, root and modules by subpath
+    instead: src/foundation/data/operations/findInstalledPackage.ts, near identical in engrenage
+    created: 2026-12-27T08:30:59Z

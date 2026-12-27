@@ -1,5 +1,5 @@
 import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { resolveWithin } from "#metalbrain/files";
 import { githubSnapshotSchema } from "#metalbrain/planning/issues/api/config/schemas/githubSnapshotSchema.ts";
 import { locateGithubSnapshot } from "#metalbrain/planning/issues/api/utils/locateGithubSnapshot.ts";

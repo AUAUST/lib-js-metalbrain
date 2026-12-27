@@ -9,7 +9,7 @@ import {
 } from "valibot";
 
 import { readJsonValue } from "#foundation/json";
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import type { File } from "#types";
 
 const hooksSchema = optional(

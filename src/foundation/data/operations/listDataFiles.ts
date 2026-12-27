@@ -6,7 +6,7 @@ import { looseObject, optional, record, string, unknown } from "valibot";
 
 import { isString } from "@auaust/toolkit";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import type { File } from "#types";
 
 const manifestSchema = looseObject({

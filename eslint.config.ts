@@ -31,7 +31,6 @@ export default defineEslintConfig.at(import.meta.url)(
       "bin/metalbrain/logs/index.ts",
       "bin/metalbrain/planning/issue/index.ts",
       "src/foundation/filesystem/factories/createFilesystem.ts",
-      "src/foundation/options/utils/createResolver.ts",
       "src/foundation/shell/operations/parseShell.ts",
       "src/metalbrain/claude/operations/readClaudeTranscript.ts",
       "src/metalbrain/commands/adapters/createConfigSource.ts",

@@ -14,7 +14,7 @@ import { map, sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 import type { Reporter } from "@auaust/extendo/reports";
 
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import { resolveWithin } from "#metalbrain/files";
 import { scopesHeader } from "#metalbrain/planning/issues/api/constants";
 import { fetchSnapshotLabels } from "#metalbrain/planning/issues/api/operations/fetchSnapshotLabels.ts";

@@ -1,7 +1,7 @@
 import { integer, minValue, number, pipe, record, string } from "valibot";
 
 import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import {
   instructionDirectories,
   mainRole,

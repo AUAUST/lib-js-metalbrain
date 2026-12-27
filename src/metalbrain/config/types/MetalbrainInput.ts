@@ -1,6 +1,6 @@
+import type { InputOf } from "@auaust/nexus/options";
 import type { MaybeAsyncFn } from "@auaust/toolkit/types";
 
-import type { InputOf } from "#foundation/options";
 import type { metalbrainSchema } from "#metalbrain/config/config/schemas/metalbrainSchema.ts";
 import type { HostFunctions } from "#metalbrain/config/ports";
 

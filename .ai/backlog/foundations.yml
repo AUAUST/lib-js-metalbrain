@@ -20,11 +20,3 @@ entries:
     leads:
       - foundation/markdown had splitFrontmatter but no renderer; each site wrote the --- fences itself (grep, before 2026-12-06)
     created: 2026-12-02T18:55:52Z
-  - id: BL-6869cb
-    title: Metalbrain validates data that is no option through the options code it will delete
-    sites:
-      - src/foundation/options
-      - AUAUST/lib-js-metalbrain#21
-    why: About 30 files validate GitHub answers and frontmatter with it, and nexus keeps its own internal
-    want: "validate has a foundation of its own once #21 deletes the options code"
-    created: 2026-12-27T01:35:48Z

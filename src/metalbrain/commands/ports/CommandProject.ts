@@ -133,7 +133,8 @@ export interface CommandProject extends BriefHost {
    */
   checkAgents(): Promise<readonly AgentCheckFinding[]>;
   /**
-   * Reports what the project's extensions state that its user may have to act on.
+   * Reports what the project's options and extensions state that its user
+   * may have to act on.
    */
   reportFindings(): Promise<void>;
   /**

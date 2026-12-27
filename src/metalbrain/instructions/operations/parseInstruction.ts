@@ -2,7 +2,7 @@ import { array, looseObject, optional, string } from "valibot";
 import { parse } from "yaml";
 
 import { splitFrontmatter } from "#foundation/markdown";
-import { validate } from "#foundation/options";
+import { validate } from "#foundation/validation";
 import type { File } from "#types";
 
 const metadataSchema = looseObject({

@@ -13,7 +13,8 @@ import {
   string,
 } from "valibot";
 
-import { closedObjectSchema } from "#foundation/options";
+import { closedObjectSchema } from "@auaust/nexus/options";
+
 import { thoroughnessLevels } from "#metalbrain/hooks";
 import { readNeeds } from "#metalbrain/instructions/constants";
 import { efforts } from "#metalbrain/runtimes/constants";

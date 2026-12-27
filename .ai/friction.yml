@@ -140,3 +140,8 @@ entries:
     tried: wc over files listed by fd, which is not installed
     stopped: wc read stdin until the timeout; killed it and listed files with rg
     created: 2026-12-27T01:34:06Z
+  - id: FR-711fe8
+    subject: metalbrain text arguments refused in double quotes
+    tried: planning issue create and check with "$1" and "$R" in one multi-step command
+    stopped: hook refused the whole command, its earlier steps included; resent with literal refs
+    created: 2026-12-27T01:41:46Z

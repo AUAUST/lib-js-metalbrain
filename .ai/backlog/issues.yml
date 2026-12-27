@@ -286,3 +286,10 @@ entries:
     why: the hook parses only issue creation, edits and comments; an issue title given through a variable reads as absent
     want: every gh write of text to a public repository meets the disclosure policy, an unreadable title refused as an unreadable body is
     created: 2026-12-25T22:47:52Z
+  - id: BL-f785f6
+    title: The check of private repository references misses a private project named without its owner
+    why: "A draft naming a private project by its bare name passed for this public repository; #7 had long named one in full"
+    want: A draft for a public repository naming a private one in any form is refused before publishing
+    leads:
+      - A bare private project name passed `planning issue check` on a new draft, removed by hand before publishing (2026-12-27). Bears on what the check matches.
+    created: 2026-12-27T01:43:25Z

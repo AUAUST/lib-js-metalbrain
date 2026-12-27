@@ -165,6 +165,7 @@ issues:
     - BL-7166af
     - BL-608d35
     - BL-63e295
+    - BL-f785f6
 records:
   purpose: The backlog, agent logs and debt markers, their IDs and commands.
   entries:
@@ -179,12 +180,6 @@ records:
     - BL-29001e
     - BL-9b6979
     - BL-9e754e
-structure:
-  purpose: Placement and naming of the modules metalbrain is made of.
-  entries:
-    - BL-c0ec47
-    - BL-88b435
-    - BL-275ae4
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:

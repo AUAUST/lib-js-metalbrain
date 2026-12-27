@@ -6,6 +6,7 @@ taps:
   - {id: BL-aab2db, at: 2026-12-17T10:34:25Z, note: "Met scaffolding admin-invoice: the user approved the raise and the file was edited by script, no command doing it"}
   - {id: BL-df9230, at: 2026-12-19T17:51:07Z, note: "Same for the structure rule: fixed globs (**/*.ts, **/*.tsx, **/*.js, **/*.py, **/*.liquid) miss other languages; the project map environment paths would select it exactly"}
   - {id: BL-ceea23, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
+  - {id: BL-befa1c, at: 2026-12-27T14:00:37Z, note: "On 2026-12-27 an edited shared/design.md, included by skills, never reached the installed skills through sync, while an edited compatibility.md, referenced directly, did."}
 entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently

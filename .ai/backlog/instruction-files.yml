@@ -243,3 +243,12 @@ entries:
     facts:
       - merging became reviewing in 0.3.0 without formerNames, and 0.4.0, which added formerNames, left it undeclared (read at ce6647a).
     created: 2026-12-27T15:42:16Z
+  - id: BL-d5e001
+    title: Metalbrain filters unreadable contributed entries itself because nexus stops on any refused entry
+    sites:
+      - src/metalbrain/instructions/operations/collectContributors.ts
+      - AUAUST/lib-js-metalbrain#45
+    want: nexus, their owner, leaves out the refused entry or contribution with its finding, and metalbrain's own handling goes
+    facts:
+      - nexus 0.0.1's collectExtensions throws ExtensionsError on any refusal, naming a refused entry only by position in the message (run in a test, ee6709f)
+    created: 2026-12-27T21:25:36Z

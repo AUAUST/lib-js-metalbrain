@@ -213,3 +213,13 @@ entries:
     tried: reading an unread slot version, expecting a warning as readContribution returns
     stopped: collectExtensions throws on any refusal; collected again without the package
     created: 2026-12-27T21:22:56Z
+  - id: FR-b98414
+    subject: config module cached between loads in a test
+    tried: rewriting .config/metalbrain.mjs in a test project, then loading its source again
+    stopped: import caches the module, so the former config answered; used a second project
+    created: 2026-12-27T21:44:08Z
+  - id: FR-01bdcd
+    subject: cd in one parallel shell call moving the next ones
+    tried: cd into a skill folder in one call, then root-relative paths in another of the same batch
+    stopped: the directory carried over and the file was not found; reran from the root
+    created: 2026-12-27T21:45:53Z

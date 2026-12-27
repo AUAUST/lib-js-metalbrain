@@ -56,7 +56,7 @@ test(
     expect(result.status, result.stderr).toBe(0);
 
     expect(readHookOutput(result.stdout).systemMessage).toMatch(
-      /^metalbrain hook claude PostToolUse lintEdit did not run, so its checks are off: .*Invalid/v,
+      /^metalbrain hook claude PostToolUse lintEdit: the checks needing what failed are off: .*Invalid/v,
     );
   },
   binaryTimeout,

@@ -1,17 +1,6 @@
-import { inspect } from "node:util";
-
 import { contextEvents } from "#metalbrain/claude/hooks/constants";
-import { isText } from "#metalbrain/hooks";
+import { explainHookFailure } from "#metalbrain/claude/hooks/operations/explainHookFailure.ts";
 import type { FailOpenOutput } from "#metalbrain/claude/types";
-
-// @debt restates `describeThrown` of `foundation/thrown` with Node's `inspect`, kept out so the hook loads only Node builtins
-function describeThrown(value: unknown): string {
-  if (value instanceof Error) {
-    return value.message;
-  }
-
-  return isText(value) ? value : inspect(value, { breakLength: Infinity });
-}
 
 /**
  * The Claude Code hook output failing open on `error` for the hook command line
@@ -22,9 +11,7 @@ export function toFailOpenOutput(
   command: readonly string[],
   error: unknown,
 ): FailOpenOutput {
-  const reason = describeThrown(error);
-
-  const message = `${command.join(" ")} did not run, so its checks are off: ${reason}`;
+  const message = `${command.join(" ")}: ${explainHookFailure(error)}`;
 
   const event = command.find((word) => {
     return contextEvents.includes(word);

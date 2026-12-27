@@ -2,7 +2,7 @@ import type { InputOf } from "@auaust/nexus/options";
 import type { MaybeAsyncFn } from "@auaust/toolkit/types";
 
 import type { metalbrainSchema } from "#metalbrain/config/config/schemas/metalbrainSchema.ts";
-import type { HostFunctions } from "#metalbrain/config/ports";
+import type { HostInput } from "#metalbrain/config/types/HostInput.ts";
 
 type Input = Omit<NonNullable<InputOf<typeof metalbrainSchema>>, "host">;
 
@@ -16,5 +16,5 @@ export type MetalbrainInput = {
   /**
    * The answers only the program hosting metalbrain can give.
    */
-  readonly host?: HostFunctions;
+  readonly host?: HostInput;
 };

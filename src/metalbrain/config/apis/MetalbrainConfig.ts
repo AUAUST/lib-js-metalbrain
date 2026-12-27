@@ -49,9 +49,10 @@ export interface MetalbrainConfig {
    */
   loadExtensions(): Promise<MetalbrainOptions["extensions"]>;
   /**
-   * The answers the file gives in the host's place, calling no function.
+   * The answers the file gives in the host's place, calling no function; those
+   * metalbrain does not know are left out.
    *
-   * @throws {Error} One of them is unknown or no function.
+   * @throws {Error} One of them is neither a function nor `false`.
    */
   loadHost(): Promise<HostFunctions>;
 }

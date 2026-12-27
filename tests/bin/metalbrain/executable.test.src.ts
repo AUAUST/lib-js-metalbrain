@@ -180,7 +180,7 @@ test(
 
     expect(
       parse(outputSchema, JSON.parse(result.stdout)).systemMessage,
-    ).toMatch(/^metalbrain hook claude PostToolUse did not run/v);
+    ).toMatch(/^metalbrain hook claude PostToolUse: the checks/v);
 
     expect(existsSync(project.resolve(".ai/stats"))).toBe(false);
   },
@@ -197,8 +197,10 @@ test(
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout.trim().split("\n")).toHaveLength(1);
 
-    expect(parse(outputSchema, JSON.parse(result.stdout)).systemMessage).toBe(
-      "metalbrain hook claude Nope did not run, so its checks are off: unknown command 'Nope'",
+    expect(
+      parse(outputSchema, JSON.parse(result.stdout)).systemMessage,
+    ).toMatch(
+      /^metalbrain hook claude Nope: .*unknown command 'Nope'\n.*`pnpm install`, then `pnpm metalbrain sync`/v,
     );
   },
   binaryTimeout,

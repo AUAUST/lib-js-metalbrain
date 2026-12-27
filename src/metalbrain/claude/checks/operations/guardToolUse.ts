@@ -34,31 +34,46 @@ function holdsTrapWord(binaryTraps: readonly BinaryTrap[], command: string) {
   );
 }
 
+/**
+ * Runs the guards a shell command needs, each apart, `skip` receiving what
+ * kept one from running.
+ */
 async function guardBash(
   host: ClaudeHost,
   payload: unknown,
   { cwd, command }: { readonly cwd: string; readonly command: string },
+  skip: (error: unknown) => undefined,
 ): Promise<HookVerdict | undefined> {
   if (/\bgit\b/.test(command)) {
     const {
       guardGit,
     } = await import("#metalbrain/claude/checks/operations/guardGit.ts");
 
-    const verdict = await guardGit(host, payload);
+    const verdict = await guardGit(host, payload).catch(skip);
 
     if (verdict !== undefined) {
       return verdict;
     }
   }
 
-  const { listBinaryTraps } = await host.loadGuards(cwd);
+  async function listHostTraps() {
+    const { listBinaryTraps } = await host.loadGuards(cwd);
 
-  if (holdsTrapWord((await listBinaryTraps?.()) ?? [], command)) {
+    return listBinaryTraps?.();
+  }
+
+  const traps = (await listHostTraps().catch(skip)) ?? [];
+
+  if (holdsTrapWord(traps, command)) {
     const {
       guardShell,
     } = await import("#metalbrain/claude/checks/operations/guardShell.ts");
 
-    const verdict = await guardShell(host, payload);
+    const verdict = await guardShell(traps, payload).catch((error: unknown) => {
+      skip(error);
+
+      return guardShell([], payload);
+    });
 
     if (verdict !== undefined) {
       return verdict;
@@ -73,13 +88,25 @@ async function guardBash(
     guardGithub,
   } = await import("#metalbrain/claude/checks/operations/guardGithub.ts");
 
-  return guardGithub(host, payload);
+  return guardGithub(host, payload).catch(skip);
+}
+
+function addFailure(verdict: HookVerdict, failure: string): HookVerdict {
+  return verdict.decision === "deny"
+    ? { ...verdict, reason: `${verdict.reason}\n${failure}` }
+    : {
+        ...verdict,
+        context: `${verdict.context}\n${failure}`,
+        notify: true,
+      };
 }
 
 /**
  * PreToolUse on Bash, Agent, Task and SendMessage: runs the guards the tool call
  * needs, loading each only then, and returns the first denial or notice. Opens
  * each shell call an agent's run may make, to tell the files it changes.
+ *
+ * @throws What kept a guard from running, once the others let the call through.
  */
 export async function guardToolUse(
   host: ClaudeHost,
@@ -95,7 +122,16 @@ export async function guardToolUse(
   } = parse(payloadSchema, payload);
 
   if (tool === "Bash") {
-    const verdict = await guardBash(host, payload, { cwd, command });
+    const failures: unknown[] = [];
+
+    const verdict = await guardBash(
+      host,
+      payload,
+      { cwd, command },
+      (error) => {
+        failures.push(error);
+      },
+    );
 
     if (
       verdict?.decision !== "deny" &&
@@ -109,7 +145,19 @@ export async function guardToolUse(
       await openShellCall(root, parseToolPayload(payload), cwd);
     }
 
-    return verdict;
+    if (failures.length === 0) {
+      return verdict;
+    }
+
+    const [failure] = failures;
+
+    if (verdict === undefined) {
+      throw failure;
+    }
+
+    const { explainHookFailure } = await import("#metalbrain/claude/hooks");
+
+    return addFailure(verdict, explainHookFailure(failure));
   }
 
   if (tool === "Agent" || tool === "Task") {

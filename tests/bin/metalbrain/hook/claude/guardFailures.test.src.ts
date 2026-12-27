@@ -55,7 +55,7 @@ test(
       const output = readHookOutput(result.stdout);
 
       expect(output.systemMessage).toMatch(
-        /^metalbrain hook claude PreToolUse guardToolUse did not run/v,
+        /^metalbrain hook claude PreToolUse guardToolUse: the checks/v,
       );
 
       expect(output.hookSpecificOutput).toEqual({

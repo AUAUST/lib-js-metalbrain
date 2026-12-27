@@ -1,5 +1,6 @@
 // @barrel operations
 export { checkThoroughness } from "#metalbrain/claude/hooks/operations/checkThoroughness.ts";
+export { explainHookFailure } from "#metalbrain/claude/hooks/operations/explainHookFailure.ts";
 export { logToolCall } from "#metalbrain/claude/hooks/operations/logToolCall.ts";
 export { readFirstPrompt } from "#metalbrain/claude/hooks/operations/readFirstPrompt.ts";
 export { readHookPayload } from "#metalbrain/claude/hooks/operations/readHookPayload.ts";

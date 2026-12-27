@@ -24,6 +24,7 @@ function createProject(entry: object) {
   preferred: ["claude"],
   extensions: ["@fixtures/instructions"],
   citations: { lasting: ["a.md", "a.md"] },
+  host: { formatt: () => "" },
 };
 `,
     },
@@ -47,7 +48,7 @@ function countIn(output: string, text: string): number {
 }
 
 test(
-  "a field no instruction takes and a repeated item are named once by sync and agents check, by no other command or hook",
+  "a field no instruction takes, a repeated item and an unknown host function are named once by sync and agents check, by no other command or hook",
   { timeout: binaryTimeout },
   () => {
     const { root } = createProject({ flavor: "sweet" });
@@ -57,6 +58,7 @@ test(
 
       expect(countIn(output, "`flavor`"), output).toBe(1);
       expect(countIn(output, "citations.lasting"), output).toBe(1);
+      expect(countIn(output, "host.formatt"), output).toBe(1);
     }
 
     for (const { status, output } of [
@@ -66,6 +68,7 @@ test(
       expect(status, output).toBe(0);
       expect(output).not.toContain("`flavor`");
       expect(output).not.toContain("citations.lasting");
+      expect(output).not.toContain("host.formatt");
     }
   },
 );

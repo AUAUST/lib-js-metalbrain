@@ -127,13 +127,6 @@ entries:
     want: the stop gate failing a gated subagent other than `writer` whose diff from its `Base:` changes an instruction source (`data/metalbrain/`, project rule, skill or agent files outside `@reference` blocks), sync output exempt.
     done: "user, 2026-11-22: not enforced while it stays the one case the fixed no-writer row caused; build the check if a non-writer edits instructions again, otherwise drop the entry."
     created: 2026-11-22T00:00:00Z
-  - id: BL-559e80
-    title: A stale hook entry fails open without naming the fix
-    sites:
-      - bin/metalbrain/executable.ts
-    why: engrenage-hook appended 'regenerate the hooks with pnpm install, then pnpm engrenage sync' to usage errors; metalbrain hook opens with the bare Commander error, so a consumer whose settings name a removed event is not told to sync.
-    want: metalbrain hook usage errors name the install-and-sync fix, as engrenage-hook's did.
-    created: 2026-11-22T00:00:00Z
   - id: BL-aa2833
     title: SubagentStart hook is async, so it likely cannot inject context
     sites:
@@ -153,8 +146,12 @@ entries:
       - Record list and search commands read --since/--until through parsePointInTime (src/foundation/time, before 2026-12-06)
     created: 2026-12-05T10:07:35Z
   - id: BL-eeee75
-    title: Engrenage hooks skip their checks when the project's engrenage is missing or rejects its config
-    want: hooks resolve the session's own project and fail visibly when they cannot run
+    title: Hooks cannot explain a missing or unloadable program, and may read another project than the session's
+    sites:
+      - bin/metalbrain/executable.ts
+    want:
+      - a hook whose program is missing or fails to load says why and how to fix it
+      - hooks resolve the session's own project, not the working directory's
     leads:
       - "jaune friction, 2026-12-10: PreToolUse hooks block every call in a fresh worktree until pnpm install"
       - "FR-1e2c4e, 2026-12-10: hooks loaded jaune's 0.14.1 config from the cwd and skipped"

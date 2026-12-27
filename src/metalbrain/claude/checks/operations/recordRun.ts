@@ -19,6 +19,8 @@ const payloadSchema = object({
 /**
  * Stop and SubagentStop: records the stopped agent's run under the agent stats,
  * and on the main agent's stop, the session's runs that ended without a stop.
+ *
+ * @throws {Error} Once recorded, when a run lacks its issue or thoroughness.
  */
 export async function recordRun(
   host: ClaudeHost,
@@ -37,7 +39,12 @@ export async function recordRun(
 
   const parseIssue = createIssueParser(await host.loadReferences(root));
 
-  // @debt a thoroughness state file or issue the run record leaves out goes unreported here, the Stop hook passing `recordClaudeRun` no `warn`
+  const omissions: string[] = [];
+
+  function warn(message: string) {
+    omissions.push(message);
+  }
+
   await recordClaudeRun(
     directory,
     {
@@ -49,12 +56,18 @@ export async function recordRun(
     agentTranscript,
     {
       parseIssue,
+      warn,
     },
   );
 
   if (agent === mainAgent) {
     await reconcileClaudeRuns(directory, [session], {
       parseIssue,
+      warn,
     });
+  }
+
+  if (omissions.length > 0) {
+    throw new Error(omissions.join("\n"));
   }
 }

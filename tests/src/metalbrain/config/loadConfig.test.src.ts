@@ -72,10 +72,6 @@ test("searches the start directory alone outside a repository", async () => {
 test.each([
   ['{ compas: "Sells shoes." }', /metalbrain\.ts[\s\S]*compas/u],
   [
-    "{ host: { formatt: (content) => content } }",
-    /metalbrain\.ts[\s\S]*formatt/u,
-  ],
-  [
     '{ host: { format: "prettier" } }',
     /metalbrain\.ts: host\.format [\s\S]*function/u,
   ],
@@ -196,6 +192,63 @@ test("states an option's warning once, however often it is read", async () => {
       ),
     }),
   ]);
+});
+
+test("ignores a host function it does not know, with a warning naming metalbrain", async () => {
+  const format = vi.fn();
+
+  const config = createMetalbrainConfig({
+    root: "/project",
+    file: "metalbrain.ts",
+    input: {
+      host: {
+        format,
+        formatt: format,
+        lintEdit: false,
+      },
+    },
+  });
+
+  await config.validate();
+
+  expect(await config.loadHost()).toEqual({ format });
+
+  expect(config.findings()).toEqual([
+    expect.objectContaining({
+      severity: "warning",
+      message: expect.stringMatching(
+        /^metalbrain\.ts: host\.formatt .*update @auaust\/metalbrain/u,
+      ),
+    }),
+  ]);
+});
+
+test("names the package of a host to update for a function it neither gives nor refuses", async () => {
+  const config = createMetalbrainConfig({
+    root: "/project",
+    file: "metalbrain.ts",
+    input: defineConfig({
+      host: {
+        package: "@acme/host",
+        format: (content) => {
+          return content;
+        },
+        lintEdit: false,
+      },
+    }),
+  });
+
+  expect(await config.loadHost()).toEqual({ format: expect.any(Function) });
+
+  const [finding, ...others] = config.findings();
+
+  expect(others).toEqual([]);
+
+  expect(finding?.message).toMatch(
+    /^metalbrain\.ts: host .*`checkStop`.*update @acme\/host$/u,
+  );
+
+  expect(finding?.message).not.toMatch(/`(?:format|lintEdit)`/u);
 });
 
 test("computes only the options asked for, each once", async () => {

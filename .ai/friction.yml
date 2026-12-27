@@ -16,6 +16,10 @@ taps:
   - {id: FR-7996d1, at: 2026-12-27T22:12:31Z, note: "gh issue list and view on nexus, 2026-12-27"}
   - {id: FR-7996d1, at: 2026-12-27T22:19:22Z, note: reading a GitHub issue with gh}
   - {id: FR-01bdcd, at: 2026-12-27T22:53:50Z}
+  - {id: FR-1d7226, at: 2026-12-27T23:09:21Z}
+  - {id: FR-7996d1, at: 2026-12-27T23:09:21Z}
+  - {id: FR-7996d1, at: 2026-12-27T23:21:10Z}
+  - {id: FR-0aab11, at: 2026-12-27T23:21:10Z}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

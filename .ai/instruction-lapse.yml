@@ -1,5 +1,6 @@
 taps:
   - {id: IL-f9ba29, at: 2026-12-27T08:31:09Z, note: unquoted globs in shell commands}
+  - {id: IL-7a23c0, at: 2026-12-27T14:31:52Z, note: "reviewing 0.4.0: whole package.json, workflows and type diffs printed past 10k in several calls"}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from

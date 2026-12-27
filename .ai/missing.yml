@@ -1,3 +1,5 @@
+taps:
+  - {id: MI-13ceab, at: 2026-12-27T14:31:41Z, note: "review of the same release: also needed assignability both ways and one run of both releases on the same configs, which found a refusal the types do not show"}
 entries:
   - id: MI-d974de
     subject: Transferring backlog entries to another repository with their IDs, dates and taps

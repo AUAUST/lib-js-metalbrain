@@ -37,6 +37,7 @@ agent-instructions:
     - BL-1d9675
     - BL-ff9ef4
     - BL-f2f08d
+    - BL-ae5a75
 agents:
   purpose: "Agent runtimes: hooks, guards, dispatch, models and run records."
   entries:
@@ -90,6 +91,7 @@ foundations:
   entries:
     - BL-5ad68f
     - BL-423fa9
+    - BL-6869cb
 instruction-files:
   purpose: Rendering, installing, syncing and checking instruction files, their hints and word caps.
   entries:
@@ -120,6 +122,11 @@ instruction-files:
     - BL-aab2db
     - BL-633e23
     - BL-befa1c
+    - BL-30e028
+    - BL-25c497
+    - BL-55e0e7
+    - BL-acf970
+    - BL-c47a24
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:
@@ -176,6 +183,8 @@ structure:
   purpose: Placement and naming of the modules metalbrain is made of.
   entries:
     - BL-c0ec47
+    - BL-88b435
+    - BL-275ae4
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:

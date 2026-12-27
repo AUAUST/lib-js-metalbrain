@@ -5,12 +5,6 @@ entries:
     why: this gate runs installed 0.2.0
     owner: depop skill
     created: 2026-12-26T18:32:51Z
-  - id: PD-a79f51
-    subject: engrenage readers of skills/merging
-    what: tell the engrenage session to rename them to skills/reviewing, in src/tools/metalbrain/constants.ts and src/project/structure/constants.ts, when it takes that release
-    why: breaking rename, unreleased
-    owner: depop skill
-    created: 2026-12-26T18:32:52Z
   - id: PD-da3b0f
     subject: walks and work of another repository
     what: "on consent, dispatch a writer: the hand-over rule states its exception for a walk, which dispatches foreign leaves itself"

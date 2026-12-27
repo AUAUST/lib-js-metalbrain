@@ -1,5 +1,6 @@
 import { filter } from "@auaust/toolkit/array";
 
+import { createCitationPolicy } from "#metalbrain/commands/adapters/createCitationPolicy.ts";
 import {
   addRuleCommand,
   agentFileChecks,
@@ -72,13 +73,14 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
       }),
     );
   },
-  async "fragment-files"(_source, inputs) {
+  async "fragment-files"(source, inputs) {
     throwViolations(
       "Instruction fragments reference project files that do not exist; create each file or remove its fragment:",
       await findMissingFragmentFiles({
         ...inputs,
         instructionFiles: inputs.agents.instructionFiles,
         addRuleCommand,
+        citations: createCitationPolicy(source),
       }),
     );
   },

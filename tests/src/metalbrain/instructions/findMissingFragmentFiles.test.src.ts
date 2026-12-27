@@ -62,6 +62,21 @@ describe("findMissingFragmentFiles", () => {
     ).resolves.toBeUndefined();
   });
 
+  test("passes on files a checkout may lack, still failing on others beside them", async () => {
+    const local = [
+      "Keep `.ai/handoffs/run.md`, `.ai/reports/run.md` and `.ai/scratchpad.md`.",
+      "Write `notes/run.md`.",
+    ].join("\n");
+
+    const config = `{ preferred: ["claude"], citations: { transient: { append: "notes/" } } }`;
+
+    await expect(check(local, {}, config)).resolves.toBeUndefined();
+
+    await expect(
+      check(`${local}\nRead \`docs/plan.md\`.`, {}, config),
+    ).rejects.toThrow(/:\n[^\n]*docs\/plan\.md$/u);
+  });
+
   test("names the command installing a missing default rule of an active extension", async () => {
     await expect(
       check(

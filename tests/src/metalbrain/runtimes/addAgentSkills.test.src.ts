@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
+import { checkAgentFiles, loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -107,7 +107,7 @@ describe("addAgentSkills", () => {
     ).rejects.toThrow("`preferred` in `.config/metalbrain.mjs`");
   });
 
-  test("installs the depop skill and its reviewer without planning", async () => {
+  test("installs the depop skill and its reviewer without planning, naming no file missing before a run", async () => {
     const source = await loadConsumer(false);
 
     await addAgentSkills(await loadInstructionInputs(source), [
@@ -123,6 +123,13 @@ describe("addAgentSkills", () => {
     expect(await source.filesystem.exists(".claude/agents/reviewer.md")).toBe(
       true,
     );
+
+    expect(
+      await checkAgentFiles(source, {
+        checks: ["fragment-files"],
+        reports: [],
+      }),
+    ).toEqual([]);
   });
 
   test.each([false, true])(

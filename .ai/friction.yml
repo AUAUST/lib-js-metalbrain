@@ -2,6 +2,8 @@ taps:
   - {id: FR-c8468f, at: 2026-12-25T20:08:13Z, note: pnpm refuses scripts after sync writes bin}
   - {id: FR-f43e5b, at: 2026-12-26T17:26:04Z, note: "a cd into the skill directory left later calls there; files not found, read again from the root"}
   - {id: FR-f43e5b, at: 2026-12-26T18:31:30Z}
+  - {id: FR-a48db1, at: 2026-12-27T01:27:26Z, note: "gh issue view and gh issue list both refused in a shape session, 2026-12-27"}
+  - {id: FR-a8ffe1, at: 2026-12-27T01:28:34Z, note: "echo of an unquoted run of = refused in an analyser, 2026-12-27"}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh
@@ -123,3 +125,18 @@ entries:
     tried: npm view for published versions
     stopped: hook refuses npm; pnpm view works
     created: 2026-12-26T19:06:27Z
+  - id: FR-9a2b07
+    subject: "pnpm update drops the npm: specifier prefix"
+    tried: pnpm update @auaust/metalbrain@^0.2.1
+    stopped: rewrote npm:@auaust/metalbrain@ to a plain range; restored by hand
+    created: 2026-12-26T19:41:06Z
+  - id: FR-22d304
+    subject: zsh word splitting
+    tried: passing two test paths through one unquoted variable
+    stopped: zsh kept them one argument, so vitest found no file; passed the paths literally
+    created: 2026-12-27T01:33:41Z
+  - id: FR-39e473
+    subject: command substitution emptied by a missing tool
+    tried: wc over files listed by fd, which is not installed
+    stopped: wc read stdin until the timeout; killed it and listed files with rg
+    created: 2026-12-27T01:34:06Z

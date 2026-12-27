@@ -5,6 +5,7 @@ taps:
   - {id: BL-9d6bf2, at: 2026-12-19T20:12:48Z}
   - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on AUAUST/lib-js-engrenage#1363: two parallel issue reads refused"}
   - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
+  - {id: BL-9d6bf2, at: 2026-12-27T01:27:30Z, note: "echo of a run of = refused again, 2026-12-27"}
 entries:
   - id: BL-2ca55f
     title: A restarted walk holds completed leaf work instead of integrating it
@@ -280,3 +281,12 @@ entries:
     why: It dispatches only debuggers, so design work waits for the user; a wait on an entry without sites stays due and is reread at every sort.
     want: The first real runs show whether either costs enough to change.
     created: 2026-12-26T18:48:48Z
+  - id: BL-ae5a75
+    title: The compatibility rule prefers a breaking change where a versioned contract would upgrade former input
+    sites:
+      - data/metalbrain/shared/compatibility.md
+    why: Nexus is planned to have each owner upgrade what was written for its former versions, which the rule discourages below 1.0
+    want: Agents keep upgrades while a known consumer needs them, and drop them once none does
+    facts:
+      - AUAUST/lib-js-engrenage#1429 › Decisions 15 settles that an upgrade is kept while a known consumer needs it
+    created: 2026-12-26T21:39:38Z

@@ -220,3 +220,56 @@ entries:
     facts:
       - "With skills/merging renamed in source, gate --worktree failed sync --check on 2026-12-26: no skill reviewing, merging.md unresolved."
     created: 2026-12-26T18:09:02Z
+  - id: BL-30e028
+    title: Instructions are written in Markdown and restated in constants
+    sites:
+      - src/metalbrain/instructions/builtins/skills/constants.ts
+      - src/metalbrain/instructions/builtins/agents/constants.ts
+      - src/metalbrain/planning/constants.ts
+    why: What a skill reads is stated as links in its text and again as readings, so each change is made twice
+    want:
+      - Sections are composable objects, agents are code, and Markdown is the output, never the input
+      - An object accepts raw Markdown as a block, so contributed Markdown stays usable
+    facts:
+      - A check compares the links of a text with its readings, reporting each difference (findReadingViolations.ts, 2026-12-26)
+    leads:
+      - With a raw Markdown block, one upgrade could carry every contributed text over; untried, links and reference blocks may need more (nexus shaping, 2026-12-26)
+      - "Extendo is the model: declarations as objects, composed in code (nexus shaping, 2026-12-26)"
+    created: 2026-12-26T21:39:27Z
+  - id: BL-25c497
+    title: A contributed rule names the skills reading it, so renaming a skill breaks its contributors
+    sites:
+      - src/metalbrain/instructions/ports/RuleEntry.ts
+    why: A contributor knows whom a rule concerns, not which skills do that work
+    want: Metalbrain publishes audiences, such as whoever changes code, and decides which skills each holds
+    facts:
+      - Renaming merging to reviewing in 0.3.0 changed reader lists in two engrenage files, ten names in all (engrenage db5573ade)
+    leads:
+      - Needs neither nexus nor the redesign of instructions as objects; the audiences are not designed (nexus shaping, 2026-12-26)
+    created: 2026-12-26T21:39:30Z
+  - id: BL-55e0e7
+    title: A rule naming an unknown reader registers without an error
+    sites:
+      - src/metalbrain/instructions/operations/createInstructionRegistry.ts
+    why: A stale name silently leaves the rule out of what the renamed skill reads
+    want: Loading the contribution names the unknown reader and its likely replacement
+    facts:
+      - collectRuleReadings takes any reader name; only findReadingViolations, run by the agent file check, reports one (read, 2026-12-26)
+    created: 2026-12-26T21:39:32Z
+  - id: BL-acf970
+    title: Contributed instructions state no version of the format they were written for
+    why: Only peer ranges guard the format, and a 0.x caret refuses each new minor, changed format or not
+    want: Contributions written for a former format keep working, or the error names both packages and what to update
+    leads:
+      - Nexus is planned to version what crosses packages, a contribution stating none counting as the first version (nexus shaping, 2026-12-26)
+    created: 2026-12-26T21:39:34Z
+  - id: BL-c47a24
+    title: Adding a skill naming the issues rule fails fragment-files without the command installing that rule
+    sites:
+      - src/metalbrain/instructions/operations/getMissingDefaultRules.ts:9
+    want: the failure names the command installing any missing rule metalbrain ships
+    facts:
+      - getMissingDefaultRules keeps only conditional templates, and the issues rule has no condition (read at f6c11c9)
+    leads:
+      - "Installing every skill in an empty test project, 2026-12-27: analysis, debugging, curation and shape name the absent .claude/rules/issues.md"
+    created: 2026-12-27T01:33:37Z

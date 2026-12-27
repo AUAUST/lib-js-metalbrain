@@ -5,12 +5,37 @@ import { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenc
 import type { Filesystem } from "#metalbrain/files";
 import type { FragmentRenderer } from "#metalbrain/instructions/ports";
 import type { InstructionRegistry } from "#metalbrain/instructions/types";
+import type { CitationPolicy } from "#metalbrain/records";
 import type { File, Globs } from "#types";
 
+type FileCitations = Pick<CitationPolicy, "findUncitablePaths">;
+
 /**
- * The project files the filled `@reference` blocks of the instruction files
- * name and the project lacks, once per reference, each default rule with the
- * command installing it.
+ * The files `body` names that `filesystem` lacks, but those `citations`
+ * finds uncitable.
+ */
+async function listRequiredAbsent(
+  body: string,
+  filesystem: Filesystem,
+  citations: FileCitations | undefined,
+): Promise<readonly File[]> {
+  const absent: File[] = [];
+
+  for (const path of listMentionedFiles(body)) {
+    if (!(await filesystem.exists(path))) {
+      absent.push(path);
+    }
+  }
+
+  const uncitable = new Set(await citations?.findUncitablePaths(absent));
+
+  return absent.filter((path) => !uncitable.has(path));
+}
+
+/**
+ * The project files the filled `@reference` blocks of the instruction files name
+ * and the project lacks, once per reference, each default rule with the command
+ * installing it; never one `citations` finds uncitable.
  */
 export async function findMissingFragmentFiles({
   filesystem,
@@ -18,6 +43,7 @@ export async function findMissingFragmentFiles({
   renderer,
   instructionFiles,
   addRuleCommand,
+  citations,
 }: {
   filesystem: Filesystem;
   instructions: InstructionRegistry;
@@ -27,6 +53,11 @@ export async function findMissingFragmentFiles({
    * The host's command installing a rule, given its name.
    */
   addRuleCommand: string;
+  /**
+   * What tells the files a checkout may lack, such as those a run writes; without
+   * it, every named file must exist.
+   */
+  citations?: FileCitations;
 }): Promise<string[]> {
   const violations = new Map<string, Map<File, File>>();
 
@@ -39,8 +70,12 @@ export async function findMissingFragmentFiles({
     for (const { reference, body } of listReferenceBlocks(content)) {
       const missing = violations.get(reference) ?? new Map<File, File>();
 
-      for (const path of listMentionedFiles(body)) {
-        if (!missing.has(path) && !(await filesystem.exists(path))) {
+      for (const path of await listRequiredAbsent(
+        body,
+        filesystem,
+        citations,
+      )) {
+        if (!missing.has(path)) {
           missing.set(path, file);
         }
       }

@@ -10,3 +10,24 @@ entries:
     leads:
       - src/metalbrain/facts held word caps and config values, which are choices, not facts in that sense (before 2026-12-06)
     created: 2026-11-30T15:39:15Z
+  - id: BL-88b435
+    title: Loading metalbrain's config loads the whole planning entry, issue code included
+    sites:
+      - src/metalbrain/config/config/schemas/metalbrainSchema.ts
+      - src/metalbrain/planning/options
+    why: A run needing only options pays for issue code it never uses.
+    want: The options load without the issue namespace.
+    facts:
+      - "`metalbrainSchema.ts` imports `declarePlanningOptions` and `repositorySchema` from the whole `#metalbrain/planning` barrel (a70dc10)."
+      - "`declareContractNames.ts` in `planning/options` imports values from `planning/issues/contract/constants`, and only a type from `planning/issues/contract` (a70dc10)."
+    leads:
+      - Importing the published 0.2.1 planning entry alone took 95 ms and loaded 289 modules, in one run in engrenage on 2026-12-26.
+      - BL-e25c1a, root help loading the project config for word caps, may pay the same cost, noted 2026-12-26.
+    created: 2026-12-26T19:52:39Z
+  - id: BL-275ae4
+    title: Engrenage reaches metalbrain through 21 entry points, whose breaks no contract version can soften
+    why: A changed function signature breaks its caller whatever nexus does; only contributions and options can be upgraded
+    want: Fewer entry points called directly, more answers given as options or contributions
+    facts:
+      - About 30 files of engrenage src import 21 metalbrain specifiers (search, 2026-12-26)
+    created: 2026-12-26T21:39:36Z

@@ -2,7 +2,7 @@ import type { InstructionText } from "#metalbrain/instructions/types/Instruction
 import type { File } from "#types";
 
 /**
- * A text installed beside the skill reading it.
+ * A text installed for the instruction reading it.
  */
 export interface SupportingText {
   /**

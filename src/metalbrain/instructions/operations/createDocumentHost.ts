@@ -3,6 +3,7 @@ import { posix } from "node:path";
 
 import { filterMap } from "@auaust/toolkit/array";
 
+import { mainSharedDirectory } from "#metalbrain/instructions/constants";
 import {
   findMetalbrainFact,
   readMetalbrainFact,
@@ -11,6 +12,7 @@ import {
 import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
+import type { BlockFillers } from "#foundation/blocks";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentEntry } from "#metalbrain/instructions/ports";
@@ -19,6 +21,7 @@ import type {
   PublishedDocument,
   SkillRendering,
 } from "#metalbrain/instructions/types";
+import type { File } from "#types";
 
 /**
  * What a project answers the definitions installed in it, naming the documents
@@ -30,11 +33,16 @@ export function createDocumentHost(
     instructions,
     filesystem,
     renderAgentLimits,
+    renderMarkers,
   }: {
     readonly facts: MetalbrainFacts;
     readonly instructions: InstructionRegistry;
     readonly filesystem: Pick<Filesystem, "exists">;
     renderAgentLimits(agents: readonly AgentEntry[]): string;
+    /**
+     * Renders a text written with markers, `fillers` added to the project's.
+     */
+    renderMarkers(source: File, fillers: BlockFillers): Promise<string>;
   },
   {
     published,
@@ -48,10 +56,20 @@ export function createDocumentHost(
     return entry.kind === "agent" ? { entry, active } : undefined;
   });
 
+  function locate(text: string) {
+    const directory = skill === undefined
+      ? mainSharedDirectory
+      : `${skill.directory}/${skill.skill}`;
+
+    return `${directory}/${posix.basename(text)}.md`;
+  }
+
   return {
     async readText(text, owner) {
+      const own = published.filter((document) => document.package === owner);
+
       const shipping = (
-        published.find((document) => document.package === owner) ??
+        own.at(0) ??
         instructions.find(({ reference }) => {
           return readPackageName(reference) === owner;
         })
@@ -63,7 +81,19 @@ export function createDocumentHost(
 
       const { file } = await findTextFile(shipping.origin, text);
 
-      return readFile(file, "utf-8");
+      const hasMarkers = own.some((published) => {
+        return (
+          published.hasMarkers === true && published.document.text === text
+        );
+      });
+
+      return hasMarkers
+        ? renderMarkers(file, {
+            "shared-file": (name = "") => {
+              return `\`${locate(posix.basename(name, ".md"))}\``;
+            },
+          })
+        : readFile(file, "utf-8");
     },
     findDocument(reference) {
       return findPublishedDocument(published, reference);
@@ -75,8 +105,8 @@ export function createDocumentHost(
         return false;
       }
 
-      for (const { entry, active, listSupporting } of instructions) {
-        if (entry.kind !== "skill" || !active) {
+      for (const { active, listSupporting } of instructions) {
+        if (!active) {
           continue;
         }
 
@@ -97,16 +127,7 @@ export function createDocumentHost(
 
       return false;
     },
-    locate(text) {
-      // @debt an entry without a folder cannot read a document yet (#48)
-      if (skill === undefined) {
-        throw new Error(
-          `${text} is read by an instruction without a folder, where sync installs no document yet`,
-        );
-      }
-
-      return `${skill.directory}/${skill.skill}/${posix.basename(text)}.md`;
-    },
+    locate,
     findFact: findMetalbrainFact,
     readFact(fact) {
       return readMetalbrainFact(fact, {

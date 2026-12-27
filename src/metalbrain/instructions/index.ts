@@ -26,6 +26,7 @@ export { locateInstruction } from "#metalbrain/instructions/operations/locateIns
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 export { readDefinedText } from "#metalbrain/instructions/operations/readDefinedText.ts";
 export { readMarkdownText } from "#metalbrain/instructions/operations/readMarkdownText.ts";
+export { refuseFileClashes } from "#metalbrain/instructions/operations/refuseFileClashes.ts";
 export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
 export { renameReferences } from "#metalbrain/instructions/operations/renameReferences.ts";
@@ -70,6 +71,7 @@ export { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/l
 export { listContributingPackages } from "#metalbrain/instructions/utils/listContributingPackages.ts";
 export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints.ts";
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
+export { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
@@ -79,6 +81,7 @@ export { listUnknownNames } from "#metalbrain/instructions/utils/listUnknownName
 export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";
 export { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
 export { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
+export { readsBesideSkill } from "#metalbrain/instructions/utils/readsBesideSkill.ts";
 export { renderFragment } from "#metalbrain/instructions/utils/renderFragment.ts";
 export { splitInstructionTexts } from "#metalbrain/instructions/utils/splitInstructionTexts.ts";
 // @end

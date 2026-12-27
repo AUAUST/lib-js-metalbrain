@@ -31,9 +31,10 @@ src/  The published package, within the Compass.  (global roles: types constants
    ├─ git  What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts.
    ├─ github  Own the options a project states under `github`, as declared and resolved: the current and registered repositories, the owners, the labels, whether planning runs, and the issue contract's names with what each means.
    ├─ hooks*  The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply.
-   ├─ instructions*{builtins{agents skills} form*}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
-   │  ├─ builtins{agents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
+   ├─ instructions*{builtins{agents documents skills} form*}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
+   │  ├─ builtins{agents documents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
    │  │  ├─ agents  The built-in agent entries, each naming the skill body it shares.
+   │  │  ├─ documents  The documents metalbrain publishes by name to the definitions of every package.
    │  │  └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
    │  └─ form*  The form instructions are defined in: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
    ├─ kinds*  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.

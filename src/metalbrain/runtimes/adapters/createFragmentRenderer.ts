@@ -141,6 +141,16 @@ export function createFragmentRenderer({
     return renderInlining(body, source, [], skill);
   }
 
+  async function renderMarkers(source: File, added: BlockFillers) {
+    const { body } = parseInstruction(await readFile(source, "utf-8"), source);
+
+    return renderFragment(body, source, conditions, {
+      ...fillers,
+      "shared-body": createSharedBodyFiller([], undefined),
+      ...added,
+    });
+  }
+
   async function renderText(text: InstructionText, skill?: SkillRendering) {
     if ("document" in text) {
       return renderDefinedText(
@@ -150,6 +160,7 @@ export function createFragmentRenderer({
           instructions,
           filesystem,
           renderAgentLimits,
+          renderMarkers,
         },
         skill,
       );

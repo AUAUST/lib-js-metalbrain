@@ -19,10 +19,12 @@ import { findTextFile } from "#metalbrain/instructions/operations/findTextFile.t
 import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import { readDefinedText } from "#metalbrain/instructions/operations/readDefinedText.ts";
 import { readMarkdownText } from "#metalbrain/instructions/operations/readMarkdownText.ts";
+import { refuseFileClashes } from "#metalbrain/instructions/operations/refuseFileClashes.ts";
 import { createPathResolver } from "#metalbrain/instructions/utils/createPathResolver.ts";
 import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 import { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/leaveOutUnresolvedInstructions.ts";
+import { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
@@ -170,12 +172,13 @@ function collectRuleReadings(
  *
  * @throws {Error} Two applied entries of a kind share a name or a former one,
  * an entry's package ships no body for it, an agent sharing a body declares
- * `readings`, or a package ships a body no entry registers.
+ * `readings`, or a package ships a body no entry registers, or two documents
+ * would install as one file.
  */
 export async function createInstructionRegistry({
   facts,
   contributions: contributed,
-  documents = [],
+  documents: published = [],
 }: {
   /**
    * Values the entries' conditions are evaluated against.
@@ -191,6 +194,8 @@ export async function createInstructionRegistry({
   documents?: readonly PublishedDocument[];
 }): Promise<InstructionRegistry> {
   const { root } = facts.fragments.metalbrain;
+
+  const documents = listKnownDocuments(published, root);
 
   const { contributions, partial } = leaveOutUnresolvedInstructions(
     contributed,
@@ -379,7 +384,7 @@ export async function createInstructionRegistry({
 
   const ruleReadings = collectRuleReadings(registry);
 
-  return registry.map(({ documentReadings, ...instruction }) => {
+  const instructions = registry.map(({ documentReadings, ...instruction }) => {
     const { entry } = instruction;
 
     return {
@@ -393,4 +398,8 @@ export async function createInstructionRegistry({
       },
     };
   });
+
+  await refuseFileClashes(instructions);
+
+  return instructions;
 }

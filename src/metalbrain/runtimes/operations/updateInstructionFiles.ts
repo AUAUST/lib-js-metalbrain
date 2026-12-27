@@ -10,13 +10,17 @@ import {
   isOrphanedReference,
   isSkillFileReference,
   listReferenceFiles,
+  listReferences,
   listStaleSkillFiles,
+  readInstructionPath,
+  readsBesideSkill,
   removeFileBlocks,
   renameReferences,
   syncFrontmatter,
   type FragmentRenderer,
   type GeneratedFrontmatter,
   type InstructionRegistry,
+  type SupportingText,
 } from "#metalbrain/instructions";
 import {
   agentsFile,
@@ -24,6 +28,7 @@ import {
   mainSharedDirectory,
   mainSharedFiles,
   rulesDirectory,
+  sharedFilesKind,
 } from "#metalbrain/instructions/constants";
 import { writeRecordIndex } from "#metalbrain/records";
 import { skillFileName } from "#metalbrain/runtimes/constants";
@@ -121,12 +126,64 @@ async function removeStaleSkillFiles(
   }
 }
 
-async function installMainSharedFiles(config: {
+/**
+ * The documents installed where every runtime reads them: those active
+ * instructions without a directory of their own read, once a block of
+ * `instructionFiles` names one of these instructions.
+ */
+async function listReadDocuments(
+  filesystem: Filesystem,
+  instructions: InstructionRegistry,
+  instructionFiles: Globs,
+): Promise<readonly SupportingText[]> {
+  const files = await listReferenceFiles({ filesystem, instructionFiles });
+
+  const contents = await Promise.all(
+    files.map((file) => filesystem.read(file)),
+  );
+
+  const installed = new Set(
+    contents.flatMap((content = "") => listReferences(content)),
+  );
+
+  const read = await Promise.all(
+    instructions
+      .filter(({ entry, active, text, reference }) => {
+        return (
+          active &&
+          "document" in text &&
+          !readsBesideSkill(entry) &&
+          installed.has(reference)
+        );
+      })
+      .map(({ listSupporting }) => listSupporting()),
+  );
+
+  return read.flat();
+}
+
+/**
+ * Installs the main session's shared files and the `documents` read from their
+ * directory, and removes from it the blocks of those read no more.
+ */
+async function installSharedFiles(config: {
   filesystem: Filesystem;
   fragments: FragmentSources;
   renderer: FragmentRenderer;
+  documents: readonly SupportingText[];
 }) {
+  const { filesystem, renderer } = config;
+
   const shared = await getSharedFiles(config.fragments);
+
+  const wanted = new Map(
+    config.documents.map(({ name, reference, text }) => {
+      return [
+        name,
+        { reference, render: () => renderer.renderText(text) },
+      ] as const;
+    }),
+  );
 
   for (const name of mainSharedFiles) {
     const found = shared.find((file) => file.name === name);
@@ -135,23 +192,38 @@ async function installMainSharedFiles(config: {
       throw new Error(`No origin ships the main session's shared file ${name}`);
     }
 
+    wanted.set(name, {
+      reference: found.reference,
+      render: () => renderer.render(found.body, found.source),
+    });
+  }
+
+  for (const file of await filesystem.glob(`${mainSharedDirectory}/*.md`)) {
+    const name = posix.basename(file);
+
+    await removeFileBlocks(filesystem, file, (reference) => {
+      const path = readInstructionPath(reference);
+
+      return (
+        path !== undefined &&
+        `${path}.md` === `${sharedFilesKind}/${name}` &&
+        wanted.get(name)?.reference !== reference
+      );
+    });
+  }
+
+  for (const [name, { reference, render }] of wanted) {
     const file = `${mainSharedDirectory}/${name}`;
 
-    const installed = await config.filesystem.read(file);
+    const installed = await filesystem.read(file);
 
-    if (
-      installed !== undefined &&
-      !installed.includes(formatReferenceMarker(found.reference))
-    ) {
+    if (installed?.includes(formatReferenceMarker(reference)) === false) {
       continue;
     }
 
-    await config.filesystem.write(
+    await filesystem.write(
       file,
-      createInstructionFile({
-        reference: found.reference,
-        body: await config.renderer.render(found.body, found.source),
-      }),
+      createInstructionFile({ reference, body: await render() }),
     );
   }
 }
@@ -174,9 +246,9 @@ function listPlacedGlobs(runtimes: readonly AgentRuntime[]): Globs {
 
 /**
  * Updates the instruction files of a workspace whose agents it lists: the backlog
- * index, attribution rules, the main session's shared files, generated skill and
- * agent files and the frontmatter of the rules. Their `@reference` blocks are
- * filled by `createReferenceFiller`.
+ * index, attribution rules, the shared files the main session and instructions
+ * without a directory read, generated skill and agent files and the frontmatter
+ * of the rules. Their `@reference` blocks are filled by `createReferenceFiller`.
  */
 export async function updateInstructionFiles(config: {
   workspace: Workspace;
@@ -193,15 +265,14 @@ export async function updateInstructionFiles(config: {
 }): Promise<void> {
   const { root, filesystem } = config.workspace;
 
+  const instructionFiles = [
+    ...config.agents.instructionFiles,
+    ...listPlacedGlobs(config.runtimes),
+  ];
+
   await renameReferences(
     filesystem,
-    await listReferenceFiles({
-      filesystem,
-      instructionFiles: [
-        ...config.agents.instructionFiles,
-        ...listPlacedGlobs(config.runtimes),
-      ],
-    }),
+    await listReferenceFiles({ filesystem, instructionFiles }),
     config.instructions,
   );
 
@@ -217,8 +288,6 @@ export async function updateInstructionFiles(config: {
   );
 
   await removeInactiveBlocks({ filesystem, ...config });
-
-  await installMainSharedFiles({ filesystem, ...config });
 
   // @debt sync cannot tell a deleted extension default rule from one shipped after the project's init, so an upgrading project gets only a hint and installs the new rule by hand
   const generated: {
@@ -295,4 +364,14 @@ export async function updateInstructionFiles(config: {
       await filesystem.write(file, update(current));
     }
   }
+
+  await installSharedFiles({
+    ...config,
+    filesystem,
+    documents: await listReadDocuments(
+      filesystem,
+      config.instructions,
+      instructionFiles,
+    ),
+  });
 }

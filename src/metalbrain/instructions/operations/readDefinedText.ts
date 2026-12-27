@@ -1,5 +1,6 @@
 import { basename } from "node:path";
 
+import { sharedFilesKind } from "#metalbrain/instructions/constants";
 import {
   collectReadDocuments,
   type InstructionDefinition,
@@ -8,6 +9,7 @@ import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublis
 import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
+import { readsBesideSkill } from "#metalbrain/instructions/utils/readsBesideSkill.ts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type { PublishedDocument } from "#metalbrain/instructions/types";
 import type { File } from "#types";
@@ -39,10 +41,12 @@ export function readDefinedText(
     findDocument: (reference) => findPublishedDocument(published, reference),
   });
 
+  const isBeside = readsBesideSkill(entry);
+
+  const directory = isBeside ? getInstructionPath(entry) : sharedFilesKind;
+
   function getPath(text: string) {
-    return entry.kind === "skill"
-      ? `${getInstructionPath(entry)}/${basename(text)}`
-      : text;
+    return `${directory}/${basename(text)}`;
   }
 
   return {
@@ -70,7 +74,10 @@ export function readDefinedText(
           return {
             name: `${basename(read.text)}.md`,
             source,
-            reference: formatTextReference(owner, `${getPath(read.text)}.md`),
+            reference: formatTextReference(
+              isBeside ? owner : read.package,
+              `${getPath(read.text)}.md`,
+            ),
             text: {
               document: read.document,
               package: read.package,

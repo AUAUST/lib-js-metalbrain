@@ -40,8 +40,8 @@ export interface RegisteredInstruction<
     readonly description: string;
   }>;
   /**
-   * The texts installed beside the instruction once it is a skill, shared files
-   * its markers name aside.
+   * The texts installed beside the skill holding the instruction's body, or else
+   * in the shared folder, those its markers name aside.
    */
   listSupporting(): Promise<readonly SupportingText[]>;
   /**

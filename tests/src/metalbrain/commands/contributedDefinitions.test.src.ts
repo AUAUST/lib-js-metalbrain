@@ -462,3 +462,197 @@ test("an agent with a body of its own goes once left out, and a section is fille
   expect(() => without.read(idle)).toThrow("ENOENT");
   expect(without.read("AGENTS.md")).not.toContain("{{");
 });
+
+function createSectionReader(...documents: readonly object[]) {
+  return {
+    ...described,
+    kind: "section",
+    name: "subject",
+    body: {
+      text: "sections/subject",
+      slots: {
+        subject: {
+          kind: "read",
+          need: "condition",
+          join: "and",
+          documents,
+        },
+      },
+    },
+  };
+}
+
+const withoutSection = definitions.filter(({ kind }) => kind !== "section");
+
+const shared = ".claude/shared";
+
+test("documents a section and a rule read install once in the shared folder, and go once unread", async () => {
+  const rule = {
+    ...described,
+    kind: "rule",
+    name: "steps",
+    body: {
+      text: "rules/steps",
+      slots: {
+        method: {
+          kind: "read",
+          need: "always",
+          documents: [reference("method")],
+        },
+      },
+    },
+  };
+
+  const project = createProject({
+    entries: [
+      ...withoutSection,
+      createSectionReader(reference("way"), reference("design", metalbrain)),
+      rule,
+    ],
+    texts: { "rules/steps.md": "Follow {{method}}.\n" },
+    others: publishing,
+  });
+
+  const { source, inputs } = await sync(project);
+
+  await addAgentRules(inputs, ["steps"]);
+
+  await writeInstructionFiles(source, agentFileParts);
+
+  await source.settleWrites();
+
+  expect(project.read("AGENTS.md")).toContain(
+    `A \`${shared}/method.md\` and \`${shared}/design.md\`.`,
+  );
+
+  expect(project.read(".claude/rules/steps.md")).toContain(
+    `Follow \`${shared}/method.md\`.`,
+  );
+
+  expect(project.read(`${shared}/method.md`)).toContain("Method: in steps.");
+
+  expect(project.read(`${shared}/design.md`)).toContain(
+    `\`${shared}/compatibility.md\``,
+  );
+
+  expect(project.read(`${shared}/design.md`)).not.toContain("@shared-file");
+  expect(project.read(`${shared}/compatibility.md`)).toContain("Compatibility");
+
+  const again = await sync(project);
+
+  await writeInstructionFiles(again.source, agentFileParts);
+
+  expect(await again.source.checkWrites()).toBe(false);
+
+  const files = ["method.md", "design.md", "compatibility.md"].map((file) => {
+    return `${shared}/${file}`;
+  });
+
+  const without = createProject({
+    files: Object.fromEntries(
+      files.map((file) => {
+        return [file, project.read(file)];
+      }),
+    ),
+    others: publishing,
+  });
+
+  const removed = await sync(without);
+
+  await writeInstructionFiles(removed.source, agentFileParts);
+
+  await removed.source.settleWrites();
+
+  for (const file of files) {
+    expect(() => without.read(file), file).toThrow("ENOENT");
+  }
+
+  expect(without.read(`${shared}/handoffs.md`)).toContain("# ");
+});
+
+test("a skill reads and places metalbrain's documents beside it", async () => {
+  const project = createProject({
+    choices: {},
+    entries: [
+      ...definitions,
+      createReader({
+        design: {
+          kind: "read",
+          need: "always",
+          documents: [reference("design", metalbrain)],
+        },
+        placed: {
+          kind: "place",
+          document: reference("review", metalbrain),
+        },
+      }),
+    ],
+    texts: { "skills/reader.md": "Read {{design}}.\n\n{{placed}}\n" },
+  });
+
+  const { source, inputs } = await sync(project);
+
+  await addAgentSkills(inputs, ["reader"]);
+
+  const directory = ".claude/skills/reader";
+
+  await writeInstructionFiles(source, agentFileParts);
+
+  await source.settleWrites();
+
+  expect(project.read(`${directory}/SKILL.md`)).toMatch(
+    /Read `\.claude\/skills\/reader\/design\.md`\.\n\n[^{}]{200}/u,
+  );
+
+  expect(project.read(`${directory}/design.md`)).toContain(
+    `\`${directory}/compatibility.md\``,
+  );
+
+  expect(project.read(`${directory}/compatibility.md`)).toContain("# ");
+});
+
+test.for([
+  {
+    place: "beside a skill",
+    directory: 'the directory of the skill "reader"',
+    texts: { "skills/reader.md": "Read {{read}}.\n" },
+    entries: [
+      ...definitions,
+      createReader({
+        read: {
+          kind: "read",
+          need: "always",
+          join: "and",
+          documents: [reference("method"), { text: "documents/method" }],
+        },
+      }),
+    ],
+  },
+  {
+    place: "in the shared folder",
+    directory: shared,
+    texts: {},
+    entries: [
+      ...withoutSection,
+      createSectionReader(reference("method"), {
+        text: "documents/method",
+      }),
+    ],
+  },
+])(
+  "two documents installing under one file name $place are refused",
+  async ({ directory, entries, texts }) => {
+    const project = createProject({
+      entries,
+      texts: {
+        ...texts,
+        "documents/method.md": "Own.\n",
+      },
+      others: publishing,
+    });
+
+    await expect(sync(project)).rejects.toThrow(
+      `Two documents would install as method.md in ${directory}: shared/method of ${publisher} and documents/method of ${name}`,
+    );
+  },
+);

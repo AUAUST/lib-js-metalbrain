@@ -1,6 +1,7 @@
 import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
 import {
   leaveOutUnresolvedInstructions,
+  listKnownDocuments,
   type ContributionFinding,
 } from "#metalbrain/instructions";
 import type { ProjectSource } from "#metalbrain/commands/ports";
@@ -19,7 +20,7 @@ export async function listUnresolvedFindings(
 
   const { findings } = leaveOutUnresolvedInstructions(instructions, {
     declared: facts.fragments.declared,
-    published: documents,
+    published: listKnownDocuments(documents, facts.fragments.metalbrain.root),
   });
 
   return findings;

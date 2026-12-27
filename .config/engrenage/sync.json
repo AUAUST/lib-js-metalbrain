@@ -82,6 +82,8 @@
     "#metalbrain/instructions/builtins/agents",
     "#metalbrain/instructions/builtins/agents/constants",
     "#metalbrain/instructions/builtins/constants",
+    "#metalbrain/instructions/builtins/documents",
+    "#metalbrain/instructions/builtins/documents/constants",
     "#metalbrain/instructions/builtins/skills",
     "#metalbrain/instructions/builtins/skills/constants",
     "#metalbrain/instructions/constants",

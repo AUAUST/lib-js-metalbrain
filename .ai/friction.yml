@@ -12,6 +12,7 @@ taps:
   - {id: FR-a48db1, at: 2026-12-27T20:45:31Z, note: gh issue view refused again in shape}
   - {id: FR-a8ffe1, at: 2026-12-27T20:45:34Z, note: echo of a bare =====word expanded by zsh}
   - {id: FR-9e5569, at: 2026-12-27T21:06:28Z, note: zsh expands an echoed separator}
+  - {id: FR-1d7226, at: 2026-12-27T22:07:50Z, note: separator lines in shell loops}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh

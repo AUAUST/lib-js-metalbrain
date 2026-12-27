@@ -2,15 +2,15 @@ import { entries, keys, values } from "@auaust/toolkit/object";
 
 import { formatMarkdownTable } from "#foundation/markdown";
 import {
-  describeWithheldLabels,
-  type GithubSnapshot,
-} from "#metalbrain/planning/issues/api";
-import {
   closeReasonMeanings,
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#metalbrain/planning/issues/contract/constants";
+} from "#metalbrain/github/constants";
+import {
+  describeWithheldLabels,
+  type GithubSnapshot,
+} from "#metalbrain/planning/issues/api";
 import type { ContractNames } from "#metalbrain/planning/issues/contract/types";
 import type { File } from "#types";
 

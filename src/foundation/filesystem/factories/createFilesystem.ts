@@ -217,54 +217,6 @@ export function createFilesystem(root: Directory): Filesystem {
     });
   }
 
-  async function holdsOnDisk(
-    directory: File,
-    skipped: PathMatcher,
-  ): Promise<boolean> {
-    const entries = await readEntries(resolveWithin(root, directory));
-
-    const kept = entries
-      .map((entry) => {
-        return { entry, path: joinLocated(directory, entry.name) };
-      })
-      .filter(({ path }) => !skipped(path));
-
-    if (
-      kept.some(({ entry, path }) => {
-        return !entry.isDirectory() && isPresent(path);
-      })
-    ) {
-      return true;
-    }
-
-    for (const { entry, path } of kept) {
-      if (entry.isDirectory() && (await holdsOnDisk(path, skipped))) {
-        return true;
-      }
-    }
-
-    return false;
-  }
-
-  async function hasFile(
-    directory: Directory,
-    options?: { skip?: Globs },
-  ): Promise<boolean> {
-    const located = locate(directory);
-
-    const skipped = createGlobMatcher(options?.skip ?? []);
-
-    const staged = contents.entries().some(([file, content]) => {
-      return (
-        content !== undefined &&
-        isListed(located, file, { skipped, recursive: true }) &&
-        !skipped(file)
-      );
-    });
-
-    return staged || holdsOnDisk(located, skipped);
-  }
-
   async function listOnDisk(
     directory: File,
     { skipped, recursive }: { skipped: PathMatcher; recursive: boolean },
@@ -415,7 +367,6 @@ export function createFilesystem(root: Directory): Filesystem {
     write,
     remove,
     glob,
-    hasFile,
     list,
     changes,
     discard,

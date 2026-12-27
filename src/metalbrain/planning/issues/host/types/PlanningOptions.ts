@@ -1,6 +1,6 @@
 import type { OutputOf } from "@auaust/nexus/options";
 
-import type { declareContractNames } from "#metalbrain/planning/options";
+import type { declareContractNames } from "#metalbrain/github";
 
 /**
  * The resolved options planning acts on.

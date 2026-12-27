@@ -1,6 +1,4 @@
 // @barrel utils
-export { applyJsonEdits } from "#foundation/json/utils/applyJsonEdits.ts";
-export { flattenJsonObject } from "#foundation/json/utils/flattenJsonObject.ts";
 export { parseJson } from "#foundation/json/utils/parseJson.ts";
 export { parseJsonObject } from "#foundation/json/utils/parseJsonObject.ts";
 export { readJsonValue } from "#foundation/json/utils/readJsonValue.ts";

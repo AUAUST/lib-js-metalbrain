@@ -7,6 +7,7 @@ taps:
   - {id: FR-a8ffe1, at: 2026-12-27T10:04:50Z, note: separator of five = signs in a chain}
   - {id: FR-564140, at: 2026-12-27T10:04:52Z, note: same unquoted --include glob}
   - {id: FR-a48db1, at: 2026-12-27T19:13:50Z, note: gh issue view refused by the hook}
+  - {id: FR-564140, at: 2026-12-27T19:36:26Z, note: unquoted --include glob in zsh}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh
@@ -183,3 +184,13 @@ entries:
     tried: echo ===== between outputs in one command
     stopped: the shell-trap hook refused it; quoted dashes instead
     created: 2026-12-27T19:13:39Z
+  - id: FR-1b78c4
+    subject: pnpm commands refused while another agent edits package.json
+    tried: pnpm metalbrain friction add in a checkout shared with a worker
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN until its install ended; retried a minute later
+    created: 2026-12-27T19:36:17Z
+  - id: FR-911dfc
+    subject: engrenage prettier without arguments waits on stdin
+    tried: pnpm engrenage prettier to format changed files
+    stopped: hung until killed; passed --write, the files and </dev/null
+    created: 2026-12-27T19:47:27Z

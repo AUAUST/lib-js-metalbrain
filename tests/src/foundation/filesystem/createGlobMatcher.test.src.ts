@@ -3,7 +3,6 @@ import { matchesGlob } from "node:path";
 import { expect, test } from "vitest";
 
 import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
-import { escapeGlob } from "#foundation/filesystem/utils/escapeGlob.ts";
 
 const globs = [
   "theme/assets/d-a.js",
@@ -50,8 +49,8 @@ test("matches nothing without globs", () => {
 
 test("matches an escaped path as the literal path it names", () => {
   const matches = createGlobMatcher([
-    escapeGlob("src/[id]/{a,b}!.ts"),
-    `${escapeGlob("a*\\b")}/**`,
+    "src/[[]id[]]/[{]a,b[}][!].ts",
+    String.raw`a[*][\\]b/**`,
   ]);
 
   expect(matches("src/[id]/{a,b}!.ts")).toBe(true);

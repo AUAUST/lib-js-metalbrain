@@ -1,3 +1,0 @@
-{
-  "purpose": "Prepare external processes: their binary, their arguments and the lock keeping two from running at once."
-}

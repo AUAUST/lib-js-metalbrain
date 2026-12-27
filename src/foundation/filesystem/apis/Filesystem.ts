@@ -1,7 +1,7 @@
 import type { Directory, File, Files, Glob, Globs, SyncResults } from "#types";
 
 /**
- * Paths resolve against its root directory: the project root, or a view's.
+ * Paths resolve against its root directory, the project root.
  *
  * @throws A method given a path escaping its root directory.
  * @experimental
@@ -38,12 +38,6 @@ export interface Filesystem {
    * lying in a directory matching it.
    */
   glob(patterns: Glob | Globs, options?: { exclude?: Globs }): Promise<Files>;
-  /**
-   * Whether the directory holds a file on disk or staged, without those staged
-   * for removal, recursively, stopping at the first one. Files and subdirectories
-   * matching `skip` count as absent.
-   */
-  hasFile(directory: Directory, options?: { skip?: Globs }): Promise<boolean>;
   /**
    * Files in the directory on disk or staged, without those staged for removal,
    * as sorted root-relative POSIX paths; empty when the directory is missing.

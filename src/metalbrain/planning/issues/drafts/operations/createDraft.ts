@@ -5,13 +5,13 @@ import { hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import { isSlug, toDraftReference } from "#foundation/references";
 import { newDraftPrefix } from "#foundation/references/constants";
+import { typeMeanings } from "#metalbrain/github/constants";
 import {
   findContractMeaning,
   findIssueContract,
   type ContractNames,
   type RoadmapEntry,
 } from "#metalbrain/planning/issues/contract";
-import { typeMeanings } from "#metalbrain/planning/issues/contract/constants";
 import { headerPlaceholder } from "#metalbrain/planning/issues/drafts/constants";
 import { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDraft.ts";
 import { resolveDraftsContext } from "#metalbrain/planning/issues/drafts/operations/resolveDraftsContext.ts";

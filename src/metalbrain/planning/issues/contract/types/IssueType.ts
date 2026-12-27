@@ -1,3 +1,3 @@
-import type { typeMeanings } from "#metalbrain/planning/issues/contract/constants";
+import type { typeMeanings } from "#metalbrain/github/constants";
 
 export type IssueType = keyof typeof typeMeanings;

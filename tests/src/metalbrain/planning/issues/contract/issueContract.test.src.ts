@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { assemble } from "@auaust/toolkit/array";
 
+import { declareContractNames } from "#metalbrain/github/config/declarers/declareContractNames.ts";
 import { gitReader } from "#metalbrain/planning";
 import { createGithubClient } from "#metalbrain/planning/issues/api/factories/createGithubClient.ts";
 import { checkGithubCommand } from "#metalbrain/planning/issues/contract/operations/checkGithubCommand.ts";
@@ -21,7 +22,6 @@ import { renderExternalWriteMarker } from "#metalbrain/planning/issues/contract/
 import { renderHeader } from "#metalbrain/planning/issues/contract/utils/renderHeader.ts";
 import { stripExternalWriteMarker } from "#metalbrain/planning/issues/contract/utils/stripExternalWriteMarker.ts";
 import { stripHeaderChain } from "#metalbrain/planning/issues/contract/utils/stripHeaderChain.ts";
-import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { checkoutAt } from "#tests/helpers/checkoutAt.ts";

@@ -1,7 +1,5 @@
 // @barrel utils
 export { loadLazy } from "#foundation/modules/utils/loadLazy.ts";
-export { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget.ts";
-export { resolveSubpathImport } from "#foundation/modules/utils/resolveSubpathImport.ts";
 // @end
 
 // @barrel types

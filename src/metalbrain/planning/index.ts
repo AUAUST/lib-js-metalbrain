@@ -2,7 +2,9 @@ export {
   declarePlanningOptions,
   parseManifestRepository,
   repositorySchema,
-} from "#metalbrain/planning/options";
+  resolveLabels,
+  type DeclaredLabel,
+} from "#metalbrain/github";
 // @debt should provide a way to generate re-exports for subdomains
 export {
   createGithubClient,
@@ -49,12 +51,7 @@ export {
   releaseIssues,
 } from "#metalbrain/planning/issues/drafts";
 export { gitReader } from "#metalbrain/planning/issues/host";
-export {
-  pruneLabels,
-  resolveLabels,
-  syncLabels,
-  type DeclaredLabel,
-} from "#metalbrain/planning/issues/labels";
+export { pruneLabels, syncLabels } from "#metalbrain/planning/issues/labels";
 export {
   readIssue,
   readIssueTree,

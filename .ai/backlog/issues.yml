@@ -42,7 +42,7 @@ entries:
     title: Planning vocabulary is restated by hand in schemas
     sites:
       - src/metalbrain/runtimes/config/schemas/agentSchema.ts:32
-      - src/metalbrain/planning/options/config/declarers/declareContractNames.ts:33
+      - src/metalbrain/github/config/declarers/declareContractNames.ts:33
     why: complexity keys and each group's meaning keys repeat the GitHub contract's meanings.
     want: entries derived from the meaning constants.
     created: 2026-11-22T00:00:00Z

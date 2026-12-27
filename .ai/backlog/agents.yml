@@ -243,3 +243,9 @@ entries:
     why: False for submodules and separate git directories
     want: The main worktree read from `git worktree list`
     created: 2026-12-25T22:01:39Z
+  - id: BL-3d1ef0
+    title: Which custom hooks, path-scoped files and help lookups an MCP server would serve better is unweighed
+    why: Hooks, conditional rules and help-first lookups are each built and maintained by hand for each runtime
+    want: Each mechanism compared with an MCP server by need solved, cost in every session and runtimes covered
+    done: Each one kept or replaced on a named gain
+    created: 2026-12-27T19:43:13Z

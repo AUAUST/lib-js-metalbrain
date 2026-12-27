@@ -28,7 +28,6 @@ export type * from "#metalbrain/planning/issues/contract/types/LinkedCheckout.ts
 export type * from "#metalbrain/planning/issues/contract/types/LocalCommit.ts";
 export type * from "#metalbrain/planning/issues/contract/types/LocalCommits.ts";
 export type * from "#metalbrain/planning/issues/contract/types/LocatedIssue.ts";
-export type * from "#metalbrain/planning/issues/contract/types/NamedMeaning.ts";
 export type * from "#metalbrain/planning/issues/contract/types/ParsedIssueBody.ts";
 export type * from "#metalbrain/planning/issues/contract/types/PlanningLog.ts";
 export type * from "#metalbrain/planning/issues/contract/types/ReadyIssue.ts";

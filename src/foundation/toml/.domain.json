@@ -1,3 +1,0 @@
-{
-  "purpose": "Read and write TOML files as plain values, through confbox's parser and serializer."
-}

@@ -1,8 +1,8 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
+import type { DeclaredLabel } from "#metalbrain/github";
 import type { RepositoryLabel } from "#metalbrain/planning/issues/api";
 import type {
-  DeclaredLabel,
   LabelDiff,
   LabelUpdate,
   NamedLabel,

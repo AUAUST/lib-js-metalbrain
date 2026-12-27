@@ -4,7 +4,7 @@ import {
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#metalbrain/planning/issues/contract/constants";
+} from "#metalbrain/github/constants";
 import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
 import type { ContractNames } from "#metalbrain/planning/issues/contract/types";
 

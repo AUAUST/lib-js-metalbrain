@@ -147,10 +147,10 @@ export function createMetalbrainConfig({
 
   /** @effectful */
   const loadGithub = once(async () => {
-    const [{ github }, { resolveLabels }] = await Promise.all([
-      resolve(["github"]),
-      import("#metalbrain/planning"),
-    ]);
+    const [
+      { github },
+      { resolveLabels },
+    ] = await Promise.all([resolve(["github"]), import("#metalbrain/github")]);
 
     return { ...github, labels: resolveLabels(github.labels) };
   });

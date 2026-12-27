@@ -1,7 +1,7 @@
 import type { OutputOf } from "@auaust/nexus/options";
 
 import type { metalbrainSchema } from "#metalbrain/config/config/schemas/metalbrainSchema.ts";
-import type { DeclaredLabel } from "#metalbrain/planning";
+import type { DeclaredLabel } from "#metalbrain/github";
 
 type Options = OutputOf<typeof metalbrainSchema>;
 

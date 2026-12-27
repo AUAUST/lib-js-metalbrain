@@ -1,7 +1,10 @@
+import { spawnSync } from "node:child_process";
+
 import { expect, test, vi } from "vitest";
 
 import { defineConfig, loadConfig } from "#metalbrain/config";
 import { createMetalbrainConfig } from "#metalbrain/config/factories/createMetalbrainConfig.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 test("fills the options a config leaves unset, ignoring `package.json`", async () => {
@@ -224,3 +227,35 @@ test("computes only the options asked for, each once", async () => {
   expect(computeCompass).toHaveBeenCalledOnce();
   expect(computeGithub).not.toHaveBeenCalled();
 });
+
+// @debt asserts which modules load, an implementation detail, instead of behaviour
+test(
+  "reads every option without loading issue code",
+  () => {
+    const project = createTemporaryProject({
+      ".git/HEAD": "",
+      ".config/metalbrain.ts": 'export default { github: { repository: "acme/site", labels: { Bug: "Broken." } } };\n',
+    });
+
+    const script = `
+import { registerHooks } from "node:module";
+registerHooks({ load(url, context, next) { console.log(url); return next(url, context); } });
+const { loadConfig } = await import("#metalbrain/config");
+const config = await loadConfig(process.argv[1]);
+await config.validate();
+await config.loadHost();
+`;
+
+    const { status, stdout, stderr } = spawnSync(
+      process.execPath,
+      ["--input-type=module", "--eval", script, project.root],
+      { encoding: "utf-8" },
+    );
+
+    expect(stderr).toBe("");
+    expect(status).toBe(0);
+    expect(stdout).toContain("/src/metalbrain/github/");
+    expect(stdout).not.toContain("/src/metalbrain/planning/issues/");
+  },
+  binaryTimeout,
+);

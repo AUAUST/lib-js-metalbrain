@@ -7,11 +7,9 @@ import {
   type GithubClient,
 } from "#metalbrain/planning/issues/api";
 import { diffLabels } from "#metalbrain/planning/issues/labels/utils/diffLabels.ts";
+import type { DeclaredLabel } from "#metalbrain/github";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
-import type {
-  DeclaredLabel,
-  LabelDiff,
-} from "#metalbrain/planning/issues/labels/types";
+import type { LabelDiff } from "#metalbrain/planning/issues/labels/types";
 
 export async function fetchLabelDiff(
   { git, workspace, repositoryOption }: PlanningHost,

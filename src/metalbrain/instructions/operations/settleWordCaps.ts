@@ -10,7 +10,11 @@ import {
 } from "#metalbrain/instructions/constants";
 import { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
 import { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
-import type { Load, LoadPlan } from "#metalbrain/instructions/types";
+import type {
+  InstructionRegistry,
+  Load,
+  LoadPlan,
+} from "#metalbrain/instructions/types";
 import type { Workspace } from "#metalbrain/workspace";
 
 const wordCapsSchema = record(string(), pipe(number(), integer(), minValue(0)));
@@ -112,13 +116,41 @@ function sortRoles(roles: WordCaps): WordCaps {
 }
 
 /**
+ * `recorded` with the cap of each instruction no longer measured under a former
+ * name moved to its current one, where that has none.
+ */
+function renameRoles(
+  recorded: WordCaps,
+  measured: WordCaps,
+  instructions: InstructionRegistry,
+): WordCaps {
+  const renamed = { ...recorded };
+
+  for (const {
+    entry: { kind, name, formerNames = [] },
+  } of instructions) {
+    for (const former of formerNames) {
+      const cap = recorded[`${kind}:${former}`];
+
+      if (cap !== undefined && !(`${kind}:${former}` in measured)) {
+        renamed[`${kind}:${name}`] ??= cap;
+      }
+    }
+  }
+
+  return renamed;
+}
+
+/**
  * Caps, in the workspace's state, the project's own words each role always loads
  * by the given plans and those of each handwritten rule with `paths`: seeds and
- * lowers caps, drops gone keys, and returns each role over its cap or without one.
+ * lowers caps, drops gone keys, follows renamed `instructions`, and returns each
+ * role over its cap or without one.
  */
 export async function settleWordCaps(
   { filesystem, stateDirectory }: Workspace,
   plans: readonly LoadPlan[],
+  instructions: InstructionRegistry = [],
 ): Promise<string[]> {
   const wordCapsFile = `${stateDirectory}/${wordCapsFileName}`;
 
@@ -143,7 +175,10 @@ export async function settleWordCaps(
     wordCapsFile,
   );
 
-  const caps: WordCaps = { ...rules, ...recorded };
+  const caps: WordCaps = {
+    ...rules,
+    ...renameRoles(recorded, measured, instructions),
+  };
 
   const settled: WordCaps = {};
 

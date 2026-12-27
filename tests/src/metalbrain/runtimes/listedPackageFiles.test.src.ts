@@ -4,7 +4,11 @@ import { describe, expect, test } from "vitest";
 
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
+import {
+  checkAgentFiles,
+  loadInstructionInputs,
+  writeAgentFiles,
+} from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -68,6 +72,76 @@ function createProject(extensions: unknown) {
     ),
   });
 }
+
+test("a renamed skill keeps the readers and installed files naming it as before", async () => {
+  const project = createTemporaryProject({
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], extensions: ["${name}"] };`,
+    "AGENTS.md": "Instructions\n",
+    ".config/metalbrain/word-caps.json": JSON.stringify({
+      "main": 10,
+      "skill:manual": 20,
+      "agent:guide-agent": 20,
+    }),
+    ".claude/skills/manual/SKILL.md": `${block(`${name}/metalbrain/skills/manual.md`)}<!-- @end -->\n\nProject line\n`,
+    ".claude/agents/guide-agent.md": `${block(`${name}/metalbrain/skills/manual.md`)}<!-- @end -->\n`,
+    ...renderInstructionPackage(
+      name,
+      {
+        instructions: [
+          {
+            kind: "rule",
+            name: "subject",
+            category: "fixture",
+            readers: { "skills/manual": "always" },
+          },
+          {
+            kind: "skill",
+            name: "guide",
+            formerNames: ["manual"],
+            category: "fixture",
+          },
+          {
+            kind: "agent",
+            name: "guide-agent",
+            category: "fixture",
+            description: "Guides.",
+            body: "skills/guide",
+          },
+        ],
+      },
+      {
+        "rules/subject.md": body,
+        "skills/guide.md": body,
+      },
+    ),
+  });
+
+  const source = await loadOwnSource(project.root);
+
+  const { instructions: registry } = await loadInstructionInputs(source);
+
+  expect(
+    registry.find(({ entry }) => entry.name === "guide")?.readings,
+  ).toEqual({ "rules/subject": "always" });
+
+  await writeAgentFiles(source);
+
+  expect(await checkAgentFiles(source, { checks: ["word-caps"] })).toEqual([]);
+
+  await source.filesystem.flush();
+
+  expect(project.read(".config/metalbrain/word-caps.json")).toContain(
+    '"skill:guide"',
+  );
+
+  expect(
+    await source.filesystem.glob([".claude/skills/*/*", ".claude/agents/*"]),
+  ).toEqual([".claude/agents/guide-agent.md", ".claude/skills/guide/SKILL.md"]);
+
+  expect(project.read(".claude/skills/guide/SKILL.md")).toMatch(
+    /skills\/guide\.md[^]*Know the subject\.[^]*Project line/,
+  );
+});
 
 function block(reference: string): string {
   return `<!-- @reference ${reference} -->\n\nKnow the subject.\n\n`;

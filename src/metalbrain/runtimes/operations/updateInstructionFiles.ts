@@ -9,8 +9,10 @@ import {
   getSharedFiles,
   isOrphanedReference,
   isSkillFileReference,
+  listReferenceFiles,
   listStaleSkillFiles,
   removeFileBlocks,
+  renameReferences,
   syncFrontmatter,
   type FragmentRenderer,
   type GeneratedFrontmatter,
@@ -30,7 +32,7 @@ import { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
-import type { HookRoots } from "#metalbrain/runtimes/types";
+import type { HookRoots, ResolvedAgents } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";
 import type { File } from "#types";
 
@@ -162,7 +164,7 @@ async function installMainSharedFiles(config: {
  */
 export async function updateInstructionFiles(config: {
   workspace: Workspace;
-  agents: { readonly attribution: boolean | undefined };
+  agents: Pick<ResolvedAgents, "attribution" | "instructionFiles">;
   fragments: FragmentSources;
   instructions: InstructionRegistry;
   renderer: FragmentRenderer;
@@ -174,6 +176,15 @@ export async function updateInstructionFiles(config: {
   describeOption(name: "preferred"): string;
 }): Promise<void> {
   const { root, filesystem } = config.workspace;
+
+  await renameReferences(
+    filesystem,
+    await listReferenceFiles({
+      filesystem,
+      instructionFiles: config.agents.instructionFiles,
+    }),
+    config.instructions,
+  );
 
   await placeSkillFiles(config);
 

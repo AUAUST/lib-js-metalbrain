@@ -23,6 +23,7 @@ export { locateInstruction } from "#metalbrain/instructions/operations/locateIns
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
+export { renameReferences } from "#metalbrain/instructions/operations/renameReferences.ts";
 export { resolveAgentReference } from "#metalbrain/instructions/operations/resolveAgentReference.ts";
 export { settleWordCaps } from "#metalbrain/instructions/operations/settleWordCaps.ts";
 export { syncFrontmatter } from "#metalbrain/instructions/operations/syncFrontmatter.ts";
@@ -40,6 +41,7 @@ export type * from "#metalbrain/instructions/types";
 export { bindAgentFillers } from "#metalbrain/instructions/utils/bindAgentFillers.ts";
 export { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
 export { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
+export { createPathResolver } from "#metalbrain/instructions/utils/createPathResolver.ts";
 export { createSkillFileFiller } from "#metalbrain/instructions/utils/createSkillFileFiller.ts";
 export { createWordCapsFiller } from "#metalbrain/instructions/utils/createWordCapsFiller.ts";
 export { fillOwners } from "#metalbrain/instructions/utils/fillOwners.ts";

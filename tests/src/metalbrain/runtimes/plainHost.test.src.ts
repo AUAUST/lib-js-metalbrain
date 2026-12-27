@@ -25,14 +25,24 @@ async function createHost() {
   } = await loadInstructionInputs(await loadOwnSource(root));
 
   return {
-    workspace: { ...workspace, agents: ["claude"] },
+    workspace: {
+      ...workspace,
+      agents: ["claude"],
+    },
     filesystem,
-    agents: { attribution: false, snippetsDir: "snippets" },
+    agents: {
+      attribution: false,
+      snippetsDir: "snippets",
+      instructionFiles: ["AGENTS.md"],
+    },
     fragments,
     instructions,
     renderer,
     runtimes: [claudeRuntime],
-    roots: { repository: ".git", workspace: "workspace.yaml" },
+    roots: {
+      repository: ".git",
+      workspace: "workspace.yaml",
+    },
     syncCommand: "host update",
     describeOption(name: string) {
       return `\`${name}\` in the host's config`;

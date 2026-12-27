@@ -117,7 +117,7 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
       }),
     );
   },
-  async "word-caps"(source, { workspace }) {
+  async "word-caps"(source, { workspace, instructions }) {
     const plans = await loadLoadPlans(source);
 
     if (plans.size === 0) {
@@ -126,7 +126,7 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
 
     throwViolations(
       `Roles and rules over their word caps in ${metalbrainStateDirectory}/${wordCapsFileName}:`,
-      await settleWordCaps(workspace, [...plans.values()]),
+      await settleWordCaps(workspace, [...plans.values()], instructions),
     );
   },
 };

@@ -7,6 +7,7 @@ import { entries as listEntries, values } from "@auaust/toolkit/object";
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import { instructionDirectories } from "#metalbrain/instructions/constants";
 import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
+import { createPathResolver } from "#metalbrain/instructions/utils/createPathResolver.ts";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
@@ -54,6 +55,33 @@ async function listShipped(origins: readonly URL[]) {
   return shipped;
 }
 
+function renameKeys(
+  readings: InstructionReadings,
+  resolvePath: (path: string) => string,
+): InstructionReadings {
+  return Object.fromEntries(
+    listEntries(readings).map(([path, need]) => {
+      return [resolvePath(path), need];
+    }),
+  );
+}
+
+function settleNames<Entry extends InstructionEntry>(
+  entry: Entry,
+  resolvePath: (path: string) => string,
+): Entry {
+  return {
+    ...entry,
+    ...(entry.readings !== undefined && {
+      readings: renameKeys(entry.readings, resolvePath),
+    }),
+    ...(entry.kind === "rule" &&
+      entry.readers !== undefined && {
+        readers: renameKeys(entry.readers, resolvePath),
+      }),
+  };
+}
+
 function settlePaths(entry: InstructionEntry, facts: MetalbrainFacts) {
   if (entry.kind !== "rule") {
     return entry;
@@ -94,11 +122,12 @@ function collectRuleReadings(
  * each resolved to its Markdown body and evaluated against the facts, an agent
  * sharing an inactive skill's body being inactive too. An inactive contribution
  * without a body is left out. Rules join the `readings` of their `readers`,
- * inactive ones included.
+ * inactive ones included. `readings` and `readers` name entries by their current
+ * names, whichever they were written with.
  *
- * @throws {Error} Two entries of a kind share a name, an entry's package ships no
- * body for it, an agent sharing a body declares `readings`, or a package ships
- * a body no entry registers.
+ * @throws {Error} Two entries of a kind share a name or a former one, an entry's
+ * package ships no body for it, an agent sharing a body declares `readings`, or
+ * a package ships a body no entry registers.
  */
 export async function createInstructionRegistry({
   facts,
@@ -140,6 +169,8 @@ export async function createInstructionRegistry({
       },
     ),
   ];
+
+  const resolvePath = createPathResolver(registered.map(({ entry }) => entry));
 
   const shipped = await listShipped([
     ...facts.fragments.origins,
@@ -213,7 +244,7 @@ export async function createInstructionRegistry({
       registeredBodies.add(location);
 
       return {
-        entry: settlePaths(entry, facts),
+        entry: settlePaths(settleNames(entry, resolvePath), facts),
         source: found.file,
         reference: found.specifier,
         origin,

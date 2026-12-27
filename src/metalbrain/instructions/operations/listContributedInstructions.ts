@@ -1,9 +1,18 @@
 import { flatMap } from "@auaust/toolkit/array";
+import type { RegisteredEntry } from "@auaust/nexus/extensions";
 
+import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,
   InstructionSlot,
 } from "#metalbrain/instructions/types";
+
+function restoreNames({
+  entry,
+  formerNames,
+}: RegisteredEntry<unknown, InstructionEntry>): InstructionEntry {
+  return formerNames === undefined ? entry : { ...entry, formerNames };
+}
 
 /**
  * Every instruction `registry` holds, each shipped under its extension's root,
@@ -35,12 +44,14 @@ export async function listContributedInstructions<Scope>(
 
   const refused = flatMap(
     registry.leftOut("agents.instructions"),
-    ({ entry, extension: { root } }) => {
+    (contribution) => {
+      const { root } = contribution.extension;
+
       return root === undefined
         ? []
         : [
             {
-              entry,
+              entry: restoreNames(contribution),
               origin: root,
               active: false,
             },
@@ -48,7 +59,9 @@ export async function listContributedInstructions<Scope>(
     },
   );
 
-  const taken = flatMap(registered, ({ entry, extension }) => {
+  const taken = flatMap(registered, (contribution) => {
+    const { entry, extension } = contribution;
+
     const active = activeExtensions.has(extension);
 
     if (extension.root === undefined) {
@@ -63,7 +76,7 @@ export async function listContributedInstructions<Scope>(
 
     return [
       {
-        entry,
+        entry: restoreNames(contribution),
         origin: extension.root,
         active,
         standing: (

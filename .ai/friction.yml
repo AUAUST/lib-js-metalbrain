@@ -223,3 +223,8 @@ entries:
     tried: cd into a skill folder in one call, then root-relative paths in another of the same batch
     stopped: the directory carried over and the file was not found; reran from the root
     created: 2026-12-27T21:45:53Z
+  - id: FR-7a5197
+    subject: nexus source paths flooding search output
+    tried: grep in the pnpm store path of @auaust/nexus
+    stopped: each match printed the 200-character store path before the code; searched again from inside the directory
+    created: 2026-12-27T21:55:41Z

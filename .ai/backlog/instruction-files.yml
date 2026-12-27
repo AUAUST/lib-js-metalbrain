@@ -252,3 +252,11 @@ entries:
     facts:
       - nexus 0.0.1's collectExtensions throws ExtensionsError on any refusal, naming a refused entry only by position in the message (run in a test, ee6709f)
     created: 2026-12-27T21:25:36Z
+  - id: BL-62d3b7
+    title: Two packages publishing a document of one name stop the sync
+    sites:
+      - src/metalbrain/instructions/constants.ts
+    want: nexus scopes the names of a slot kind by package where references name the package
+    facts:
+      - nexus 0.0.1 refuses two entries of one name in a kind across packages (run in a test, aad9efc)
+    created: 2026-12-27T21:57:21Z

@@ -6,6 +6,7 @@ taps:
   - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on AUAUST/lib-js-engrenage#1363: two parallel issue reads refused"}
   - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
   - {id: BL-9d6bf2, at: 2026-12-27T01:27:30Z, note: "echo of a run of = refused again, 2026-12-27"}
+  - {id: BL-9d6bf2, at: 2026-12-27T21:17:19Z, note: Main session wrote echo with six = as separator; the hook refused it (2026-12-27)}
 entries:
   - id: BL-2ca55f
     title: A restarted walk holds completed leaf work instead of integrating it

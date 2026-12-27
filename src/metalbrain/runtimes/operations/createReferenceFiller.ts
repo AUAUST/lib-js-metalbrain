@@ -8,8 +8,10 @@ import {
   getSharedFiles,
   parseInstruction,
   resolveAgentReference,
+  resolveSnippet,
   type FragmentRenderer,
   type InstructionRegistry,
+  type InstructionText,
 } from "#metalbrain/instructions";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
@@ -60,6 +62,30 @@ async function indexSkills({
 }
 
 /**
+ * The documents packages define of the active instructions, by the reference
+ * their installed blocks name.
+ */
+async function indexDefined(
+  instructions: InstructionRegistry,
+): Promise<ReadonlyMap<string, InstructionText>> {
+  const texts = new Map<string, InstructionText>();
+
+  for (const instruction of instructions) {
+    if (!instruction.active || !("document" in instruction.text)) {
+      continue;
+    }
+
+    texts.set(instruction.reference, instruction.text);
+
+    for (const { reference, text } of await instruction.listSupporting()) {
+      texts.set(reference, text);
+    }
+  }
+
+  return texts;
+}
+
+/**
  * Creates the filler of the `<!-- @reference <reference> -->` blocks of a
  * workspace: the rendered body of the instruction fragment the reference
  * resolves to, or why none resolves. A skill's fragments, or the snippets
@@ -81,6 +107,7 @@ export function createReferenceFiller({
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
 }) {
+  let texts: ReturnType<typeof indexDefined> | undefined;
   let indexed: ReturnType<typeof indexSkills> | undefined;
 
   function findRuntimeSkills(file: File): Directory | undefined {
@@ -104,6 +131,37 @@ export function createReferenceFiller({
       throw new Error("Expected a reference");
     }
 
+    const directory = findRuntimeSkills(file);
+
+    if (directory !== undefined) {
+      indexed ??= indexSkills({ fragments, instructions });
+    }
+
+    const skills = await indexed;
+
+    const shipped = skills?.get(reference);
+
+    const skill = directory === undefined || shipped === undefined
+      ? undefined
+      : { directory, ...shipped };
+
+    texts ??= indexDefined(instructions);
+
+    const definitions = await texts;
+
+    const defined = definitions.get(reference);
+
+    if (
+      defined !== undefined &&
+      (await resolveSnippet(
+        (...paths) => resolve(root, ...paths),
+        snippetsDir,
+        reference,
+      )) === null
+    ) {
+      return { body: await renderer.renderText(defined, skill) };
+    }
+
     let source: File;
 
     try {
@@ -125,25 +183,7 @@ export function createReferenceFiller({
 
     const { body } = parseInstruction(await readFile(source, "utf-8"), source);
 
-    const directory = findRuntimeSkills(file);
-
-    if (directory !== undefined) {
-      indexed ??= indexSkills({ fragments, instructions });
-    }
-
-    const skills = await indexed;
-
-    const shipped = skills?.get(reference);
-
-    return {
-      body: await renderer.render(
-        body,
-        source,
-        directory === undefined || shipped === undefined
-          ? undefined
-          : { directory, ...shipped },
-      ),
-    };
+    return { body: await renderer.render(body, source, skill) };
   }
 
   return fill;

@@ -1,25 +1,7 @@
 import { resolveModulePath } from "exsolve";
 
-import { pathExists } from "#metalbrain/files";
+import { resolveSnippet } from "#metalbrain/instructions/operations/resolveSnippet.ts";
 import type { Directory, File } from "#types";
-
-function isRelative(reference: string): boolean {
-  return reference.startsWith("./") || reference.startsWith("../");
-}
-
-async function resolveSnippet(
-  resolve: (...paths: string[]) => string,
-  snippetsDir: Directory | undefined,
-  reference: string,
-): Promise<File | null> {
-  if (snippetsDir === undefined || isRelative(reference)) {
-    return null;
-  }
-
-  const snippet = resolve(snippetsDir, reference);
-
-  return (await pathExists(snippet)) ? snippet : null;
-}
 
 // @debt `resolveModulePath` of exsolve resolves package specifiers synchronously
 /**

@@ -1,14 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { basename } from "node:path";
-
-import { string } from "valibot";
-
-import { closedObjectSchema } from "@auaust/nexus/options";
-
-import { validate } from "#foundation/validation";
-import { instructionDirectories } from "#metalbrain/instructions/constants";
-import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
-import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import type {
   AgentEntry,
   FragmentRenderer,
@@ -16,13 +5,9 @@ import type {
 } from "#metalbrain/instructions/ports";
 import type {
   InstructionRegistry,
+  InstructionText,
   RegisteredInstruction,
 } from "#metalbrain/instructions/types";
-
-const frontmatterSchema = closedObjectSchema({
-  title: string(),
-  description: string(),
-});
 
 type TemplateEntry = Exclude<InstructionEntry, AgentEntry>;
 
@@ -37,9 +22,10 @@ function isKind<Kind extends TemplateEntry["kind"]>(kind: Kind) {
 }
 
 /**
- * The active registry entries of a kind but agents, in registry order, each with
- * its file's title and description and its body, rendered when a renderer is
- * given. `conditional` marks an entry a host contributed or a condition gates.
+ * The active registry entries of a kind but agents, in registry order, each
+ * with its title, description and text, and its body once a renderer is
+ * given, empty without one. `conditional` marks an entry a host contributed
+ * or a condition gates.
  *
  * @throws {Error} A body's frontmatter holds more than its title and description.
  */
@@ -56,7 +42,7 @@ export async function getRegisteredTemplates<
     renderer?: FragmentRenderer | undefined;
     /**
      * Also lists, for each entry, the files its package ships in the directory
-     * named after it beside its body, rendered alike.
+     * named after it or it reads, rendered alike.
      */
     supporting?: boolean;
   },
@@ -65,53 +51,36 @@ export async function getRegisteredTemplates<
     return active;
   });
 
-  async function render(content: string, source: string) {
-    return renderer === undefined
-      ? content
-      : await renderer.render(content, source);
+  async function render(text: InstructionText) {
+    return renderer === undefined ? "" : renderer.renderText(text);
   }
 
   return Promise.all(
-    registered.map(
-      async ({ entry, source, reference, origin, contributed }) => {
-        const instruction = parseInstruction(
-          await readFile(source, "utf-8"),
-          source,
-        );
+    registered.map(async (instruction) => {
+      const { entry, source, reference, text, contributed } = instruction;
 
-        const { title, description } = validate(
-          frontmatterSchema,
-          instruction.metadata,
-          `${source} frontmatter`,
-        );
+      const { title, description } = await instruction.describe();
 
-        const supportingFiles = supporting
-          ? await listTextFiles(origin, instructionDirectories[kind], {
-              within: entry.name,
-            })
-          : [];
+      const supportingTexts = supporting
+        ? await instruction.listSupporting()
+        : [];
 
-        return {
-          ...entry,
-          default: entry.default ?? false,
-          title,
-          description,
-          source,
-          reference,
-          conditional: contributed || entry.when !== undefined,
-          body: await render(instruction.body, source),
-          supporting: await Promise.all(
-            supportingFiles.map(async ({ file, specifier }) => {
-              return {
-                name: basename(file),
-                source: file,
-                reference: specifier,
-                body: await render(await readFile(file, "utf-8"), file),
-              };
-            }),
-          ),
-        };
-      },
-    ),
+      return {
+        ...entry,
+        default: entry.default ?? false,
+        title,
+        description,
+        source,
+        reference,
+        text,
+        conditional: contributed || entry.when !== undefined,
+        body: await render(text),
+        supporting: await Promise.all(
+          supportingTexts.map(async (supported) => {
+            return { ...supported, body: await render(supported.text) };
+          }),
+        ),
+      };
+    }),
   );
 }

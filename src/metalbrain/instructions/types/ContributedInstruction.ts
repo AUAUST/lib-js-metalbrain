@@ -1,3 +1,4 @@
+import type { InstructionDefinition } from "#metalbrain/instructions/form";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 
 /**
@@ -6,6 +7,10 @@ import type { InstructionEntry } from "#metalbrain/instructions/ports";
  */
 export interface ContributedInstruction {
   readonly entry: InstructionEntry;
+  /**
+   * The definition the entry comes from, none for one written with markers.
+   */
+  readonly definition?: InstructionDefinition;
   readonly origin: URL;
   /**
    * Whether the host applies the entry to the project, `true` without it; an

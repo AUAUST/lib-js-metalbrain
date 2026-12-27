@@ -1,6 +1,7 @@
 import { cache } from "@auaust/toolkit/function";
 
 import { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
+import { planningFeature } from "#metalbrain/commands/constants";
 import { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";
 import { createMetalbrainFacts, type MetalbrainFacts } from "#metalbrain/facts";
 import { resolveOwners } from "#metalbrain/planning";
@@ -12,7 +13,7 @@ async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
     codeFiles,
     { packages },
     features,
-    { owners: configured },
+    { owners: configured, planning },
   ] = await Promise.all([
     source.loadAgents(),
     source.loadCodeFiles(),
@@ -33,7 +34,13 @@ async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
       root: source.root,
       configured,
     }),
-    metalbrain: source.textPackage,
+    metalbrain: {
+      ...source.textPackage,
+      extensions: {
+        ...source.textPackage.extensions,
+        [planningFeature]: planning,
+      },
+    },
     features,
     packages,
   });

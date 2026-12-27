@@ -191,6 +191,36 @@ describe("the packages metalbrain's config lists", () => {
     ]);
   });
 
+  test("keep out an instruction chosen by the bare name of one left out", async () => {
+    const [rule] = entries;
+
+    const active = await listActive(
+      createProject({
+        extensions: {
+          [name]: {
+            "agents.instructions": { subject: false },
+          },
+        },
+        instructions: {
+          version: "2.0",
+          entries: [
+            {
+              kind: "rule",
+              name: "subject",
+              former: rule,
+            },
+            {
+              kind: "later",
+              name: "subject",
+            },
+          ],
+        },
+      }),
+    );
+
+    expect(active).not.toContain("rule/subject");
+  });
+
   test("stop on a former name two instructions claim until one is left out", async () => {
     const instructions = [
       {

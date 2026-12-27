@@ -1,6 +1,7 @@
 // @barrel operations
 export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules.ts";
 export { collectContributors } from "#metalbrain/instructions/operations/collectContributors.ts";
+export { createDocumentHost } from "#metalbrain/instructions/operations/createDocumentHost.ts";
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 export { createLoadPlan } from "#metalbrain/instructions/operations/createLoadPlan.ts";
 export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
@@ -8,6 +9,7 @@ export { findCitationViolations } from "#metalbrain/instructions/operations/find
 export { findMissingFragmentFiles } from "#metalbrain/instructions/operations/findMissingFragmentFiles.ts";
 export { findReadingViolations } from "#metalbrain/instructions/operations/findReadingViolations.ts";
 export { findTableCellViolations } from "#metalbrain/instructions/operations/findTableCellViolations.ts";
+export { findTextFile } from "#metalbrain/instructions/operations/findTextFile.ts";
 export { getMissingDefaultRules } from "#metalbrain/instructions/operations/getMissingDefaultRules.ts";
 export { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 export { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
@@ -21,10 +23,14 @@ export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listSta
 export { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 export { locateInstruction } from "#metalbrain/instructions/operations/locateInstruction.ts";
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
+export { readDefinedText } from "#metalbrain/instructions/operations/readDefinedText.ts";
+export { readMarkdownText } from "#metalbrain/instructions/operations/readMarkdownText.ts";
 export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
 export { renameReferences } from "#metalbrain/instructions/operations/renameReferences.ts";
+export { renderDefinedText } from "#metalbrain/instructions/operations/renderDefinedText.ts";
 export { resolveAgentReference } from "#metalbrain/instructions/operations/resolveAgentReference.ts";
+export { resolveSnippet } from "#metalbrain/instructions/operations/resolveSnippet.ts";
 export { settleWordCaps } from "#metalbrain/instructions/operations/settleWordCaps.ts";
 export { syncFrontmatter } from "#metalbrain/instructions/operations/syncFrontmatter.ts";
 // @end
@@ -40,6 +46,7 @@ export type * from "#metalbrain/instructions/types";
 // @barrel utils
 export { bindAgentFillers } from "#metalbrain/instructions/utils/bindAgentFillers.ts";
 export { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
+export { createDefinedEntry } from "#metalbrain/instructions/utils/createDefinedEntry.ts";
 export { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
 export { createPathResolver } from "#metalbrain/instructions/utils/createPathResolver.ts";
 export { createSkillFileFiller } from "#metalbrain/instructions/utils/createSkillFileFiller.ts";
@@ -49,6 +56,7 @@ export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterCo
 export { formatLoads } from "#metalbrain/instructions/utils/formatLoads.ts";
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 export { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
+export { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 export { getTextsSubpath } from "#metalbrain/instructions/utils/getTextsSubpath.ts";
 export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";

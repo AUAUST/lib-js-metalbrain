@@ -3,6 +3,8 @@ import type {
   RuleEntry,
 } from "#metalbrain/instructions/ports";
 import type { InstructionReadings } from "#metalbrain/instructions/types/InstructionReadings.ts";
+import type { InstructionText } from "#metalbrain/instructions/types/InstructionText.ts";
+import type { SupportingText } from "#metalbrain/instructions/types/SupportingText.ts";
 import type { File } from "#types";
 
 /**
@@ -24,9 +26,24 @@ export interface RegisteredInstruction<
    */
   readonly source: File;
   /**
-   * Package specifier of the body.
+   * Package specifier of the body, or for a definition of its entry.
    */
   readonly reference: string;
+  readonly text: InstructionText;
+  /**
+   * The title and description of the instruction.
+   *
+   * @throws {Error} The body's frontmatter states anything else.
+   */
+  describe(): Promise<{
+    readonly title: string;
+    readonly description: string;
+  }>;
+  /**
+   * The texts installed beside the instruction once it is a skill, shared files
+   * its markers name aside.
+   */
+  listSupporting(): Promise<readonly SupportingText[]>;
   /**
    * Root of the package shipping the body.
    */

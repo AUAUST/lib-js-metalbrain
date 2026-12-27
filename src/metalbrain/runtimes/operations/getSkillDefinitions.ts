@@ -62,16 +62,12 @@ export async function getSkillDefinitions(config: {
         template.supporting.map(async (supported) => {
           return {
             ...supported,
-            body: await renderer.render(
-              supported.body,
-              supported.source,
-              skill,
-            ),
+            body: await renderer.renderText(supported.text, skill),
           };
         }),
       );
 
-      const body = await renderer.render(template.body, template.source, skill);
+      const body = await renderer.renderText(template.text, skill);
 
       const installed = shared.filter(({ name }) => referenced.has(name));
 

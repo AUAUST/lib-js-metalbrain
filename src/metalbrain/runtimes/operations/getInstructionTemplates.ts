@@ -1,9 +1,6 @@
-import { readFile } from "node:fs/promises";
-
 import { loadLazy } from "#foundation/modules";
 import {
   createInstructionFile,
-  parseInstruction,
   type FragmentRenderer,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
@@ -150,20 +147,14 @@ export async function getInstructionTemplates({
       continue;
     }
 
-    for (const { entry, source, reference } of definitions) {
+    for (const { entry, text, reference } of definitions) {
       const shared = bodies.get(reference);
 
       if (shared === undefined && skillReferences.has(reference)) {
         continue;
       }
 
-      const body = (
-        shared ??
-        (await renderer.render(
-          parseInstruction(await readFile(source, "utf-8"), source).body,
-          source,
-        ))
-      );
+      const body = shared ?? (await renderer.renderText(text));
 
       const settings = frontmatter.agent(entry, roots);
 

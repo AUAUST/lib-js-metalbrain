@@ -1,4 +1,5 @@
 import { partition } from "@auaust/toolkit/array";
+import { entries } from "@auaust/toolkit/object";
 
 import type {
   ContributingPackage,
@@ -45,9 +46,21 @@ export function createFragmentSources(
 
   const roots = [metalbrain, ...owners].map(({ root }) => root);
 
+  const declared = new Map<string, Map<string, boolean>>();
+
+  for (const { name, extensions = {} } of [metalbrain, ...packages]) {
+    if (name !== undefined) {
+      declared.set(
+        name,
+        new Map([...(declared.get(name) ?? []), ...entries(extensions)]),
+      );
+    }
+  }
+
   return {
     metalbrain,
     extensions: new Set(features),
+    declared,
     origins: [...new Map(roots.map((root) => [root.href, root])).values()],
     unchecked: new Set(
       [...unchecked, ...owners.filter(({ isPartial }) => isPartial)].map(

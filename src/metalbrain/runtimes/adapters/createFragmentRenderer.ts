@@ -1,12 +1,17 @@
+import { readFile } from "node:fs/promises";
+
 import {
   createSkillFileFiller,
   createWordCapsFiller,
   fillOwners,
   getSharedFiles,
+  parseInstruction,
+  renderDefinedText,
   renderFragment,
   type FragmentConditions,
   type FragmentRenderer,
   type InstructionRegistry,
+  type InstructionText,
   type SkillRendering,
 } from "#metalbrain/instructions";
 import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
@@ -136,5 +141,26 @@ export function createFragmentRenderer({
     return renderInlining(body, source, [], skill);
   }
 
-  return { render };
+  async function renderText(text: InstructionText, skill?: SkillRendering) {
+    if ("document" in text) {
+      return renderDefinedText(
+        text,
+        {
+          facts,
+          instructions,
+          filesystem,
+          renderAgentLimits,
+        },
+        skill,
+      );
+    }
+
+    const {
+      body,
+    } = parseInstruction(await readFile(text.source, "utf-8"), text.source);
+
+    return render(body, text.source, skill);
+  }
+
+  return { render, renderText };
 }

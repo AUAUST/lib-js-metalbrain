@@ -163,6 +163,7 @@ export async function findReadingViolations({
     reference,
     active,
     readings: valued,
+    text,
   }: RegisteredInstruction): Promise<readonly string[]> {
     if (
       !active ||
@@ -172,14 +173,22 @@ export async function findReadingViolations({
       return [];
     }
 
-    const { body } = parseInstruction(await readFile(source, "utf-8"), source);
-
     const linked = new Set<string>();
 
-    collectLinks(
-      { body, skill: entry.kind === "skill" ? entry.name : undefined },
-      linked,
-    );
+    if ("document" in text) {
+      for (const path of keys(valued)) {
+        linked.add(path);
+      }
+    } else {
+      const {
+        body,
+      } = parseInstruction(await readFile(source, "utf-8"), source);
+
+      collectLinks(
+        { body, skill: entry.kind === "skill" ? entry.name : undefined },
+        linked,
+      );
+    }
 
     const readings = keys(valued);
 

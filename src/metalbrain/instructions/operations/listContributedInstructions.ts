@@ -1,36 +1,30 @@
 import { flatMap } from "@auaust/toolkit/array";
 import type { RegisteredEntry } from "@auaust/nexus/extensions";
 
-import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import { createDefinedEntry } from "#metalbrain/instructions/utils/createDefinedEntry.ts";
 import type {
   ContributedInstruction,
-  FormerInstruction,
   InstructionContribution,
   InstructionSlot,
 } from "#metalbrain/instructions/types";
 
-// @debt a definition stops the sync until sync installs the form (#45)
-function readFormer(
-  contribution: RegisteredEntry<unknown, InstructionContribution>,
-): RegisteredEntry<unknown, FormerInstruction> {
-  const { entry } = contribution;
-
-  if (!("former" in entry)) {
-    throw new Error(
-      `The agent ${entry.kind} "${entry.name}" is contributed as a definition, which sync does not install yet`,
-    );
-  }
-
-  return { ...contribution, entry };
-}
-
-function restoreNames({
+function readContribution({
   entry,
   formerNames,
-}: RegisteredEntry<unknown, FormerInstruction>): InstructionEntry {
-  const { former } = entry;
+}: RegisteredEntry<unknown, InstructionContribution>): Pick<
+  ContributedInstruction,
+  "definition" | "entry"
+> {
+  const names = formerNames === undefined ? {} : { formerNames };
 
-  return formerNames === undefined ? former : { ...former, formerNames };
+  return "former" in entry
+    ? {
+        entry: { ...entry.former, ...names },
+      }
+    : {
+        entry: { ...createDefinedEntry(entry), ...names },
+        definition: entry,
+      };
 }
 
 /**
@@ -70,7 +64,7 @@ export async function listContributedInstructions<Scope>(
         ? []
         : [
             {
-              entry: restoreNames(readFormer(contribution)),
+              ...readContribution(contribution),
               origin: root,
               active: false,
             },
@@ -95,7 +89,7 @@ export async function listContributedInstructions<Scope>(
 
     return [
       {
-        entry: restoreNames(readFormer(contribution)),
+        ...readContribution(contribution),
         origin: extension.root,
         active,
         standing: (

@@ -3,12 +3,13 @@ import {
   ExtensionsError,
   loadListedPackage,
   readListedExtensions,
+  type Contribution,
   type EntryShape,
   type ListedOption,
   type Registry,
   type StatedChoice,
 } from "@auaust/nexus/extensions";
-import { isPlainObject } from "@auaust/toolkit";
+import { isArray, isPlainObject } from "@auaust/toolkit";
 import { omit } from "@auaust/toolkit/object";
 
 import { findInstalledPackage, type ExportLocator } from "#foundation/data";
@@ -25,13 +26,29 @@ const unreadVersions: ReadonlySet<string> = new Set([
   "dropped",
 ]);
 
+function listEntries(
+  contribution: Contribution<EntryShape> | undefined,
+): readonly EntryShape[] {
+  if (contribution === undefined) {
+    return [];
+  }
+
+  return isArray(contribution) ? contribution : contribution.entries;
+}
+
 /**
- * What the config takes of a package, without the instructions it names
- * among those `leftOut`.
+ * What the config takes of a package, without the instructions it names among
+ * those `leftOut`; a bare name one of the `kept` also has stays theirs.
  */
 function dropChoices(
   stated: StatedChoice,
-  leftOut: readonly EntryShape[],
+  {
+    leftOut,
+    kept,
+  }: {
+    readonly leftOut: readonly EntryShape[];
+    readonly kept: readonly EntryShape[];
+  },
 ): StatedChoice {
   const { choice } = stated;
 
@@ -45,12 +62,19 @@ function dropChoices(
     return stated;
   }
 
+  function listNames({ name, formerNames }: EntryShape) {
+    return [name ?? [], formerNames ?? []].flat();
+  }
+
+  const keptNames = new Set(kept.flatMap(listNames));
+
   const dropped = leftOut.flatMap((entry) => {
-    return [entry.name ?? [], entry.formerNames ?? []]
-      .flat()
-      .flatMap((name) => {
-        return "kind" in entry ? [name, `${String(entry.kind)}/${name}`] : name;
-      });
+    return listNames(entry).flatMap((name) => {
+      return [
+        ...(keptNames.has(name) ? [] : [name]),
+        ...("kind" in entry ? [`${String(entry.kind)}/${name}`] : []),
+      ];
+    });
   });
 
   return {
@@ -132,6 +156,7 @@ export async function collectContributors<
             : { ...contributes, "agents.instructions": contribution },
         },
         leftOut,
+        kept: listEntries(contribution),
         findings,
       };
     }),
@@ -142,13 +167,15 @@ export async function collectContributors<
 
   const settledChoices = new Map(
     [...choices].map(([name, stated]) => {
-      const leftOut = read.find(
-        ({ extension }) => extension.name === name,
-      )?.leftOut;
+      const listedPackage = read.find(({ extension }) => {
+        return extension.name === name;
+      });
 
       return [
         name,
-        leftOut === undefined ? stated : dropChoices(stated, leftOut),
+        listedPackage === undefined
+          ? stated
+          : dropChoices(stated, listedPackage),
       ];
     }),
   );

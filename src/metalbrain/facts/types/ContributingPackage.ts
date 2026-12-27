@@ -7,6 +7,14 @@ export interface ContributingPackage {
    */
   readonly root: URL;
   /**
+   * Name of the package, which definitions name its extensions by.
+   */
+  readonly name?: string;
+  /**
+   * Whether each extension the package declares is active, by its name.
+   */
+  readonly extensions?: Readonly<Record<string, boolean>>;
+  /**
    * Whether the package also ships texts of another, which it does not register;
    * without it, one is an error.
    */

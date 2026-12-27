@@ -7,6 +7,11 @@ import type { MetalbrainPackage } from "#metalbrain/facts/types/MetalbrainPackag
 export interface FragmentSources {
   readonly metalbrain: MetalbrainPackage;
   readonly extensions: ReadonlySet<string>;
+  /**
+   * Whether each extension a contributing package declares is active, by the
+   * names of the package and the extension.
+   */
+  readonly declared: ReadonlyMap<string, ReadonlyMap<string, boolean>>;
   readonly origins: readonly URL[];
   /**
    * The package roots which may ship texts nothing registers.

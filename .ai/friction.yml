@@ -162,3 +162,8 @@ entries:
     tried: init --yes in an empty trial project
     stopped: "one refusal per run: private flag, missing ci:build script, no agents.preferred, so no agent file until each was fixed"
     created: 2026-12-27T14:23:11Z
+  - id: FR-3a17f1
+    subject: command output over the 10k limit
+    tried: reading project maps, sources and mentions in unbounded batches
+    stopped: the output hook warned on five calls; bounded later ones
+    created: 2026-12-27T15:42:20Z

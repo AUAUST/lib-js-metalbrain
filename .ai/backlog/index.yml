@@ -124,8 +124,8 @@ instruction-files:
     - BL-30e028
     - BL-25c497
     - BL-55e0e7
-    - BL-acf970
     - BL-c47a24
+    - BL-af2fb7
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:

@@ -97,6 +97,7 @@ export const builtInSkills = freeze([
   {
     kind: "skill",
     name: "reviewing",
+    formerNames: ["merging"],
     category: "workflow",
     invocation: "explicit",
     readings: {

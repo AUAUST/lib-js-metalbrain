@@ -257,13 +257,6 @@ entries:
     facts:
       - collectRuleReadings takes any reader name; only findReadingViolations, run by the agent file check, reports one (read, 2026-12-26)
     created: 2026-12-26T21:39:32Z
-  - id: BL-acf970
-    title: Contributed instructions state no version of the format they were written for
-    why: Only peer ranges guard the format, and a 0.x caret refuses each new minor, changed format or not
-    want: Contributions written for a former format keep working, or the error names both packages and what to update
-    leads:
-      - Nexus is planned to version what crosses packages, a contribution stating none counting as the first version (nexus shaping, 2026-12-26)
-    created: 2026-12-26T21:39:34Z
   - id: BL-c47a24
     title: Adding a skill naming the issues rule fails fragment-files without the command installing that rule
     sites:
@@ -274,3 +267,12 @@ entries:
     leads:
       - "Installing every skill in an empty test project, 2026-12-27: analysis, debugging, curation and shape name the absent .claude/rules/issues.md"
     created: 2026-12-27T01:33:37Z
+  - id: BL-af2fb7
+    title: Nothing requires a renamed or removed built-in instruction to state its former name
+    sites:
+      - src/metalbrain/instructions/builtins
+    why: Without it, sync deletes the installed files and word caps instead of moving them
+    want: The gate names a built-in of the last release that no current name or former name covers
+    facts:
+      - merging became reviewing in 0.3.0 without formerNames, and 0.4.0, which added formerNames, left it undeclared (read at ce6647a).
+    created: 2026-12-27T15:42:16Z

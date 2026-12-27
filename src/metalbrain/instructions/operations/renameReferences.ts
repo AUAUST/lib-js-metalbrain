@@ -12,7 +12,7 @@ import type { File } from "#types";
  * Brings each `@reference` marker of `files` naming an instruction by a former
  * name to its current one, in the package shipping it.
  *
- * @throws {Error} Two instructions of a package state the same former name.
+ * @throws {Error} Two active instructions of a package state the same former name.
  */
 export async function renameReferences(
   filesystem: Filesystem,
@@ -25,10 +25,7 @@ export async function renameReferences(
         return readPackageName(reference);
       }),
     ].map(([name, shipped]) => {
-      return [
-        name,
-        createPathResolver(shipped.map(({ entry }) => entry)),
-      ] as const;
+      return [name, createPathResolver(shipped)] as const;
     }),
   );
 

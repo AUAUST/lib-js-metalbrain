@@ -73,7 +73,7 @@ function createProject(extensions: unknown) {
   });
 }
 
-test("a renamed skill keeps the readers and installed files naming it as before", async () => {
+test("a renamed skill and agent keep the readers, word caps and installed files naming them as before", async () => {
   const project = createTemporaryProject({
     ".config/metalbrain.mjs": `export default { preferred: ["claude"], extensions: ["${name}"] };`,
     "AGENTS.md": "Instructions\n",
@@ -81,7 +81,9 @@ test("a renamed skill keeps the readers and installed files naming it as before"
       "main": 10,
       "skill:manual": 20,
       "agent:guide-agent": 20,
+      "agent:aide": 20,
     }),
+    ".claude/agents/aide.md": `${block(`${name}/metalbrain/agents/aide.md`)}<!-- @end -->\n\nAgent line\n`,
     ".claude/skills/manual/SKILL.md": `${block(`${name}/metalbrain/skills/manual.md`)}<!-- @end -->\n\nProject line\n`,
     ".claude/agents/guide-agent.md": `${block(`${name}/metalbrain/skills/manual.md`)}<!-- @end -->\n`,
     ...renderInstructionPackage(
@@ -107,11 +109,19 @@ test("a renamed skill keeps the readers and installed files naming it as before"
             description: "Guides.",
             body: "skills/guide",
           },
+          {
+            kind: "agent",
+            name: "helper",
+            formerNames: ["aide"],
+            category: "fixture",
+            description: "Helps.",
+          },
         ],
       },
       {
         "rules/subject.md": body,
         "skills/guide.md": body,
+        "agents/helper.md": "Know the subject.\n",
       },
     ),
   });
@@ -130,13 +140,21 @@ test("a renamed skill keeps the readers and installed files naming it as before"
 
   await source.filesystem.flush();
 
-  expect(project.read(".config/metalbrain/word-caps.json")).toContain(
-    '"skill:guide"',
-  );
+  expect(
+    keys(JSON.parse(project.read(".config/metalbrain/word-caps.json"))),
+  ).toEqual(["agent:guide-agent", "agent:helper", "main", "skill:guide"]);
 
   expect(
     await source.filesystem.glob([".claude/skills/*/*", ".claude/agents/*"]),
-  ).toEqual([".claude/agents/guide-agent.md", ".claude/skills/guide/SKILL.md"]);
+  ).toEqual([
+    ".claude/agents/guide-agent.md",
+    ".claude/agents/helper.md",
+    ".claude/skills/guide/SKILL.md",
+  ]);
+
+  expect(project.read(".claude/agents/helper.md")).toMatch(
+    /agents\/helper\.md[^]*Agent line/,
+  );
 
   expect(project.read(".claude/skills/guide/SKILL.md")).toMatch(
     /skills\/guide\.md[^]*Know the subject\.[^]*Project line/,
@@ -160,6 +178,40 @@ async function sync(root: string) {
 }
 
 describe("the files of a listed package", () => {
+  test("follow a renamed skill though the project's instruction files leave them out", async () => {
+    const reference = `${name}/metalbrain/skills`;
+
+    const project = createTemporaryProject({
+      ".config/metalbrain.mjs": `export default { preferred: ["claude"], instructionFiles: ["AGENTS.md"], extensions: ["${name}"] };`,
+      "AGENTS.md": "Instructions\n",
+      ".claude/skills/manual/SKILL.md": `${block(`${reference}/manual.md`)}${end}\nProject line\n`,
+      ...renderInstructionPackage(
+        name,
+        {
+          instructions: [
+            {
+              kind: "skill",
+              name: "guide",
+              formerNames: ["manual"],
+              category: "fixture",
+            },
+          ],
+        },
+        {
+          "skills/guide.md": body,
+        },
+      ),
+    });
+
+    await sync(project.root);
+
+    expect(existsSync(project.resolve(".claude/skills/manual"))).toBe(false);
+
+    expect(project.read(".claude/skills/guide/SKILL.md")).toMatch(
+      /skills\/guide\.md[^]*Project line/,
+    );
+  });
+
   test("removes only its blocks from files holding project text once unlisted", async () => {
     const project = createProject([]);
 

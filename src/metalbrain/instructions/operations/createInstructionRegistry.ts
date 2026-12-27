@@ -2,7 +2,11 @@ import { basename } from "node:path";
 
 import { isFunction } from "@auaust/toolkit";
 import { partition } from "@auaust/toolkit/array";
-import { entries as listEntries, values } from "@auaust/toolkit/object";
+import {
+  entries as listEntries,
+  mapKeys,
+  values,
+} from "@auaust/toolkit/object";
 
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import { instructionDirectories } from "#metalbrain/instructions/constants";
@@ -55,30 +59,18 @@ async function listShipped(origins: readonly URL[]) {
   return shipped;
 }
 
-function renameKeys(
-  readings: InstructionReadings,
-  resolvePath: (path: string) => string,
-): InstructionReadings {
-  return Object.fromEntries(
-    listEntries(readings).map(([path, need]) => {
-      return [resolvePath(path), need];
-    }),
-  );
-}
-
 function settleNames<Entry extends InstructionEntry>(
   entry: Entry,
   resolvePath: (path: string) => string,
 ): Entry {
+  function rename(readings: InstructionReadings | undefined) {
+    return readings && mapKeys(readings, resolvePath);
+  }
+
   return {
     ...entry,
-    ...(entry.readings !== undefined && {
-      readings: renameKeys(entry.readings, resolvePath),
-    }),
-    ...(entry.kind === "rule" &&
-      entry.readers !== undefined && {
-        readers: renameKeys(entry.readers, resolvePath),
-      }),
+    readings: rename(entry.readings),
+    ...(entry.kind === "rule" && { readers: rename(entry.readers) }),
   };
 }
 
@@ -125,9 +117,9 @@ function collectRuleReadings(
  * inactive ones included. `readings` and `readers` name entries by their current
  * names, whichever they were written with.
  *
- * @throws {Error} Two entries of a kind share a name or a former one, an entry's
- * package ships no body for it, an agent sharing a body declares `readings`, or
- * a package ships a body no entry registers.
+ * @throws {Error} Two applied entries of a kind share a name or a former one,
+ * an entry's package ships no body for it, an agent sharing a body declares
+ * `readings`, or a package ships a body no entry registers.
  */
 export async function createInstructionRegistry({
   facts,
@@ -170,7 +162,11 @@ export async function createInstructionRegistry({
     ),
   ];
 
-  const resolvePath = createPathResolver(registered.map(({ entry }) => entry));
+  const resolvePath = createPathResolver(
+    registered.map(({ entry, applied }) => {
+      return { entry, active: applied };
+    }),
+  );
 
   const shipped = await listShipped([
     ...facts.fragments.origins,

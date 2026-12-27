@@ -17,6 +17,7 @@ import {
 import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 import type {
+  EntryShape,
   PackageSource,
   SlotDeclaration,
   StandardSchemaV1,
@@ -26,8 +27,12 @@ import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
 import type {
+  AgentEntry,
   InstructionEntry,
+  InstructionMetadata,
   RuleEntry,
+  SectionEntry,
+  SkillEntry,
 } from "#metalbrain/instructions/ports";
 import type { InstructionKind } from "#metalbrain/instructions/types";
 import type { Directory, File, Globs } from "#types";
@@ -205,6 +210,14 @@ export const agentsPackageSource = freeze({
   flags: [shipsOthersFlag],
 } as const) satisfies PackageSource;
 
+/**
+ * A schema for each field of `Entry`, and no other, but those the registry alone
+ * reads: a field left out would be dropped from every contribution.
+ */
+type EntryFields<Entry extends EntryShape> = Readonly<
+  Record<Exclude<keyof Entry, Exclude<keyof EntryShape, "name">>, unknown>
+>;
+
 const metadata = {
   name: string(),
   category: string(),
@@ -216,7 +229,7 @@ const metadata = {
     ),
   ),
   readings: optional(record(string(), picklist(readNeeds))),
-};
+} satisfies EntryFields<InstructionMetadata>;
 
 /**
  * Shape of each entry contributed to the `agents.instructions` slot.
@@ -228,7 +241,7 @@ export const instructionEntry: StandardSchemaV1<
   object({
     ...metadata,
     kind: literal("section"),
-  }),
+  } satisfies EntryFields<SectionEntry>),
   object({
     ...metadata,
     kind: literal("rule"),
@@ -242,12 +255,12 @@ export const instructionEntry: StandardSchemaV1<
       ]),
     ),
     readers: optional(record(string(), picklist(readNeeds))),
-  }),
+  } satisfies EntryFields<RuleEntry>),
   object({
     ...metadata,
     kind: literal("skill"),
     invocation: optional(picklist(["explicit", "implicit"])),
-  }),
+  } satisfies EntryFields<SkillEntry>),
   object({
     ...metadata,
     kind: literal("agent"),
@@ -265,7 +278,7 @@ export const instructionEntry: StandardSchemaV1<
     gate: optional(boolean()),
     thoroughness: optional(string()),
     ceiling: optional(number()),
-  }),
+  } satisfies EntryFields<AgentEntry>),
 ]);
 
 /**

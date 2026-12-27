@@ -34,7 +34,7 @@ import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { HookRoots, ResolvedAgents } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";
-import type { File } from "#types";
+import type { File, Globs } from "#types";
 
 async function syncAttributionRules(
   config: {
@@ -157,6 +157,22 @@ async function installMainSharedFiles(config: {
 }
 
 /**
+ * Globs of the files sync places or empties whatever the instruction files
+ * the project lists.
+ */
+function listPlacedGlobs(runtimes: readonly AgentRuntime[]): Globs {
+  return [
+    `${rulesDirectory}/**/*.md`,
+    ...runtimes.flatMap(({ skills, agents }) => {
+      return [
+        ...(skills === undefined ? [] : [`${skills}/*/*.md`]),
+        ...(agents === undefined ? [] : [`${agents}/*.md`]),
+      ];
+    }),
+  ];
+}
+
+/**
  * Updates the instruction files of a workspace whose agents it lists: the backlog
  * index, attribution rules, the main session's shared files, generated skill and
  * agent files and the frontmatter of the rules. Their `@reference` blocks are
@@ -181,7 +197,10 @@ export async function updateInstructionFiles(config: {
     filesystem,
     await listReferenceFiles({
       filesystem,
-      instructionFiles: config.agents.instructionFiles,
+      instructionFiles: [
+        ...config.agents.instructionFiles,
+        ...listPlacedGlobs(config.runtimes),
+      ],
     }),
     config.instructions,
   );

@@ -118,6 +118,7 @@ test("lists every mistake of a config, each naming its file and option", async (
     "citations.lasting.0",
     "github.planning",
     "github.repositories.lib.visibility",
+    "github.repositories is invalid: Short name `my.app`",
     "extensions.0",
     "host.format",
   ]) {

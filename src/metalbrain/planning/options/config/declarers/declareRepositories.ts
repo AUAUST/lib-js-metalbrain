@@ -5,6 +5,7 @@ import {
   declareRecord,
   renderOptionPath,
 } from "@auaust/nexus/options";
+import { isPlainObject } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
 import { isSlug } from "#foundation/references";
@@ -28,7 +29,7 @@ export function declareRepositories() {
           upgrade(repository, path) {
             return {
               lacks: {
-                fact: `the visibility of \`${String(repository)}\`, \`private\` or \`public\``,
+                fact: `the visibility of \`${String(repository)}\`, as \`{ repository: "${String(repository)}", visibility: "private" | "public" }\``,
                 statedIn: renderOptionPath([...path, "visibility"]),
               },
             };
@@ -54,11 +55,13 @@ export function declareRepositories() {
     schema: pipe(
       repositories.schema,
       rawCheck(({ dataset, addIssue }) => {
-        if (!dataset.typed) {
+        const repositories: unknown = dataset.value;
+
+        if (!isPlainObject(repositories)) {
           return;
         }
 
-        for (const [short, repository] of entries(dataset.value ?? {})) {
+        for (const [short, repository] of entries(repositories)) {
           if (repository !== false && !isSlug(short)) {
             addIssue({
               message: `Short name \`${short}\` cannot be read in a reference such as \`<short>.12\`: use lowercase letters and digits separated by single hyphens`,

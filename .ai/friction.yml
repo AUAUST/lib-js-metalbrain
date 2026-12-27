@@ -4,6 +4,8 @@ taps:
   - {id: FR-f43e5b, at: 2026-12-26T18:31:30Z}
   - {id: FR-a48db1, at: 2026-12-27T01:27:26Z, note: "gh issue view and gh issue list both refused in a shape session, 2026-12-27"}
   - {id: FR-a8ffe1, at: 2026-12-27T01:28:34Z, note: "echo of an unquoted run of = refused in an analyser, 2026-12-27"}
+  - {id: FR-a8ffe1, at: 2026-12-27T10:04:50Z, note: separator of five = signs in a chain}
+  - {id: FR-564140, at: 2026-12-27T10:04:52Z, note: same unquoted --include glob}
 entries:
   - id: FR-a48db1
     subject: reading a GitHub issue with gh

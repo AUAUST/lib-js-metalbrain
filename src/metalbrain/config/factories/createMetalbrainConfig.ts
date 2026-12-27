@@ -112,6 +112,7 @@ export function createMetalbrainConfig({
     });
   }
 
+  // @debt reads the top-level options by their current names alone, so one renamed with `formerNames` would pass the check, then resolve to its default
   /** @effectful */
   async function resolve(names: readonly string[]) {
     const reading = await read(await loadSchema(), names);

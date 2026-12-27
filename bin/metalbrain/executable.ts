@@ -22,10 +22,5 @@ await launch(async () => {
       }),
     }),
     onError: reportFailure,
-    async resolveDebug() {
-      const { loadConfig } = await import("#metalbrain/config");
-
-      await loadConfig(process.cwd());
-    },
   };
 });

@@ -118,6 +118,57 @@ describe("the packages metalbrain's config lists", () => {
     );
   });
 
+  test("stop on a former name two instructions claim until one is left out", async () => {
+    const instructions = [
+      {
+        kind: "rule",
+        name: "subject",
+        category: "fixture",
+        formerNames: ["topic"],
+      },
+      {
+        kind: "rule",
+        name: "matter",
+        category: "fixture",
+        formerNames: ["topic"],
+      },
+      {
+        kind: "skill",
+        name: "guide",
+        category: "fixture",
+        readings: { "rules/topic": "always" },
+      },
+    ];
+
+    const files = { "rules/matter.md": body };
+
+    await expect(
+      loadSource(
+        createProject({
+          extensions: [name],
+          instructions,
+          files,
+        }),
+      ),
+    ).rejects.toThrow(/"rule\/topic" is a former name of both/u);
+
+    const project = createProject({
+      extensions: {
+        [name]: {
+          "agents.instructions": { "rule/matter": false },
+        },
+      },
+      instructions,
+      files,
+    });
+
+    const registry = await loadInstructionRegistry(await loadSource(project));
+
+    expect(
+      registry.find(({ entry }) => entry.name === "guide")?.readings,
+    ).toEqual({ "rules/subject": "always" });
+  });
+
   test("are read from the module the host locates, in place of an unusable export", async () => {
     const project = createProject({
       extensions: [name],

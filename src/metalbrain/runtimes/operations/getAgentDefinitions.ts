@@ -7,7 +7,7 @@ import type { AgentDefinition } from "#metalbrain/runtimes/types";
  * The active agents of the registry, in its order, each with its body's
  * file and reference.
  *
- * @throws {Error} An agent entry holds an unknown key or value.
+ * @throws {Error} An agent states an effort, thoroughness or ceiling none takes.
  */
 export function getAgentDefinitions(
   instructions: InstructionRegistry,

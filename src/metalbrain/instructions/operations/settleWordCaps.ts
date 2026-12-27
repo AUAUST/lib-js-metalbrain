@@ -150,7 +150,7 @@ function renameRoles(
 export async function settleWordCaps(
   { filesystem, stateDirectory }: Workspace,
   plans: readonly LoadPlan[],
-  instructions: InstructionRegistry = [],
+  instructions: InstructionRegistry,
 ): Promise<string[]> {
   const wordCapsFile = `${stateDirectory}/${wordCapsFileName}`;
 

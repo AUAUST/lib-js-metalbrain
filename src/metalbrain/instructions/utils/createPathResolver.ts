@@ -1,37 +1,48 @@
+import { partition } from "@auaust/toolkit/array";
+
 import { instructionDirectories } from "#metalbrain/instructions/constants";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 
 /**
- * Creates what brings a path among a package's texts, without `.md`, from a
- * former name of `entries` to the current one, a name still in use kept.
+ * Creates what brings the path of a text, without `.md`, from a former name to
+ * the current one, active `instructions` first, a name still in use kept.
  *
- * @throws {Error} Two entries of a kind state the same former name.
+ * @throws {Error} Two active ones of a kind state the same former name.
  */
 export function createPathResolver(
-  entries: readonly Pick<InstructionEntry, "kind" | "name" | "formerNames">[],
+  instructions: readonly {
+    readonly entry: Pick<InstructionEntry, "kind" | "name" | "formerNames">;
+    readonly active: boolean;
+  }[],
 ): (path: string) => string {
-  const names = new Set(
-    entries.map(({ kind, name }) => `${instructionDirectories[kind]}/${name}`),
-  );
+  const currentPaths = new Map<string, string>();
 
-  const renamed = new Map<string, string>();
+  for (const group of partition(instructions, ({ active }) => active)) {
+    for (const { entry } of group) {
+      const path = `${instructionDirectories[entry.kind]}/${entry.name}`;
 
-  for (const { kind, name, formerNames = [] } of entries) {
-    const directory = instructionDirectories[kind];
-    const current = `${directory}/${name}`;
-
-    for (const former of formerNames) {
-      const path = `${directory}/${former}`;
-      const claimed = renamed.get(path);
-
-      if (claimed !== undefined && claimed !== current) {
-        throw new Error(
-          `Agent ${kind} "${former}" is a former name of both ${claimed} and ${current}`,
-        );
+      if (!currentPaths.has(path)) {
+        currentPaths.set(path, path);
       }
+    }
 
-      if (!names.has(path)) {
-        renamed.set(path, current);
+    for (const { entry, active } of group) {
+      const { kind, name, formerNames = [] } = entry;
+
+      const directory = instructionDirectories[kind];
+      const current = `${directory}/${name}`;
+
+      for (const former of formerNames) {
+        const path = `${directory}/${former}`;
+        const claimed = currentPaths.get(path);
+
+        if (claimed === undefined) {
+          currentPaths.set(path, current);
+        } else if (active && claimed !== path && claimed !== current) {
+          throw new Error(
+            `Agent ${kind} "${former}" is a former name of both ${claimed} and ${current}`,
+          );
+        }
       }
     }
   }
@@ -39,7 +50,7 @@ export function createPathResolver(
   return (path) => {
     const [directory, name, ...rest] = path.split("/");
 
-    const current = renamed.get(`${directory}/${name}`);
+    const current = currentPaths.get(`${directory}/${name}`);
 
     return current === undefined ? path : [current, ...rest].join("/");
   };

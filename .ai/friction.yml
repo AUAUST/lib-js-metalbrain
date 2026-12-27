@@ -256,3 +256,8 @@ entries:
     tried: unquoted --include globs and an echo of equal signs
     stopped: zsh refused each; rerun quoted
     created: 2026-12-27T22:41:00Z
+  - id: FR-0606eb
+    subject: commit subject length
+    tried: committing with an 80-character subject
+    stopped: refused at 72 only after the whole gate ran; shortened it and ran the gate again
+    created: 2026-12-27T23:23:30Z

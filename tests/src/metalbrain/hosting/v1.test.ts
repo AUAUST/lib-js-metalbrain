@@ -277,6 +277,18 @@ test("an unknown part to sync is refused", async () => {
   );
 });
 
+test("a sync leaves out the parts the host writes itself, those not known included", async () => {
+  const { project, files } = await open(
+    { preferred: ["claude"] },
+    { ".claude/settings.json": "{}\n" },
+  );
+
+  await syncProject(project, { except: ["references", "later"] });
+
+  expect(files.read("AGENTS.md")).not.toContain("## Shell");
+  expect(files.read(".claude/settings.json")).toContain("hook claude");
+});
+
 test("a project preferring no agent has no agent files", async () => {
   const { project } = await open();
 
@@ -373,11 +385,13 @@ test("a text naming a private repository is refused", async () => {
 });
 
 test("what needs no project is given as plain data", async () => {
-  expect(listAgents()).toEqual([
+  expect(await listAgents()).toEqual([
     { name: "claude", shellVariable: "CLAUDECODE" },
   ]);
 
-  const local = listFiles().filter(({ local }) => local);
+  const files = await listFiles();
+
+  const local = files.filter(({ local }) => local);
 
   expect(local.flatMap(({ globs }) => globs)).toEqual([
     ".ai/issues/",

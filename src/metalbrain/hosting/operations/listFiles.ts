@@ -15,8 +15,8 @@ import type { MetalbrainFile } from "#metalbrain/hosting/types";
  * a given project has them or not. Its generated rules, which depend on the
  * project, are those `listGeneratedRules` answers.
  */
-export function listFiles(): readonly MetalbrainFile[] {
-  return [
+export function listFiles(): Promise<readonly MetalbrainFile[]> {
+  return Promise.resolve([
     {
       name: "records",
       globs: recordFiles,
@@ -54,5 +54,5 @@ export function listFiles(): readonly MetalbrainFile[] {
       globs: [reportsDirectory],
       local: true,
     },
-  ];
+  ]);
 }

@@ -263,3 +263,24 @@ entries:
     leads:
       - 29 sessions of this repository logged 3,335 shell commands and 15 Write calls, Edit not among the eight most used tools, 2026-12-28
     created: 2026-12-28T19:32:09Z
+  - id: BL-9b08f9
+    title: Output-limit warnings reach a session whose own output was short
+    sites:
+      - src/metalbrain/runtimes/utils/findOutputOverrun.ts
+    why: A false warning teaches agents to ignore the limit
+    want: Only a call past the limit is warned about, in the session that made it
+    leads:
+      - Seven shell calls printing under 3k characters drew warnings of 13k to 30k, some two each, 2026-12-28, hooks from metalbrain 0.2.1
+      - "A subagent was running shell commands at the time, 2026-12-28: its calls may have been the ones warned about"
+    created: 2026-12-28T20:22:48Z
+  - id: BL-3d5b9a
+    title: Nothing tells when a hook or host check became slower than it used to be
+    sites:
+      - src/metalbrain/claude/hooks/operations/recordHookCall.ts
+    why: A fixed limit is either flaky or too high to mean anything; "it took 3 s over the last weeks and now takes 10" is a concrete signal
+    want: Each check compared with its own past times, host checks included, in the background, holding no agent
+    done: A lasting slowdown is told once, with the usual and the current time; one slow call or a busy machine raises nothing
+    leads:
+      - "Each call already leaves its times by part and the machine load in its session statistics, seen 2026-12-28 at 0cd3831: the data to compare"
+      - "A baseline over recent calls alone follows a gradual slowdown and hides it, reasoned 2026-12-28: weigh the period compared"
+    created: 2026-12-28T20:23:14Z

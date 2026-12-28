@@ -5,6 +5,7 @@ import { reconcileClaudeRuns } from "#metalbrain/claude";
 import { readModelFacts, resolveMainWorktree } from "#metalbrain/hooks";
 import {
   createIssueParser,
+  findAgentSession,
   formatAgentAggregate,
   formatAgentOutcomes,
   formatAgentRuns,
@@ -115,19 +116,10 @@ export default async function (
 
   const runtimes = await project.loadRuntimes();
 
-  const variables = runtimes.flatMap(
-    ({ variables: { session: variable } = {} }) => {
-      return variable ?? [];
-    },
-  );
-
-  const { session, selected } = selectSession(
-    runs,
-    requested ??
-      variables
-        .map((variable) => process.env[variable])
-        .find((value) => value !== undefined),
-  );
+  const {
+    session,
+    selected,
+  } = selectSession(runs, requested ?? findAgentSession(runtimes, process.env));
 
   reporter.log(
     `Session ${session}\n\n${formatAgentRuns(selected, facts, progress)}`,

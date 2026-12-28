@@ -411,3 +411,23 @@ entries:
     tried: symlinking node_modules into a scratch worktree to build it
     stopped: pnpm refuses to run scripts when the workspace path differs; installed offline from the lockfile instead
     created: 2026-12-28T20:18:15Z
+  - id: FR-995bbf
+    subject: cd in a shell call moving later calls
+    tried: reading files with paths from the project root, in calls sent beside a cd into a skill folder
+    stopped: the shell kept the skill folder; repeated the reads after returning to the root
+    created: 2026-12-28T20:18:49Z
+  - id: FR-181274
+    subject: commit gate failing once, then passing unchanged
+    tried: committing after a passing worktree gate
+    stopped: the gate failed, its cause cut from my bounded output, while .ai/friction.yml changed under it; the same commit passed on rerun
+    created: 2026-12-28T20:20:08Z
+  - id: FR-0be4b5
+    subject: zsh unmatched glob
+    tried: cat and ls with globs or grep --include=*.ts unquoted
+    stopped: zsh aborts the whole command on no match
+    created: 2026-12-28T20:29:38Z
+  - id: FR-699226
+    subject: git rev-list --all
+    tried: listing the commits a repository refs hold
+    stopped: also counts the HEAD of every linked worktree; --single-worktree excludes them
+    created: 2026-12-28T20:29:40Z

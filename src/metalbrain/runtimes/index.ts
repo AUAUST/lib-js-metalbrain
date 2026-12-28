@@ -37,6 +37,7 @@ export { attributeAgentCommits } from "#metalbrain/runtimes/utils/attributeAgent
 export { checkBriefLevel } from "#metalbrain/runtimes/utils/checkBriefLevel.ts";
 export { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 export { createIssueParser } from "#metalbrain/runtimes/utils/createIssueParser.ts";
+export { findAgentSession } from "#metalbrain/runtimes/utils/findAgentSession.ts";
 export { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun.ts";
 export { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict.ts";
 export { formatAgentAggregate } from "#metalbrain/runtimes/utils/formatAgentAggregate.ts";

@@ -18,7 +18,7 @@ src/  The published package, within the Compass.  (global roles: types constants
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ validation  Validate data against a schema, naming each issue, and the schemas of paths and globs.
-└─ metalbrain/  #metalbrain/…  files < workspace < profile < texts < hooks < instructions < runtimes < records < * < git < planning < claude < config < lint < commands < hosting  The agent layer the `metalbrain` commands and the tools hosting metalbrain serve: the profile instructions render from, agent records and their kinds, instruction files, runtime hooks, issue planning and the versioned entry of those tools.
+└─ metalbrain/  #metalbrain/…  files < workspace < profile < texts < hooks < instructions < runtimes < records < * < git < scratch < planning < claude < config < lint < commands < hosting  The agent layer the `metalbrain` commands and the tools hosting metalbrain serve: the profile instructions render from, agent records and their kinds, instruction files, runtime hooks, the scratch copies agents make, issue planning and the versioned entry of those tools.
    ├─ backlog  The backlog record kind: its declaration, its categories and how its entries list.
    ├─ claude{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
    │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs, the files each run changed and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
@@ -58,6 +58,7 @@ src/  The published package, within the Compass.  (global roles: types constants
    │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
    │  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
    ├─ runtimes  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
+   ├─ scratch  The scratch copies agents make: the record proving which session created each, what one holds that exists nowhere else, and the removal refusing any it cannot prove.
    ├─ texts  What bounds the texts agents write: the findings on their word caps, the paths they may cite and the repositories they may name.
    └─ workspace  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ```

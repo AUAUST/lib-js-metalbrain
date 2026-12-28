@@ -31,11 +31,3 @@ entries:
     facts:
       - Engrenage drops findings worded as its own, in `src/tools/metalbrain/adapters/openHostedProject.ts` of its commit 5deaee622
     created: 2026-12-28T04:19:14Z
-  - id: BL-f5f027
-    title: Loading the host entry loads every host function at once
-    sites:
-      - src/metalbrain/hosting/entry.ts
-    want: A host pays only for the functions it calls
-    leads:
-      - Engrenage worker measured about 0.18 s of CPU for `hosting/v1` against 0.03 s for `./config` per configuration load, 2026-12-28
-    created: 2026-12-28T04:19:16Z

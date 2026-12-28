@@ -1,5 +1,5 @@
 {
-  "purpose": "The agent layer the `metalbrain` commands and the tools hosting metalbrain serve: the profile instructions render from, agent records and their kinds, instruction files, runtime hooks, issue planning and the versioned entry of those tools.",
+  "purpose": "The agent layer the `metalbrain` commands and the tools hosting metalbrain serve: the profile instructions render from, agent records and their kinds, instruction files, runtime hooks, the scratch copies agents make, issue planning and the versioned entry of those tools.",
   "layers": [
     "files",
     "workspace",
@@ -11,6 +11,7 @@
     "records",
     "*",
     "git",
+    "scratch",
     "planning",
     "claude",
     "config",

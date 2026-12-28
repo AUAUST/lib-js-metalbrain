@@ -13,3 +13,22 @@ entries:
     facts:
       - Node alone takes 32 ms and the smallest metalbrain hook 55 ms (built 3cb0521, 2026-12-28)
     created: 2026-12-28T19:29:38Z
+  - id: DS-948375
+    subject: host entry loading each function when called
+    need: a host pays only for the hosting functions it calls
+    reason: a hook gains about 13 ms, for deferring 15 functions whose published types would lose their docs
+    facts:
+      - A built lintEdit hook whose host calls listAgents of hosting/v1 loads 433 modules against 378, 22 ms more CPU (31 paired runs, 2026-12-28)
+      - Where nothing of it is loaded yet, hosting/v1 brings 330 modules, 117 ms of CPU, 76 ms elapsed (built guardToolUse, 2026-12-28)
+    leads:
+      - Engrenage commands loading its config outside a hook may pay the larger cost each run; weigh it from their times (2026-12-28)
+    created: 2026-12-28T20:20:10Z
+  - id: DS-950d90
+    subject: comparing a hook call with its past times inside the hook
+    need: telling the user when a hook, host checks included, runs slower than it used to
+    reason: each hook would read past records while the agent waits; the comparison itself is wanted in the background, BL-3d5b9a
+    facts:
+      - Each hook call already records its times by part in its session statistics, `src/metalbrain/claude/hooks/operations/recordHookCall.ts`
+    leads:
+      - "Linting one file through engrenage 0.34.0 took 3.1 s on 2026-12-28, nearly all in the host: any one-second limit is exceeded"
+    created: 2026-12-28T20:22:03Z

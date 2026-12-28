@@ -1,5 +1,24 @@
 # @auaust/metalbrain
 
+## 0.5.1
+
+### Patch Changes
+
+- Change `metalbrain --help` to print the whole contract of the program and its direct subcommands only, deeper commands in overview: ask help at a group for its options, or `--output json` for every contract (d1431ee32)
+- Change help below the program's root to print the contract asked for first, naming the run options after it (d1431ee32)
+- Fix help stating an option conflict only on one of its two options (d1431ee32)
+- Fix help of one `backlog` command loading every backlog command: it answers sooner (d1431ee32)
+- Fix the output limit notice and the lint messages of an edit reaching the main session instead of the subagent whose call caused them: Claude Code now waits for both checks, once `sync` has rewritten its settings (4fc5b570f)
+- Fix a git command in syntax the checks cannot read, such as zsh-only expansions, passing unchecked in a project whose host sets no trap on `git` (4fc5b570f)
+- Add the type `InstructionContribution` to `@auaust/metalbrain/instructions`, and `source` to the type of the findings `loadFindings` gives, naming what each concerns (4fc5b570f)
+- Add the facts and prices of Claude Opus 5.6 and Claude Sonnet 5.6, so their runs have a cost (4fc5b570f)
+- Add `describeOption` to the `host` option, telling where the project sets an option the host states itself, so that messages such as "Skills need `preferred`" name that place instead of metalbrain's own config (ea1a43640)
+- Change a host function metalbrain does not know from an error to a warning of `sync` and `agents check`, naming metalbrain to update, a misspelling to check, or the host to update where metalbrain dropped the function (80db1a351)
+- Add `package` to the `host` option and `false` as the answer of each of its functions: once the host names its package, `sync` and `agents check` warn of the functions it neither gives nor sets to `false`, naming that package to update (80db1a351)
+- Fix a configuration or host that cannot be used turning off the shell traps needing neither, and the record of the files an agent's shell calls change (80db1a351)
+- Change the message of a hook that could not run all its checks to tell how to repair it (80db1a351)
+- Fix a run recorded without its issue or thoroughness giving no reason (80db1a351)
+
 ## 0.5.0
 
 ### Minor Changes

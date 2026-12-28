@@ -1,3 +1,5 @@
+export { findCheckout, resolveMainWorktree } from "#metalbrain/git/worktrees";
+
 // @barrel operations
 export { listChangedLines } from "#metalbrain/git/operations/listChangedLines.ts";
 export { listChangedPaths } from "#metalbrain/git/operations/listChangedPaths.ts";

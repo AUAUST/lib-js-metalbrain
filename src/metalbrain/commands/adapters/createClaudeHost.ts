@@ -1,4 +1,4 @@
-import { findCheckout } from "#metalbrain/hooks";
+import { findCheckout, resolveMainWorktree } from "#metalbrain/git";
 import type { ClaudeHost } from "#metalbrain/claude";
 import type { SourceProvider } from "#metalbrain/commands/ports";
 
@@ -18,6 +18,7 @@ export function createClaudeHost(
       return createHookAnswers(loadProvider);
     },
     findCheckout,
+    resolveMainWorktree,
     async stampChanges(checkout) {
       const {
         stampChanges,

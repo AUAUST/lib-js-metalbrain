@@ -1,6 +1,6 @@
 import type { ReferenceContext } from "#foundation/references";
 import type { ClaudeProject } from "#metalbrain/claude/ports/ClaudeProject.ts";
-import type { AnyHookAnswer, findCheckout } from "#metalbrain/hooks";
+import type { AnyHookAnswer } from "#metalbrain/hooks";
 import type { BacklogEntryCheck } from "#metalbrain/runtimes";
 import type { Directory, File } from "#types";
 
@@ -16,7 +16,14 @@ export interface ClaudeHost {
   /**
    * The checkout holding `directory`, `undefined` outside any.
    */
-  findCheckout(directory: Directory): ReturnType<typeof findCheckout>;
+  findCheckout(
+    directory: Directory,
+  ): Promise<{ readonly root: Directory } | undefined>;
+  /**
+   * The counterpart of `directory` in the main worktree of its repository, itself
+   * when it sits in no linked worktree.
+   */
+  resolveMainWorktree(directory: Directory): Promise<Directory>;
   /**
    * What tells one state of each uncommitted file of `checkout` from another,
    * by its path in it.

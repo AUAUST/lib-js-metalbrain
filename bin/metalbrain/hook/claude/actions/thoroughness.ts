@@ -1,10 +1,15 @@
 import { checkThoroughness, parseToolPayload } from "#metalbrain/claude/hooks";
 import { isThoroughnessLevel, measureHookAnswer } from "#metalbrain/hooks";
+import type { HookHost } from "#metalbrain/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
-export default function ({ level }: { level: string }): Promise<void> {
+export default function (
+  host: HookHost,
+  { level }: { level: string },
+): Promise<void> {
   return answer(
+    host,
     {
       words: ["thoroughness"],
       event: "PreToolUse",

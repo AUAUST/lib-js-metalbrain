@@ -1,0 +1,3 @@
+{
+  "purpose": "Where a checkout and its main worktree are, read from Git's files without running it, loading only Node builtins and the cheap hook core, as every hook asks it."
+}

@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 
-import { findCheckout } from "#metalbrain/hooks/operations/findCheckout.ts";
-import { isMissingFile } from "#metalbrain/hooks/utils/isMissingFile.ts";
+import { findCheckout } from "#metalbrain/git/worktrees/operations/findCheckout.ts";
+import { isMissingFile } from "#metalbrain/hooks";
 import type { Directory } from "#types";
 
+// @debt restates `gitDirectory` of `git`, kept out so hooks load one module less
 const gitEntry = ".git";
 
 const gitDirLine = /^gitdir:\s*(?<path>.+?)\s*$/mv;

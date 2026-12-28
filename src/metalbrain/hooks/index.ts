@@ -6,7 +6,6 @@ export {
 } from "#metalbrain/hooks/constants";
 
 // @barrel operations
-export { findCheckout } from "#metalbrain/hooks/operations/findCheckout.ts";
 export { measureHookAnswer } from "#metalbrain/hooks/operations/measureHookAnswer.ts";
 export { measureHookPart } from "#metalbrain/hooks/operations/measureHookPart.ts";
 export { measureThoroughness } from "#metalbrain/hooks/operations/measureThoroughness.ts";
@@ -18,7 +17,6 @@ export { readHookUsage } from "#metalbrain/hooks/operations/readHookUsage.ts";
 export { readModelFacts } from "#metalbrain/hooks/operations/readModelFacts.ts";
 export { readShippedJson } from "#metalbrain/hooks/operations/readShippedJson.ts";
 export { readThoroughnessLimits } from "#metalbrain/hooks/operations/readThoroughnessLimits.ts";
-export { resolveMainWorktree } from "#metalbrain/hooks/operations/resolveMainWorktree.ts";
 export { watchHookExternals } from "#metalbrain/hooks/operations/watchHookExternals.ts";
 // @end
 

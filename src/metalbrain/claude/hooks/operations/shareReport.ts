@@ -2,7 +2,8 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { basename, dirname, join, relative } from "node:path";
 
 import { reportsDirectory } from "#metalbrain/claude/hooks/constants";
-import { isText, resolveMainWorktree } from "#metalbrain/hooks";
+import { isText } from "#metalbrain/hooks";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { ToolPayload } from "#metalbrain/claude/types";
 import type { Directory } from "#types";
 
@@ -19,6 +20,7 @@ const writingTools: ReadonlySet<string> = new Set([
  * Claude Code refuses an isolated agent any write outside its worktree.
  */
 export async function shareReport(
+  host: Pick<ClaudeHost, "resolveMainWorktree">,
   { tool, input: { file_path: file } }: ToolPayload,
   root: Directory,
 ): Promise<void> {
@@ -27,8 +29,8 @@ export async function shareReport(
   }
 
   const [project, directory] = await Promise.all([
-    resolveMainWorktree(root),
-    resolveMainWorktree(dirname(file)),
+    host.resolveMainWorktree(root),
+    host.resolveMainWorktree(dirname(file)),
   ]);
 
   const path = relative(project, join(directory, basename(file)));

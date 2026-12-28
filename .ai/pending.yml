@@ -5,3 +5,9 @@ entries:
     why: this gate runs installed 0.2.0
     owner: depop skill
     created: 2026-12-26T18:32:51Z
+  - id: PD-ab8eb8
+    subject: "metalbrain upgrade before the writer of #74"
+    what: "once the worker on #78 is committed and 0.6.2 published, upgrade this repository in one jump, then dispatch the writer"
+    why: "the instructions of #74 rely on the scratch command, which 0.2.1 lacks; the upgrade sync rewrites the files the worker follows"
+    owner: "#78"
+    created: 2026-12-28T22:28:09Z

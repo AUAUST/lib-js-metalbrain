@@ -8,19 +8,17 @@ import {
   parseAnswerConditions,
   type HookContext,
 } from "#metalbrain/hooks";
+import type { ClaudeHost } from "#metalbrain/claude";
 import type { HookHost } from "#metalbrain/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
 async function settleShellCall(
-  { loadClaude }: HookHost,
+  claude: ClaudeHost,
   payload: unknown,
   context: HookContext,
 ): Promise<void> {
-  const [
-    { createClaudeChecks },
-    claude,
-  ] = await Promise.all([import("#metalbrain/claude/checks"), loadClaude()]);
+  const { createClaudeChecks } = await import("#metalbrain/claude/checks");
 
   await createClaudeChecks(claude).settleShellCall(payload, context);
 }
@@ -53,15 +51,16 @@ export default async function (
   }
 
   return answer(
+    host,
     { words: ["PostToolUse"], event: "PostToolUse" },
-    async (input, context) => {
+    async (input, context, claude) => {
       const payload = parseToolPayload(input);
 
       await Promise.all([
         logToolCall(payload, context),
-        shareReport(payload, process.cwd()),
+        shareReport(claude, payload, process.cwd()),
         payload.tool === "Bash"
-          ? settleShellCall(host, input, context)
+          ? settleShellCall(claude, input, context)
           : undefined,
       ]);
     },

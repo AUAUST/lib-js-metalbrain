@@ -1,6 +1,6 @@
 import { createConfigLoader } from "@auaust/nexus/config";
 
-import { findCheckout } from "#metalbrain/hooks";
+import { findCheckout } from "#metalbrain/git";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
 import type { Directory } from "#types";
 

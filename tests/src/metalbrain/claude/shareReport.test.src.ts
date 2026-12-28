@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { expect, test } from "vitest";
 
 import { shareReport } from "#metalbrain/claude/hooks";
+import { resolveMainWorktree } from "#metalbrain/git/worktrees";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
@@ -15,6 +16,9 @@ function write(file: string, content: string) {
 
 function share(file: string, root: string, tool = "Write") {
   return shareReport(
+    {
+      resolveMainWorktree,
+    },
     {
       session: "session",
       transcript: "session.jsonl",

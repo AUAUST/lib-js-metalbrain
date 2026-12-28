@@ -21,6 +21,7 @@ export default async function (
   }
 
   return answer(
+    host,
     { words: ["PreToolUse"], event: "PreToolUse" },
     async (payload, context) => {
       await recordCallStart(parseToolPayload(payload), context);

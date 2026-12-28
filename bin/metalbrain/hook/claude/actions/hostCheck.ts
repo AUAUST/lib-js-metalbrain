@@ -1,4 +1,4 @@
-import type { HookEvent } from "#metalbrain/claude";
+import type { ClaudeHost, HookEvent } from "#metalbrain/claude";
 import type { HookHost } from "#metalbrain/commands";
 import type {
   HookConditions,
@@ -9,14 +9,11 @@ import type {
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
 async function loadHostCheck(
-  { loadClaude }: HookHost,
+  claude: ClaudeHost,
   check: keyof HostChecks,
   conditions: Partial<HookConditions>,
 ): Promise<HostCheck> {
-  const [
-    { createClaudeChecks },
-    claude,
-  ] = await Promise.all([import("#metalbrain/claude/checks"), loadClaude()]);
+  const { createClaudeChecks } = await import("#metalbrain/claude/checks");
 
   return createClaudeChecks(claude, conditions)[check];
 }
@@ -34,13 +31,14 @@ export default function (
   }: Partial<HookConditions> & { named?: boolean } = {},
 ): Promise<void> {
   return answer(
+    host,
     {
       words: named ? [event, check] : [event],
       event,
       check: named ? check : undefined,
     },
-    async (payload, context) => {
-      const hostCheck = await loadHostCheck(host, check, conditions);
+    async (payload, context, claude) => {
+      const hostCheck = await loadHostCheck(claude, check, conditions);
 
       return (await hostCheck(payload, context)) ?? undefined;
     },

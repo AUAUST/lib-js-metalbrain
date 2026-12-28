@@ -70,6 +70,7 @@
     "#metalbrain/git",
     "#metalbrain/git/constants",
     "#metalbrain/git/types",
+    "#metalbrain/git/worktrees",
     "#metalbrain/github",
     "#metalbrain/github/constants",
     "#metalbrain/github/types",

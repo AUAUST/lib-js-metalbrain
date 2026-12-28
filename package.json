@@ -103,6 +103,7 @@
     "#metalbrain/git": "./src/metalbrain/git/index.ts",
     "#metalbrain/git/constants": "./src/metalbrain/git/constants.ts",
     "#metalbrain/git/types": "./src/metalbrain/git/types/index.ts",
+    "#metalbrain/git/worktrees": "./src/metalbrain/git/worktrees/index.ts",
     "#metalbrain/github": "./src/metalbrain/github/index.ts",
     "#metalbrain/github/constants": "./src/metalbrain/github/constants.ts",
     "#metalbrain/github/types": "./src/metalbrain/github/types/index.ts",

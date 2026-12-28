@@ -8,7 +8,7 @@ import { gitDirectory } from "#metalbrain/git/constants";
 import { runGit } from "#metalbrain/git/operations/runGit.ts";
 import { createIgnoreMatcher } from "#metalbrain/git/utils/createIgnoreMatcher.ts";
 import { normalizeInnerPath } from "#metalbrain/git/utils/normalizeInnerPath.ts";
-import { findCheckout } from "#metalbrain/hooks";
+import { findCheckout } from "#metalbrain/git/worktrees";
 import type { Directory, Globs } from "#types";
 
 function splitNul(output: string): string[] {

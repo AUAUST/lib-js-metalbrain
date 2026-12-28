@@ -3,8 +3,12 @@ import { join } from "node:path";
 import { entries, fromEntries } from "@auaust/toolkit/object";
 
 import { isWithin } from "#metalbrain/files";
-import { resolveCommit, runGit, stampUncommittedFiles } from "#metalbrain/git";
-import { findCheckout } from "#metalbrain/hooks";
+import {
+  findCheckout,
+  resolveCommit,
+  runGit,
+  stampUncommittedFiles,
+} from "#metalbrain/git";
 import type { ScratchContent, UnsavedWork } from "#metalbrain/scratch/types";
 import type { Directory } from "#types";
 

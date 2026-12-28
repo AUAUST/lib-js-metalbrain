@@ -130,8 +130,12 @@ export function createClaude(host: HookHost): CommandDeclaration {
             required: true,
           }),
         ],
-        action() {
-          return import("#bin/metalbrain/hook/claude/actions/thoroughness.ts");
+        async action() {
+          const {
+            default: run,
+          } = await import("#bin/metalbrain/hook/claude/actions/thoroughness.ts");
+
+          return run.bind(undefined, host);
         },
       }),
     ],

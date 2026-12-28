@@ -4,7 +4,6 @@ import { object, string } from "valibot";
 
 import {
   resolveHookDirectory,
-  resolveMainWorktree,
   statsDirectory,
   type HookVerdict,
 } from "#metalbrain/hooks";
@@ -34,7 +33,7 @@ export async function guardResume(
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
   const project = await host.loadProject(
-    await resolveMainWorktree(resolveHookDirectory(cwd)),
+    await host.resolveMainWorktree(resolveHookDirectory(cwd)),
   );
 
   const reason = await checkAgentResume(

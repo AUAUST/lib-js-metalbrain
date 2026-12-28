@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 import { keys } from "@auaust/toolkit/object";
 
-import { resolveMainWorktree } from "#metalbrain/hooks";
+import { resolveMainWorktree } from "#metalbrain/git/worktrees";
 import { findAgentSession } from "#metalbrain/runtimes";
 import {
   formatBytes,

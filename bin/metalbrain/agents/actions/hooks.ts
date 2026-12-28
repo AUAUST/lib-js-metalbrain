@@ -4,11 +4,8 @@ import { getRunContext } from "@auaust/extendo";
 
 import { readClaudeHookDurations } from "#metalbrain/claude";
 import { claudeSessionVariable } from "#metalbrain/claude/constants";
-import {
-  readHookCalls,
-  resolveMainWorktree,
-  type HookCall,
-} from "#metalbrain/hooks";
+import { resolveMainWorktree } from "#metalbrain/git/worktrees";
+import { readHookCalls, type HookCall } from "#metalbrain/hooks";
 import {
   formatHookAnswers,
   formatHookCalls,

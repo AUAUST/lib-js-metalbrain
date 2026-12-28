@@ -4,11 +4,11 @@ import { toFailOpenOutput } from "#metalbrain/claude/hooks/operations/toFailOpen
 import { toHookOutput } from "#metalbrain/claude/hooks/utils/toHookOutput.ts";
 import {
   isText,
-  resolveMainWorktree,
   watchHookExternals,
   type HookContext,
   type HookVerdict,
 } from "#metalbrain/hooks";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { HookEvent } from "#metalbrain/claude/types";
 
 interface HookAnswer {
@@ -43,6 +43,7 @@ function addNotice(answer: HookAnswer | undefined, notice: string): HookAnswer {
  * @throws {SyntaxError} When the payload is not valid JSON.
  */
 export async function answerHook(
+  host: Pick<ClaudeHost, "resolveMainWorktree">,
   {
     command,
     event,
@@ -63,7 +64,7 @@ export async function answerHook(
 
   const payload = await readHookPayload();
 
-  const root = await resolveMainWorktree(process.cwd());
+  const root = await host.resolveMainWorktree(process.cwd());
 
   let answered: HookAnswer | undefined;
 

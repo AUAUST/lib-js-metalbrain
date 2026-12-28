@@ -2,7 +2,8 @@ import { getRunContext } from "@auaust/extendo";
 
 import { isBacklogEntryId } from "#metalbrain/backlog";
 import { reconcileClaudeRuns } from "#metalbrain/claude";
-import { readModelFacts, resolveMainWorktree } from "#metalbrain/hooks";
+import { resolveMainWorktree } from "#metalbrain/git/worktrees";
+import { readModelFacts } from "#metalbrain/hooks";
 import {
   createIssueParser,
   findAgentSession,

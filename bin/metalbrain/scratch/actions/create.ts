@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 
 import { getRunContext } from "@auaust/extendo";
 
-import { resolveMainWorktree } from "#metalbrain/hooks";
+import { resolveMainWorktree } from "#metalbrain/git/worktrees";
 import { findAgentSession } from "#metalbrain/runtimes";
 import { createScratchCopy } from "#metalbrain/scratch";
 import type { CommandHost } from "#metalbrain/commands";

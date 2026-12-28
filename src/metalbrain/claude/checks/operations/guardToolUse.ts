@@ -2,8 +2,12 @@ import { looseObject, optional, parse, string } from "valibot";
 
 import { raiseClaudeEvent } from "#metalbrain/claude/checks/operations/raiseClaudeEvent.ts";
 import { toHookMoment } from "#metalbrain/claude/checks/utils/toHookMoment.ts";
+import {
+  measureHookAnswer,
+  type HookContext,
+  type HookVerdict,
+} from "#metalbrain/hooks";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
-import type { HookContext, HookVerdict } from "#metalbrain/hooks";
 import type { HookConditions } from "#metalbrain/runtimes";
 
 const payloadSchema = looseObject({
@@ -82,11 +86,16 @@ export async function guardToolUse(
     }
 
     case "SendMessage": {
-      const {
-        guardResume,
-      } = await import("#metalbrain/claude/checks/operations/guardResume.ts");
+      return measureHookAnswer(
+        { name: "agentResume", owner: "core" },
+        async () => {
+          const {
+            guardResume,
+          } = await import("#metalbrain/claude/checks/operations/guardResume.ts");
 
-      return guardResume(host, payload);
+          return guardResume(host, payload);
+        },
+      );
     }
 
     default:

@@ -4,8 +4,13 @@ import { getRunContext } from "@auaust/extendo";
 
 import { readClaudeHookDurations } from "#metalbrain/claude";
 import { claudeSessionVariable } from "#metalbrain/claude/constants";
-import { readHookCalls, resolveMainWorktree } from "#metalbrain/hooks";
 import {
+  readHookCalls,
+  resolveMainWorktree,
+  type HookCall,
+} from "#metalbrain/hooks";
+import {
+  formatHookAnswers,
   formatHookCalls,
   formatHookCauses,
   listAgentSessions,
@@ -13,6 +18,23 @@ import {
 import type { CommandHost } from "#metalbrain/commands";
 
 const slowestCount = 20;
+
+function listChecks(calls: readonly (HookCall & { readonly agent: string })[]) {
+  return calls.flatMap((call) => {
+    return (call.answers ?? []).map((answer) => {
+      return { call, answer };
+    });
+  });
+}
+
+function formatChecks(
+  title: string,
+  checks: ReturnType<typeof listChecks>,
+): string {
+  return checks.length === 0
+    ? ""
+    : `\n\n${title}\n\n${formatHookAnswers(checks)}`;
+}
 
 export default async function (
   host: CommandHost,
@@ -56,10 +78,14 @@ export default async function (
       .toSorted((left, right) => right.total - left.total)
       .slice(0, slowestCount);
 
+    const slowestChecks = listChecks(calls)
+      .toSorted((left, right) => right.answer.total - left.answer.total)
+      .slice(0, slowestCount);
+
     const outside = await readClaudeHookDurations(slowest);
 
     reporter.log(
-      `Every session\n\n${formatHookCauses(calls)}\n\nSlowest calls\n\n${formatHookCalls(slowest, outside)}`,
+      `Every session\n\n${formatHookCauses(calls)}\n\nSlowest calls\n\n${formatHookCalls(slowest, outside)}${formatChecks("Slowest checks", slowestChecks)}`,
     );
 
     return;
@@ -81,5 +107,7 @@ export default async function (
 
   const outside = await readClaudeHookDurations(selected);
 
-  reporter.log(`Session ${session}\n\n${formatHookCalls(selected, outside)}`);
+  reporter.log(
+    `Session ${session}\n\n${formatHookCalls(selected, outside)}${formatChecks("Checks", listChecks(selected))}`,
+  );
 }

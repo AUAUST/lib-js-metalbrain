@@ -8,15 +8,17 @@ import type { HookGuards } from "#metalbrain/config";
 import type { Directory } from "#types";
 
 /**
- * The answers of the program hosting metalbrain to the events of a run, by
- * the functions it gives.
+ * The answers of the program hosting metalbrain to the events of a run, by the
+ * functions it gives. Without `lintedEndings`, any edited file asks for its lint.
  */
 export function createHostAnswers({
   loadGuards,
   loadSource,
+  lintedEndings,
 }: {
   loadGuards(directory: Directory): Promise<HookGuards>;
   loadSource(directory: Directory): Promise<ProjectSource>;
+  readonly lintedEndings?: readonly string[] | undefined;
 }): readonly [
   HookAnswer<"command"> & { readonly when: { readonly pattern: string } },
   HookAnswer<"edit">,
@@ -49,6 +51,11 @@ export function createHostAnswers({
       event: "edit",
       name: "lint",
       owner: "host",
+      ...(lintedEndings === undefined
+        ? {}
+        : {
+            when: { endings: lintedEndings },
+          }),
       load() {
         return Promise.resolve(async ({ directory, files }) => {
           const { host } = await loadSource(directory);

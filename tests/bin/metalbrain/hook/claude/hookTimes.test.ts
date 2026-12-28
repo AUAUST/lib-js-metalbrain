@@ -41,18 +41,19 @@ const slowHost = `
 `;
 
 test(
-  "tells the user once of a slow hook, and shows where its time went",
+  "tells the user of a slow hook, and shows where its time and that of each check went",
   () => {
     const project = createHookedProject();
 
     project.write(".config/metalbrain.mjs", slowConfig);
+    project.write(".config/host.mjs", slowHost);
 
-    const first = project.trace(["PostToolUse", "lintEdit"], edit);
+    const slow = project.trace(["PostToolUse", "lintEdit"], edit);
 
-    const output = JSON.parse(first.stdout) as Record<string, unknown>;
+    const output = JSON.parse(slow.stdout) as Record<string, unknown>;
 
     expect(output.systemMessage).toMatch(
-      /^metalbrain's lintEdit hook held the agent \d\.\d s, the host's checks aside, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
+      /^metalbrain's lintEdit hook held the agent \d+\.\d s, the host's checks aside, /v,
     );
 
     expect(output.hookSpecificOutput).toStrictEqual({
@@ -60,14 +61,19 @@ test(
       additionalContext: "lint says no",
     });
 
-    const second = project.trace(["PostToolUse", "lintEdit"], edit);
-
-    expect(second.stdout).not.toContain("systemMessage");
-
     project.trace(hookCalls.guard, hookCalls.runs("ls"));
 
-    const [call, , quick] = project
-      .read(".ai/stats/session/main.hooks.jsonl")
+    project.trace(hookCalls.guard, {
+      tool_name: "SendMessage",
+      tool_input: { to: "agent" },
+    });
+
+    project.trace(hookCalls.limit, hookCalls.prints("x".repeat(20)));
+
+    const file = ".ai/stats/session/main.hooks.jsonl";
+
+    const [call, quick] = project
+      .read(file)
       .trim()
       .split("\n")
       .map((line) => {
@@ -80,7 +86,6 @@ test(
       tool: "Edit",
       toolUse: "call",
       outcome: "answered",
-      notified: "sleep",
     });
 
     expect(quick).toMatchObject({
@@ -93,6 +98,13 @@ test(
       },
     });
 
+    const { answers: _answers, ...former } = call ?? {};
+
+    project.write(
+      ".ai/stats/former/main.hooks.jsonl",
+      `${JSON.stringify(former)}\n`,
+    );
+
     project.write(
       "transcript.jsonl",
       `${JSON.stringify({
@@ -100,95 +112,54 @@ test(
           type: "hook_success",
           toolUseID: "call",
           command: "metalbrain hook claude PreToolUse guardToolUse",
-          durationMs: 60_000,
+          durationMs: 600_000,
         },
       })}\n`,
     );
 
-    const shown = runExecutable(project.root, [
-      "metalbrain",
-      "agents",
-      "hooks",
-      "session",
-    ]);
+    function show(...args: readonly string[]): string {
+      const shown = runExecutable(project.root, [
+        "metalbrain",
+        "agents",
+        "hooks",
+        ...args,
+      ]);
 
-    expect(shown.status, shown.output).toBe(0);
+      expect(shown.status, shown.output).toBe(0);
 
-    expect(shown.stdout).toMatch(
-      /PostToolUse lintEdit \| Edit \| answered .* not measured .* sleep 3\d{3} \| sleep \|/v,
+      return shown.stdout;
+    }
+
+    const shown = show("session");
+
+    expect(shown).toMatch(
+      /PostToolUse lintEdit \| Edit \| answered .* not measured .* sleep \d{4,}, sleep \d{4,} \|/v,
     );
 
-    expect(shown.stdout).toMatch(/PreToolUse guardToolUse .* 5\d{4} \|/v);
+    expect(shown).toMatch(/PreToolUse guardToolUse .* 5\d{5} \|/v);
 
-    const slowest = runExecutable(project.root, [
-      "metalbrain",
-      "agents",
-      "hooks",
-      "--all",
-    ]);
-
-    expect(slowest.stdout).toMatch(/\| PostToolUse lintEdit \| sleep \| 2 \|/v);
-  },
-  binaryTimeout,
-);
-
-test(
-  "tells of a subagent's slow hook at the main session's next hook",
-  () => {
-    const project = createHookedProject();
-
-    project.write(".config/metalbrain.mjs", slowConfig);
-
-    const slow = project.trace(["PostToolUse", "lintEdit"], {
-      ...edit,
-      agent_id: "a1",
-      agent_type: "worker",
-    });
-
-    expect(slow.stdout).toContain("lint says no");
-    expect(slow.stdout).not.toContain("systemMessage");
-
-    const asynchronous = project.trace(["PostToolUse"], hookCalls.prints(""));
-
-    expect(asynchronous.stdout).toBe("");
-
-    const next = project.trace(hookCalls.guard, hookCalls.runs("ls"));
-
-    expect(JSON.parse(next.stdout)).toStrictEqual({
-      systemMessage: expect.stringMatching(
-        /^metalbrain's lintEdit hook held the worker subagent `a1` \d\.\d s, the host's checks aside, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
-      ) as unknown,
-    });
-
-    const later = project.trace(hookCalls.guard, hookCalls.runs("ls"));
-
-    expect(later.stdout).toBe("");
-  },
-  binaryTimeout,
-);
-
-test(
-  "tells nothing of a hook slow through its host's checks alone, whose time it still shows",
-  () => {
-    const project = createHookedProject();
-
-    project.write(".config/host.mjs", slowHost);
-
-    const slow = project.trace(["PostToolUse", "lintEdit"], edit);
-
-    expect(slow.stdout).toContain("lint says no");
-    expect(slow.stdout).not.toContain("systemMessage");
-
-    const shown = runExecutable(project.root, [
-      "metalbrain",
-      "agents",
-      "hooks",
-      "session",
-    ]);
-
-    expect(shown.stdout).toMatch(
-      /PostToolUse lintEdit \| Edit \| answered .* sleep 3\d{3} \| sleep \|/v,
+    expect(shown).toMatch(
+      /PostToolUse lintEdit \| lint \| host \| answered \| \d{4,} \|.* \d{4,} \|\n/v,
     );
+
+    expect(shown).toMatch(
+      /PreToolUse guardToolUse \| agentResume \| core \| silent \| \d+ \|/v,
+    );
+
+    expect(shown).toMatch(
+      /PostToolUse limitOutput \| outputLimit \| core \| answered \| \d+ \|/v,
+    );
+
+    const formerly = show("former");
+
+    expect(formerly).toContain("PostToolUse lintEdit");
+    expect(formerly).not.toContain("Checks");
+
+    const [calls = "", checks = ""] = show("--all").split("Slowest checks");
+
+    expect(calls).toMatch(/\| PostToolUse lintEdit \| [^\|]+ \| 2 \|/v);
+    expect(checks.match(/\| (?:host|core) \|/gv)).toHaveLength(3);
+    expect(checks.indexOf("lint |")).toBeLessThan(checks.indexOf("| core |"));
   },
   binaryTimeout,
 );

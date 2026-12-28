@@ -11,6 +11,7 @@ import {
   readHookTrace,
   sumHookTimes,
   type HookCall,
+  type HookTrace,
 } from "#metalbrain/hooks";
 import {
   hookNoticesFile,
@@ -25,15 +26,16 @@ function formatSeconds(milliseconds: number): string {
 }
 
 /**
- * Appends this process's hook call to its agent's `.hooks.jsonl` file. Returns
- * what to tell the user: waiting notices, and that the call, host's checks aside,
- * passed `slowHookTime`, once a session for each check and cause. A subagent's
- * notice waits for the main session, the only one the user reads.
+ * Appends the hook call `trace` measures to its agent's `.hooks.jsonl` file.
+ * Returns what to tell the user: waiting notices, and that the call, host's
+ * checks aside, passed `slowHookTime`, once a session for each check and cause.
+ * A subagent's waits for the main session, the only one read.
  */
 export async function recordHookCall(
   root: Directory,
   payload: unknown,
   hook: Pick<HookCall, "event" | "check" | "outcome">,
+  trace: HookTrace = readHookTrace(),
 ): Promise<string | undefined> {
   const origin = parseHookOrigin(payload);
 
@@ -44,8 +46,6 @@ export async function recordHookCall(
   const { session, agent, role, call } = origin;
 
   const directory = join(root, statsDirectory, session);
-
-  const trace = readHookTrace();
 
   const counted = sumHookTimes(omitHostTime(trace));
 

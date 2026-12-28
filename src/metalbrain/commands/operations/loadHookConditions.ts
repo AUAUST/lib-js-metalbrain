@@ -9,14 +9,18 @@ import type { HookConditions } from "#metalbrain/runtimes";
 export async function loadHookConditions(
   source: ProjectSource,
 ): Promise<HookConditions> {
-  const [
-    { outputLimit },
-    trapWords,
-  ] = await Promise.all([source.loadAgents(), source.loadTrapWords()]);
+  const [{ outputLimit }, trapWords, lintedEndings] = await Promise.all([
+    source.loadAgents(),
+    source.loadTrapWords(),
+    source.host.listLintedEndings?.(),
+  ]);
 
-  const answers = createHookAnswers(() => {
-    throw new Error("Listing the conditions of answers loads no project");
-  }, trapWords);
+  const answers = createHookAnswers(
+    () => {
+      throw new Error("Listing the conditions of answers loads no project");
+    },
+    { trapWords, lintedEndings },
+  );
 
   const events = Map.groupBy(answers, ({ event }) => event);
 

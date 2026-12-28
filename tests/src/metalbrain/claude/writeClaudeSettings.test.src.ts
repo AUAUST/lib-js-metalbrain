@@ -48,8 +48,8 @@ describe("Claude Code's settings", () => {
   });
 
   test("hold what the hooks apply by, outdated once the config states otherwise", async () => {
-    function createOptions(limit: number, word: string) {
-      return `outputLimit: ${limit}, host: { listBinaryTraps: () => [{ words: ["${word}", "skiff"], load() {} }] }`;
+    function createOptions(limit: number, word: string, functions = "") {
+      return `outputLimit: ${limit}, host: { listBinaryTraps: () => [{ words: ["${word}", "skiff"], load() {} }], ${functions} }`;
     }
 
     async function listOutdated(root: string) {
@@ -89,14 +89,24 @@ describe("Claude Code's settings", () => {
 
     expect(await listOutdated(project.root)).toEqual([]);
 
-    const other = createProject(createOptions(20, "canoe"), {
-      [settingsFile]: written,
-    });
+    const other = createProject(
+      createOptions(20, "canoe", 'listLintedEndings: () => [".ts"]'),
+      {
+        [settingsFile]: written,
+      },
+    );
 
     expect(await listOutdated(other.root)).toEqual([
       expect.stringContaining("PreToolUse Bash|Agent|Task|SendMessage"),
       expect.stringContaining("PostToolUse Bash"),
+      expect.stringContaining("PostToolUse Edit|MultiEdit|Write"),
     ]);
+
+    await sync(other.root);
+
+    expect(other.read(settingsFile)).toContain(
+      String.raw`lintEdit --when '{\"edit\":{\"lint\":{\"endings\":[\".ts\"]}}}'`,
+    );
   });
 
   test("make an agent wait for the hooks answering it, replacing entries it did not wait for", async () => {

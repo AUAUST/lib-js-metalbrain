@@ -20,6 +20,13 @@ export interface HostFunctions extends HookGuards {
    */
   lintEdit?(file: File): string | undefined | Promise<string | undefined>;
   /**
+   * The endings, such as `.ts` or `package.json`, of every file name `lintEdit`
+   * can report on: it is not asked about a file ending otherwise. They are
+   * written into the project's hooks at its next sync. Without it, `lintEdit` is
+   * asked about every edited file.
+   */
+  listLintedEndings?(): readonly string[] | Promise<readonly string[]>;
+  /**
    * `content` formatted as the project's `file` is. Without it, content is
    * written as it is.
    */

@@ -125,7 +125,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "hooks",
-        description: "Report where the time of a session's hook calls went, from Node's start, with the time spent outside Node where Claude Code recorded it: the current session by default, else the latest one with records.",
+        description: "Report where the time of a session's hook calls and of each check they ran went, from Node's start, with the time spent outside Node where Claude Code recorded it: the current session by default, else the latest one with records.",
         annotations: [
           helpNotes({
             consider: "When tool calls feel slow, to see which hook takes its time and why.",
@@ -142,7 +142,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
           option({
             name: "all",
             type: "boolean",
-            description: "list the slowest calls of every session, after each hook's times by cause",
+            description: "list the slowest calls and checks of every session, after each hook's times by cause",
             default: false,
           }),
         ],

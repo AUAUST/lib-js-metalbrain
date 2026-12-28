@@ -69,6 +69,26 @@ const ceilings = [
     [],
   ],
   [
+    "lintEdit, a file the host does not lint",
+    [
+      "PostToolUse",
+      "lintEdit",
+      "--when",
+      JSON.stringify({
+        edit: {
+          lint: { endings: [".ts"] },
+        },
+      }),
+    ],
+    {
+      tool_name: "Edit",
+      tool_input: { file_path: "notes.txt" },
+    },
+    45,
+    120,
+    [],
+  ],
+  [
     "thoroughness",
     ["thoroughness", "--level", "scoped"],
     {

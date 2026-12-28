@@ -24,11 +24,17 @@ function loadOnce<Value>(
 
 /**
  * Every answer to the events of a run, in the order they are asked, each project
- * read once. Without `trapWords`, the host's, any command asks for its traps.
+ * read once. Without what the host states, its own always apply.
  */
 export function createHookAnswers(
   loadProvider: () => Promise<Pick<SourceProvider, "load" | "loadGuards">>,
-  trapWords?: readonly string[],
+  {
+    trapWords,
+    lintedEndings,
+  }: {
+    readonly trapWords?: readonly string[];
+    readonly lintedEndings?: readonly string[] | undefined;
+  } = {},
 ): readonly AnyHookAnswer[] {
   const loadGuards = loadOnce<HookGuards>(async (directory) => {
     const provider = await loadProvider();
@@ -49,6 +55,7 @@ export function createHookAnswers(
   const [commitGate, ...hostAnswers] = createHostAnswers({
     loadGuards,
     loadSource,
+    lintedEndings,
   });
 
   const planningAnswers = createPlanningAnswers({

@@ -184,6 +184,13 @@ interface FirstHostFunctions {
   ): Answer<string | undefined>;
 }
 
+/**
+ * The host function added after 0.6.0.
+ */
+interface LintedEndingsFunctions {
+  listLintedEndings(): Answer<readonly string[]>;
+}
+
 type FirstHostInput = {
   readonly [Name in keyof FirstHostFunctions]?:
     FirstHostFunctions[Name] | false;
@@ -221,6 +228,11 @@ describe("a host of the first release of `hosting/v1`", () => {
   test("states host functions that are still asked, as they were", () => {
     expectTypeOf<keyof FirstHostFunctions>().toExtend<keyof HostFunctions>();
     expectTypeOf<FirstHostFunctions>().toExtend<Strict<HostFunctions>>();
+
+    expectTypeOf<LintedEndingsFunctions>().toExtend<
+      Strict<Required<Pick<HostFunctions, keyof LintedEndingsFunctions>>>
+    >();
+
     expectTypeOf<FirstHostInput>().toExtend<Strict<HostInput>>();
   });
 

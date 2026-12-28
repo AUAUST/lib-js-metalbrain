@@ -179,5 +179,25 @@ describe("a configuration failing to load", { timeout: binaryTimeout }, () => {
         tool_response: { stdout: "" },
       }),
     ).toBe("");
+
+    expect(
+      runHook(
+        project,
+        [
+          "PostToolUse",
+          "lintEdit",
+          "--when",
+          JSON.stringify({
+            edit: {
+              lint: { endings: [".ts"] },
+            },
+          }),
+        ],
+        {
+          tool_name: "Edit",
+          tool_input: { file_path: "notes.txt" },
+        },
+      ),
+    ).toBe("");
   });
 });

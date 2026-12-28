@@ -1,5 +1,7 @@
 import { isShortOutput } from "#metalbrain/claude/checks/utils/isShortOutput.ts";
+import { isUnansweredEdit } from "#metalbrain/claude/checks/utils/isUnansweredEdit.ts";
 import { isUnguardedCall } from "#metalbrain/claude/checks/utils/isUnguardedCall.ts";
+import { measureHookAnswer } from "#metalbrain/hooks";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { HookConditions, HostChecks } from "#metalbrain/runtimes";
 
@@ -53,14 +55,23 @@ export function createClaudeChecks(
         return;
       }
 
-      const {
-        limitOutput,
-      } = await import("#metalbrain/claude/checks/operations/limitOutput.ts");
+      return measureHookAnswer(
+        { name: "outputLimit", owner: "core" },
+        async () => {
+          const {
+            limitOutput,
+          } = await import("#metalbrain/claude/checks/operations/limitOutput.ts");
 
-      return limitOutput(host, payload, conditions);
+          return limitOutput(host, payload, conditions);
+        },
+      );
     },
 
     async lintEdit(payload, context) {
+      if (isUnansweredEdit(payload, context.root, conditions)) {
+        return;
+      }
+
       const {
         lintEdit,
       } = await import("#metalbrain/claude/checks/operations/lintEdit.ts");

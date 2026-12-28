@@ -19,6 +19,7 @@ function functionSchema<Name extends keyof HostFunctions>() {
 const functions = {
   listComments: functionSchema<"listComments">(),
   lintEdit: functionSchema<"lintEdit">(),
+  listLintedEndings: functionSchema<"listLintedEndings">(),
   format: functionSchema<"format">(),
   listLinkedCheckouts: functionSchema<"listLinkedCheckouts">(),
   locateCache: functionSchema<"locateCache">(),

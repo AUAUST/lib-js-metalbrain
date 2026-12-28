@@ -1,16 +1,23 @@
+import { realpath } from "node:fs/promises";
+import { join } from "node:path";
+
 import { looseObject, optional, string } from "valibot";
 
 import { listRunFiles } from "#harnesses/claude/checks/operations/listRunFiles.ts";
 import { raiseClaudeEvent } from "#harnesses/claude/checks/operations/raiseClaudeEvent.ts";
+import { readRunEdits } from "#harnesses/claude/checks/operations/readRunEdits.ts";
 import { toHookMoment } from "#harnesses/claude/checks/utils/toHookMoment.ts";
 import {
   mainAgent,
   resolveHookDirectory,
   type HookContext,
-  type HookVerdict,
+  type HookReply,
 } from "#hooks";
+import { isWithin, relativeWithin } from "#project/files";
 import { getAgentDefinitions, validateHookPayload } from "#runtimes";
 import type { ClaudeHost, ClaudeProject } from "#harnesses/claude/ports";
+
+const missedCommands = "This project has no Git checkout, which alone tells the files shell commands change: the check before this run stops covered only those it edited.";
 
 const payloadSchema = looseObject({
   session_id: string(),
@@ -32,7 +39,8 @@ async function isGatedAgent(
 
 /**
  * Stop and SubagentStop from a gated agent's frontmatter: raises the stop of the
- * run, a main session's only when it runs a gated agent.
+ * run, a main session's only when it runs a gated agent. Outside a Git checkout,
+ * its files are those it edited in the project, telling when it ran commands too.
  *
  * @throws {Error} When the payload has another shape, or a check failed.
  */
@@ -40,7 +48,7 @@ export async function gateStop(
   host: ClaudeHost,
   payload: unknown,
   { root }: HookContext,
-): Promise<HookVerdict | undefined> {
+): Promise<HookReply | undefined> {
   const parsed = validateHookPayload(payloadSchema, payload, "Claude Code");
 
   const moment = toHookMoment(parsed, root);
@@ -59,14 +67,51 @@ export async function gateStop(
     return;
   }
 
-  return raiseClaudeEvent(host, "stop", {
+  let missed = false;
+
+  const verdict = await raiseClaudeEvent(host, "stop", {
     ...moment,
     async listChangedFiles() {
       const checkout = await host.findCheckout(project.root);
 
-      return checkout === undefined
-        ? []
-        : listRunFiles(host, root, moment.run, checkout.root);
+      if (checkout !== undefined) {
+        return listRunFiles(host, root, moment.run, checkout.root);
+      }
+
+      const [{ edited, ranCommands }, realRoot] = await Promise.all([
+        readRunEdits(root, moment.run),
+        realpath(project.root),
+      ]);
+
+      missed = ranCommands;
+
+      return [...edited]
+        .filter((file) => isWithin(realRoot, file))
+        .map((file) => join(project.root, relativeWithin(realRoot, file)));
     },
   });
+
+  if (!missed) {
+    return verdict;
+  }
+
+  switch (verdict?.decision) {
+    case "deny": {
+      return {
+        ...verdict,
+        reason: `${verdict.reason}\n${missedCommands}`,
+      };
+    }
+
+    case "context": {
+      return {
+        ...verdict,
+        context: `${verdict.context}\n${missedCommands}`,
+      };
+    }
+
+    default: {
+      return { decision: "notice", notice: missedCommands };
+    }
+  }
 }

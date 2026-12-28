@@ -8,7 +8,7 @@ function createRootCheck(start: Directory) {
   const checkout = findCheckout(start);
 
   return async (directory: Directory): Promise<boolean> => {
-    const { root = start } = (await checkout) ?? {};
+    const { root } = (await checkout) ?? {};
 
     return directory === root;
   };
@@ -21,8 +21,8 @@ const loader = createConfigLoader({
 
 /**
  * Loads metalbrain's config for `start`, an absolute path: the nearest one up to
- * the Git root, or in `start` alone outside a repository; `undefined` when there
- * is none. Its options are checked once loaded.
+ * the Git root, however far up outside a repository; `undefined` when there is
+ * none. Its options are checked once loaded.
  *
  * @throws {Error} The file fails to import or exports no object, or a directory
  * holds several of the config's files.

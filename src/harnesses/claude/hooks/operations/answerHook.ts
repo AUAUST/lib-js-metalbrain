@@ -6,10 +6,24 @@ import {
   isText,
   watchHookExternals,
   type HookContext,
-  type HookVerdict,
+  type HookReply,
 } from "#hooks";
 import type { ClaudeHost } from "#harnesses/claude/ports";
 import type { HookEvent } from "#harnesses/claude/types";
+
+function readReplyText(reply: HookReply): string {
+  switch (reply.decision) {
+    case "deny": {
+      return reply.reason;
+    }
+    case "context": {
+      return reply.context;
+    }
+    case "notice": {
+      return reply.notice;
+    }
+  }
+}
 
 interface HookAnswer {
   readonly output: Readonly<Record<string, unknown>>;
@@ -56,7 +70,7 @@ export async function answerHook(
   answer: (
     payload: unknown,
     context: HookContext,
-  ) => Promise<HookVerdict | undefined>,
+  ) => Promise<HookReply | undefined>,
 ): Promise<HookAnswer | undefined> {
   const time = Date.now();
 
@@ -71,14 +85,14 @@ export async function answerHook(
   let outcome: "silent" | "answered" | "failed" = "silent";
 
   try {
-    const verdict = await answer(payload, { root, time });
+    const reply = await answer(payload, { root, time });
 
-    if (verdict !== undefined) {
+    if (reply !== undefined) {
       outcome = "answered";
 
       answered = {
-        output: toHookOutput(verdict, event),
-        text: verdict.decision === "context" ? verdict.context : verdict.reason,
+        output: toHookOutput(reply, event),
+        text: readReplyText(reply),
       };
     }
   } catch (error) {

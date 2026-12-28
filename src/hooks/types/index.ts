@@ -8,6 +8,7 @@ export type * from "#hooks/types/HookContext.ts";
 export type * from "#hooks/types/HookEvents.ts";
 export type * from "#hooks/types/HookMoment.ts";
 export type * from "#hooks/types/HookPart.ts";
+export type * from "#hooks/types/HookReply.ts";
 export type * from "#hooks/types/HookSpan.ts";
 export type * from "#hooks/types/HookTimes.ts";
 export type * from "#hooks/types/HookTrace.ts";

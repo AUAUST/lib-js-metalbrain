@@ -3,7 +3,7 @@ import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
 import { answerHook } from "#harnesses/claude/hooks";
 import type { ClaudeHost, HookEvent } from "#harnesses/claude";
-import type { HookContext, HookVerdict } from "#hooks";
+import type { HookContext, HookReply } from "#hooks";
 import type { HookHost } from "#workflows/commands";
 
 /**
@@ -21,7 +21,7 @@ export default async function (
     payload: unknown,
     context: HookContext,
     claude: ClaudeHost,
-  ) => Promise<HookVerdict | undefined>,
+  ) => Promise<HookReply | undefined>,
 ): Promise<void> {
   const claude = await loadClaude();
 

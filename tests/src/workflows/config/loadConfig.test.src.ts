@@ -60,13 +60,15 @@ test("takes the nearest config, never one above the Git root", async () => {
   });
 });
 
-test("searches the start directory alone outside a repository", async () => {
+test("takes the nearest config however far up outside a repository", async () => {
   const project = createTemporaryProject({
     ".config/metalbrain.ts": "export default {};\n",
-    "source/.gitkeep": "",
+    "packages/site/source/.gitkeep": "",
   });
 
-  expect(await loadConfig(project.resolve("source"))).toBeUndefined();
+  expect(
+    await loadConfig(project.resolve("packages/site/source")),
+  ).toMatchObject({ root: project.root });
 });
 
 test.each([

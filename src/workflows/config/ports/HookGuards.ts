@@ -22,10 +22,11 @@ export interface HookGuards {
    */
   listBinaryTraps?(): readonly BinaryTrap[] | Promise<readonly BinaryTrap[]>;
   /**
-   * Why `run`, working in `directory`, may not stop yet, or `undefined` when
-   * it may. `files` are the absolute paths of the uncommitted files the run
-   * changed itself, never empty: another run's are no reason to refuse it.
-   * Without it, every run stops.
+   * Why `run`, working in `directory`, may not stop yet, or `undefined` when it
+   * may. `files` are the absolute paths of the uncommitted files the run changed
+   * itself, never empty: another run's are no reason to refuse it. Outside a Git
+   * checkout, they are the project's files its edit tools wrote, ignored ones
+   * included. Without it, every run stops.
    */
   checkStop?(
     directory: Directory,

@@ -39,6 +39,8 @@ taps:
   - {id: FR-564140, at: 2026-12-28T22:35:06Z, note: unquoted glob in a zsh grep option}
   - {id: FR-7996d1, at: 2026-12-28T23:17:25Z, note: reading an issue through gh issue view}
   - {id: FR-1d7226, at: 2026-12-28T23:30:28Z, note: zsh `=` word expansion}
+  - {id: FR-0aab11, at: 2026-12-28T23:49:21Z, note: zsh expansion of unquoted separators and globs}
+  - {id: FR-3a17f1, at: 2026-12-28T23:49:24Z, note: output past the 10k limit}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

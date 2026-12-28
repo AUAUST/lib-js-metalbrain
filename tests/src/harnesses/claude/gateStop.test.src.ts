@@ -1,4 +1,5 @@
 import { rmSync } from "node:fs";
+import { relative } from "node:path";
 
 import { expect, test, vi } from "vitest";
 
@@ -10,15 +11,13 @@ import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { HookGuards } from "#workflows/config";
 
-function createGatedCheckout() {
+function createGatedProject() {
   const project = createTemporaryProject({
     ".gitignore": ".ai/stats/\n",
     ".config/metalbrain.mjs": "export default {};",
     "src/a.ts": "a\n",
     "src/b.ts": "b\n",
   });
-
-  const { commit } = commitProject(project);
 
   const checkStop = vi.fn<NonNullable<HookGuards["checkStop"]>>(() => {
     return "failing";
@@ -83,18 +82,34 @@ function createGatedCheckout() {
           context,
         );
       },
+      async run() {
+        await logToolCall(
+          parseToolPayload({
+            ...identity,
+            tool_name: "Bash",
+            tool_use_id: "toolu_run",
+            tool_input: { command: "true" },
+          }),
+          context,
+        );
+      },
       stop: () => checks.gateStop(identity, context),
     };
   }
 
   return {
     project,
-    commit,
     createAgent,
     listGated: () => {
       return checkStop.mock.lastCall?.[1].files.toSorted();
     },
   };
+}
+
+function createGatedCheckout() {
+  const gated = createGatedProject();
+
+  return { ...gated, commit: commitProject(gated.project).commit };
 }
 
 test("a run that changed nothing stops over another's failing files", async () => {
@@ -202,3 +217,49 @@ test.each([
     expect(listGated()).toEqual([project.resolve("src/a.ts")]);
   },
 );
+
+test("outside a repository, a run is refused over the project's files it edited", async () => {
+  const { project, createAgent, listGated } = createGatedProject();
+
+  const agent = createAgent("agent");
+
+  await createAgent("other").edit("src/b.ts", "other\n");
+
+  await agent.edit("src/a.ts", "edited\n");
+
+  await agent.edit(
+    relative(project.root, createTemporaryProject().resolve("outside.ts")),
+    "outside\n",
+  );
+
+  await agent.edit(".ai/reports/agent.md", "Report\n");
+
+  await agent.edit("src/gone.ts", "gone\n");
+
+  rmSync(project.resolve("src/gone.ts"));
+
+  expect(await agent.stop()).toEqual({ decision: "deny", reason: "failing" });
+  expect(listGated()).toEqual([project.resolve("src/a.ts")]);
+});
+
+test("outside a repository, a stop tells it left out what commands changed", async () => {
+  const { createAgent, listGated } = createGatedProject();
+
+  const agent = createAgent("agent");
+
+  await agent.run();
+
+  expect(await agent.stop()).toEqual({
+    decision: "notice",
+    notice: expect.stringContaining("Git"),
+  });
+
+  expect(listGated()).toBeUndefined();
+
+  await agent.edit("src/a.ts", "edited\n");
+
+  expect(await agent.stop()).toEqual({
+    decision: "deny",
+    reason: expect.stringMatching(/^failing\n.*Git/u),
+  });
+});

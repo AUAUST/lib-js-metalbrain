@@ -54,7 +54,8 @@ export interface HookEvents {
   readonly stop: {
     readonly moment: HookMoment & {
       /**
-       * The absolute paths of the uncommitted files the run changed itself.
+       * The absolute paths of the uncommitted files the run changed itself, or,
+       * outside a Git checkout, of the project's files its edit tools wrote.
        */
       listChangedFiles(): Promise<Files>;
     };

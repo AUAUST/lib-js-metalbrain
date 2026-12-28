@@ -1,55 +1,12 @@
 import { realpath } from "node:fs/promises";
 import { join } from "node:path";
 
-import { looseObject, optional, parse, string } from "valibot";
-
-import { isString } from "@auaust/toolkit";
-
-import { parseJson } from "#foundation/json";
 import { listCallChanges } from "#harnesses/claude/checks/operations/listCallChanges.ts";
+import { readRunEdits } from "#harnesses/claude/checks/operations/readRunEdits.ts";
 import { readShellCalls } from "#harnesses/claude/checks/operations/readShellCalls.ts";
 import { resolveShellCalls } from "#harnesses/claude/checks/utils/resolveShellCalls.ts";
-import { callsExtension } from "#harnesses/claude/hooks/constants";
-import { statsDirectory } from "#hooks";
-import { isMissingError, readTextFile, resolveWithin } from "#project/files";
 import type { ClaudeHost } from "#harnesses/claude/ports";
-import type { Directory, File, Files } from "#types";
-
-const editTools: ReadonlySet<string> = new Set([
-  "Edit",
-  "MultiEdit",
-  "Write",
-  "NotebookEdit",
-]);
-
-const callSchema = looseObject({
-  tool: string(),
-  path: optional(string()),
-});
-
-async function resolveRealPath(path: File): Promise<File | undefined> {
-  try {
-    return await realpath(path);
-  } catch (error) {
-    if (isMissingError(error)) {
-      return;
-    }
-
-    throw error;
-  }
-}
-
-async function listEditedFiles(log: File): Promise<Files> {
-  const content = await readTextFile(log);
-
-  const lines = (content ?? "").split("\n").filter((line) => line !== "");
-
-  return lines
-    .map((line) => parse(callSchema, parseJson(line, log)))
-    .filter(({ tool }) => editTools.has(tool))
-    .map(({ path }) => path)
-    .filter(isString);
-}
+import type { Directory, Files } from "#types";
 
 /**
  * The absolute paths of the uncommitted files of `checkout` that `run` changed
@@ -63,16 +20,9 @@ export async function listRunFiles(
   run: { readonly session: string; readonly agent: string },
   checkout: Directory,
 ): Promise<Files> {
-  const [uncommitted, edited, calls] = await Promise.all([
+  const [uncommitted, { edited }, calls] = await Promise.all([
     host.stampChanges(checkout),
-    listEditedFiles(
-      resolveWithin(
-        root,
-        statsDirectory,
-        run.session,
-        `${run.agent}${callsExtension}`,
-      ),
-    ),
+    readRunEdits(root, run),
     readShellCalls(resolveShellCalls(root, run)),
   ]);
 
@@ -84,13 +34,11 @@ export async function listRunFiles(
 
   const changed = new Set(changes.flat());
 
-  const edits = new Set(await Promise.all(edited.map(resolveRealPath)));
-
   const realCheckout = await realpath(checkout);
 
   return Object.keys(uncommitted)
     .filter((file) => {
-      return changed.has(file) || edits.has(join(realCheckout, file));
+      return changed.has(file) || edited.has(join(realCheckout, file));
     })
     .map((file) => join(checkout, file));
 }

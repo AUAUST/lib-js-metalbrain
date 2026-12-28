@@ -1,21 +1,25 @@
 import type { HookEvent } from "#harnesses/claude/types";
-import type { HookVerdict } from "#hooks";
+import type { HookReply } from "#hooks";
 
 /**
- * The Claude Code hook output answering `event` with `verdict`.
+ * The Claude Code hook output answering `event` with `reply`.
  *
- * @throws {Error} When `verdict` denies an event Claude Code takes no denial for.
+ * @throws {Error} When `reply` denies an event Claude Code takes no denial for.
  */
 export function toHookOutput(
-  verdict: HookVerdict,
+  reply: HookReply,
   event: HookEvent,
 ): Readonly<Record<string, unknown>> {
-  if (verdict.decision === "context") {
+  if (reply.decision === "notice") {
+    return { systemMessage: reply.notice };
+  }
+
+  if (reply.decision === "context") {
     return {
-      ...(verdict.notify === true ? { systemMessage: verdict.context } : {}),
+      ...(reply.notify === true ? { systemMessage: reply.context } : {}),
       hookSpecificOutput: {
         hookEventName: event,
-        additionalContext: verdict.context,
+        additionalContext: reply.context,
       },
     };
   }
@@ -25,16 +29,16 @@ export function toHookOutput(
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason: verdict.reason,
+        permissionDecisionReason: reply.reason,
       },
     };
   }
 
   if (event === "Stop" || event === "SubagentStop") {
-    return { decision: "block", reason: verdict.reason };
+    return { decision: "block", reason: reply.reason };
   }
 
   throw new Error(
-    `metalbrain renders no Claude Code ${event} denial: ${verdict.reason}`,
+    `metalbrain renders no Claude Code ${event} denial: ${reply.reason}`,
   );
 }

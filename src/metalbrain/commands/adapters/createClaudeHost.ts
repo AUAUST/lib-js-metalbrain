@@ -1,3 +1,4 @@
+import { measureHostGuards } from "#metalbrain/commands/operations/measureHostGuards.ts";
 import type { ClaudeHost } from "#metalbrain/claude";
 import type { SourceProvider } from "#metalbrain/commands/ports";
 
@@ -12,7 +13,7 @@ export function createClaudeHost(
     async loadGuards(directory) {
       const provider = await loadProvider();
 
-      return provider.loadGuards(directory);
+      return measureHostGuards(await provider.loadGuards(directory));
     },
     async loadReferences(root) {
       const [

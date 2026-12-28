@@ -42,3 +42,19 @@ export const finishRule = "List what remains of the work you have begun. When al
  * instructions state it.
  */
 export const stopRule = "To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: split` when one work you took up still needs several whole outcomes, even if only together they reach its end state, otherwise with `Thoroughness stop: remainder`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread.";
+
+/**
+ * Suffix of the file holding an agent's hook calls, after its ID.
+ */
+export const hooksExtension = ".hooks.jsonl";
+
+/**
+ * Opening of the measures a hook call's parts leave on Node's performance
+ * timeline.
+ */
+export const hookMeasurePrefix = "metalbrain:hook:";
+
+/**
+ * Milliseconds past which the user is told of a hook call holding an agent.
+ */
+export const slowHookTime = 1000;

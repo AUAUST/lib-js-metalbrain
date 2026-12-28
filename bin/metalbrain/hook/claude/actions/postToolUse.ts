@@ -1,15 +1,12 @@
 import {
   logToolCall,
   parseToolPayload,
-  readHookPayload,
   shareReport,
 } from "#metalbrain/claude/hooks";
-import {
-  isFiniteNumber,
-  resolveMainWorktree,
-  type HookContext,
-} from "#metalbrain/hooks";
+import { isFiniteNumber, type HookContext } from "#metalbrain/hooks";
 import type { HookHost } from "#metalbrain/commands";
+
+import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
 async function settleShellCall(
   { loadClaude }: HookHost,
@@ -45,25 +42,23 @@ export default async function (
     } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
     return hostCheck(host, check, "PostToolUse", {
+      named: true,
       ...(limit === undefined ? {} : { outputLimit: readLimit(limit) }),
     });
   }
 
-  const time = Date.now();
+  return answer(
+    { words: ["PostToolUse"], event: "PostToolUse" },
+    async (input, context) => {
+      const payload = parseToolPayload(input);
 
-  const input = await readHookPayload();
-
-  const payload = parseToolPayload(input);
-
-  const project = process.cwd();
-
-  const root = await resolveMainWorktree(project);
-
-  const context = { root, time };
-
-  await Promise.all([
-    logToolCall(payload, context),
-    shareReport(payload, project),
-    payload.tool === "Bash" ? settleShellCall(host, input, context) : undefined,
-  ]);
+      await Promise.all([
+        logToolCall(payload, context),
+        shareReport(payload, process.cwd()),
+        payload.tool === "Bash"
+          ? settleShellCall(host, input, context)
+          : undefined,
+      ]);
+    },
+  );
 }

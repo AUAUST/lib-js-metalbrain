@@ -3,8 +3,7 @@ import { spawnSync } from "node:child_process";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { program } from "@auaust/extendo";
-import { runProgram } from "@auaust/extendo/engine";
-import { scenarioOutput } from "@auaust/extendo/scenarios";
+import { captureProgram } from "@auaust/extendo/testing";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
@@ -89,7 +88,7 @@ test(
   },
 );
 
-test("a dispatch guard failing to load reaches the fail-open handler", async () => {
+test("a dispatch guard failing to load lets the agent go on", async () => {
   vi.doMock("#metalbrain/claude/checks/operations/guardDispatch.ts", () => {
     throw new Error("guard failed to load");
   });
@@ -102,22 +101,11 @@ test("a dispatch guard failing to load reaches the fail-open handler", async () 
     }),
   );
 
-  let failure: unknown;
+  const { output, exitCode } = await captureProgram(
+    program({ root: metalbrain }),
+    ["hook", "claude", "PreToolUse", "guardToolUse"],
+  );
 
-  await runProgram(program({ root: metalbrain }), {
-    output: scenarioOutput(),
-    argv: [
-      "node",
-      "metalbrain",
-      "hook",
-      "claude",
-      "PreToolUse",
-      "guardToolUse",
-    ],
-    onError(error) {
-      failure = error;
-    },
-  });
-
-  expect(failure).toHaveProperty(["cause", "message"], "guard failed to load");
+  expect(exitCode).toBe(0);
+  expect(output).toContain("the checks needing what failed are off");
 });

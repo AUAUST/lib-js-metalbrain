@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
@@ -41,7 +41,7 @@ function stopSubagent(root: string, agentTranscript: string) {
 }
 
 test(
-  "a subagent without a transcript records nothing",
+  "a subagent without a transcript records no run",
   () => {
     const project = createTemporaryProject();
 
@@ -52,7 +52,10 @@ test(
 
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toBe("");
-    expect(existsSync(project.resolve(".ai/stats"))).toBe(false);
+
+    expect(readdirSync(project.resolve(".ai/stats/session"))).toStrictEqual([
+      "agent.hooks.jsonl",
+    ]);
   },
   binaryTimeout,
 );

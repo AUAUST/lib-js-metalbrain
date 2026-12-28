@@ -1,10 +1,7 @@
-import {
-  parseToolPayload,
-  readHookPayload,
-  recordCallStart,
-} from "#metalbrain/claude/hooks";
-import { resolveMainWorktree } from "#metalbrain/hooks";
+import { parseToolPayload, recordCallStart } from "#metalbrain/claude/hooks";
 import type { HookHost } from "#metalbrain/commands";
+
+import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
 export default async function (
   host: HookHost,
@@ -17,18 +14,17 @@ export default async function (
     } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
     return hostCheck(host, check, "PreToolUse", {
+      named: true,
       ...(words === undefined
         ? {}
         : { trapWords: words.split(" ").filter((word) => word !== "") }),
     });
   }
 
-  const time = Date.now();
-
-  const payload = parseToolPayload(await readHookPayload());
-
-  await recordCallStart(payload, {
-    root: await resolveMainWorktree(process.cwd()),
-    time,
-  });
+  return answer(
+    { words: ["PreToolUse"], event: "PreToolUse" },
+    async (payload, context) => {
+      await recordCallStart(parseToolPayload(payload), context);
+    },
+  );
 }

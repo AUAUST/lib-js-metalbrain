@@ -1,6 +1,7 @@
 import { createBriefHost } from "#metalbrain/commands/adapters/createBriefHost.ts";
 import { createCitationPolicy } from "#metalbrain/commands/adapters/createCitationPolicy.ts";
 import { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
+import { measureHookPart } from "#metalbrain/hooks";
 import type { ClaudeProject } from "#metalbrain/claude";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 
@@ -24,8 +25,10 @@ export function createClaudeProject(source: ProjectSource): ClaudeProject {
     async loadInstructions() {
       return loadInstructionRegistry(source);
     },
-    async lintEdit(file) {
-      return source.host.lintEdit?.(file);
+    lintEdit(file) {
+      return measureHookPart("host", () => {
+        return source.host.lintEdit?.(file);
+      });
     },
   };
 }

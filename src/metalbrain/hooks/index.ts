@@ -7,16 +7,22 @@ export {
 
 // @barrel operations
 export { findCheckout } from "#metalbrain/hooks/operations/findCheckout.ts";
+export { measureHookPart } from "#metalbrain/hooks/operations/measureHookPart.ts";
 export { measureThoroughness } from "#metalbrain/hooks/operations/measureThoroughness.ts";
 export { readAppendedLines } from "#metalbrain/hooks/operations/readAppendedLines.ts";
+export { readHookCalls } from "#metalbrain/hooks/operations/readHookCalls.ts";
+export { readHookTimes } from "#metalbrain/hooks/operations/readHookTimes.ts";
 export { readModelFacts } from "#metalbrain/hooks/operations/readModelFacts.ts";
 export { readShippedJson } from "#metalbrain/hooks/operations/readShippedJson.ts";
 export { readThoroughnessLimits } from "#metalbrain/hooks/operations/readThoroughnessLimits.ts";
 export { resolveMainWorktree } from "#metalbrain/hooks/operations/resolveMainWorktree.ts";
+export { watchHookExternals } from "#metalbrain/hooks/operations/watchHookExternals.ts";
 // @end
 
 // @barrel utils
+export { attributeHookTime } from "#metalbrain/hooks/utils/attributeHookTime.ts";
 export { findBriefLevel } from "#metalbrain/hooks/utils/findBriefLevel.ts";
+export { findHookCause } from "#metalbrain/hooks/utils/findHookCause.ts";
 export { findModelFact } from "#metalbrain/hooks/utils/findModelFact.ts";
 export { findPriceTier } from "#metalbrain/hooks/utils/findPriceTier.ts";
 export { isFiniteNumber } from "#metalbrain/hooks/utils/isFiniteNumber.ts";
@@ -25,6 +31,7 @@ export { isRecord } from "#metalbrain/hooks/utils/isRecord.ts";
 export { isText } from "#metalbrain/hooks/utils/isText.ts";
 export { isThoroughnessLevel } from "#metalbrain/hooks/utils/isThoroughnessLevel.ts";
 export { measureContext } from "#metalbrain/hooks/utils/measureContext.ts";
+export { parseHookCall } from "#metalbrain/hooks/utils/parseHookCall.ts";
 export { parseModelFacts } from "#metalbrain/hooks/utils/parseModelFacts.ts";
 export { parseThoroughnessLimits } from "#metalbrain/hooks/utils/parseThoroughnessLimits.ts";
 export { parseThoroughnessState } from "#metalbrain/hooks/utils/parseThoroughnessState.ts";

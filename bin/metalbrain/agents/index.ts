@@ -18,7 +18,7 @@ import type { CommandHost } from "#metalbrain/commands";
 export function createAgents(host: CommandHost): CommandDeclaration {
   return command({
     name: "agents",
-    description: "Check agent integration, dispatch agents, report their runs, state what each agent loads, hint at defects in the instructions and install shared rules and skills.",
+    description: "Check agent integration, dispatch agents, report their runs and hook times, state what each agent loads, hint at defects in the instructions and install shared rules and skills.",
     subcommands: [
       command({
         name: "check",
@@ -119,6 +119,37 @@ export function createAgents(host: CommandHost): CommandDeclaration {
           const {
             default: run,
           } = await import("#bin/metalbrain/agents/actions/hints.ts");
+
+          return run.bind(undefined, host);
+        },
+      }),
+      command({
+        name: "hooks",
+        description: "Report where the time of a session's hook calls went, from Node's start, with the time spent outside Node where Claude Code recorded it: the current session by default, else the latest one with records.",
+        annotations: [
+          helpNotes({
+            consider: "When tool calls feel slow, to see which hook takes its time and why.",
+          }),
+        ],
+        arguments: [
+          argument({
+            name: "session",
+            description: "session id",
+            optional: true,
+          }),
+        ],
+        options: [
+          option({
+            name: "all",
+            type: "boolean",
+            description: "list the slowest calls of every session, after each hook's times by cause",
+            default: false,
+          }),
+        ],
+        async action() {
+          const {
+            default: run,
+          } = await import("#bin/metalbrain/agents/actions/hooks.ts");
 
           return run.bind(undefined, host);
         },

@@ -1,7 +1,6 @@
+import { isPathSegment } from "#metalbrain/claude/hooks/utils/isPathSegment.ts";
 import { isRecord, isText } from "#metalbrain/hooks";
 import type { ToolPayload } from "#metalbrain/claude/types";
-
-const pathSegment = /^[\w\-]+$/v;
 
 function readText(value: unknown, field: string): string {
   if (!isText(value) || value === "") {
@@ -14,7 +13,7 @@ function readText(value: unknown, field: string): string {
 function readSegment(value: unknown, field: string): string {
   const text = readText(value, field);
 
-  if (!pathSegment.test(text)) {
+  if (!isPathSegment(text)) {
     throw new Error(`Claude Code hook payload: ${field} must be a file name`);
   }
 

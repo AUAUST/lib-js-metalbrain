@@ -38,6 +38,7 @@ export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHo
 export { loadUnresolvedInstructions } from "#metalbrain/commands/operations/loadUnresolvedInstructions.ts";
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";
+export { measureHostGuards } from "#metalbrain/commands/operations/measureHostGuards.ts";
 export { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 export { reportAgentFiles } from "#metalbrain/commands/operations/reportAgentFiles.ts";
 export { resolveRecordWriteOptions } from "#metalbrain/commands/operations/resolveRecordWriteOptions.ts";

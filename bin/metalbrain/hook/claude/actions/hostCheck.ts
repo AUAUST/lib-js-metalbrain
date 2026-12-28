@@ -1,8 +1,3 @@
-import { getRunContext } from "@auaust/extendo";
-import { dataEntry, lineEntry } from "@auaust/extendo/reports";
-
-import { readHookPayload, toHookOutput } from "#metalbrain/claude/hooks";
-import { resolveMainWorktree } from "#metalbrain/hooks";
 import type { HookEvent } from "#metalbrain/claude";
 import type { HookHost } from "#metalbrain/commands";
 import type {
@@ -10,6 +5,8 @@ import type {
   HostCheck,
   HostChecks,
 } from "#metalbrain/runtimes";
+
+import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
 async function loadHostCheck(
   { loadClaude }: HookHost,
@@ -24,32 +21,28 @@ async function loadHostCheck(
   return createClaudeChecks(claude, conditions)[check];
 }
 
-export default async function (
+/**
+ * Runs `check`, named by the command line only when the event runs others too.
+ */
+export default function (
   host: HookHost,
   check: keyof HostChecks,
   event: HookEvent,
-  conditions: Partial<HookConditions> = {},
+  {
+    named = false,
+    ...conditions
+  }: Partial<HookConditions> & { named?: boolean } = {},
 ): Promise<void> {
-  const time = Date.now();
+  return answer(
+    {
+      words: named ? [event, check] : [event],
+      event,
+      check: named ? check : undefined,
+    },
+    async (payload, context) => {
+      const hostCheck = await loadHostCheck(host, check, conditions);
 
-  const payload: unknown = await readHookPayload();
-
-  const hostCheck = await loadHostCheck(host, check, conditions);
-
-  const verdict = await hostCheck(payload, {
-    root: await resolveMainWorktree(process.cwd()),
-    time,
-  });
-
-  if (verdict === undefined) {
-    return;
-  }
-
-  getRunContext().reporter.log(
-    dataEntry(toHookOutput(verdict, event), [
-      lineEntry(
-        verdict.decision === "context" ? verdict.context : verdict.reason,
-      ),
-    ]),
+      return (await hostCheck(payload, context)) ?? undefined;
+    },
   );
 }

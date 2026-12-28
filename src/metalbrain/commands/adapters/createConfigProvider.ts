@@ -5,6 +5,15 @@ import type { ProjectSource, SourceProvider } from "#metalbrain/commands/ports";
 import type { MetalbrainConfig } from "#metalbrain/config";
 import type { Directory, File } from "#types";
 
+async function measurePart<Result>(
+  part: "config" | "host",
+  run: () => Promise<Result>,
+): Promise<Result> {
+  const { measureHookPart } = await import("#metalbrain/hooks");
+
+  return measureHookPart(part, run);
+}
+
 /**
  * Finds the projects metalbrain's own config states, each reporting through what
  * `getReporter` answers, and leaves a directory without one to the provider
@@ -24,14 +33,20 @@ export function createConfigProvider({
    */
   getReporter(): Reporter;
 }): SourceProvider {
+  function loadFallbackProvider(directory: Directory): Promise<SourceProvider> {
+    return measurePart("host", () => loadFallback(directory));
+  }
+
   const configs = new Map<File, MetalbrainConfig>();
 
   async function findConfig(
     directory: Directory,
   ): Promise<MetalbrainConfig | undefined> {
-    const { loadConfig } = await import("#metalbrain/config");
+    const loaded = await measurePart("config", async () => {
+      const { loadConfig } = await import("#metalbrain/config");
 
-    const loaded = await loadConfig(directory);
+      return loadConfig(directory);
+    });
 
     if (loaded === undefined) {
       return;
@@ -56,7 +71,7 @@ export function createConfigProvider({
   }
 
   const loadSource = cacheAsync((config: MetalbrainConfig) => {
-    return buildSource(config);
+    return measurePart("config", () => buildSource(config));
   });
 
   /**
@@ -83,9 +98,11 @@ export function createConfigProvider({
       const config = await findConfig(start);
 
       if (config === undefined) {
-        const fallback = await loadFallback(start);
+        const fallback = await loadFallbackProvider(start);
 
-        return fallback.load(directory, options);
+        return measurePart("config", () => {
+          return fallback.load(directory, options);
+        });
       }
 
       const { validated = true, reporter } = options;
@@ -104,12 +121,12 @@ export function createConfigProvider({
       const config = await findConfig(resolveHookDirectory(directory));
 
       if (config !== undefined) {
-        return config.loadHost();
+        return measurePart("config", () => config.loadHost());
       }
 
-      const fallback = await loadFallback(directory);
+      const fallback = await loadFallbackProvider(directory);
 
-      return fallback.loadGuards(directory);
+      return measurePart("config", () => fallback.loadGuards(directory));
     },
     async readRepository(root) {
       const config = await findConfig(root);
@@ -124,7 +141,7 @@ export function createConfigProvider({
         return;
       }
 
-      const fallback = await loadFallback(root);
+      const fallback = await loadFallbackProvider(root);
 
       return fallback.readRepository(root);
     },

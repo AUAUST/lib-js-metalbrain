@@ -8,6 +8,7 @@ export {
 
 // @barrel operations
 export { readClaudeAgentMeta } from "#metalbrain/claude/operations/readClaudeAgentMeta.ts";
+export { readClaudeHookDurations } from "#metalbrain/claude/operations/readClaudeHookDurations.ts";
 export { readClaudeTranscript } from "#metalbrain/claude/operations/readClaudeTranscript.ts";
 export { reconcileClaudeRuns } from "#metalbrain/claude/operations/reconcileClaudeRuns.ts";
 export { recordClaudeRun } from "#metalbrain/claude/operations/recordClaudeRun.ts";

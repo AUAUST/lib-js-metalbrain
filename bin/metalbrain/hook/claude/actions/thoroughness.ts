@@ -1,33 +1,28 @@
-import { getRunContext } from "@auaust/extendo";
-import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+import { checkThoroughness, parseToolPayload } from "#metalbrain/claude/hooks";
+import { isThoroughnessLevel } from "#metalbrain/hooks";
 
-import {
-  checkThoroughness,
-  parseToolPayload,
-  readHookPayload,
-  toHookOutput,
-} from "#metalbrain/claude/hooks";
-import { isThoroughnessLevel, resolveMainWorktree } from "#metalbrain/hooks";
+import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
-export default async function ({ level }: { level: string }): Promise<void> {
-  if (!isThoroughnessLevel(level)) {
-    throw new Error(`Unknown thoroughness level: ${level}`);
-  }
+export default function ({ level }: { level: string }): Promise<void> {
+  return answer(
+    {
+      words: ["thoroughness"],
+      event: "PreToolUse",
+      check: "thoroughness",
+    },
+    async (payload, hook) => {
+      if (!isThoroughnessLevel(level)) {
+        throw new Error(`Unknown thoroughness level: ${level}`);
+      }
 
-  const time = Date.now();
+      const context = await checkThoroughness(level)(
+        parseToolPayload(payload),
+        hook,
+      );
 
-  const payload = parseToolPayload(await readHookPayload());
-
-  const context = await checkThoroughness(level)(payload, {
-    root: await resolveMainWorktree(process.cwd()),
-    time,
-  });
-
-  if (context === undefined) {
-    return;
-  }
-
-  const output = toHookOutput({ decision: "context", context }, "PreToolUse");
-
-  getRunContext().reporter.log(dataEntry(output, [lineEntry(context)]));
+      return context === undefined
+        ? undefined
+        : { decision: "context", context };
+    },
+  );
 }

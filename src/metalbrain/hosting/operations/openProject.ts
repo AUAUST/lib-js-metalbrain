@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+
 import { map } from "@auaust/toolkit/array";
 
 import { loadHostedSource } from "#metalbrain/commands";
@@ -13,7 +15,8 @@ import type { HostedProject } from "#metalbrain/hosting/types";
  * The project metalbrain's configuration at `root` states, to pass to the other
  * functions, or `undefined` when `root` itself holds none.
  *
- * @throws {Error} The configuration, or a package it lists, is invalid.
+ * @throws {Error} The configuration, or a package it lists, is invalid, or
+ * metalbrain has no runtime for an agent of `preferred`.
  */
 export async function openProject(
   root: string,
@@ -36,7 +39,7 @@ export async function openProject(
     readonly preferred?: readonly string[] | undefined;
   },
 ): Promise<HostedProject | undefined> {
-  const source = await loadHostedSource(root, {
+  const source = await loadHostedSource(resolve(root), {
     reporter: createHostedReporter(reporter),
     filesystem: createHostedFilesystem(filesystem),
   });

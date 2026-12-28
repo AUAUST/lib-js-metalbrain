@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 
 import { expect, test, vi } from "vitest";
 
@@ -126,6 +126,17 @@ test("a project without configuration opens as nothing", async () => {
   ).toBeUndefined();
 });
 
+test("a project opens at a relative root as at its absolute one", async () => {
+  const { files } = await open();
+
+  const project = await openProject(relative(process.cwd(), files.root), {
+    reporter: { warn: vi.fn(), info: vi.fn() },
+    filesystem: createHostFilesystem(files.root),
+  });
+
+  expect(project?.root).toBe(files.root);
+});
+
 test("a project is synced, checked and reported over the host's own objects", async () => {
   const { project, files, reporter } = await open(
     { preferred: ["claude"] },
@@ -191,7 +202,7 @@ test(
     expect(files.read(".ai/scratchpad.md")).toContain("# Scratchpad");
     expect(files.read(".claude/settings.json")).toContain("hook claude");
 
-    await syncProject(project, { parts: ["instructions", "references"] });
+    await syncProject(project);
 
     expect(await checkProject(project)).toEqual([]);
     expect(await listMissingSetup(project)).toEqual([]);
@@ -372,10 +383,10 @@ test("what needs no project is given as plain data", async () => {
 
   const slots = await getContributionSlots();
 
-  expect(Object.keys(slots)).toEqual(["agents.instructions", "agents.rules"]);
+  expect(Object.keys(slots)).toEqual(["agents.instructions"]);
 
-  expect({ ...slots["agents.rules"] }).toMatchObject({
-    version: "1.0",
+  expect({ ...slots["agents.instructions"] }).toMatchObject({
+    version: "2.0",
     package: { name: "@auaust/metalbrain" },
   });
 

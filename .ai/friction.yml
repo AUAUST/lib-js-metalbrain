@@ -294,3 +294,8 @@ entries:
     tried: the worktree gate
     stopped: v1.test.ts setup loop passed 5 s once; a second gate run passed
     created: 2026-12-28T02:19:05Z
+  - id: FR-146a8e
+    subject: zsh = expansion of a separator
+    tried: echo a row of equals signs between two commands
+    stopped: a hook refused the call; ran the commands apart
+    created: 2026-12-28T02:26:22Z

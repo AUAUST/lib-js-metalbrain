@@ -18,10 +18,10 @@ export async function syncProject(
   }: {
     /**
      * The parts to write, among `generated-rules`, `instructions`, `references`
-     * and `settings`.
+     * and `settings`; every one the installed release has by default.
      */
-    readonly parts: readonly string[];
-  },
+    readonly parts?: readonly string[];
+  } = {},
 ): Promise<void> {
   await writeAgentFiles(openedProjects.read(project), {
     parts: requireKnownNames("part", agentFileParts, parts),

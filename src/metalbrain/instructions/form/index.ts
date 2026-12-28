@@ -1,3 +1,4 @@
+// @debt this child re-exports its parent's contribution types only to publish them: the parent as entry would also publish its `constants.ts`, which an internal domain could hold instead
 export type {
   AgentEntry,
   AgentRuleGenerator,

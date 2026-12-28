@@ -1,6 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { createGithubClient, syncLabels } from "#metalbrain/planning";
+import { createGithubClient, syncLabels } from "#metalbrain/github";
 import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (

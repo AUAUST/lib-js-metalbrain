@@ -16,7 +16,7 @@ import {
   isMissingResource,
   splitRepository,
   type GithubClient,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import { listOwnReferences } from "#metalbrain/planning/issues/contract/utils/listOwnReferences.ts";
 import { toIssueKey } from "#metalbrain/planning/issues/contract/utils/toIssueKey.ts";
 import type {

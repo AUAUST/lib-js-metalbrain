@@ -3,7 +3,7 @@ import {
   parseRepository,
   type RegisteredRepository,
 } from "#foundation/references";
-import { requireCurrentRepository } from "#metalbrain/planning/issues/api";
+import { requireCurrentRepository } from "#metalbrain/github";
 import type { StemContext } from "#metalbrain/planning/issues/reads/types";
 
 /**

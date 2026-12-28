@@ -7,13 +7,14 @@ import type {
 } from "#metalbrain/commands/types";
 import type { HookGuards, HostFunctions } from "#metalbrain/config";
 import type { Filesystem } from "#metalbrain/files";
+import type { DeclaredLabel } from "#metalbrain/github";
 import type {
   AgentRuleGenerator,
   ContributedInstruction,
   PublishedDocument,
   UnreadContribution,
 } from "#metalbrain/instructions";
-import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
+import type { PlanningOptions } from "#metalbrain/planning";
 import type {
   ContributingPackage,
   MetalbrainPackage,

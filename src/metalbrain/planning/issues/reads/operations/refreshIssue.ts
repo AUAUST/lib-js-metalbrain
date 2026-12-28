@@ -18,7 +18,7 @@ import {
   readApiRepository,
   splitRepository,
   type GithubAccess,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import { readFieldValues } from "#metalbrain/planning/issues/contract";
 import { listPageSize } from "#metalbrain/planning/issues/reads/constants";
 import type {

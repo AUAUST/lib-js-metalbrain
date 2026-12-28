@@ -12,10 +12,7 @@ import {
 import { assemble } from "@auaust/toolkit/array";
 
 import { validate } from "#foundation/validation";
-import {
-  splitRepository,
-  type GithubClient,
-} from "#metalbrain/planning/issues/api";
+import { splitRepository, type GithubClient } from "#metalbrain/github";
 import { parseIssueBody } from "#metalbrain/planning/issues/contract";
 import { listPageSize } from "#metalbrain/planning/issues/reads/constants";
 import { resolveIssueReadContext } from "#metalbrain/planning/issues/reads/operations/resolveIssueReadContext.ts";

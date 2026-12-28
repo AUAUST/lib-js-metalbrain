@@ -5,6 +5,12 @@ import { agentFileParts } from "#metalbrain/commands/constants";
 import { statsDirectory } from "#metalbrain/hooks/constants";
 import type { CommandProject, ProjectSource } from "#metalbrain/commands/ports";
 
+function refuseComments(): never {
+  throw new Error(
+    "Nothing lists the comments of the project's sources: its config states no `host.listComments`",
+  );
+}
+
 /**
  * What metalbrain's commands read of `source`'s project and have done in it.
  */
@@ -50,9 +56,7 @@ export function createCommandProject(source: ProjectSource): CommandProject {
     },
     async listComments() {
       if (host.listComments === undefined) {
-        throw new Error(
-          "Nothing lists the comments of the project's sources: its config states no `host.listComments`",
-        );
+        return refuseComments();
       }
 
       return host.listComments();

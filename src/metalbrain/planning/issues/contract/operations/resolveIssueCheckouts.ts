@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 
 import { findRegisteredRepository } from "#foundation/references";
-import { readOriginRepository } from "#metalbrain/planning/issues/api";
+import { readOriginRepository } from "#metalbrain/github";
 import { resolveLocalCheckout } from "#metalbrain/planning/issues/contract/operations/resolveLocalCheckout.ts";
 import type {
   IssueCheckout,

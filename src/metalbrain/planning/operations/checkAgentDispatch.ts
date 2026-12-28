@@ -1,8 +1,5 @@
 import { describeThrown } from "#foundation/thrown";
-import {
-  createGithubClient,
-  isMissingResource,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient, isMissingResource } from "#metalbrain/github";
 import {
   checkIssue,
   isBlockingFinding,

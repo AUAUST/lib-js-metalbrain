@@ -13,7 +13,7 @@ export { createDisclosurePolicy } from "#metalbrain/commands/adapters/createDisc
 export { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
 export { createHookAnswers } from "#metalbrain/commands/adapters/createHookAnswers.ts";
 export { createHostAnswers } from "#metalbrain/commands/adapters/createHostAnswers.ts";
-export { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
+export { createProjectRepositoryReader } from "#metalbrain/commands/adapters/createProjectRepositoryReader.ts";
 export { loadHostedSource } from "#metalbrain/commands/adapters/loadHostedSource.ts";
 // @end
 

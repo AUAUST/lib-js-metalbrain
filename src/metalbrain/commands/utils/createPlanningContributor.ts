@@ -7,8 +7,8 @@ import {
   ruleVersion,
   type Contributor,
 } from "#metalbrain/instructions";
-import { generatePlanningSheetRules } from "#metalbrain/planning";
 import {
+  issueDraftsDirectory,
   planningInstructions,
   planningSheetRule,
 } from "#metalbrain/planning/constants";
@@ -55,7 +55,15 @@ export function createPlanningContributor(
         entries: [
           {
             name: planningSheetRule,
-            load: generatePlanningSheetRules,
+            load() {
+              return Promise.resolve([
+                {
+                  name: planningSheetRule,
+                  paths: [`${issueDraftsDirectory}**`],
+                  directives: [planningSheetRule],
+                },
+              ]);
+            },
           },
         ],
       },

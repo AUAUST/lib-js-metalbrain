@@ -1,7 +1,4 @@
-import {
-  splitRepository,
-  type GithubAccess,
-} from "#metalbrain/planning/issues/api";
+import { splitRepository, type GithubAccess } from "#metalbrain/github";
 import {
   includesIssue,
   isSameIssue,

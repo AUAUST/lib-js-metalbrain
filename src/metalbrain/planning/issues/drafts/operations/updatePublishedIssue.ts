@@ -1,5 +1,5 @@
-import { splitRepository } from "#metalbrain/planning/issues/api";
-import { repeatableRequest } from "#metalbrain/planning/issues/api/constants";
+import { splitRepository } from "#metalbrain/github";
+import { repeatableRequest } from "#metalbrain/github/constants";
 import { closeReasonParameters } from "#metalbrain/planning/issues/contract/constants";
 import { issueTypeMutation } from "#metalbrain/planning/issues/drafts/constants";
 import { writeFieldValue } from "#metalbrain/planning/issues/drafts/operations/writeFieldValue.ts";

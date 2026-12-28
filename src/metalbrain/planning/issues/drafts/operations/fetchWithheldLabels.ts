@@ -1,9 +1,6 @@
 import { entries, record } from "@auaust/toolkit/object";
 
-import {
-  createGithubClient,
-  fetchSnapshotLabels,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient, fetchSnapshotLabels } from "#metalbrain/github";
 import { findDraftRepository } from "#metalbrain/planning/issues/drafts/utils/findDraftRepository.ts";
 import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
 

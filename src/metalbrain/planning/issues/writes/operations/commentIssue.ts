@@ -6,7 +6,7 @@ import {
   readApiIssue,
   splitRepository,
   type GithubClient,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import {
   isSameIssue,
   type IssueLocation,

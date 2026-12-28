@@ -11,7 +11,7 @@ import {
   type IssueWriteRecorder,
 } from "#metalbrain/planning/issues/reads";
 import { writeIssueComment } from "#metalbrain/planning/issues/writes";
-import type { GithubClient } from "#metalbrain/planning/issues/api";
+import type { GithubClient } from "#metalbrain/github";
 import type { PlanLog } from "#metalbrain/planning/issues/drafts/types";
 
 /**

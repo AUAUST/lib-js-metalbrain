@@ -3,10 +3,7 @@ import { number, object } from "valibot";
 import { defined } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/validation";
-import {
-  splitRepository,
-  type GithubClient,
-} from "#metalbrain/planning/issues/api";
+import { splitRepository, type GithubClient } from "#metalbrain/github";
 import { closeReasonParameters } from "#metalbrain/planning/issues/contract/constants";
 import {
   findIssueDraft,

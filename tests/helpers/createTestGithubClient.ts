@@ -1,9 +1,6 @@
 import { vi } from "vitest";
 
-import {
-  createGithubClient,
-  type GithubClient,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient, type GithubClient } from "#metalbrain/github";
 
 export async function createTestGithubClient(): Promise<GithubClient> {
   vi.stubEnv("GH_TOKEN", "t");

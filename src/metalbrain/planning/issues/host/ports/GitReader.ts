@@ -1,23 +1,15 @@
+import type { RepositoryReader } from "#metalbrain/github";
 import type { IssueCommit } from "#metalbrain/planning/issues/host/types";
 import type { Directory, File } from "#types";
 
 /**
  * The reads answered from the Git checkout holding `root`.
  */
-export interface GitReader {
+export interface GitReader extends RepositoryReader {
   /**
    * Whether a Git repository holds `root`.
    */
   isCheckout(root: Directory): Promise<boolean>;
-  /**
-   * The URL of the `origin` remote; `undefined` without one.
-   */
-  readOriginUrl(root: Directory): Promise<string | undefined>;
-  /**
-   * The current GitHub repository of `root`, as `owner/repo`: the one the host
-   * states, otherwise the one `origin` names; `undefined` without either.
-   */
-  readRepository(root: Directory): Promise<string | undefined>;
   /**
    * The hash of the commit `revision` names; `undefined` when it names none.
    */

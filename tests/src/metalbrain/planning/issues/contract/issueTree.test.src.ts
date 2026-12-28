@@ -1,9 +1,9 @@
 import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { declareContractNames } from "#metalbrain/github/config/declarers/declareContractNames.ts";
+import { declareContractNames } from "#metalbrain/contract/config/declarers/declareContractNames.ts";
+import { createGithubClient } from "#metalbrain/github/factories/createGithubClient.ts";
 import { gitReader } from "#metalbrain/planning";
-import { createGithubClient } from "#metalbrain/planning/issues/api/factories/createGithubClient.ts";
 import { checkIssueTree } from "#metalbrain/planning/issues/contract/operations/checkIssueTree.ts";
 import { resolveIssueCheckouts } from "#metalbrain/planning/issues/contract/operations/resolveIssueCheckouts.ts";
 import { formatIssueTreeCheck } from "#metalbrain/planning/issues/contract/utils/formatIssueTreeCheck.ts";

@@ -1,4 +1,4 @@
-import type { LinkedIssue } from "#metalbrain/planning/issues/api";
+import type { LinkedIssue } from "#metalbrain/github";
 import type { GithubIssue } from "#metalbrain/planning/issues/contract/types/GithubIssue.ts";
 
 export interface FetchedIssue extends GithubIssue {

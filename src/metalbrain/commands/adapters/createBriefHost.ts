@@ -13,15 +13,15 @@ export function createBriefHost(
   return {
     async loadReferences() {
       const [
-        { createProjectGitReader },
+        { createProjectRepositoryReader },
         { createReferenceContext },
       ] = await Promise.all([
-        import("#metalbrain/commands/adapters/createProjectGitReader.ts"),
+        import("#metalbrain/commands/adapters/createProjectRepositoryReader.ts"),
         import("#metalbrain/commands/operations/createReferenceContext.ts"),
       ]);
 
       return createReferenceContext(
-        createProjectGitReader(source),
+        createProjectRepositoryReader(source),
         root,
         () => {
           return source.loadGithub();

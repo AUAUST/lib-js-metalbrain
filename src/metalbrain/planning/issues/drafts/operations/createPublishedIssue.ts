@@ -7,7 +7,7 @@ import { replaceOutsideCode } from "#foundation/markdown";
 import { parseWorkReference } from "#foundation/references";
 import { textReferenceSource } from "#foundation/references/constants";
 import { validate } from "#foundation/validation";
-import { splitRepository } from "#metalbrain/planning/issues/api";
+import { splitRepository } from "#metalbrain/github";
 import { writeFieldValue } from "#metalbrain/planning/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#metalbrain/planning/issues/drafts/utils/findBlockersField.ts";
 import { locateFetchedIssue } from "#metalbrain/planning/issues/drafts/utils/locateFetchedIssue.ts";

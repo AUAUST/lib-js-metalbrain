@@ -1,7 +1,7 @@
 import {
   createGithubClient,
   requireCurrentRepository,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import {
   fetchIssue,
   type IssueAccess,

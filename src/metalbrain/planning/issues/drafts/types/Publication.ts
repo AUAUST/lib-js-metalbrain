@@ -1,4 +1,4 @@
-import type { GithubClient } from "#metalbrain/planning/issues/api";
+import type { GithubClient } from "#metalbrain/github";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
 import type { IssueLookup } from "#metalbrain/planning/issues/drafts/apis";
 import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types/DraftsContext.ts";

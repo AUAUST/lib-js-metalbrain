@@ -2,7 +2,7 @@ import { isString } from "@auaust/toolkit";
 
 import { parseStem } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
-import { createGithubClient } from "#metalbrain/planning/issues/api";
+import { createGithubClient } from "#metalbrain/github";
 import {
   checkIssue,
   formatIssueCheck,

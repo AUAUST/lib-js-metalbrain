@@ -1,18 +1,26 @@
+import {
+  repositoryReader,
+  type GithubHost,
+  type RepositoryReader,
+} from "#metalbrain/github";
 import type { ReferenceContext } from "#foundation/references";
-import type { GitReader, PlanningOptions } from "#metalbrain/planning";
 import type { Directory } from "#types";
 
 /**
- * The context issue references resolve in: the current repository of `root` and
- * the registered ones, `loadOptions` called only once a short name needs them.
+ * The context issue references resolve in: the repository of `root` `git` tells,
+ * otherwise the one `origin` names, and the registered ones, `loadOptions` called
+ * only once a short name needs them.
  */
 export function createReferenceContext(
-  git: Pick<GitReader, "readRepository">,
+  git: Pick<RepositoryReader, "readRepository">,
   root: Directory,
-  loadOptions: () => Promise<Pick<PlanningOptions, "repositories">>,
+  loadOptions: () => Promise<GithubHost["options"]>,
 ): ReferenceContext {
   async function repository() {
-    return git.readRepository(root);
+    return (
+      (await git.readRepository(root)) ??
+      (await repositoryReader.readRepository(root))
+    );
   }
 
   async function registry() {

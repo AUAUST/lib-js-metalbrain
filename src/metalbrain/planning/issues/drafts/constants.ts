@@ -1,6 +1,6 @@
 import { iterable, object } from "@auaust/toolkit";
 
-import { closeReasonMeanings } from "#metalbrain/github/constants";
+import { closeReasonMeanings } from "#metalbrain/contract/constants";
 
 export const fetchedExtension = ".md";
 

@@ -3,10 +3,7 @@ import { parse } from "valibot";
 import { isString } from "@auaust/toolkit";
 
 import { parseStem, parseWorkReference } from "#foundation/references";
-import {
-  createGithubClient,
-  type GithubClient,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient, type GithubClient } from "#metalbrain/github";
 import {
   checkNesting,
   findContractMeaning,

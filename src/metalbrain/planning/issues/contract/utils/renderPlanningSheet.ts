@@ -6,11 +6,11 @@ import {
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#metalbrain/github/constants";
+} from "#metalbrain/contract/constants";
 import {
   describeWithheldLabels,
   type GithubSnapshot,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import type { ContractNames } from "#metalbrain/planning/issues/contract/types";
 import type { File } from "#types";
 

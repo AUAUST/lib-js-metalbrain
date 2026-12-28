@@ -5,7 +5,7 @@ import { hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import { isSlug, toDraftReference } from "#foundation/references";
 import { newDraftPrefix } from "#foundation/references/constants";
-import { typeMeanings } from "#metalbrain/github/constants";
+import { typeMeanings } from "#metalbrain/contract/constants";
 import {
   findContractMeaning,
   findIssueContract,

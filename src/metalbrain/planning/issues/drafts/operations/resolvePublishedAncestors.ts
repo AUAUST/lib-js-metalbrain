@@ -3,7 +3,7 @@ import {
   renderReference,
   toDraftReference,
 } from "#foundation/references";
-import { fetchLinkedIssues } from "#metalbrain/planning/issues/api";
+import { fetchLinkedIssues } from "#metalbrain/github";
 import {
   fetchIssueParent,
   findAncestors,

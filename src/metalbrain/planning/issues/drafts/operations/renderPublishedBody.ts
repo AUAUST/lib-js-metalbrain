@@ -1,7 +1,7 @@
 import { isString } from "@auaust/toolkit";
 
 import { renderReference } from "#foundation/references";
-import { fetchLinkedIssues } from "#metalbrain/planning/issues/api";
+import { fetchLinkedIssues } from "#metalbrain/github";
 import {
   isSameIssue,
   parseIssueBody,

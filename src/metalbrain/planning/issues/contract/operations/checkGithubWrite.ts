@@ -1,7 +1,4 @@
-import {
-  createGithubClient,
-  resolveRepository,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient, resolveRepository } from "#metalbrain/github";
 import { fetchIssue } from "#metalbrain/planning/issues/contract/operations/fetchIssue.ts";
 import { parseGithubCommand } from "#metalbrain/planning/issues/contract/operations/parseGithubCommand.ts";
 import { readGithubBody } from "#metalbrain/planning/issues/contract/operations/readGithubBody.ts";

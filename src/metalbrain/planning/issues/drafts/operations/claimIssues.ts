@@ -1,6 +1,6 @@
 import { Document } from "yaml";
 
-import { createGithubClient } from "#metalbrain/planning/issues/api";
+import { createGithubClient } from "#metalbrain/github";
 import {
   fetchIssue,
   findContractMeaning,

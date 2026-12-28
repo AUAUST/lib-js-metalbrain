@@ -1,3 +1,3 @@
 {
-  "purpose": "Own the options a project states under `github`, as declared and resolved: the current and registered repositories, the owners, the labels, whether planning runs, and the issue contract's names with what each means."
+  "purpose": "The GitHub repositories a project works with, whether or not work is planned in them: the options stating them, their owners and labels, access to GitHub's API, the committed snapshot and the label sync."
 }

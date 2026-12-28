@@ -1,8 +1,8 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { createGithubClient } from "#metalbrain/github";
 import {
   checkIssueTree,
-  createGithubClient,
   formatIssueTreeCheck,
   resolveIssueReference,
 } from "#metalbrain/planning";

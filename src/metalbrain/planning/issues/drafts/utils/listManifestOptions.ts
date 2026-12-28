@@ -1,4 +1,4 @@
-import { describeWithheldLabels } from "#metalbrain/planning/issues/api";
+import { describeWithheldLabels } from "#metalbrain/github";
 import type {
   ManifestField,
   ManifestTarget,

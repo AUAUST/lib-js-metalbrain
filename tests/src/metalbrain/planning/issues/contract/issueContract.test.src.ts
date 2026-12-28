@@ -3,9 +3,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { assemble } from "@auaust/toolkit/array";
 
-import { declareContractNames } from "#metalbrain/github/config/declarers/declareContractNames.ts";
+import { declareContractNames } from "#metalbrain/contract/config/declarers/declareContractNames.ts";
+import { createGithubClient } from "#metalbrain/github/factories/createGithubClient.ts";
 import { gitReader } from "#metalbrain/planning";
-import { createGithubClient } from "#metalbrain/planning/issues/api/factories/createGithubClient.ts";
 import { checkGithubCommand } from "#metalbrain/planning/issues/contract/operations/checkGithubCommand.ts";
 import { checkGithubWrite } from "#metalbrain/planning/issues/contract/operations/checkGithubWrite.ts";
 import { checkIssue } from "#metalbrain/planning/issues/contract/operations/checkIssue.ts";

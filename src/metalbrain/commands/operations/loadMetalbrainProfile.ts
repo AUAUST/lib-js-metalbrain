@@ -1,9 +1,9 @@
 import { cache } from "@auaust/toolkit/function";
 
-import { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
+import { createProjectRepositoryReader } from "#metalbrain/commands/adapters/createProjectRepositoryReader.ts";
 import { planningFeature } from "#metalbrain/commands/constants";
 import { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";
-import { resolveOwners } from "#metalbrain/planning";
+import { resolveOwners } from "#metalbrain/github";
 import {
   createMetalbrainProfile,
   type MetalbrainProfile,
@@ -34,7 +34,7 @@ async function buildProfile(source: ProjectSource): Promise<MetalbrainProfile> {
     codeFiles,
     facts,
     owners: await resolveOwners({
-      git: createProjectGitReader(source),
+      git: createProjectRepositoryReader(source),
       root: source.root,
       configured,
     }),

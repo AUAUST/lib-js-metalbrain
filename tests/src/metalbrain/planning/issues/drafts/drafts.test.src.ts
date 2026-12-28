@@ -1,7 +1,7 @@
 import { assert, describe, expect, test, vi } from "vitest";
 
 import { createCitationPolicy, loadPlanningHost } from "#metalbrain/commands";
-import { fetchGithubSnapshot } from "#metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts";
+import { fetchGithubSnapshot } from "#metalbrain/github/operations/fetchGithubSnapshot.ts";
 import { checkIssues } from "#metalbrain/planning/issues/drafts/operations/checkIssues.ts";
 import { createDraft } from "#metalbrain/planning/issues/drafts/operations/createDraft.ts";
 import { publishIssues } from "#metalbrain/planning/issues/drafts/operations/publishIssues.ts";
@@ -118,30 +118,24 @@ c
 - t → passes
 `;
 
-vi.mock(
-  import("#metalbrain/planning/issues/api/factories/createGithubClient.ts"),
-  () => {
-    return {
-      createGithubClient: vi.fn(async () => {
-        return {} as never;
-      }),
-    };
-  },
-);
+vi.mock(import("#metalbrain/github/factories/createGithubClient.ts"), () => {
+  return {
+    createGithubClient: vi.fn(async () => {
+      return {} as never;
+    }),
+  };
+});
 
-vi.mock(
-  import("#metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts"),
-  () => {
-    return {
-      fetchGithubSnapshot: vi.fn(async ({ workspace }) => {
-        await workspace.filesystem.write(
-          ".config/metalbrain/github.json",
-          JSON.stringify(snapshot),
-        );
-      }),
-    };
-  },
-);
+vi.mock(import("#metalbrain/github/operations/fetchGithubSnapshot.ts"), () => {
+  return {
+    fetchGithubSnapshot: vi.fn(async ({ workspace }) => {
+      await workspace.filesystem.write(
+        ".config/metalbrain/github.json",
+        JSON.stringify(snapshot),
+      );
+    }),
+  };
+});
 
 async function createProject(
   drafts: Record<string, string>,

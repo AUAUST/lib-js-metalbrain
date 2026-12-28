@@ -34,7 +34,7 @@ import {
   quoteReferenceHint,
 } from "#metalbrain/planning/issues/drafts/constants";
 import { resolveManifestTarget } from "#metalbrain/planning/issues/drafts/utils/resolveManifestTarget.ts";
-import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
+import type { GithubSnapshot } from "#metalbrain/github";
 import type {
   DraftManifest,
   ManifestField,

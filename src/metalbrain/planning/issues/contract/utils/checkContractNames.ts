@@ -4,8 +4,8 @@ import {
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#metalbrain/github/constants";
-import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
+} from "#metalbrain/contract/constants";
+import type { GithubSnapshot } from "#metalbrain/github";
 import type { ContractNames } from "#metalbrain/planning/issues/contract/types";
 
 export function checkContractNames(

@@ -15,7 +15,7 @@ import {
   fetchLinkedIssues,
   readApiIssue,
   splitRepository,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import { readFieldValues } from "#metalbrain/planning/issues/contract/utils/readFieldValues.ts";
 import type {
   FetchedIssue,

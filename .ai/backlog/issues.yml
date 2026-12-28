@@ -25,15 +25,15 @@ entries:
   - id: BL-b74b6f
     title: GitHub snapshot errors and ordering lose information
     sites:
-      - src/metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts:242
-      - src/metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts:325
+      - src/metalbrain/github/operations/fetchGithubSnapshot.ts:242
+      - src/metalbrain/github/operations/fetchGithubSnapshot.ts:325
     why: a GraphQL error from a fine-grained token lacking a permission surfaces without naming it, unlike the REST reads; sorting by name drops GitHub's option priority and pinned order.
     want: the missing permission named; GitHub's order kept.
     created: 2026-11-22T00:00:00Z
   - id: BL-e25ae9
     title: The repository is carried as an unparsed string
     sites:
-      - src/metalbrain/planning/issues/api/types/GithubAccess.ts:3
+      - src/metalbrain/github/types/GithubAccess.ts:3
       - src/metalbrain/planning/issues/contract/types/ParsedIssueBody.ts:3
     why: "every route splits `<owner>/<repo>` again; a plain `#<n>` entry carries `repository: undefined`."
     want: owner and name parsed once; entries parsed against a base repository.
@@ -42,7 +42,7 @@ entries:
     title: Planning vocabulary is restated by hand in schemas
     sites:
       - src/metalbrain/runtimes/config/schemas/agentSchema.ts:32
-      - src/metalbrain/github/config/declarers/declareContractNames.ts:33
+      - src/metalbrain/contract/config/declarers/declareContractNames.ts:33
     why: complexity keys and each group's meaning keys repeat the GitHub contract's meanings.
     want: entries derived from the meaning constants.
     created: 2026-11-22T00:00:00Z
@@ -219,7 +219,7 @@ entries:
     title: Reference resolution and issue keys are repeated across reference sites
     sites:
       - src/foundation/references/utils/locateIssue.ts
-      - src/metalbrain/planning/issues/api/operations/resolveRepository.ts
+      - src/metalbrain/github/operations/resolveRepository.ts
       - src/metalbrain/records/operations/resolveRecordSite.ts
       - src/metalbrain/planning/issues/contract/operations/listLocalCommits.ts
       - src/metalbrain/planning/issues/contract/operations/checkIssueTree.ts

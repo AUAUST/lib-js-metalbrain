@@ -4,7 +4,7 @@ import { listInlineCode, stripCode } from "#foundation/markdown";
 import { parseWorkReference } from "#foundation/references";
 import { textReferenceSource } from "#foundation/references/constants";
 import { describeThrown } from "#foundation/thrown";
-import { splitRepository } from "#metalbrain/planning/issues/api";
+import { splitRepository } from "#metalbrain/github";
 import { isForeignReference } from "#metalbrain/planning/issues/drafts/utils/isForeignReference.ts";
 import { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";
 import { listManifestTexts } from "#metalbrain/planning/issues/drafts/utils/listManifestTexts.ts";

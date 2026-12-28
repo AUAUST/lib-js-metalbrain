@@ -6,7 +6,7 @@ import {
   readApiRepository,
   splitRepository,
   type GithubAccess,
-} from "#metalbrain/planning/issues/api";
+} from "#metalbrain/github";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract/types";
 
 const parentSchema = object({

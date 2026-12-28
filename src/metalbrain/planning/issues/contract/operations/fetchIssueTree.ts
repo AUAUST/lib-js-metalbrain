@@ -15,10 +15,7 @@ import {
 } from "valibot";
 
 import { validate } from "#foundation/validation";
-import {
-  splitRepository,
-  type GithubClient,
-} from "#metalbrain/planning/issues/api";
+import { splitRepository, type GithubClient } from "#metalbrain/github";
 import type {
   IssueAccess,
   IssueLocation,

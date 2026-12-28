@@ -1,27 +1,4 @@
-export {
-  declarePlanningOptions,
-  parseManifestRepository,
-  repositorySchema,
-  resolveLabels,
-  type DeclaredLabel,
-} from "#metalbrain/github";
 // @debt should provide a way to generate re-exports for subdomains
-export {
-  createGithubClient,
-  fetchGithubSnapshot,
-  fetchRepositoryLabels,
-  isMissingResource,
-  locateGithubSnapshot,
-  readGithubSnapshot,
-  readOriginRepository,
-  requireCurrentRepository,
-  resolveOwners,
-  resolveRepository,
-  splitRepository,
-  type GithubClient,
-  type GithubSnapshot,
-  type RepositoryLabel,
-} from "#metalbrain/planning/issues/api";
 export {
   checkGithubCommand,
   checkIssue,
@@ -51,7 +28,6 @@ export {
   releaseIssues,
 } from "#metalbrain/planning/issues/drafts";
 export { gitReader } from "#metalbrain/planning/issues/host";
-export { pruneLabels, syncLabels } from "#metalbrain/planning/issues/labels";
 export {
   readIssue,
   readIssueTree,
@@ -83,7 +59,6 @@ export type {
 export { checkAgentDispatch } from "#metalbrain/planning/operations/checkAgentDispatch.ts";
 export { checkIssueWrite } from "#metalbrain/planning/operations/checkIssueWrite.ts";
 export { fillPlanningSheet } from "#metalbrain/planning/operations/fillPlanningSheet.ts";
-export { generatePlanningSheetRules } from "#metalbrain/planning/operations/generatePlanningSheetRules.ts";
 // @end
 
 // @barrel ports

@@ -1,7 +1,4 @@
-import {
-  createGithubClient,
-  type GithubClient,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient, type GithubClient } from "#metalbrain/github";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
 import type { IssueReadContext } from "#metalbrain/planning/issues/reads/types";
 

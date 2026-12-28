@@ -1,6 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { createGithubClient, pruneLabels } from "#metalbrain/planning";
+import { createGithubClient, pruneLabels } from "#metalbrain/github";
 import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (host: CommandHost): Promise<void> {

@@ -4,7 +4,7 @@ import { freeze } from "@auaust/toolkit/object";
 import type {
   closeReasonMeanings,
   optionMeanings,
-} from "#metalbrain/github/constants";
+} from "#metalbrain/contract/constants";
 import type {
   IssueContract,
   IssueType,

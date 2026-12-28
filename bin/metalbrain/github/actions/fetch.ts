@@ -1,4 +1,4 @@
-import { createGithubClient, fetchGithubSnapshot } from "#metalbrain/planning";
+import { createGithubClient, fetchGithubSnapshot } from "#metalbrain/github";
 import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (host: CommandHost): Promise<void> {

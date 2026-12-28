@@ -1,3 +1,4 @@
+import { locateGithubSnapshot } from "#metalbrain/github";
 import { statsDirectory } from "#metalbrain/hooks/constants";
 import {
   handoffsDirectory,
@@ -5,7 +6,6 @@ import {
   wordCapsFileName,
 } from "#metalbrain/instructions/constants";
 import { recordFiles } from "#metalbrain/kinds/constants";
-import { locateGithubSnapshot } from "#metalbrain/planning";
 import { issueDraftsDirectory } from "#metalbrain/planning/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import type { MetalbrainFile } from "#metalbrain/hosting/types";

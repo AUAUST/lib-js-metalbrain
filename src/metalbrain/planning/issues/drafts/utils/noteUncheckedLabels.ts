@@ -1,4 +1,4 @@
-import { describeWithheldLabels } from "#metalbrain/planning/issues/api";
+import { describeWithheldLabels } from "#metalbrain/github";
 import type { IssueFinding } from "#metalbrain/planning/issues/contract";
 import type { ManifestTarget } from "#metalbrain/planning/issues/drafts/types";
 

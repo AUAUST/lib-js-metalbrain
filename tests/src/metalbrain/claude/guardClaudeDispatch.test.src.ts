@@ -16,14 +16,11 @@ vi.mock("#metalbrain/planning/issues/contract/operations/checkIssue.ts", () => {
   };
 });
 
-vi.mock(
-  "#metalbrain/planning/issues/api/operations/resolveGithubToken.ts",
-  () => {
-    return {
-      resolveGithubToken: vi.fn(() => Promise.resolve("token")),
-    };
-  },
-);
+vi.mock("#metalbrain/github/operations/resolveGithubToken.ts", () => {
+  return {
+    resolveGithubToken: vi.fn(() => Promise.resolve("token")),
+  };
+});
 
 vi.mock(
   "#metalbrain/planning/issues/drafts/operations/checkDraftFile.ts",

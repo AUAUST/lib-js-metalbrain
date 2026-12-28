@@ -1,6 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { typeMeanings } from "#metalbrain/github/constants";
+import { typeMeanings } from "#metalbrain/contract/constants";
 import type {
   ContractNames,
   IssueType,

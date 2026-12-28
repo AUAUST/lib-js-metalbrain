@@ -1,7 +1,4 @@
-import {
-  locateGithubSnapshot,
-  readGithubSnapshot,
-} from "#metalbrain/planning/issues/api";
+import { locateGithubSnapshot, readGithubSnapshot } from "#metalbrain/github";
 import {
   checkContractNames,
   renderPlanningSheet,

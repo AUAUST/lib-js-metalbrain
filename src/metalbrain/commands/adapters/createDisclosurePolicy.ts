@@ -4,8 +4,8 @@ import {
   findRepositoryReferences,
   findShortName,
 } from "#foundation/references";
-import { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
-import { resolveOwners } from "#metalbrain/planning";
+import { createProjectRepositoryReader } from "#metalbrain/commands/adapters/createProjectRepositoryReader.ts";
+import { resolveOwners } from "#metalbrain/github";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { DisclosurePolicy } from "#metalbrain/texts";
 
@@ -17,7 +17,7 @@ import type { DisclosurePolicy } from "#metalbrain/texts";
 export function createDisclosurePolicy(
   source: ProjectSource,
 ): DisclosurePolicy {
-  const git = createProjectGitReader(source);
+  const git = createProjectRepositoryReader(source);
 
   const option = source.describeOption("github.repositories");
 

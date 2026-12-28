@@ -6,10 +6,10 @@ import type {
 } from "#metalbrain/commands/types";
 import type { SourceComment } from "#metalbrain/debt";
 import type { Filesystem } from "#metalbrain/files";
+import type { DeclaredLabel } from "#metalbrain/github";
 import type { InstructionHint, LoadPlan } from "#metalbrain/instructions";
 import type {
   BriefHost,
-  DeclaredLabel,
   IssueCheckout,
   LinkedCheckout,
 } from "#metalbrain/planning";

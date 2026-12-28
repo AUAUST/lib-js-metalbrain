@@ -1,4 +1,4 @@
-import { ensureGithubSnapshot } from "#metalbrain/planning/issues/api";
+import { ensureGithubSnapshot } from "#metalbrain/github";
 import { backlogFallbackHint } from "#metalbrain/planning/issues/drafts/constants";
 import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";

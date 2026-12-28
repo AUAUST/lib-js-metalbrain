@@ -10,7 +10,8 @@ import { extensionsSchema } from "#metalbrain/config/config/schemas/extensionsSc
 import { factsSchema } from "#metalbrain/config/config/schemas/factsSchema.ts";
 import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
 import { instructionsSchema } from "#metalbrain/config/config/schemas/instructionsSchema.ts";
-import { declarePlanningOptions, repositorySchema } from "#metalbrain/github";
+import { declarePlanningOptions } from "#metalbrain/contract";
+import { declareGithubOptions } from "#metalbrain/github";
 import { declareAgentOptions } from "#metalbrain/runtimes";
 
 export const metalbrainSchema = declareObject(
@@ -40,10 +41,7 @@ export const metalbrainSchema = declareObject(
     ),
     github: declareObject(
       {
-        repository: declare(repositorySchema, {
-          description: "The current repository, as `owner/repo` or a GitHub URL.",
-          optional: unset("the one Git's `origin` remote names"),
-        }),
+        ...declareGithubOptions(),
         ...declarePlanningOptions({ sheetCommand: "metalbrain sync" }),
       },
       {

@@ -2,7 +2,7 @@ import { RequestError } from "@octokit/request-error";
 
 import { isError } from "@auaust/toolkit/error";
 
-import { isLimitRefusal } from "#metalbrain/planning/issues/api";
+import { isLimitRefusal } from "#metalbrain/github";
 import { issueBypassVariable } from "#metalbrain/planning/issues/contract/constants";
 
 function hasRequestError(error: unknown): boolean {

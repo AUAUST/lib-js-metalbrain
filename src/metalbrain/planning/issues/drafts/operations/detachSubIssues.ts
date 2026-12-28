@@ -1,4 +1,4 @@
-import { splitRepository } from "#metalbrain/planning/issues/api";
+import { splitRepository } from "#metalbrain/github";
 import { includesIssue } from "#metalbrain/planning/issues/contract";
 import { findPublishedLocation } from "#metalbrain/planning/issues/drafts/utils/findPublishedLocation.ts";
 import { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";

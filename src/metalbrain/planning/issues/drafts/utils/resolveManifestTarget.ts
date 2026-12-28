@@ -1,9 +1,6 @@
 import { values } from "@auaust/toolkit/object";
 
-import {
-  splitRepository,
-  type GithubSnapshot,
-} from "#metalbrain/planning/issues/api";
+import { splitRepository, type GithubSnapshot } from "#metalbrain/github";
 import { reservedKeys } from "#metalbrain/planning/issues/drafts/constants";
 import type { ManifestTarget } from "#metalbrain/planning/issues/drafts/types";
 

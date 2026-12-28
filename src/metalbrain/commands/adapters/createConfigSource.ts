@@ -21,6 +21,7 @@ import { readTextPackage } from "#metalbrain/commands/operations/readTextPackage
 import { createPlanningContributor } from "#metalbrain/commands/utils/createPlanningContributor.ts";
 import { listVisibilities } from "#metalbrain/commands/utils/listVisibilities.ts";
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
+import { repositoryReader } from "#metalbrain/github";
 import {
   collectContributors,
   createProjectContributor,
@@ -32,7 +33,6 @@ import {
   refuseProjectMistakes,
   resolveFacts,
 } from "#metalbrain/instructions";
-import { gitReader } from "#metalbrain/planning";
 import { selectPreferredAgents, type AgentRuntime } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
@@ -200,7 +200,7 @@ export async function createConfigSource(
       visibilities: listVisibilities(repositories),
       repositories: once(async () => {
         return registerRepositories(
-          github.repository ?? (await gitReader.readRepository(root)),
+          github.repository ?? (await repositoryReader.readRepository(root)),
           repositories,
         );
       }),

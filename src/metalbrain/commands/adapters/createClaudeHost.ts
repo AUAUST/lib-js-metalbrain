@@ -27,32 +27,16 @@ export function createClaudeHost(
       return stampChanges(checkout);
     },
     async loadReferences(root) {
-      const [
-        { gitReader },
-        { createReferenceContext },
-        provider,
-      ] = await Promise.all([
-        import("#metalbrain/planning"),
+      const [{ createReferenceContext }, provider] = await Promise.all([
         import("#metalbrain/commands/operations/createReferenceContext.ts"),
         loadProvider(),
       ]);
 
-      return createReferenceContext(
-        {
-          async readRepository(directory) {
-            return (
-              (await provider.readRepository(directory)) ??
-              (await gitReader.readRepository(directory))
-            );
-          },
-        },
-        root,
-        async () => {
-          const source = await provider.load(root);
+      return createReferenceContext(provider, root, async () => {
+        const source = await provider.load(root);
 
-          return source.loadGithub();
-        },
-      );
+        return source.loadGithub();
+      });
     },
     async loadBacklogEntryCheck() {
       const { isBacklogEntryId } = await import("#metalbrain/backlog");

@@ -1,5 +1,5 @@
 import type { Filesystem } from "#metalbrain/files";
-import type { GithubClient } from "#metalbrain/planning/issues/api";
+import type { GithubClient } from "#metalbrain/github";
 import type { StemContext } from "#metalbrain/planning/issues/reads/types/StemContext.ts";
 import type { Directory } from "#types";
 

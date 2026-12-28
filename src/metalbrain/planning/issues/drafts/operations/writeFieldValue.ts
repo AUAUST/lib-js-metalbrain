@@ -2,6 +2,7 @@ import { isArray, isNumber, isString } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 
 import { splitRepository } from "#metalbrain/planning/issues/api";
+import { repeatableRequest } from "#metalbrain/planning/issues/api/constants";
 import type { IssueAccess } from "#metalbrain/planning/issues/contract";
 import type {
   FieldValue,
@@ -66,6 +67,7 @@ export async function writeFieldValue(
           value,
         },
       ],
+      request: repeatableRequest,
     },
   );
 }

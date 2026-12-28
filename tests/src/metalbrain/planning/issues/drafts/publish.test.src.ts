@@ -184,6 +184,7 @@ let toolkitIssues: Map<number, MockIssue>;
 let requests: string[];
 let links: Record<string, unknown>[];
 let failing: string | undefined;
+let failures: number;
 let commentIds: number;
 let visibilities: Record<MockRepository, "private" | "public">;
 
@@ -488,6 +489,7 @@ beforeEach(() => {
   requests = [];
   links = [];
   failing = undefined;
+  failures = Infinity;
   commentIds = 0;
   visibilities = { app: "private", toolkit: "private" };
 
@@ -533,7 +535,9 @@ beforeEach(() => {
 
       requests.push(request);
 
-      if (request === failing) {
+      if (request === failing && failures > 0) {
+        failures -= 1;
+
         return Promise.resolve(respond({ message: "Server Error" }, 500));
       }
 
@@ -547,10 +551,18 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
+
   vi.unstubAllEnvs();
 
   vi.unstubAllGlobals();
 });
+
+function skipRetryDelays() {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+
+  vi.setTimerTickMode("nextTimerAsync");
+}
 
 function renderConfig(name = "app", host = "{}") {
   return `export default { github: { repository: "AUAUST/${name}", repositories: { app: { repository: "AUAUST/app", visibility: "${visibilities.app}" }, toolkit: { repository: "AUAUST/toolkit", visibility: "${visibilities.toolkit}" } } }, host: ${host} };`;
@@ -698,6 +710,8 @@ describe("claimIssues and publishIssues", () => {
 
     failing = "GET /repos/AUAUST/app/issues/10";
 
+    skipRetryDelays();
+
     await expect(
       claimIssues(await loadHost(root), ["13", "10"]),
     ).rejects.toThrow("Server Error");
@@ -705,6 +719,23 @@ describe("claimIssues and publishIssues", () => {
     expect(read(root, "13.draft.md")).toContain("| ---- | ----- |");
 
     expect(listIssueFiles(root, ["10.md", "10.draft.md"])).toEqual([]);
+  });
+
+  test("claims every issue named past a field-value write failing once", async () => {
+    const root = createProject();
+
+    skipRetryDelays();
+
+    failing = "POST /repos/AUAUST/app/issues/12/issue-field-values";
+    failures = 1;
+
+    await claimIssues(await loadHost(root), ["13", "12", "11"]);
+
+    expect(
+      listIssueFiles(root, ["13.draft.md", "12.draft.md", "11.draft.md"]),
+    ).toHaveLength(3);
+
+    expect(requests.filter((request) => request === failing)).toHaveLength(2);
   });
 
   test("claims a Plan's roadmap into subIssues and publishes it back unchanged", async () => {
@@ -1193,6 +1224,8 @@ ${segmentDoneWhen}
     await claimPlanWithExtra(root);
 
     failing = request;
+
+    skipRetryDelays();
 
     await expect(
       publishIssues(await loadHost(root), citeAnything, ["10", "new-extra"]),

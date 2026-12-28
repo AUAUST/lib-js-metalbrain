@@ -21,6 +21,7 @@ export { checkTokenScopes } from "#metalbrain/planning/issues/api/utils/checkTok
 export { compareText } from "#metalbrain/planning/issues/api/utils/compareText.ts";
 export { describeWithheldLabels } from "#metalbrain/planning/issues/api/utils/describeWithheldLabels.ts";
 export { isMissingResource } from "#metalbrain/planning/issues/api/utils/isMissingResource.ts";
+export { isRepeatableRequest } from "#metalbrain/planning/issues/api/utils/isRepeatableRequest.ts";
 export { locateGithubSnapshot } from "#metalbrain/planning/issues/api/utils/locateGithubSnapshot.ts";
 export { readApiIssue } from "#metalbrain/planning/issues/api/utils/readApiIssue.ts";
 export { readApiRepository } from "#metalbrain/planning/issues/api/utils/readApiRepository.ts";

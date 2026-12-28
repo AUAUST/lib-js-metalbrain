@@ -184,26 +184,7 @@ test(
   "the packed host entry opens without eslint or a project's configuration",
   { timeout: workflowTimeout * 2 },
   async () => {
-    const { consumer } = await installPacked({
-      ".config/metalbrain.ts": "throw new Error('read');\n",
-    });
-
-    const { stdout } = await run(
-      process.execPath,
-      [
-        "--input-type=module",
-        "--eval",
-        `const entry = await import("${manifest.name}/hosting/v1");
-entry.listAgents();
-entry.listFiles();
-await entry.getContributionSlots();
-console.log(JSON.stringify(Object.keys(entry).filter((name) => typeof entry[name] === "function")));
-`,
-      ],
-      { cwd: consumer.root },
-    );
-
-    expect(JSON.parse(stdout)).toEqual([
+    const names = [
       "checkProject",
       "fillReference",
       "findDisclosure",
@@ -217,7 +198,30 @@ console.log(JSON.stringify(Object.keys(entry).filter((name) => typeof entry[name
       "openProject",
       "reportProject",
       "syncProject",
-    ]);
+    ];
+
+    const { consumer } = await installPacked({
+      ".config/metalbrain.ts": "throw new Error('read');\n",
+    });
+
+    const { stdout } = await run(
+      process.execPath,
+      [
+        "--input-type=module",
+        "--eval",
+        `import { createSurfaceOpener } from ${JSON.stringify(import.meta.resolve("@auaust/nexus/surfaces"))};
+const { functions, refusal } = await createSurfaceOpener({ root: process.cwd() }).open("${manifest.name}/hosting/v1", ${JSON.stringify(names)});
+if (refusal) throw new Error(refusal.message);
+functions.listAgents();
+functions.listFiles();
+await functions.getContributionSlots();
+console.log(JSON.stringify(Object.keys(await import("${manifest.name}/hosting/v1"))));
+`,
+      ],
+      { cwd: consumer.root },
+    );
+
+    expect(JSON.parse(stdout)).toEqual(names);
   },
 );
 

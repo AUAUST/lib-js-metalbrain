@@ -1,5 +1,13 @@
 # @auaust/metalbrain
 
+## 0.6.1
+
+### Patch Changes
+
+- Fix sync stopping on an instruction too new for the installed metalbrain, whatever makes it unreadable: it is left out with a warning naming the package to update, what the package installed stays, and what else it contributes applies (56281263b)
+- Fix planning commands and the dispatch guard failing on a transient GitHub or network failure (a2d2ee102)
+- Change the check of contributed instructions to refuse a rule naming a reader neither metalbrain nor a package it names holds, giving the closest name (54c4b331d)
+
 ## 0.6.0
 
 ### Minor Changes

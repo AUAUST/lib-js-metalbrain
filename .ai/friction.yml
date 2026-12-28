@@ -463,3 +463,13 @@ entries:
     tried: Splitting github from planning, then rebuilding to meet the limit of 395
     stopped: The failure gives only the count, 397; which chunks were added took guesses
     created: 2026-12-28T22:49:59Z
+  - id: FR-1aa721
+    subject: edit hook lint time
+    tried: editing one file
+    stopped: the hook run by hand held the agent 4.9 s on a .ts file and 2 s on README.md; engrenage 0.37.0 gives no listLintedEndings (AUAUST/lib-js-engrenage#1465); waited
+    created: 2026-12-28T23:16:16Z
+  - id: FR-f3dcb9
+    subject: reading an issue through gh issue view
+    tried: gh issue view with --json fields
+    stopped: a hook refuses it; planning issue read used instead
+    created: 2026-12-28T23:16:20Z

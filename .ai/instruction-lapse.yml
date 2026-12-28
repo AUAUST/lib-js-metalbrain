@@ -82,3 +82,8 @@ entries:
     happened: A worker replayed 80 logged dispatches through two builds against live GitHub, blocking issue commands of every session for up to 35 minutes
     expected: Bulk runs answer external services from a double or a cache, or are bounded to a share of the quota
     created: 2026-12-28T22:04:51Z
+  - id: IL-1d3c9f
+    subject: shared skill installed before its approval was checked
+    happened: depop was installed during the upgrade, then removed once no approval was found
+    expected: the user approval is checked before installing a skill
+    created: 2026-12-28T23:16:10Z

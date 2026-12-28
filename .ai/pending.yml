@@ -1,8 +1,8 @@
 entries:
   - id: PD-68e8ba
     subject: what the 0.6.2 upgrade leaves of the depop release
-    what: ask the user to approve depop, then agents skills add depop and record its cap; move the debugger text on runs to a file read only in runs; then state waits on entries
-    why: no record holds the user's approval of the depop role; the debugger text is the writer's
+    what: move the debugger text on runs to a file read only in runs; then state waits on entries
+    why: "the debugger text goes to the writer at the end of #78"
     owner: depop skill
     created: 2026-12-26T18:32:51Z
   - id: PD-ab8eb8

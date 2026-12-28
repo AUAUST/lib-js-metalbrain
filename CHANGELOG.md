@@ -1,5 +1,24 @@
 # @auaust/metalbrain
 
+## 0.6.2
+
+### Patch Changes
+
+- Change issue checks, dispatches, claims, releases and publishes to read each issue in one GitHub request, plus one for each of its lists holding items, and every issue it references in one more, so checks no longer exhaust the hourly quota sessions share (f4616b1fb)
+- Fix failures on GitHub's limits naming neither the limit nor its end: they state whether the hourly quota or the secondary limit refused the request and when it lifts, and no longer suggest a direct `gh` command or a missing permission (f4616b1fb)
+- Change hooks to answer faster: a shell command no check applies to, and an output within the limit, load neither the project's config nor its host; run `metalbrain sync` for the hook commands to hold the output limit and when each check applies, and again after changing either, as `agents check` reports (042a2f098)
+- Add the `listLintedEndings` host function, stating the endings of the files `lintEdit` reports on, so editing any other loads neither the config nor the host once `metalbrain sync` has written them (042a2f098)
+- Change the message of a hook check that fails to name the check and its owner (042a2f098)
+- Fix a subagent's shell command running `git status` twice after a failed one (042a2f098)
+- Fix a notice on a subagent's shell command lost when recording what the command changes fails (042a2f098)
+- Add `metalbrain agents hooks [session]`, showing where the time of each Claude Code hook call went: starting Node, metalbrain, the project's config, its host, and each command or request waited for, and the time, owner and outcome of each check it ran; `--all` lists the slowest calls and checks of every session, with the calls' causes (018c837d7)
+- Add a notice to the user when a hook holds an agent past one second, the checks of its host and the commands they start left out, naming what took the time, once a session for each hook and cause; a subagent's is told at the main session's next hook (018c837d7)
+- Add facts packages declare in `agents.instructions`, as entries of kind `fact` in version `2.1`, for their instructions to ask of a project (ae8c8bd50)
+- Add the `facts` option, stating by package, then by fact, what the project's installed instructions hold (ae8c8bd50)
+- Add the `instructions` option, stating the project's own agents, skills, rules and sections as a package's `./agents` export does, with the directory of their texts; sync installs, checks and removes them (966a8bcb9)
+- Fix `backlog relocate` refusing an entry citing several moved files: each is relocated in turn, in any order (3cb0521c0)
+- Add `metalbrain scratch create <parent>`, `list` and `remove <id>`: an agent creates its scratch copies through the command and removes only those it created, after a preview naming uncommitted files and commits found nowhere else (4796bf490)
+
 ## 0.6.1
 
 ### Patch Changes

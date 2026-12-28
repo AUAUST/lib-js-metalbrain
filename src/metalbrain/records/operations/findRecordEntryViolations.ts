@@ -66,7 +66,8 @@ async function checkSite(
  * apart from an ID another entry holds: more detail items than the kind's limit,
  * a key the schema lacks, a value of the wrong form, a site not in canonical
  * form, a statement over `statementWordCap` words or more than `wordCap` words
- * in the other fields. Uncitable texts are left to the writes.
+ * in the other fields. Of its sites, only those `rewritten` holds are checked
+ * when given. Uncitable texts are left to the writes.
  */
 export async function findRecordEntryViolations(
   filesystem: Filesystem,
@@ -74,6 +75,7 @@ export async function findRecordEntryViolations(
   subject: string,
   entry: RecordEntry,
   { wordCap, citations }: RecordWriteOptions,
+  rewritten?: ReadonlySet<string>,
 ): Promise<string[]> {
   const violations: string[] = [];
 
@@ -98,7 +100,11 @@ export async function findRecordEntryViolations(
   const output = entry.entry;
 
   for (const key of listKeys(kind, "sites")) {
-    for (const site of toRecordItems(output[key])) {
+    const sites = toRecordItems(output[key]).filter((site) => {
+      return rewritten?.has(site) ?? true;
+    });
+
+    for (const site of sites) {
       violations.push(
         ...(await checkSite(filesystem, citations, kind, subject, site)),
       );

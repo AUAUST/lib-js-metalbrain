@@ -15,7 +15,8 @@ import type {
 
 /**
  * Stages `record`'s group file once the group and its entry `id`, which an edit
- * just wrote, pass the kind's schema, leaving the index as it is.
+ * just wrote, pass the kind's schema, leaving the index as it is. Given the sites
+ * the edit has `rewritten`, it checks no other site of the entry.
  *
  * @throws {Error} When the group or that entry would break the kind's schema,
  * or the entry or the `addition` this edit makes beside its fields cites what
@@ -29,10 +30,12 @@ export async function writeRecordDocument(
   {
     id,
     addition,
+    rewritten,
     ...options
   }: {
     id: string;
     addition?: { readonly name: string; readonly text: string };
+    rewritten?: ReadonlySet<string>;
   } & RecordWriteOptions,
 ): Promise<void> {
   const content = formatRecordDocument(document);
@@ -100,6 +103,7 @@ export async function writeRecordDocument(
         subject,
         written,
         options,
+        rewritten,
       )),
       ...refused,
     ],

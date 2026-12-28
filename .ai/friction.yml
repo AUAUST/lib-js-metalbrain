@@ -376,3 +376,13 @@ entries:
     tried: P="pnpm exec engrenage"; $P typecheck
     stopped: zsh does not split words, exit 127; used a function
     created: 2026-12-28T18:25:47Z
+  - id: FR-85d6cd
+    subject: zsh-only syntax in Bash commands
+    tried: word splitting with a zsh expansion flag, and an unquoted grep glob option
+    stopped: the hook refused the first and zsh found no match for the second; rewrote both as POSIX sh
+    created: 2026-12-28T18:38:10Z
+  - id: FR-dfc2d8
+    subject: zsh modifier after an unbraced variable
+    tried: git show $R:src/… to read a file at a commit
+    stopped: zsh read :s as a substitution modifier and mangled the path; braced ${R} in the next command
+    created: 2026-12-28T18:39:05Z

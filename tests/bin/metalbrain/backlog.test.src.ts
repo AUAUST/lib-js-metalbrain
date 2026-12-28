@@ -433,6 +433,40 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     ).rejects.toThrow("site `lib/b.ts` names no file");
   });
 
+  test.each([[["b", "c"]], [["c", "b"]]])(
+    "relocate rewrites the moved sites of one entry in turn, in the order %j",
+    async (names) => {
+      const project = createProject();
+
+      project.write(
+        ".ai/backlog/tools.yml",
+        tools.replace("src/a.ts:3", "src/b.ts, src/c.ts:3"),
+      );
+
+      project.write("lib/b.ts", "");
+
+      project.write("lib/c.ts", "");
+
+      await expect(
+        runCommand("backlog", backlog, "relocate", "src/b.ts", "src/c.ts"),
+      ).rejects.toThrow("site `src/c.ts` names no file");
+
+      for (const name of names) {
+        await runCommand(
+          "backlog",
+          backlog,
+          "relocate",
+          `src/${name}.ts`,
+          `lib/${name}.ts`,
+        );
+      }
+
+      expect(project.read(".ai/backlog/tools.yml")).toBe(
+        tools.replace("src/a.ts:3", "lib/b.ts, lib/c.ts:3"),
+      );
+    },
+  );
+
   test("update replaces and unsets fields, and search finds the entry by any field", async () => {
     const project = createProject();
 

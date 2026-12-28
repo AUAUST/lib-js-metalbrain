@@ -29,9 +29,9 @@ function relocateSite(site: string, from: string, to: string) {
 }
 
 /**
- * Stages every site of a `kind` entry naming the path `from`, or a path under
- * the directory `from`, rewritten to name the same path under `to`, its line
- * kept, its other fields as written, then regenerates the kind's index.
+ * Stages every `kind` site at or under the path `from` rewritten under `to`, its
+ * line kept, then regenerates the kind's index. A site left as written may name
+ * a missing file, for a later relocation to rewrite.
  *
  * @returns Each rewritten site, with its entry's ID, in group then entry order.
  * @throws {Error} When no site names `from`, or a rewritten entry would break
@@ -56,7 +56,7 @@ export async function relocateRecordSites(
   for (const { name } of await readRecordGroups(filesystem, kind)) {
     const record = await readRecordDocument(filesystem, kind, name);
 
-    const changed = new Set<string>();
+    const changed = new Map<string, Set<string>>();
 
     for (const node of record.entries.items) {
       const id: unknown = isMap(node) ? node.get("id") : undefined;
@@ -64,6 +64,8 @@ export async function relocateRecordSites(
       if (!isMap(node) || !isString(id)) {
         continue;
       }
+
+      const rewritten = new Set<string>();
 
       for (const key of keys) {
         const sites = node.get(key, true);
@@ -87,13 +89,21 @@ export async function relocateRecordSites(
 
           item.value = relocated;
 
-          changed.add(id);
+          rewritten.add(relocated);
         }
+      }
+
+      if (rewritten.size > 0) {
+        changed.set(id, rewritten);
       }
     }
 
-    for (const id of changed) {
-      await writeRecordDocument(filesystem, kind, record, { id, ...options });
+    for (const [id, rewritten] of changed) {
+      await writeRecordDocument(filesystem, kind, record, {
+        id,
+        rewritten,
+        ...options,
+      });
     }
   }
 

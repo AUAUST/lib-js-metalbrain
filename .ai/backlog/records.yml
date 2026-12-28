@@ -55,10 +55,6 @@ entries:
     leads:
       - A text scan of 2026-12-20 matched 21 such labels in .ai here, every sampled one a credit
     created: 2026-12-20T20:15:04Z
-  - id: BL-ec0e5d
-    title: "`backlog relocate` refuses an entry with two moved sites, whichever goes first"
-    want: Relocating one site succeeds, or takes several at once
-    created: 2026-12-22T03:44:57Z
   - id: BL-29001e
     title: Record field descriptions keep the retired Fact and Lead wording
     sites:
@@ -97,3 +93,9 @@ entries:
     why: It cites `foundation/options`, now `foundation/validation`, and `tools/github`, which this repository never had
     want: The marker names the current twins, or the shared formatter replaces it
     created: 2026-12-27T14:32:33Z
+  - id: BL-2bffb9
+    title: Relocating a moved directory names the missing target, not the site whose file moved elsewhere
+    sites:
+      - src/metalbrain/records/operations/relocateRecordSites.ts
+    want: The refusal names each such site as recorded, and says to relocate it first
+    created: 2026-12-28T18:38:12Z

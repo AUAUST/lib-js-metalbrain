@@ -30,10 +30,10 @@ export function createClaude(host: HookHost): CommandDeclaration {
         ],
         options: [
           option({
-            name: "words",
+            name: "when",
             type: "string",
-            placeholder: "words",
-            description: "space-separated words of the host's own shell traps, read from the project when left out",
+            placeholder: "conditions",
+            description: "JSON of the moments each answer of `guardToolUse` applies to, by event and name, read from the project when left out",
           }),
         ],
         async action() {
@@ -61,6 +61,12 @@ export function createClaude(host: HookHost): CommandDeclaration {
             type: "string",
             placeholder: "characters",
             description: "output limit of `limitOutput`, read from the project when left out",
+          }),
+          option({
+            name: "when",
+            type: "string",
+            placeholder: "conditions",
+            description: "JSON of the moments each answer of `lintEdit` applies to, by event and name, read from the project when left out",
           }),
         ],
         async action() {

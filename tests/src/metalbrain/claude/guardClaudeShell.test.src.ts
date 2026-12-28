@@ -1,9 +1,12 @@
 import { expect, test, vi } from "vitest";
 
+import { createClaudeChecks } from "#metalbrain/claude/checks";
 import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
+import { loadHookConditions } from "#metalbrain/commands/operations/loadHookConditions.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import type { BinaryTrapFinder } from "#metalbrain/runtimes";
 
 const { claudeHost } = createOwnHosts(createTestReporter);
@@ -76,16 +79,14 @@ test("denies a git command its host's own copy of the parser cannot read", async
   }
 
   await expect(
-    guard("git status ${=d}", {
-      ...claudeHost,
-      loadGuards: () => {
-        return Promise.resolve({
-          findGateBypass() {
-            throw new ShellSyntaxError("invalid parameter name");
-          },
-        });
-      },
-    }),
+    guard(
+      "git status ${=d}",
+      createOwnHosts(createTestReporter, {
+        findGateBypass() {
+          throw new ShellSyntaxError("invalid parameter name");
+        },
+      }).claudeHost,
+    ),
   ).resolves.toEqual({
     decision: "deny",
     reason: expect.stringContaining("invalid parameter name"),
@@ -98,16 +99,14 @@ test("lets run an unreadable command holding nothing it checks", async () => {
 
 test("denies a trap its host states for its own program", async () => {
   await expect(
-    guard("pnpm skiff sail", {
-      ...claudeHost,
-      loadGuards: () => {
-        return Promise.resolve({
-          listBinaryTraps: () => {
-            return [createSkiffTrap()];
-          },
-        });
-      },
-    }),
+    guard(
+      "pnpm skiff sail",
+      createOwnHosts(createTestReporter, {
+        listBinaryTraps: () => {
+          return [createSkiffTrap()];
+        },
+      }).claudeHost,
+    ),
   ).resolves.toEqual({ decision: "deny", reason: "skiff needs a harbour" });
 });
 
@@ -116,11 +115,106 @@ test("loads no trap for a git command holding no trap's word", async () => {
 
   await guard(
     "FOO=1 git log; pnpm vitest --timeout=5 src/metalbrain/a.ts ~/.npm skiffs",
-    {
-      ...claudeHost,
-      loadGuards: () => Promise.resolve({ listBinaryTraps: () => [trap] }),
-    },
+    createOwnHosts(createTestReporter, {
+      listBinaryTraps: () => {
+        return [trap];
+      },
+    }).claudeHost,
   );
 
   expect(trap.load).not.toHaveBeenCalled();
+});
+
+test("tells what recording the call failed on beside a notice", async () => {
+  const { root } = createTemporaryProject({ ".git/HEAD": "" });
+
+  const verdict = await guardToolUse(
+    {
+      ...claudeHost,
+      loadAnswers: () => {
+        return Promise.resolve([
+          {
+            event: "command",
+            name: "caps",
+            owner: "tool",
+            load: () => {
+              return Promise.resolve(() => {
+                return { decision: "context", context: "too long" } as const;
+              });
+            },
+          },
+        ]);
+      },
+      stampChanges: () => Promise.reject(new Error("git is gone")),
+    },
+    {
+      session_id: "session",
+      agent_id: "agent",
+      transcript_path: `${root}/session.jsonl`,
+      tool_use_id: "toolu_1",
+      cwd: root,
+      tool_name: "Bash",
+      tool_input: { command: "ls" },
+    },
+    {
+      root,
+      time: 0,
+    },
+  );
+
+  expect(verdict).toEqual({
+    decision: "context",
+    context: expect.stringMatching(
+      /^too long\n.*`shellChanges` \(core\): git is gone/v,
+    ),
+    notify: true,
+  });
+});
+
+test("loads no answer for a command the conditions leave to none", async () => {
+  const source = await loadOwnSource(
+    createTemporaryProject({
+      ".config/metalbrain.mjs": "export default {};",
+    }).root,
+  );
+
+  const { answers } = await loadHookConditions(source);
+
+  const loadAnswers = vi.fn(() => claudeHost.loadAnswers());
+
+  const checks = createClaudeChecks(
+    {
+      ...claudeHost,
+      loadAnswers,
+    },
+    {
+      answers: {
+        ...answers,
+        command: {
+          ...answers.command,
+          another: { words: ["skiff"] },
+        },
+      },
+    },
+  );
+
+  function run(command: string) {
+    return checks.guardToolUse(
+      {
+        cwd: "/",
+        tool_name: "Bash",
+        tool_input: { command },
+      },
+      {
+        root: "/",
+        time: 0,
+      },
+    );
+  }
+
+  await run("ls src");
+
+  expect(loadAnswers).not.toHaveBeenCalled();
+
+  await expect(run("npm install")).resolves.toMatchObject({ decision: "deny" });
 });

@@ -8,9 +8,7 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { commitProject } from "#tests/helpers/commitProject.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import type { HookGuards } from "#metalbrain/claude/ports";
-
-const { claudeHost } = createOwnHosts(createTestReporter);
+import type { HookGuards } from "#metalbrain/config";
 
 function createGatedCheckout() {
   const project = createTemporaryProject({
@@ -26,10 +24,9 @@ function createGatedCheckout() {
     return "failing";
   });
 
-  const checks = createClaudeChecks({
-    ...claudeHost,
-    loadGuards: () => Promise.resolve({ checkStop }),
-  });
+  const checks = createClaudeChecks(
+    createOwnHosts(createTestReporter, { checkStop }).claudeHost,
+  );
 
   const context = { root: project.root, time: 0 };
 

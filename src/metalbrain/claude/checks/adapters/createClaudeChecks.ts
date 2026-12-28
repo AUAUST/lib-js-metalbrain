@@ -29,7 +29,7 @@ export function createClaudeChecks(
     },
 
     async guardToolUse(payload, context) {
-      if (isUnguardedCall(payload, conditions)) {
+      if (isUnguardedCall(payload, context.root, conditions)) {
         return;
       }
 
@@ -45,7 +45,7 @@ export function createClaudeChecks(
         settleShellCall,
       } = await import("#metalbrain/claude/checks/operations/settleShellCall.ts");
 
-      await settleShellCall(payload, context);
+      await settleShellCall(host, payload, context);
     },
 
     async limitOutput(payload) {
@@ -60,12 +60,12 @@ export function createClaudeChecks(
       return limitOutput(host, payload, conditions);
     },
 
-    async lintEdit(payload) {
+    async lintEdit(payload, context) {
       const {
         lintEdit,
       } = await import("#metalbrain/claude/checks/operations/lintEdit.ts");
 
-      return lintEdit(host, payload);
+      return lintEdit(host, payload, context, conditions);
     },
 
     async gateStop(payload, context) {

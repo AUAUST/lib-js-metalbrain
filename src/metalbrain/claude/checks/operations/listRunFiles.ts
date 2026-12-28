@@ -11,8 +11,8 @@ import { readShellCalls } from "#metalbrain/claude/checks/operations/readShellCa
 import { resolveShellCalls } from "#metalbrain/claude/checks/utils/resolveShellCalls.ts";
 import { callsExtension } from "#metalbrain/claude/hooks/constants";
 import { isMissingError, readTextFile, resolveWithin } from "#metalbrain/files";
-import { stampUncommittedFiles } from "#metalbrain/git";
 import { statsDirectory } from "#metalbrain/hooks";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { Directory, File, Files } from "#types";
 
 const editTools: ReadonlySet<string> = new Set([
@@ -58,12 +58,13 @@ async function listEditedFiles(log: File): Promise<Files> {
  * @throws {Error} When git fails.
  */
 export async function listRunFiles(
+  host: ClaudeHost,
   root: Directory,
   run: { readonly session: string; readonly agent: string },
   checkout: Directory,
 ): Promise<Files> {
   const [uncommitted, edited, calls] = await Promise.all([
-    stampUncommittedFiles(checkout),
+    host.stampChanges(checkout),
     listEditedFiles(
       resolveWithin(
         root,
@@ -77,7 +78,7 @@ export async function listRunFiles(
 
   const changes = await Promise.all(
     calls.map(async ({ call }) => {
-      return call.checkout === checkout ? listCallChanges(call) : [];
+      return call.checkout === checkout ? listCallChanges(host, call) : [];
     }),
   );
 

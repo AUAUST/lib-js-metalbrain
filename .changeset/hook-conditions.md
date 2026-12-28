@@ -2,5 +2,7 @@
 "@auaust/metalbrain": patch
 ---
 
-- Change hooks to answer faster: a shell command no guard applies to, and an output within the limit, load neither the project's config nor its host; run `metalbrain sync` for the hook commands to hold the output limit and the host's trap words, and again after changing either, as `agents check` reports
+- Change hooks to answer faster: a shell command no check applies to, and an output within the limit, load neither the project's config nor its host; run `metalbrain sync` for the hook commands to hold the output limit and when each check applies, and again after changing either, as `agents check` reports
+- Change the message of a hook check that fails to name the check and its owner
 - Fix a subagent's shell command running `git status` twice after a failed one
+- Fix a notice on a subagent's shell command lost when recording what the command changes fails

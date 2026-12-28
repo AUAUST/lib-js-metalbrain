@@ -431,8 +431,13 @@ entries:
     tried: listing the commits a repository refs hold
     stopped: also counts the HEAD of every linked worktree; --single-worktree excludes them
     created: 2026-12-28T20:29:40Z
-  - id: FR-8e1c23
-    subject: hookTimes test under machine load
-    tried: run the worktree gate at load average 75
-    stopped: the test that a hook slow through its host alone tells nothing fails, metalbrain's own part passing 1 s; reran once the load fell
-    created: 2026-12-28T20:58:31Z
+  - id: FR-ddcbba
+    subject: prettier rejects valid nested destructuring
+    tried: Format a nested object pattern renaming some keys in guardToolUse.ts, which TypeScript accepts
+    stopped: Prettier failed with Identifier expected (44:17); destructured the inner object apart
+    created: 2026-12-28T21:22:41Z
+  - id: FR-cfe4ac
+    subject: dynamic import of a domain index defeats tree shaking
+    tried: Load one git function in a hook through import of the domain's index
+    stopped: The build loaded 322 modules instead of 63; imported a one-function module statically importing it
+    created: 2026-12-28T21:22:43Z

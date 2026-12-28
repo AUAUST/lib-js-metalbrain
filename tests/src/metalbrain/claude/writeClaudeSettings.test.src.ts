@@ -5,6 +5,7 @@ import { writeAgentFiles } from "#metalbrain/commands";
 import { hookRoots } from "#metalbrain/commands/constants";
 import { loadHookConditions } from "#metalbrain/commands/operations/loadHookConditions.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hookCalls } from "#tests/helpers/hookCalls.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const settingsFile = ".claude/settings.json";
@@ -38,7 +39,7 @@ describe("Claude Code's settings", () => {
     expect(written).toContain('"Read(**/.env)"');
 
     expect(written).toContain(
-      "metalbrain hook claude PreToolUse guardToolUse --words '';",
+      String.raw`metalbrain hook claude PreToolUse guardToolUse --when '{\"command\":`,
     );
 
     expect(written).toContain('"subagentPromptCacheTtl": "5m"');
@@ -74,7 +75,18 @@ describe("Claude Code's settings", () => {
     const written = project.read(settingsFile);
 
     expect(written).toContain("limitOutput --limit 10;");
-    expect(written).toContain("guardToolUse --words 'raft skiff';");
+    expect(written).toContain(String.raw`\"words\":[\"raft\",\"skiff\"]`);
+
+    expect(written).toContain(
+      String.raw`lintEdit --when '{\"edit\":{\"lint\":{}}}'`,
+    );
+
+    const { answers } = await loadHookConditions(
+      await loadOwnSource(createProject(createOptions(10, "skiff"), {}).root),
+    );
+
+    expect(answers).toMatchObject(hookCalls.conditions);
+
     expect(await listOutdated(project.root)).toEqual([]);
 
     const other = createProject(createOptions(20, "canoe"), {

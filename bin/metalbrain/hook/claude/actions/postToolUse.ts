@@ -3,7 +3,11 @@ import {
   parseToolPayload,
   shareReport,
 } from "#metalbrain/claude/hooks";
-import { isFiniteNumber, type HookContext } from "#metalbrain/hooks";
+import {
+  isFiniteNumber,
+  parseAnswerConditions,
+  type HookContext,
+} from "#metalbrain/hooks";
 import type { HookHost } from "#metalbrain/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
@@ -34,7 +38,7 @@ function readLimit(limit: string): number {
 export default async function (
   host: HookHost,
   check: "limitOutput" | "lintEdit" | undefined,
-  { limit }: { limit?: string | undefined },
+  { limit, when }: { limit?: string | undefined; when?: string | undefined },
 ): Promise<void> {
   if (check !== undefined) {
     const {
@@ -44,6 +48,7 @@ export default async function (
     return hostCheck(host, check, "PostToolUse", {
       named: true,
       ...(limit === undefined ? {} : { outputLimit: readLimit(limit) }),
+      ...(when === undefined ? {} : { answers: parseAnswerConditions(when) }),
     });
   }
 

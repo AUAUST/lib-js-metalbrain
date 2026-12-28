@@ -7,12 +7,14 @@ import { parseToolPayload } from "#metalbrain/claude/hooks";
 import { readTextFile, writeFileAtomically } from "#metalbrain/files";
 import { isRecord, isText, type HookContext } from "#metalbrain/hooks";
 import type { ShellCall } from "#metalbrain/claude/checks/types";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 /**
  * After a run's shell call: records the files it changed, or leaves it open when
  * its command went on in the background.
  */
 export async function settleShellCall(
+  host: ClaudeHost,
   payload: unknown,
   { root }: HookContext,
 ): Promise<void> {
@@ -38,7 +40,7 @@ export async function settleShellCall(
     ? { ...recorded, background: true }
     : {
         checkout: recorded.checkout,
-        changed: await listCallChanges(recorded),
+        changed: await listCallChanges(host, recorded),
       };
 
   await writeFileAtomically(path, JSON.stringify(settled));

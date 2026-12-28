@@ -301,3 +301,12 @@ entries:
     leads:
       - Claude Code's `SessionEnd` cannot block, shows its errors to the user alone and gives all its hooks 1.5 s, documentation read in part 2026-12-28
     created: 2026-12-28T20:39:57Z
+  - id: BL-cc8319
+    title: A slow-hook test fails when the machine is loaded
+    sites:
+      - tests/bin/metalbrain/hook/claude/hookTimes.test.ts
+    why: "It fails gates whose change is sound: metalbrain, run from source, passes the one-second limit by itself"
+    want: The test holds whatever the load
+    facts:
+      - At a load average of 75 it failed one gate and three reruns, and passed three times near 9, measured 2026-12-28 at `61e9cd4`
+    created: 2026-12-28T21:06:06Z

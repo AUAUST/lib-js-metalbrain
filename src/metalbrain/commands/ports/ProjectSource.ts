@@ -1,12 +1,11 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
-import type { HookGuards } from "#metalbrain/claude";
 import type {
   ProjectFinding,
   SourceAgents,
   SourceOption,
 } from "#metalbrain/commands/types";
-import type { HostFunctions } from "#metalbrain/config";
+import type { HookGuards, HostFunctions } from "#metalbrain/config";
 import type { Filesystem } from "#metalbrain/files";
 import type {
   AgentRuleGenerator,

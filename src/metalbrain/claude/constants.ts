@@ -4,7 +4,7 @@ import {
 } from "#metalbrain/runtimes/constants";
 import type { JsonIndentation } from "#foundation/json";
 import type { HookDefinition } from "#metalbrain/claude/types";
-import type { HookConditions } from "#metalbrain/runtimes";
+import type { HookEvents } from "#metalbrain/hooks";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { Directory, File } from "#types";
 
@@ -81,7 +81,7 @@ export const claudeHooks = [
     event: "PreToolUse",
     matcher: "Bash|Agent|Task|SendMessage",
     args: "hook claude PreToolUse guardToolUse",
-    condition: "trapWords",
+    condition: ["command", "dispatch"],
     program: metalbrainHook,
   },
   {
@@ -95,6 +95,7 @@ export const claudeHooks = [
     event: "PostToolUse",
     matcher: "Edit|MultiEdit|Write",
     args: "hook claude PostToolUse lintEdit",
+    condition: ["edit"],
     program: metalbrainHook,
   },
   {
@@ -133,7 +134,7 @@ export const claudeHooks = [
     program: metalbrainHook,
   },
 ] as const satisfies readonly (HookDefinition & {
-  readonly condition?: keyof HookConditions;
+  readonly condition?: "outputLimit" | readonly (keyof HookEvents)[];
 })[];
 
 /**

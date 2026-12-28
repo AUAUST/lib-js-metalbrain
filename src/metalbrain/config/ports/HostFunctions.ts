@@ -1,4 +1,4 @@
-import type { HookGuards } from "#metalbrain/claude";
+import type { HookGuards } from "#metalbrain/config/ports/HookGuards.ts";
 import type { SourceComment } from "#metalbrain/debt";
 import type { LinkedCheckout } from "#metalbrain/planning";
 import type { Directory, File, PackageName } from "#types";

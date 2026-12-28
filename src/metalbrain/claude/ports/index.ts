@@ -2,4 +2,3 @@
 
 export type * from "#metalbrain/claude/ports/ClaudeHost.ts";
 export type * from "#metalbrain/claude/ports/ClaudeProject.ts";
-export type * from "#metalbrain/claude/ports/HookGuards.ts";

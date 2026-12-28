@@ -17,7 +17,7 @@ const metalbrain = bindMetalbrain();
 afterEach(() => {
   process.exitCode = undefined;
   vi.restoreAllMocks();
-  vi.doUnmock("#metalbrain/claude/checks/operations/guardDispatch.ts");
+  vi.doUnmock("#metalbrain/planning/operations/checkAgentDispatch.ts");
 });
 
 function runGuard(input: string, cwd?: string) {
@@ -89,7 +89,7 @@ test(
 );
 
 test("a dispatch guard failing to load lets the agent go on", async () => {
-  vi.doMock("#metalbrain/claude/checks/operations/guardDispatch.ts", () => {
+  vi.doMock("#metalbrain/planning/operations/checkAgentDispatch.ts", () => {
     throw new Error("guard failed to load");
   });
 
@@ -107,5 +107,8 @@ test("a dispatch guard failing to load lets the agent go on", async () => {
   );
 
   expect(exitCode).toBe(0);
-  expect(output).toContain("the checks needing what failed are off");
+
+  expect(output).toContain(
+    "the checks needing what failed are off: `issueDispatch` (planning): ",
+  );
 });

@@ -1,7 +1,7 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
-import type { HookGuards } from "#metalbrain/claude";
 import type { ProjectSource } from "#metalbrain/commands/ports/ProjectSource.ts";
+import type { HookGuards } from "#metalbrain/config";
 import type { Directory } from "#types";
 
 /**

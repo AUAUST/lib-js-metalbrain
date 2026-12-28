@@ -81,6 +81,7 @@ export type {
 
 // @barrel operations
 export { checkAgentDispatch } from "#metalbrain/planning/operations/checkAgentDispatch.ts";
+export { checkIssueWrite } from "#metalbrain/planning/operations/checkIssueWrite.ts";
 export { fillPlanningSheet } from "#metalbrain/planning/operations/fillPlanningSheet.ts";
 export { generatePlanningSheetRules } from "#metalbrain/planning/operations/generatePlanningSheetRules.ts";
 // @end

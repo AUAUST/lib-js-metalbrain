@@ -1,8 +1,8 @@
 import type { ReferenceContext } from "#foundation/references";
 import type { ClaudeProject } from "#metalbrain/claude/ports/ClaudeProject.ts";
-import type { HookGuards } from "#metalbrain/claude/ports/HookGuards.ts";
+import type { AnyHookAnswer, findCheckout } from "#metalbrain/hooks";
 import type { BacklogEntryCheck } from "#metalbrain/runtimes";
-import type { Directory } from "#types";
+import type { Directory, File } from "#types";
 
 /**
  * What the Claude Code hook checks ask their host, each answer loading its code
@@ -10,10 +10,18 @@ import type { Directory } from "#types";
  */
 export interface ClaudeHost {
   /**
-   * The guards the host gives the project holding `directory`, which may
-   * lie in a dependency.
+   * Every answer to the events of a run, in the order they are asked.
    */
-  loadGuards(directory: Directory): Promise<HookGuards>;
+  loadAnswers(): Promise<readonly AnyHookAnswer[]>;
+  /**
+   * The checkout holding `directory`, `undefined` outside any.
+   */
+  findCheckout(directory: Directory): ReturnType<typeof findCheckout>;
+  /**
+   * What tells one state of each uncommitted file of `checkout` from another,
+   * by its path in it.
+   */
+  stampChanges(checkout: Directory): Promise<Readonly<Record<File, string>>>;
   /**
    * The context issue references resolve in at `root`.
    */

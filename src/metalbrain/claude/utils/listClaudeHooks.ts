@@ -5,17 +5,12 @@ import type { HookConditions } from "#metalbrain/runtimes";
 
 /**
  * The hooks sync writes into Claude Code's settings for a project stating
- * `conditions`, each command holding the one its check applies by.
+ * `conditions`, each command holding those its checks apply by.
  */
 export function listClaudeHooks({
   outputLimit,
-  trapWords,
+  answers,
 }: HookConditions): readonly HookDefinition[] {
-  const options = {
-    outputLimit: `--limit ${outputLimit}`,
-    trapWords: `--words ${quoteShellWord(trapWords.join(" "))}`,
-  } as const satisfies Record<keyof HookConditions, string>;
-
   return claudeHooks.map((definition) => {
     if (!("condition" in definition)) {
       return definition;
@@ -23,6 +18,17 @@ export function listClaudeHooks({
 
     const { condition, ...hook } = definition;
 
-    return { ...hook, args: `${hook.args} ${options[condition]}` };
+    if (condition === "outputLimit") {
+      return { ...hook, args: `${hook.args} --limit ${outputLimit}` };
+    }
+
+    const held = Object.fromEntries(
+      condition.map((event) => [event, answers[event]]),
+    );
+
+    return {
+      ...hook,
+      args: `${hook.args} --when ${quoteShellWord(JSON.stringify(held))}`,
+    };
   });
 }

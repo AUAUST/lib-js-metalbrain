@@ -6,6 +6,7 @@ export { declareAgentOptions } from "#metalbrain/runtimes/config/declarers/decla
 export { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 export { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
 export { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
+export { checkShellTraps } from "#metalbrain/runtimes/operations/checkShellTraps.ts";
 export { createLoadPlans } from "#metalbrain/runtimes/operations/createLoadPlans.ts";
 export { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
 export { fillReferenceBlocks } from "#metalbrain/runtimes/operations/fillReferenceBlocks.ts";
@@ -35,6 +36,7 @@ export type * from "#metalbrain/runtimes/types";
 // @barrel utils
 export { attributeAgentCommits } from "#metalbrain/runtimes/utils/attributeAgentCommits.ts";
 export { checkBriefLevel } from "#metalbrain/runtimes/utils/checkBriefLevel.ts";
+export { checkIsolatedReport } from "#metalbrain/runtimes/utils/checkIsolatedReport.ts";
 export { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 export { createIssueParser } from "#metalbrain/runtimes/utils/createIssueParser.ts";
 export { findAgentSession } from "#metalbrain/runtimes/utils/findAgentSession.ts";
@@ -78,5 +80,6 @@ export { preferredSchema } from "#metalbrain/runtimes/config/schemas/preferredSc
 // @end
 
 // @barrel adapters
+export { createCoreAnswers } from "#metalbrain/runtimes/adapters/createCoreAnswers.ts";
 export { createFragmentRenderer } from "#metalbrain/runtimes/adapters/createFragmentRenderer.ts";
 // @end

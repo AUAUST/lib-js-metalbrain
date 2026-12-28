@@ -1,4 +1,4 @@
-import { measureHostGuards } from "#metalbrain/commands/operations/measureHostGuards.ts";
+import { findCheckout } from "#metalbrain/hooks";
 import type { ClaudeHost } from "#metalbrain/claude";
 import type { SourceProvider } from "#metalbrain/commands/ports";
 
@@ -10,10 +10,20 @@ export function createClaudeHost(
   loadProvider: () => Promise<SourceProvider>,
 ): ClaudeHost {
   return {
-    async loadGuards(directory) {
-      const provider = await loadProvider();
+    async loadAnswers() {
+      const {
+        createHookAnswers,
+      } = await import("#metalbrain/commands/adapters/createHookAnswers.ts");
 
-      return measureHostGuards(await provider.loadGuards(directory));
+      return createHookAnswers(loadProvider);
+    },
+    findCheckout,
+    async stampChanges(checkout) {
+      const {
+        stampChanges,
+      } = await import("#metalbrain/commands/operations/stampChanges.ts");
+
+      return stampChanges(checkout);
     },
     async loadReferences(root) {
       const [

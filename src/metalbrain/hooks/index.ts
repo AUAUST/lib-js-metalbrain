@@ -37,6 +37,7 @@ export { isThoroughnessLevel } from "#metalbrain/hooks/utils/isThoroughnessLevel
 export { measureContext } from "#metalbrain/hooks/utils/measureContext.ts";
 export { meetsCondition } from "#metalbrain/hooks/utils/meetsCondition.ts";
 export { omitHostTime } from "#metalbrain/hooks/utils/omitHostTime.ts";
+export { parseAnswerConditions } from "#metalbrain/hooks/utils/parseAnswerConditions.ts";
 export { parseHookCall } from "#metalbrain/hooks/utils/parseHookCall.ts";
 export { parseModelFacts } from "#metalbrain/hooks/utils/parseModelFacts.ts";
 export { parseThoroughnessLimits } from "#metalbrain/hooks/utils/parseThoroughnessLimits.ts";

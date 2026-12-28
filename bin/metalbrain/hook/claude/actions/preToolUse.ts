@@ -1,4 +1,5 @@
 import { parseToolPayload, recordCallStart } from "#metalbrain/claude/hooks";
+import { parseAnswerConditions } from "#metalbrain/hooks";
 import type { HookHost } from "#metalbrain/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
@@ -6,7 +7,7 @@ import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 export default async function (
   host: HookHost,
   check: "guardToolUse" | undefined,
-  { words }: { words?: string | undefined },
+  { when }: { when?: string | undefined },
 ): Promise<void> {
   if (check !== undefined) {
     const {
@@ -15,9 +16,7 @@ export default async function (
 
     return hostCheck(host, check, "PreToolUse", {
       named: true,
-      ...(words === undefined
-        ? {}
-        : { trapWords: words.split(" ").filter((word) => word !== "") }),
+      ...(when === undefined ? {} : { answers: parseAnswerConditions(when) }),
     });
   }
 

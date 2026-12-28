@@ -1,7 +1,7 @@
 import { RequestError } from "@octokit/request-error";
 import { beforeEach, expect, test, vi } from "vitest";
 
-import { guardDispatch } from "#metalbrain/claude/checks/operations/guardDispatch.ts";
+import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
 import { checkIssue } from "#metalbrain/planning/issues/contract/operations/checkIssue.ts";
 import { checkDraftFile } from "#metalbrain/planning/issues/drafts/operations/checkDraftFile.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -45,14 +45,22 @@ const ready = {
 };
 
 function guard(cwd: string, agent: string, prompt: string, isolation?: string) {
-  return guardDispatch(claudeHost, {
-    cwd,
-    tool_input: {
-      subagent_type: agent,
-      prompt,
-      isolation,
+  return guardToolUse(
+    claudeHost,
+    {
+      cwd,
+      tool_name: "Agent",
+      tool_input: {
+        subagent_type: agent,
+        prompt,
+        isolation,
+      },
     },
-  });
+    {
+      root: cwd,
+      time: 0,
+    },
+  );
 }
 
 function denial(reason: string | RegExp) {

@@ -11,12 +11,16 @@ export { createConfigProvider } from "#metalbrain/commands/adapters/createConfig
 export { createConfigSource } from "#metalbrain/commands/adapters/createConfigSource.ts";
 export { createDisclosurePolicy } from "#metalbrain/commands/adapters/createDisclosurePolicy.ts";
 export { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
+export { createHookAnswers } from "#metalbrain/commands/adapters/createHookAnswers.ts";
+export { createHostAnswers } from "#metalbrain/commands/adapters/createHostAnswers.ts";
 export { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 export { loadHostedSource } from "#metalbrain/commands/adapters/loadHostedSource.ts";
 // @end
 
 // @barrel operations
 export { checkAgentFiles } from "#metalbrain/commands/operations/checkAgentFiles.ts";
+export { checkGateBypass } from "#metalbrain/commands/operations/checkGateBypass.ts";
+export { checkGatedStop } from "#metalbrain/commands/operations/checkGatedStop.ts";
 export { checkProjectAgents } from "#metalbrain/commands/operations/checkProjectAgents.ts";
 export { createReferenceContext } from "#metalbrain/commands/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#metalbrain/commands/operations/dispatchAgent.ts";
@@ -42,6 +46,7 @@ export { measureHostGuards } from "#metalbrain/commands/operations/measureHostGu
 export { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 export { reportAgentFiles } from "#metalbrain/commands/operations/reportAgentFiles.ts";
 export { resolveRecordWriteOptions } from "#metalbrain/commands/operations/resolveRecordWriteOptions.ts";
+export { stampChanges } from "#metalbrain/commands/operations/stampChanges.ts";
 export { writeAgentFiles } from "#metalbrain/commands/operations/writeAgentFiles.ts";
 export { writeInstructionFiles } from "#metalbrain/commands/operations/writeInstructionFiles.ts";
 export { writeSettings } from "#metalbrain/commands/operations/writeSettings.ts";

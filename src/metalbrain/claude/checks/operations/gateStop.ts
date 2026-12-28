@@ -1,24 +1,16 @@
 import { looseObject, optional, string } from "valibot";
 
-import { createGlobMatcher } from "#foundation/filesystem";
 import { listRunFiles } from "#metalbrain/claude/checks/operations/listRunFiles.ts";
-import { isWithin, relativeWithin } from "#metalbrain/files";
+import { raiseClaudeEvent } from "#metalbrain/claude/checks/operations/raiseClaudeEvent.ts";
+import { toHookMoment } from "#metalbrain/claude/checks/utils/toHookMoment.ts";
 import {
-  findCheckout,
   mainAgent,
   resolveHookDirectory,
   type HookContext,
   type HookVerdict,
 } from "#metalbrain/hooks";
-import {
-  handoffsDirectory,
-  reportsDirectory,
-} from "#metalbrain/instructions/constants";
-import { recordFiles } from "#metalbrain/kinds/constants";
-import { issueDraftsDirectory } from "#metalbrain/planning/constants";
 import { getAgentDefinitions, validateHookPayload } from "#metalbrain/runtimes";
 import type { ClaudeHost, ClaudeProject } from "#metalbrain/claude/ports";
-import type { Directory, Files } from "#types";
 
 const payloadSchema = looseObject({
   session_id: string(),
@@ -26,16 +18,6 @@ const payloadSchema = looseObject({
   agent_type: optional(string()),
   cwd: string(),
 });
-
-/**
- * The agents' records and working files, which no code reads.
- */
-const isAgentFile = createGlobMatcher([
-  ...recordFiles,
-  ...[handoffsDirectory, issueDraftsDirectory, reportsDirectory].map(
-    (directory) => `${directory}**`,
-  ),
-]);
 
 async function isGatedAgent(
   project: ClaudeProject,
@@ -48,45 +30,22 @@ async function isGatedAgent(
   });
 }
 
-async function listGatedFiles(
-  { root: project }: ClaudeProject,
-  root: Directory,
-  run: { readonly session: string; readonly agent: string },
-): Promise<Files> {
-  const checkout = await findCheckout(project);
-
-  if (checkout === undefined) {
-    return [];
-  }
-
-  const files = await listRunFiles(root, run, checkout.root);
-
-  return files.filter((file) => {
-    return (
-      !isWithin(project, file) || !isAgentFile(relativeWithin(project, file))
-    );
-  });
-}
-
 /**
- * Stop and SubagentStop from a gated agent's frontmatter: refuses a stop its host
- * refuses over the uncommitted files the run changed. A run that changed none
- * but agents' records and working files stops freely, as does a main session
- * unless it runs a gated agent.
+ * Stop and SubagentStop from a gated agent's frontmatter: raises the stop of the
+ * run, a main session's only when it runs a gated agent.
+ *
+ * @throws {Error} When the payload has another shape, or a check failed.
  */
 export async function gateStop(
   host: ClaudeHost,
   payload: unknown,
   { root }: HookContext,
 ): Promise<HookVerdict | undefined> {
-  const {
-    session_id: session,
-    agent_id: agent = mainAgent,
-    agent_type: role,
-    cwd,
-  } = validateHookPayload(payloadSchema, payload, "Claude Code");
+  const parsed = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const directory = resolveHookDirectory(cwd);
+  const moment = toHookMoment(parsed, root);
+
+  const { agent, role } = moment.run;
 
   const main = agent === mainAgent;
 
@@ -94,26 +53,20 @@ export async function gateStop(
     return;
   }
 
-  const project = await host.loadProject(directory);
+  const project = await host.loadProject(resolveHookDirectory(parsed.cwd));
 
   if (main && role !== undefined && !(await isGatedAgent(project, role))) {
     return;
   }
 
-  const files = await listGatedFiles(project, root, { session, agent });
+  return raiseClaudeEvent(host, "stop", {
+    ...moment,
+    async listChangedFiles() {
+      const checkout = await host.findCheckout(project.root);
 
-  if (files.length === 0) {
-    return;
-  }
-
-  const { checkStop } = await host.loadGuards(directory);
-
-  const reason = await checkStop?.(directory, {
-    runtime: "claude",
-    session,
-    agent,
-    files,
+      return checkout === undefined
+        ? []
+        : listRunFiles(host, root, moment.run, checkout.root);
+    },
   });
-
-  return reason === undefined ? undefined : { decision: "deny", reason };
 }

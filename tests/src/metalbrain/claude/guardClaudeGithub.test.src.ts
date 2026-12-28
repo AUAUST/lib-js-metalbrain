@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 
-import { guardGithub } from "#metalbrain/claude/checks/operations/guardGithub.ts";
 import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
@@ -19,10 +18,18 @@ test("loads the config of the project holding a shell inside a dependency", asyn
     [`${dependency}/.config/metalbrain.mjs`]: "export default { unknown: true };",
   });
 
-  const verdict = await guardGithub(claudeHost, {
-    cwd: project.resolve(dependency),
-    tool_input: { command: "gh issue create --title x" },
-  });
+  const verdict = await guardToolUse(
+    claudeHost,
+    {
+      cwd: project.resolve(dependency),
+      tool_name: "Bash",
+      tool_input: { command: "gh issue create --title x" },
+    },
+    {
+      root: project.root,
+      time: 0,
+    },
+  );
 
   expect(verdict).toEqual({
     decision: "deny",
@@ -67,12 +74,20 @@ describe("a bypassed comment edit by id through `gh api`", () => {
       "short.md": words(20),
     });
 
-    return guardGithub(claudeHost, {
-      cwd: project.root,
-      tool_input: {
-        command: `METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 ${body}`,
+    return guardToolUse(
+      claudeHost,
+      {
+        cwd: project.root,
+        tool_name: "Bash",
+        tool_input: {
+          command: `METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 ${body}`,
+        },
       },
-    });
+      {
+        root: project.root,
+        time: 0,
+      },
+    );
   }
 
   test.each(["-F body=@short.md", `-f body='${words(20)}'`])(

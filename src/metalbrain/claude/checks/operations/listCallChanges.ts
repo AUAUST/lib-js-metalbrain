@@ -1,5 +1,5 @@
-import { stampUncommittedFiles } from "#metalbrain/git";
 import type { ShellCall } from "#metalbrain/claude/checks/types";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { File, Files } from "#types";
 
 // @debt two agents' overlapping shell calls each count what either wrote, as nothing tells which process changed a file; tracing the command's own writes would
@@ -10,6 +10,7 @@ import type { File, Files } from "#types";
  * @throws {Error} When git fails.
  */
 export async function listCallChanges(
+  { stampChanges }: Pick<ClaudeHost, "stampChanges">,
   call: ShellCall,
   stamps?: Readonly<Record<File, string>>,
 ): Promise<Files> {
@@ -19,7 +20,7 @@ export async function listCallChanges(
 
   const { checkout, before } = call;
 
-  const after = stamps ?? (await stampUncommittedFiles(checkout));
+  const after = stamps ?? (await stampChanges(checkout));
 
   return Object.keys(after).filter((file) => after[file] !== before[file]);
 }

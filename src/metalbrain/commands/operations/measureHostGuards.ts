@@ -1,5 +1,5 @@
 import { measureHookPart } from "#metalbrain/hooks";
-import type { HookGuards } from "#metalbrain/claude";
+import type { HookGuards } from "#metalbrain/config";
 
 /**
  * `guards` with the time of each counted as the host's in its hook call.

@@ -67,7 +67,10 @@ test("the generated command finds the root from a nested directory", async () =>
   const result = run(command, project.resolve("nested/deeper"));
 
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toBe(`${root}\nhook\nclaude\nPostToolUse\nlintEdit\n`);
+
+  expect(result.stdout).toBe(
+    `${root}\nhook\nclaude\nPostToolUse\nlintEdit\n--when\n{"edit":{"lint":{}}}\n`,
+  );
 });
 
 test("the generated command runs the root's program from a workspace", async () => {
@@ -81,7 +84,10 @@ test("the generated command runs the root's program from a workspace", async () 
   const result = run(command, project.resolve("theme"));
 
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toBe(`${root}\nhook\nclaude\nPostToolUse\nlintEdit\n`);
+
+  expect(result.stdout).toBe(
+    `${root}\nhook\nclaude\nPostToolUse\nlintEdit\n--when\n{"edit":{"lint":{}}}\n`,
+  );
 });
 
 test("the generated command stops at a nested worktree before its install", async () => {
@@ -134,7 +140,10 @@ test("the generated command skips a package inside node_modules", async () => {
   const result = run(command, project.resolve(inner));
 
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toBe(`${root}\nhook\nclaude\nPostToolUse\nlintEdit\n`);
+
+  expect(result.stdout).toBe(
+    `${root}\nhook\nclaude\nPostToolUse\nlintEdit\n--when\n{"edit":{"lint":{}}}\n`,
+  );
 });
 
 test("the generated command runs in CLAUDE_PROJECT_DIR", async () => {
@@ -147,7 +156,10 @@ test("the generated command runs in CLAUDE_PROJECT_DIR", async () => {
   const result = run(command, other.root, { CLAUDE_PROJECT_DIR: root });
 
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toBe(`${root}\nhook\nclaude\nPostToolUse\nlintEdit\n`);
+
+  expect(result.stdout).toBe(
+    `${root}\nhook\nclaude\nPostToolUse\nlintEdit\n--when\n{"edit":{"lint":{}}}\n`,
+  );
 });
 
 test("the generated command runs the source program without the bin", async () => {
@@ -161,7 +173,10 @@ test("the generated command runs the source program without the bin", async () =
   const result = run(command, project.root);
 
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toBe("hook claude PostToolUse lintEdit\n");
+
+  expect(result.stdout).toBe(
+    'hook claude PostToolUse lintEdit --when {"edit":{"lint":{}}}\n',
+  );
 });
 
 test("the generated command asks for an install without bin or source", async () => {

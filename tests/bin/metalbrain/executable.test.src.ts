@@ -57,15 +57,10 @@ function listRuntimeImports(file: string): string[] {
     });
 }
 
-function runHook(
-  cwd: string,
-  event: string,
-  input: string,
-  options: readonly string[] = [],
-) {
+function runHook(cwd: string, event: string, input: string) {
   return spawnSync(
     process.execPath,
-    [...options, getExecutable("metalbrain"), "hook", "claude", event],
+    [getExecutable("metalbrain"), "hook", "claude", event],
     {
       cwd,
       input,
@@ -206,33 +201,71 @@ test(
   binaryTimeout,
 );
 
+function listLoadedModules(args: readonly string[], input = "") {
+  const project = createTemporaryProject({
+    "trace.mjs": 'import { registerHooks } from "node:module";\nregisterHooks({ load(url, context, next) { process.stderr.write(`loaded ${url}\\n`); return next(url, context); } });\n',
+  });
+
+  const { stderr } = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      project.resolve("trace.mjs"),
+      getExecutable("metalbrain"),
+      ...args,
+    ],
+    {
+      cwd: project.root,
+      input,
+      encoding: "utf-8",
+    },
+  );
+
+  const root = new URL("../../../", import.meta.url).href;
+
+  return stderr
+    .split("\n")
+    .filter((line) => line.startsWith(`loaded ${root}`))
+    .map((line) => line.slice(`loaded ${root}`.length));
+}
+
 // @debt asserts which modules load, an implementation detail, instead of behaviour
 test(
   "a hook run loads no registration module but the hooks'",
   () => {
-    const project = createTemporaryProject({
-      "trace.mjs": 'import { registerHooks } from "node:module";\nregisterHooks({ load(url, context, next) { process.stderr.write(`loaded ${url}\\n`); return next(url, context); } });\n',
-    });
+    const loaded = listLoadedModules(["hook", "claude", "Stop"], "{}").filter(
+      (file) => file.startsWith("bin/"),
+    );
 
-    const result = runHook(project.root, "Stop", "{}", [
-      "--import",
-      project.resolve("trace.mjs"),
-    ]);
-
-    const loaded = result.stderr
-      .split("\n")
-      .filter((line) => {
-        return line.startsWith("loaded ") && line.includes("/bin/");
-      })
-      .map((line) => line.slice(line.indexOf("/bin/")));
-
-    expect(loaded).toContain("/bin/metalbrain/hook/claude/index.ts");
+    expect(loaded).toContain("bin/metalbrain/hook/claude/index.ts");
 
     expect(
       loaded.filter((file) => {
-        return !file.startsWith("/bin/metalbrain/hook/");
+        return !file.startsWith("bin/metalbrain/hook/");
       }),
-    ).toEqual(["/bin/metalbrain/executable.ts", "/bin/metalbrain/index.ts"]);
+    ).toEqual(["bin/metalbrain/executable.ts", "bin/metalbrain/index.ts"]);
+  },
+  binaryTimeout,
+);
+
+// @debt asserts which modules load, an implementation detail, instead of behaviour
+test.each([
+  { name: "close", modules: ["close", "index"] },
+  { name: "list", modules: ["forms", "index", "list"] },
+])(
+  "help of `backlog $name` loads no other command nor what only actions need",
+  ({ name, modules }) => {
+    const loaded = listLoadedModules(["backlog", name, "--help"]);
+
+    expect(
+      loaded
+        .filter((file) => file.startsWith("bin/metalbrain/backlog/"))
+        .toSorted(),
+    ).toEqual(modules.map((module) => `bin/metalbrain/backlog/${module}.ts`));
+
+    expect(
+      loaded.filter((file) => /\/(?:actions|operations)\//v.test(file)),
+    ).toEqual([]);
   },
   binaryTimeout,
 );

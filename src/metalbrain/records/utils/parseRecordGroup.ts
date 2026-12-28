@@ -21,10 +21,10 @@ import {
 } from "valibot";
 import { parse as parseYaml } from "yaml";
 
+import { parseRecordId } from "#metalbrain/records/ids";
 import { createRelatedSchema } from "#metalbrain/records/utils/createRelatedSchema.ts";
 import { createWaitSchema } from "#metalbrain/records/utils/createWaitSchema.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 import type {
   RecordFieldType,
   RecordKind,

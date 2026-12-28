@@ -27,7 +27,6 @@ export default defineEslintConfig.at(import.meta.url)(
   {
     files: [
       "bin/metalbrain/agents/index.ts",
-      "bin/metalbrain/backlog/index.ts",
       "bin/metalbrain/logs/index.ts",
       "bin/metalbrain/planning/issue/index.ts",
       "src/foundation/filesystem/factories/createFilesystem.ts",

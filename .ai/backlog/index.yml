@@ -88,6 +88,7 @@ cli:
     - BL-f7ca50
     - BL-e25c1a
     - BL-266192
+    - BL-5e741b
 foundations:
   purpose: The low-level modules shared by every domain.
   entries:

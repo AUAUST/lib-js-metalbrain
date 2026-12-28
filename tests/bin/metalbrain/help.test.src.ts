@@ -24,23 +24,31 @@ test("help of an unknown command in a group names it and the group", async () =>
   );
 });
 
-test("states each log's own fields under the add they share", async () => {
+async function readHelp(...path: string[]) {
   const stdout = vi.spyOn(process.stdout, "write").mockReturnValue(true);
 
   await runProgram(program({ root: metalbrain }), {
     output: scenarioOutput({ detectors: [() => "agent"] }),
-    argv: ["node", "metalbrain", "help"],
+    argv: ["node", "metalbrain", "help", ...path],
   });
 
   const help = stdout.mock.calls.join("");
 
-  expect(help).toMatch(
-    /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}--keywords .*\n {2}friction add:\n {4}--subject <text>/mu,
+  stdout.mockRestore();
+
+  return help;
+}
+
+test("states each log's own fields under its add", async () => {
+  expect(await readHelp("friction")).toMatch(
+    /^friction add \[options\] {2}Add an entry and print its ID\.\n(?: {2}.*\n)*? {2}--subject <text>/mu,
   );
 
-  expect(help).toMatch(
-    /^ {2}missing add:\n(?: {4}.*\n)*? {4}--instead <text>/mu,
+  expect(await readHelp("missing")).toMatch(
+    /^missing add \[options\] {2}.*\n(?: {2}.*\n)*? {2}--instead <text>/mu,
   );
+});
 
-  expect(help).not.toMatch(/^hook/mu);
+test("leaves the hooks out of the program's help", async () => {
+  expect(await readHelp()).not.toMatch(/^hook/mu);
 });

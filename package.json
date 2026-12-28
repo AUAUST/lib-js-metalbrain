@@ -159,6 +159,7 @@
     "#metalbrain/planning/ports": "./src/metalbrain/planning/ports/index.ts",
     "#metalbrain/records": "./src/metalbrain/records/index.ts",
     "#metalbrain/records/constants": "./src/metalbrain/records/constants.ts",
+    "#metalbrain/records/ids": "./src/metalbrain/records/ids/index.ts",
     "#metalbrain/records/matching": "./src/metalbrain/records/matching/index.ts",
     "#metalbrain/records/matching/constants": "./src/metalbrain/records/matching/constants.ts",
     "#metalbrain/records/matching/types": "./src/metalbrain/records/matching/types/index.ts",
@@ -223,7 +224,7 @@
     "!src/tsconfig.json"
   ],
   "dependencies": {
-    "@auaust/extendo": "^0.2.1",
+    "@auaust/extendo": "^0.3.0",
     "@auaust/nexus": "~0.0.1",
     "exsolve": "^1.1.3",
     "ignore": "^7.0.13",

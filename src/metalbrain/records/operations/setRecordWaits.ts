@@ -1,8 +1,8 @@
+import { isRecordId } from "#metalbrain/records/ids";
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
-import { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
 import { listRecordPaths } from "#metalbrain/records/utils/listRecordPaths.ts";
 import { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
 import type { Filesystem } from "#metalbrain/files";

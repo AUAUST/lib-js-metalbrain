@@ -1,3 +1,5 @@
+export { isRecordId, parseRecordId } from "#metalbrain/records/ids";
+
 // @barrel operations
 export { addRecord } from "#metalbrain/records/operations/addRecord.ts";
 export { closeRecord } from "#metalbrain/records/operations/closeRecord.ts";
@@ -59,7 +61,6 @@ export { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues
 export { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
 export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
 export { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
-export { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
 export { joinRecordSites } from "#metalbrain/records/utils/joinRecordSites.ts";
 export { listCitations } from "#metalbrain/records/utils/listCitations.ts";
 export { listRecordKeys } from "#metalbrain/records/utils/listRecordKeys.ts";
@@ -67,7 +68,6 @@ export { listRecordPaths } from "#metalbrain/records/utils/listRecordPaths.ts";
 export { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
 export { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
 export { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
-export { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 export { pickRecordValues } from "#metalbrain/records/utils/pickRecordValues.ts";
 export { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
 export { replaceRelatedId } from "#metalbrain/records/utils/replaceRelatedId.ts";

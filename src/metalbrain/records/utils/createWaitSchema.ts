@@ -15,7 +15,7 @@ import {
   statementWordCap,
   waitReasonWordCap,
 } from "#metalbrain/records/constants";
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
+import { parseRecordId } from "#metalbrain/records/ids";
 import type { RecordKind, RecordWait } from "#metalbrain/records/types";
 
 function createLineSchema(name: string, cap: number) {

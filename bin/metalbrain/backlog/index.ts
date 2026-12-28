@@ -1,7 +1,6 @@
 import {
-  argument,
   command,
-  option,
+  commandMount,
   type CommandDeclaration,
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
@@ -15,6 +14,23 @@ import type { CommandHost } from "#metalbrain/commands";
 export function createBacklog(host: CommandHost): CommandDeclaration {
   const { search, merge, tap } = createLogCommands(host);
 
+  function mount(
+    name: string,
+    loadModule: () => Promise<{
+      default(host: CommandHost): CommandDeclaration;
+    }>,
+  ) {
+    return commandMount({
+      name,
+      origin: `#bin/metalbrain/backlog/${name}.ts`,
+      async load() {
+        const { default: declare } = await loadModule();
+
+        return declare(host);
+      },
+    });
+  }
+
   return command({
     name: "backlog",
     description: "Manage the backlog's categories and entries.",
@@ -24,167 +40,50 @@ export function createBacklog(host: CommandHost): CommandDeclaration {
       }),
     ],
     subcommands: [
-      async () => {
-        const {
-          createCategoryCommands,
-        } = await import("#bin/metalbrain/backlog/categories.ts");
-
-        return createCategoryCommands(host).categories;
-      },
-      async () => {
-        const {
-          createListCommand,
-        } = await import("#bin/metalbrain/backlog/entries.ts");
-
-        return createListCommand(host);
-      },
+      mount("categories", () => {
+        return import("#bin/metalbrain/backlog/categories.ts");
+      }),
+      mount("list", () => {
+        return import("#bin/metalbrain/backlog/list.ts");
+      }),
       search,
-      command({
-        name: "show",
-        description: "Print backlog entries in full.",
-        arguments: [
-          argument({
-            name: "ids",
-            description: "the entries' IDs",
-            variadic: true,
-            separator: ",",
-          }),
-        ],
-        async action() {
-          const {
-            default: run,
-          } = await import("#bin/metalbrain/actions/show.ts");
-
-          return run.bind(undefined, host);
-        },
-        parse(ids, _invocation) {
-          return [ids, "backlog"];
-        },
+      mount("show", () => {
+        return import("#bin/metalbrain/backlog/show.ts");
       }),
       tap,
-      async () => {
-        const {
-          createWaitCommands,
-        } = await import("#bin/metalbrain/backlog/waits.ts");
-
-        return createWaitCommands(host).wait;
-      },
-      async () => {
-        const {
-          createWaitCommands,
-        } = await import("#bin/metalbrain/backlog/waits.ts");
-
-        return createWaitCommands(host).unwait;
-      },
-      async () => {
-        const {
-          createWaitCommands,
-        } = await import("#bin/metalbrain/backlog/waits.ts");
-
-        return createWaitCommands(host).questions;
-      },
-      async () => {
-        const {
-          createRelationCommands,
-        } = await import("#bin/metalbrain/backlog/relations.ts");
-
-        return createRelationCommands(host).relate;
-      },
-      async () => {
-        const {
-          createRelationCommands,
-        } = await import("#bin/metalbrain/backlog/relations.ts");
-
-        return createRelationCommands(host).unrelate;
-      },
+      mount("wait", () => {
+        return import("#bin/metalbrain/backlog/wait.ts");
+      }),
+      mount("unwait", () => {
+        return import("#bin/metalbrain/backlog/unwait.ts");
+      }),
+      mount("questions", () => {
+        return import("#bin/metalbrain/backlog/questions.ts");
+      }),
+      mount("relate", () => {
+        return import("#bin/metalbrain/backlog/relate.ts");
+      }),
+      mount("unrelate", () => {
+        return import("#bin/metalbrain/backlog/unrelate.ts");
+      }),
       merge,
-      async () => {
-        const {
-          createCategoryCommands,
-        } = await import("#bin/metalbrain/backlog/categories.ts");
-
-        return createCategoryCommands(host).create;
-      },
-      async () => {
-        const {
-          createAddCommand,
-        } = await import("#bin/metalbrain/backlog/entries.ts");
-
-        return createAddCommand(host);
-      },
-      async () => {
-        const {
-          createUpdateCommand,
-        } = await import("#bin/metalbrain/backlog/entries.ts");
-
-        return createUpdateCommand(host);
-      },
-      command({
-        name: "move",
-        description: "Move a backlog entry to another category, keeping its ID; deletes a category left empty.",
-        arguments: [argument({ name: "id", description: "the entry's ID" })],
-        options: [
-          option({
-            name: "category",
-            type: "string",
-            placeholder: "name",
-            description: "an existing category's name",
-            required: true,
-          }),
-        ],
-        async action() {
-          const {
-            default: run,
-          } = await import("#bin/metalbrain/backlog/actions/move.ts");
-
-          return run.bind(undefined, host);
-        },
-        parse(id, { category }, _invocation) {
-          return [id, category];
-        },
+      mount("create", () => {
+        return import("#bin/metalbrain/backlog/create.ts");
       }),
-      command({
-        name: "relocate",
-        description: "Rewrite the backlog sites under a moved file or directory to its new path.",
-        arguments: [
-          argument({
-            name: "old",
-            description: "the file's or directory's former path from the project root",
-          }),
-          argument({
-            name: "new",
-            description: "its new path from the project root",
-          }),
-        ],
-        async action() {
-          const {
-            default: run,
-          } = await import("#bin/metalbrain/backlog/actions/relocate.ts");
-
-          return run.bind(undefined, host);
-        },
+      mount("add", () => {
+        return import("#bin/metalbrain/backlog/add.ts");
       }),
-      command({
-        name: "close",
-        description: "Remove backlog entries, none when an ID is unknown; deletes a category left empty.",
-        arguments: [
-          argument({
-            name: "ids",
-            description: "the entries' IDs",
-            variadic: true,
-            separator: ",",
-          }),
-        ],
-        async action() {
-          const {
-            default: run,
-          } = await import("#bin/metalbrain/actions/close.ts");
-
-          return run.bind(undefined, host);
-        },
-        parse(ids, _invocation) {
-          return [ids, "backlog"];
-        },
+      mount("update", () => {
+        return import("#bin/metalbrain/backlog/update.ts");
+      }),
+      mount("move", () => {
+        return import("#bin/metalbrain/backlog/move.ts");
+      }),
+      mount("relocate", () => {
+        return import("#bin/metalbrain/backlog/relocate.ts");
+      }),
+      mount("close", () => {
+        return import("#bin/metalbrain/backlog/close.ts");
       }),
     ],
   });

@@ -1,9 +1,9 @@
 import { parse, record, string, unknown } from "valibot";
 import { isMap } from "yaml";
 
+import { parseRecordId } from "#metalbrain/records/ids";
 import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
 import { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.ts";
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind } from "#metalbrain/records/types";
 

@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@auaust/extendo':
-        specifier: ^0.2.1
-        version: 0.2.1
+        specifier: ^0.3.0
+        version: 0.3.0(eslint@10.17.0(jiti@2.7.0))
       '@auaust/nexus':
         specifier: ~0.0.1
         version: 0.0.1(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
@@ -347,6 +347,15 @@ packages:
   '@auaust/extendo@0.2.1':
     resolution: {integrity: sha512-xGvZTsTNdKVOHB8ppAmKJhg2UZ/W9Bh/L5NWoabaZYrZ5oSVrRBwk2aqYHyvogh8bcVH9q8UOe+gf9Oyz4uL1g==}
     engines: {node: '>=24'}
+
+  '@auaust/extendo@0.3.0':
+    resolution: {integrity: sha512-GNMIYmVB8RQd0vSeLk3sVTiQy/UxQBbJBqTQeXwxj0MPA/VVJ0F/ewSQQrzLkfyfGPXAZ08jHpwlWyiDeKt1og==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      eslint: ^10.0.0
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 
   '@auaust/metalbrain@0.2.1':
     resolution: {integrity: sha512-VQ1BRsiVKU2CEBNgZqcK8bbwq6xHuPttRMJcvsHP1rGp+Kc3qYXzYZg3S1A/0QympuHJQuae42GRUZis4Y0Mlg==}
@@ -2568,6 +2577,13 @@ snapshots:
     dependencies:
       leven: 4.1.0
       std-env: 4.3.0
+
+  '@auaust/extendo@0.3.0(eslint@10.17.0(jiti@2.7.0))':
+    dependencies:
+      leven: 4.1.0
+      std-env: 4.3.0
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
 
   '@auaust/metalbrain@0.2.1(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)':
     dependencies:

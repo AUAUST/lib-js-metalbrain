@@ -51,7 +51,8 @@ src/  The published package, within the Compass.  (global roles: types constants
    │     ├─ labels  Compare a repository's labels with the declared ones, sync them and prune the undeclared ones.
    │     ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
    │     └─ writes  Write issues of registered repositories outside drafts: comments and closing.
-   ├─ records*{matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index.
+   ├─ records*{ids matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index.
+   │  ├─ ids  Recognise and read the IDs of record entries.
    │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
    │  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
    ├─ runtimes*  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.

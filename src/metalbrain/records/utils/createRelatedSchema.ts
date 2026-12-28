@@ -1,6 +1,6 @@
 import { array, check, minLength, pipe, string } from "valibot";
 
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
+import { parseRecordId } from "#metalbrain/records/ids";
 import type { RecordKind } from "#metalbrain/records/types";
 
 /**

@@ -8,7 +8,11 @@ export function runCommand(
   ...args: string[]
 ): ReturnType<typeof runDefinition> {
   return runDefinition(
-    command({ name: "program", subcommands: [declaration] }),
+    command({
+      name: "program",
+      description: "Run the tested command.",
+      subcommands: [declaration],
+    }),
     name,
     ...args,
   );

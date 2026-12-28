@@ -126,6 +126,7 @@
     "#metalbrain/planning/ports",
     "#metalbrain/records",
     "#metalbrain/records/constants",
+    "#metalbrain/records/ids",
     "#metalbrain/records/matching",
     "#metalbrain/records/matching/constants",
     "#metalbrain/records/matching/types",

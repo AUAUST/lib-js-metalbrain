@@ -266,3 +266,8 @@ entries:
     tried: committing work whose files the test covers
     stopped: the test fails at the base commit too; left uncommitted
     created: 2026-12-28T00:29:42Z
+  - id: FR-b59968
+    subject: engrenage sync, new sub-domain index
+    tried: sync after adding a sub-domain with only utils
+    stopped: no index created, imports unresolved; wrote it by hand
+    created: 2026-12-28T00:45:30Z

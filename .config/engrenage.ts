@@ -54,6 +54,11 @@ const strictUtils = utils({
 export default defineConfig({
   preset: "library",
   visibility: "private",
+  extensions: {
+    "@auaust/extendo": {
+      "eslint.packs": { preferences: false },
+    },
+  },
   github: {
     repositories: {
       "metalbrain": {

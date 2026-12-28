@@ -36,6 +36,7 @@ taps:
   - {id: FR-ad7220, at: 2026-12-28T20:41:39Z, note: gate verification of agent records}
   - {id: FR-564140, at: 2026-12-28T20:41:42Z, note: unquoted glob in zsh}
   - {id: FR-f43e5b, at: 2026-12-28T22:04:45Z, note: cd in one call moved the next calls directory too}
+  - {id: FR-564140, at: 2026-12-28T22:35:06Z, note: unquoted glob in a zsh grep option}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -452,11 +453,6 @@ entries:
     tried: checking the quota left with gh api rate_limit after a 403
     stopped: "GitHub counts GET issue apart: that answer said 0 left, rate_limit 1270; read the headers of the refused answer"
     created: 2026-12-28T22:04:49Z
-  - id: FR-fed1e6
-    subject: unquoted glob in a zsh grep option
-    tried: grep with an unquoted --include pattern
-    stopped: zsh found no match; quoted it
-    created: 2026-12-28T22:33:34Z
   - id: FR-6499a3
     subject: importing a private sub-domain within src
     tried: importing git/worktrees from another domain, as bin does

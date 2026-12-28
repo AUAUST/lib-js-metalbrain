@@ -143,3 +143,12 @@ export const builtInInstructions = freeze([
   ...builtInSkills,
   ...builtInAgents,
 ] as const satisfies readonly InstructionEntry[]);
+
+/**
+ * The built-in instructions a release offered and later ones removed on purpose,
+ * planning's and documents included; one renamed states `formerNames` instead.
+ */
+export const removedInstructions: readonly {
+  readonly kind: InstructionEntry["kind"] | "document";
+  readonly name: string;
+}[] = freeze([]);

@@ -1,25 +1,31 @@
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import { listUnknownNames } from "#metalbrain/instructions/utils/listUnknownNames.ts";
+import { listUnreadPaths } from "#metalbrain/instructions/utils/listUnreadPaths.ts";
 import type {
   ContributedInstruction,
   ContributionFinding,
   PublishedDocument,
+  UnreadContribution,
 } from "#metalbrain/instructions/types";
 import type { FragmentSources } from "#metalbrain/profile";
 
 /**
- * The `contributions` without each definition naming a fact, document or extension
- * unknown to the project, a finding naming each one it would apply. One left out
- * may hold an agent another names, which is then left out too.
+ * The `contributions` without each definition naming what the project does not
+ * know: `unread` when applied, unless it misses only unlisted packages.
  */
 export function leaveOutUnresolvedInstructions(
   contributions: readonly ContributedInstruction[],
   {
     declared,
     published,
+    unread: given = [],
   }: {
     readonly declared: FragmentSources["declared"];
     readonly published: readonly PublishedDocument[];
+    /**
+     * What was left out before.
+     */
+    readonly unread?: readonly UnreadContribution[];
   },
 ): {
   readonly contributions: readonly ContributedInstruction[];
@@ -28,9 +34,17 @@ export function leaveOutUnresolvedInstructions(
    */
   readonly partial: ReadonlySet<URL["href"]>;
   readonly findings: readonly ContributionFinding[];
+  readonly unread: readonly UnreadContribution[];
 } {
   const partial = new Set<string>();
   const findings: ContributionFinding[] = [];
+  const unread: UnreadContribution[] = [];
+
+  const unreadPackages = new Set(
+    given
+      .filter(({ paths }) => paths === undefined)
+      .map(({ package: name }) => name),
+  );
 
   function settle(
     kept: readonly ContributedInstruction[],
@@ -50,6 +64,7 @@ export function leaveOutUnresolvedInstructions(
             declared,
             published,
             agents,
+            unread: unreadPackages,
           });
 
       if (unknown.length === 0) {
@@ -60,6 +75,14 @@ export function leaveOutUnresolvedInstructions(
 
       if (active) {
         const source = contribution.package ?? origin.href;
+
+        if (unknown.some(({ isUnlisted }) => !isUnlisted)) {
+          unread.push({
+            package: source,
+            paths: listUnreadPaths([entry], []),
+          });
+        }
+
         const names = unknown.map(({ name }) => name).join(", ");
 
         const remedies = new Set(unknown.map(({ remedy }) => remedy));
@@ -82,5 +105,6 @@ export function leaveOutUnresolvedInstructions(
     contributions: settle(contributions),
     partial,
     findings,
+    unread,
   };
 }

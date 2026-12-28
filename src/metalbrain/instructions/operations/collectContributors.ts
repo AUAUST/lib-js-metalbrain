@@ -12,15 +12,20 @@ import {
   type StatedChoice,
 } from "@auaust/nexus/extensions";
 import { isArray, isPlainObject } from "@auaust/toolkit";
+import { filterMap } from "@auaust/toolkit/array";
 import { omit } from "@auaust/toolkit/object";
 
 import { findInstalledPackage, type ExportLocator } from "#foundation/data";
 import { loadLazy } from "#foundation/modules";
 import { rulesPackageSource } from "#metalbrain/instructions/constants";
 import { leaveOutUnknownEntries } from "#metalbrain/instructions/utils/leaveOutUnknownEntries.ts";
+import { listEntryNames } from "#metalbrain/instructions/utils/listEntryNames.ts";
+import { listGeneratorNames } from "#metalbrain/instructions/utils/listGeneratorNames.ts";
+import { listUnreadPaths } from "#metalbrain/instructions/utils/listUnreadPaths.ts";
 import type {
   ContributionFinding,
   Contributor,
+  UnreadContribution,
 } from "#metalbrain/instructions/types";
 import type { Directory } from "#types";
 
@@ -85,14 +90,10 @@ function dropChoices(
     return stated;
   }
 
-  function listNames({ name, formerNames }: EntryShape) {
-    return [name ?? [], formerNames ?? []].flat();
-  }
-
-  const keptNames = new Set(kept.flatMap(listNames));
+  const keptNames = new Set(kept.flatMap(listEntryNames));
 
   const dropped = leftOut.flatMap((entry) => {
-    return listNames(entry).flatMap((name) => {
+    return listEntryNames(entry).flatMap((name) => {
       return [
         ...(keptNames.has(name) ? [] : [name]),
         ...("kind" in entry ? [`${String(entry.kind)}/${name}`] : []),
@@ -110,10 +111,49 @@ function dropChoices(
 }
 
 /**
+ * A built-in contributor opening the rules slot to the module packages state.
+ */
+function openRules(builtin: Contributor) {
+  return {
+    ...builtin,
+    owns: {
+      slots: {
+        ...builtin.owns?.slots,
+        "agents.rules": { packages: rulesPackageSource },
+      },
+    },
+  };
+}
+
+function listUnread(
+  read: readonly {
+    readonly extension: Pick<ListedPackage, "contributes" | "name">;
+    readonly leftOut: readonly EntryShape[];
+    readonly kept: readonly EntryShape[];
+  }[],
+  packages: ReadonlySet<string>,
+): readonly UnreadContribution[] {
+  return filterMap(read, ({ extension, leftOut, kept }) => {
+    const { name, contributes } = extension;
+
+    if (packages.has(name)) {
+      return {
+        package: name,
+        generators: listGeneratorNames(contributes["agents.rules"]),
+      };
+    }
+
+    return leftOut.length === 0
+      ? undefined
+      : { package: name, paths: listUnreadPaths(leftOut, kept) };
+  });
+}
+
+/**
  * The `builtins` and the packages `listed` in the config `source` of the project
  * at `root`, with what it takes of each. A package contributing in an unread
  * version is left out, a finding naming the one to update, and an entry holding
- * an unknown kind alone.
+ * an unknown kind alone, each told as `unread`.
  *
  * @throws {Error} A listed package is missing, contributes nothing valid, or
  * a choice is unknown.
@@ -134,6 +174,7 @@ export async function collectContributors(
 ): Promise<
   Omit<Registry<Contributor>, "findings"> & {
     readonly findings: readonly ContributionFinding[];
+    readonly unread: readonly UnreadContribution[];
   }
 > {
   const { extensions: names, choices } = readListedExtensions<never>(listed, {
@@ -141,17 +182,7 @@ export async function collectContributors(
     builtins,
   });
 
-  const openings = builtins.map((builtin) => {
-    return {
-      ...builtin,
-      owns: {
-        slots: {
-          ...builtin.owns?.slots,
-          "agents.rules": { packages: rulesPackageSource },
-        },
-      },
-    };
-  });
+  const openings = builtins.map(openRules);
 
   const read = await Promise.all(
     names.map(async (name) => {
@@ -231,7 +262,11 @@ export async function collectContributors(
   try {
     const registry = collect(new Set());
 
-    return { ...registry, findings: [...unknown, ...registry.findings] };
+    return {
+      ...registry,
+      findings: [...unknown, ...registry.findings],
+      unread: listUnread(read, new Set()),
+    };
   } catch (error) {
     if (!(error instanceof ExtensionsError)) {
       throw error;
@@ -248,11 +283,14 @@ export async function collectContributors(
       throw error;
     }
 
-    const registry = collect(new Set(unread.map((finding) => finding.source)));
+    const left = new Set(unread.map((finding) => finding.source));
+
+    const registry = collect(left);
 
     return {
       ...registry,
       findings: [...unknown, ...unread, ...registry.findings],
+      unread: listUnread(read, left),
     };
   }
 }

@@ -1,11 +1,12 @@
+import { listRuleOwners } from "#metalbrain/commands";
 import { openedProjects } from "#metalbrain/hosting/services/openedProjects.ts";
 import { listRuleGlobs } from "#metalbrain/instructions";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import type { HostedProject } from "#metalbrain/hosting/types";
 
 /**
- * The globs of the rule files the active generators of `project` own, whether
- * written yet or not; none without a preferred agent.
+ * The globs of the rule files the active generators of `project`, and those left
+ * out unread, own, whether written yet or not; none without a preferred agent.
  */
 export async function listGeneratedRules(
   project: HostedProject,
@@ -16,7 +17,7 @@ export async function listGeneratedRules(
     return [];
   }
 
-  const generators = await source.loadRuleGenerators();
+  const owners = await listRuleOwners(source);
 
-  return generators.flatMap(({ generator }) => listRuleGlobs(generator.name));
+  return owners.flatMap(({ name }) => listRuleGlobs(name));
 }

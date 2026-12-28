@@ -1,3 +1,4 @@
+import { listRuleOwners } from "#metalbrain/commands/operations/listRuleOwners.ts";
 import { listRuleGlobs } from "#metalbrain/instructions";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { File } from "#types";
@@ -9,14 +10,10 @@ import type { File } from "#types";
 export async function listGeneratedRules(
   source: ProjectSource,
 ): Promise<ReadonlyMap<File, string | undefined>> {
-  const generators = await source.loadRuleGenerators();
-
   const generated = new Map<File, string | undefined>();
 
-  for (const { generator, contributor } of generators) {
-    for (const file of await source.filesystem.glob(
-      listRuleGlobs(generator.name),
-    )) {
+  for (const { name, contributor } of await listRuleOwners(source)) {
+    for (const file of await source.filesystem.glob(listRuleGlobs(name))) {
       generated.set(file, contributor);
     }
   }

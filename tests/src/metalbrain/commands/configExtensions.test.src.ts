@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import {
+  checkAgentFiles,
   createConfigProvider,
   listFeatures,
   listGeneratedRules,
@@ -11,7 +12,9 @@ import {
   loadInstructionRegistry,
   writeInstructionFiles,
 } from "#metalbrain/commands";
+import { agentFileParts } from "#metalbrain/commands/constants";
 import { addAgentRules, getSharedFiles } from "#metalbrain/instructions";
+import { addAgentSkills } from "#metalbrain/runtimes";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
@@ -43,6 +46,7 @@ function createProject({
   instructions = entries,
   statement = {},
   files = {},
+  installed = {},
   host = "{}",
 }: {
   extensions: unknown;
@@ -50,6 +54,7 @@ function createProject({
   instructions?: unknown;
   statement?: object;
   files?: Readonly<Record<string, string>>;
+  installed?: Readonly<Record<string, string>>;
   host?: string;
 }) {
   return createTemporaryProject({
@@ -70,6 +75,7 @@ function createProject({
         ...files,
       },
     ),
+    ...installed,
   });
 }
 
@@ -490,4 +496,189 @@ test("a listed package installed through a symlink is known by its real root", a
   expect(packages.map(({ root }) => root)).toEqual([
     pathToFileURL(`${await realpath(store)}/`),
   ]);
+});
+
+describe("what a package installed", () => {
+  const generators = "@fixtures/generators";
+
+  const installed = [
+    ".claude/rules/subject.md",
+    ".claude/rules/map.md",
+    ".claude/skills/guide/SKILL.md",
+    ".config/metalbrain/word-caps.json",
+  ];
+
+  const [rule, skill] = entries;
+
+  const later = {
+    ...skill,
+    title: "Guide",
+    description: "Guides.",
+    body: { text: "skills/guide" },
+  };
+
+  async function sync({
+    instructions,
+    rules = "1.0",
+    text = body,
+    extensions = [name, generators],
+    files = {},
+    install = false,
+  }: {
+    instructions: unknown;
+    rules?: string;
+    text?: string;
+    extensions?: readonly string[];
+    files?: Readonly<Record<string, string>>;
+    install?: boolean;
+  }) {
+    const project = createProject({
+      extensions,
+      instructions,
+      files: {
+        "rules/subject.md": text,
+        "skills/guide.md": text,
+      },
+      installed: {
+        "AGENTS.md": "# Agents\n",
+        "CLAUDE.md": "@AGENTS.md\n",
+        ...renderRulePackage(
+          generators,
+          `{ version: "${rules}", entries: [{ name: "map", load: async () => [{ name: "map", text: "The map." }] }] }`,
+        ),
+        ...files,
+      },
+    });
+
+    const source = await loadSource(project);
+
+    if (install) {
+      const inputs = await loadInstructionInputs(source);
+
+      await addAgentRules(inputs, ["subject"]);
+
+      await addAgentSkills(inputs, ["guide"]);
+    }
+
+    await writeInstructionFiles(source, agentFileParts);
+
+    const failures = await checkAgentFiles(source, {
+      checks: ["citations", "fragment-files", "readings", "word-caps"],
+    });
+
+    await source.settleWrites();
+
+    const found = Object.fromEntries(
+      installed.flatMap((file) => {
+        try {
+          return [[file, project.read(file)]];
+        } catch {
+          return [];
+        }
+      }),
+    );
+
+    return {
+      found,
+      failures,
+      findings: await source.loadFindings(),
+    };
+  }
+
+  test("stays as it is while unread, and updates once read again", async () => {
+    const { found: before, failures } = await sync({
+      instructions: entries,
+      install: true,
+    });
+
+    expect(failures).toEqual([]);
+    expect(Object.keys(before)).toEqual(installed);
+
+    const text = body.replace("Know the subject.", "Master the subject.");
+
+    const unread = await sync({
+      instructions: { version: "3.0", entries },
+      rules: "9.0",
+      text,
+      files: before,
+    });
+
+    expect(unread.found).toEqual(before);
+    expect(unread.failures).toEqual([]);
+
+    expect(unread.findings.map(({ source }) => source).toSorted()).toEqual([
+      generators,
+      name,
+    ]);
+
+    const { found: after } = await sync({
+      instructions: entries,
+      text,
+      files: unread.found,
+    });
+
+    expect(Object.keys(after)).toEqual(installed);
+    expect(after[".claude/rules/subject.md"]).toContain("Master the subject.");
+
+    expect(after[".claude/skills/guide/SKILL.md"]).toContain(
+      "Master the subject.",
+    );
+  });
+
+  test.each([
+    [
+      "kind",
+      {
+        ...later,
+        kind: "later",
+      },
+    ],
+    [
+      "part",
+      {
+        ...later,
+        body: {
+          text: "skills/guide",
+          slots: {
+            later: { kind: "later" },
+          },
+        },
+      },
+    ],
+  ])("stays alone once its entry holds an unknown %s", async (_, entry) => {
+    const { found: before } = await sync({
+      instructions: entries,
+      install: true,
+    });
+
+    const { found, failures } = await sync({
+      instructions: { version: "2.0", entries: [entry] },
+      files: before,
+    });
+
+    const { ".claude/rules/subject.md": dropped, ...kept } = before;
+
+    expect(dropped).toBeDefined();
+    expect(found).toEqual(kept);
+    expect(failures).toEqual([]);
+  });
+
+  test("goes once its package leaves the config, another left unread", async () => {
+    const { found: before } = await sync({
+      instructions: entries,
+      install: true,
+    });
+
+    const { found } = await sync({
+      instructions: [rule],
+      rules: "9.0",
+      extensions: [generators],
+      files: before,
+    });
+
+    expect(Object.keys(found)).toEqual([
+      ".claude/rules/map.md",
+      ".config/metalbrain/word-caps.json",
+    ]);
+  });
 });

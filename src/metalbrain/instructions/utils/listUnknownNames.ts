@@ -26,6 +26,11 @@ interface UnknownName {
    * What makes it known.
    */
   readonly remedy: string;
+  /**
+   * Whether the project's choice of packages leaves it out, rather than
+   * a version of one.
+   */
+  readonly isUnlisted: boolean;
 }
 
 function update(name: string): string {
@@ -42,6 +47,7 @@ export function listUnknownNames(
     declared,
     published,
     agents,
+    unread,
   }: {
     readonly declared: FragmentSources["declared"];
     readonly published: readonly PublishedDocument[];
@@ -49,13 +55,21 @@ export function listUnknownNames(
      * The names of every registered agent.
      */
     readonly agents: ReadonlySet<string>;
+    /**
+     * The names of the listed packages left out whole.
+     */
+    readonly unread: ReadonlySet<string>;
   },
 ): readonly UnknownName[] {
   const unknown = new Map<string, UnknownName>();
   const visited = new Set<InstructionDocument>();
 
-  function add(name: string, remedy: string) {
-    unknown.set(name, { name, remedy });
+  function add(name: string, remedy: string, isUnlisted = false) {
+    unknown.set(name, {
+      name,
+      remedy,
+      isUnlisted,
+    });
   }
 
   function checkFact(fact: FactPart) {
@@ -86,12 +100,15 @@ export function listUnknownNames(
   }
 
   function addDocument({ package: owner, document }: DocumentReference) {
-    add(
-      `document "${document}" of ${owner}`,
-      declared.has(owner)
-        ? update(owner)
-        : `Add ${owner} to the project's extensions.`,
-    );
+    const name = `document "${document}" of ${owner}`;
+
+    if (declared.has(owner)) {
+      add(name, update(owner));
+    } else if (unread.has(owner)) {
+      add(name, `What ${owner} contributes is left out too.`);
+    } else {
+      add(name, `Add ${owner} to the project's extensions.`, true);
+    }
   }
 
   function checkCondition(test: DocumentCondition) {

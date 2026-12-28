@@ -4,14 +4,17 @@ import {
   isOrphanedReference,
   isSkillFileReference,
   isSupportingReference,
+  isUnreadReference,
   listReferences,
   readInstructionPath,
   readPackageName,
   removeFileBlocks,
   type InstructionRegistry,
+  type UnreadContribution,
 } from "#metalbrain/instructions";
 import { instructionDirectories } from "#metalbrain/instructions/constants";
 import { skillFileName } from "#metalbrain/runtimes/constants";
+import { findUnreadSkills } from "#metalbrain/runtimes/operations/findUnreadSkills.ts";
 import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import type { Filesystem } from "#metalbrain/files";
@@ -77,9 +80,11 @@ async function moveSkillDirectory(
 export async function placeSkillFiles(config: {
   workspace: Workspace;
   instructions: InstructionRegistry;
+  unread?: readonly UnreadContribution[];
   runtimes: readonly AgentRuntime[];
 }) {
   const { filesystem, agents: working } = config.workspace;
+  const { unread = [] } = config;
 
   const runtimes = config.runtimes.filter(({ name }) => {
     return working.some((agent) => agent === name);
@@ -98,7 +103,7 @@ export async function placeSkillFiles(config: {
   );
 
   function isOrphaned(reference: string) {
-    return isOrphanedReference(reference, config.instructions);
+    return isOrphanedReference(reference, config.instructions, unread);
   }
 
   function isPlaced(reference: string) {
@@ -107,7 +112,8 @@ export async function placeSkillFiles(config: {
     return (
       path !== undefined &&
       placedDirectories.has(posix.dirname(path)) &&
-      packages.has(readPackageName(reference))
+      packages.has(readPackageName(reference)) &&
+      !isUnreadReference(reference, unread)
     );
   }
 
@@ -126,12 +132,23 @@ export async function placeSkillFiles(config: {
       continue;
     }
 
-    await removeDirectoryBlocks(filesystem, `${directory}/*`, isOrphaned);
+    const kept = await findUnreadSkills(filesystem, directory, unread);
+
+    for (const file of await filesystem.glob(`${directory}/*/*.md`)) {
+      if (!kept.has(posix.dirname(file))) {
+        await removeFileBlocks(filesystem, file, isOrphaned);
+      }
+    }
 
     for (const file of await filesystem.glob(
       `${directory}/*/${skillFileName}`,
     )) {
       const from = posix.dirname(file);
+
+      if (kept.has(from)) {
+        continue;
+      }
+
       const reference = findOwned((await filesystem.read(file)) ?? "");
 
       if (reference === undefined) {

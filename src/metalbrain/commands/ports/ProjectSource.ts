@@ -12,6 +12,7 @@ import type {
   AgentRuleGenerator,
   ContributedInstruction,
   PublishedDocument,
+  UnreadContribution,
 } from "#metalbrain/instructions";
 import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
 import type {
@@ -107,6 +108,10 @@ export interface ProjectSource {
      * Every document they publish, none without it.
      */
     readonly documents?: readonly PublishedDocument[];
+    /**
+     * What is left out of it unread, none without it.
+     */
+    readonly unread?: readonly UnreadContribution[];
   }>;
   /**
    * The rule generators active in the project, each with the package contributing

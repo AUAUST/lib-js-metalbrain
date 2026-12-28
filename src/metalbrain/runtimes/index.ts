@@ -10,6 +10,7 @@ export { createLoadPlans } from "#metalbrain/runtimes/operations/createLoadPlans
 export { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
 export { fillReferenceBlocks } from "#metalbrain/runtimes/operations/fillReferenceBlocks.ts";
 export { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts";
+export { findUnreadSkills } from "#metalbrain/runtimes/operations/findUnreadSkills.ts";
 export { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 export { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 export { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";

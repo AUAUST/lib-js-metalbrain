@@ -21,6 +21,7 @@ import {
   type GeneratedFrontmatter,
   type InstructionRegistry,
   type SupportingText,
+  type UnreadContribution,
 } from "#metalbrain/instructions";
 import {
   agentsFile,
@@ -85,8 +86,9 @@ async function syncAttributionRules(
 async function removeInactiveBlocks(config: {
   filesystem: Filesystem;
   instructions: InstructionRegistry;
+  unread?: readonly UnreadContribution[];
 }) {
-  const { filesystem, instructions } = config;
+  const { filesystem, instructions, unread } = config;
 
   const inactive = new Set(
     instructions
@@ -99,13 +101,14 @@ async function removeInactiveBlocks(config: {
   for (const file of await filesystem.glob(`${rulesDirectory}/**/*.md`)) {
     await removeFileBlocks(filesystem, file, (reference) => {
       return (
-        inactive.has(reference) || isOrphanedReference(reference, instructions)
+        inactive.has(reference) ||
+        isOrphanedReference(reference, instructions, unread)
       );
     });
   }
 
   await removeFileBlocks(filesystem, agentsFile, (reference) => {
-    return isOrphanedReference(reference, instructions);
+    return isOrphanedReference(reference, instructions, unread);
   });
 }
 
@@ -160,15 +163,17 @@ async function listReadDocuments(
 
 /**
  * Installs the main session's shared files and the `documents` read from their
- * directory, and removes from it the blocks of those read no more.
+ * directory, and removes from it the blocks of those read no more, unless an
+ * instruction left out `unread` may read them.
  */
 async function installSharedFiles(config: {
   filesystem: Filesystem;
   fragments: FragmentSources;
   renderer: FragmentRenderer;
   documents: readonly SupportingText[];
+  unread?: readonly UnreadContribution[];
 }) {
-  const { filesystem, renderer } = config;
+  const { filesystem, renderer, unread = [] } = config;
 
   const shared = await getSharedFiles(config.fragments);
 
@@ -201,6 +206,7 @@ async function installSharedFiles(config: {
       const path = readInstructionPath(reference);
 
       return (
+        unread.length === 0 &&
         path !== undefined &&
         `${path}.md` === `${sharedFilesKind}/${name}` &&
         wanted.get(name)?.reference !== reference
@@ -235,6 +241,10 @@ export async function updateInstructionFiles(config: {
   agents: Pick<ResolvedAgents, "attribution" | "instructionFiles">;
   fragments: FragmentSources;
   instructions: InstructionRegistry;
+  /**
+   * What stays installed as it is, left out unread.
+   */
+  unread?: readonly UnreadContribution[];
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   roots: HookRoots;

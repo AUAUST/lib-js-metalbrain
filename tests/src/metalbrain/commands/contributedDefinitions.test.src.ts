@@ -539,9 +539,7 @@ test("a definition naming something unknown is left out with one warning, the ot
   expect(project.read(".claude/skills/guide/SKILL.md")).toContain("Present.");
   expect(project.read("AGENTS.md")).not.toContain("{{");
 
-  expect(() => project.read(".claude/skills/reader/SKILL.md")).toThrow(
-    "ENOENT",
-  );
+  expect(project.read(".claude/skills/reader/SKILL.md")).toContain("\n\nOld.");
 });
 
 test("an agent with a body of its own goes once left out, and a section is filled no more", async () => {

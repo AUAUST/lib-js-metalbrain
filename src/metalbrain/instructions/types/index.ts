@@ -27,3 +27,4 @@ export type * from "#metalbrain/instructions/types/ReadNeed.ts";
 export type * from "#metalbrain/instructions/types/RegisteredInstruction.ts";
 export type * from "#metalbrain/instructions/types/SkillRendering.ts";
 export type * from "#metalbrain/instructions/types/SupportingText.ts";
+export type * from "#metalbrain/instructions/types/UnreadContribution.ts";

@@ -5,6 +5,7 @@ import {
   listReferenceFiles,
   type FragmentRenderer,
   type InstructionRegistry,
+  type UnreadContribution,
 } from "#metalbrain/instructions";
 import { markdownBlocks } from "#metalbrain/instructions/constants";
 import { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
@@ -32,6 +33,7 @@ export async function fillReferenceBlocks({
   agents: Pick<ResolvedAgents, "instructionFiles" | "snippetsDir">;
   fragments: FragmentSources;
   instructions: InstructionRegistry;
+  unread?: readonly UnreadContribution[];
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   /**

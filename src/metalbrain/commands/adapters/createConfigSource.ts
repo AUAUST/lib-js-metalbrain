@@ -216,6 +216,7 @@ export async function createConfigSource(
           ownRoot: textPackage.root,
         }),
         documents: listPublishedDocuments(registry),
+        unread: registry.unread,
       };
     },
     async loadFindings() {

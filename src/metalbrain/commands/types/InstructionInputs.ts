@@ -3,6 +3,7 @@ import type { Filesystem } from "#metalbrain/files";
 import type {
   FragmentRenderer,
   InstructionRegistry,
+  UnreadContribution,
 } from "#metalbrain/instructions";
 import type { FragmentSources } from "#metalbrain/profile";
 import type {
@@ -21,6 +22,10 @@ export interface InstructionInputs {
   readonly agents: ResolvedAgents;
   readonly fragments: FragmentSources;
   readonly instructions: InstructionRegistry;
+  /**
+   * What packages contribute that is left out unread.
+   */
+  readonly unread: readonly UnreadContribution[];
   readonly renderer: FragmentRenderer;
   readonly runtimes: readonly AgentRuntime[];
   readonly roots: HookRoots;

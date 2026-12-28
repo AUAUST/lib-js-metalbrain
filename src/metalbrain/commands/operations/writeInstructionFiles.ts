@@ -1,7 +1,7 @@
 import { includes } from "@auaust/toolkit/array";
 
-import { listGeneratedRules } from "#metalbrain/commands/operations/listGeneratedRules.ts";
 import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
+import { listRuleGlobs } from "#metalbrain/instructions";
 import {
   fillReferenceBlocks,
   hasPreferredAgents,
@@ -35,9 +35,9 @@ async function writeRules(
       };
     }),
     async installed() {
-      const rules = await listGeneratedRules(source);
-
-      return [...rules.keys()];
+      return filesystem.glob(
+        generators.flatMap(({ generator }) => listRuleGlobs(generator.name)),
+      );
     },
   });
 }

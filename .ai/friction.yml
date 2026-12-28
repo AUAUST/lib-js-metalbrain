@@ -24,6 +24,8 @@ taps:
   - {id: FR-7996d1, at: 2026-12-28T01:25:35Z, note: three issues read in one loop}
   - {id: FR-564140, at: 2026-12-28T01:45:33Z, note: unquoted glob in a zsh command}
   - {id: FR-d18ae6, at: 2026-12-28T14:09:13Z, note: "whole module printed at once, again, for reading options"}
+  - {id: FR-9e5569, at: 2026-12-28T14:19:20Z, note: zsh expands echo argument starting with =}
+  - {id: FR-7996d1, at: 2026-12-28T14:19:22Z, note: gh issue view refused by hook}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

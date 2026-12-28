@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { posix, resolve } from "node:path";
 
 import { isError } from "@auaust/toolkit/error";
 
 import {
   getRegisteredTemplates,
   getSharedFiles,
+  isUnreadReference,
   isWithdrawnReference,
   parseInstruction,
   resolveAgentReference,
@@ -13,7 +14,13 @@ import {
   type FragmentRenderer,
   type InstructionRegistry,
   type InstructionText,
+  type UnreadContribution,
 } from "#metalbrain/instructions";
+import {
+  mainSharedDirectory,
+  mainSharedFiles,
+} from "#metalbrain/instructions/constants";
+import { findUnreadSkills } from "#metalbrain/runtimes/operations/findUnreadSkills.ts";
 import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { ReferenceFill } from "#metalbrain/runtimes/types";
@@ -94,10 +101,11 @@ async function indexDefined(
  * `@skill-file` and `@shared-file`.
  */
 export function createReferenceFiller({
-  workspace: { root },
+  workspace: { root, filesystem },
   agents: { snippetsDir },
   fragments,
   instructions,
+  unread = [],
   renderer,
   runtimes,
 }: {
@@ -105,6 +113,7 @@ export function createReferenceFiller({
   agents: { readonly snippetsDir: Directory | undefined };
   fragments: FragmentSources;
   instructions: InstructionRegistry;
+  unread?: readonly UnreadContribution[];
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
 }) {
@@ -119,6 +128,33 @@ export function createReferenceFiller({
     })?.skills;
   }
 
+  async function isKept(reference: string, file: File): Promise<boolean> {
+    if (unread.length === 0 || isUnreadReference(reference, unread)) {
+      return unread.length > 0;
+    }
+
+    const place = posix.dirname(file);
+
+    if (place === mainSharedDirectory) {
+      const definitions = await (texts ??= indexDefined(instructions));
+
+      return (
+        !definitions.has(reference) &&
+        !mainSharedFiles.some((name) => name === posix.basename(file))
+      );
+    }
+
+    const skills = findRuntimeSkills(file);
+
+    if (skills === undefined) {
+      return false;
+    }
+
+    const kept = await findUnreadSkills(filesystem, skills, unread);
+
+    return kept.has(place);
+  }
+
   /**
    * @throws {Error} The marker names no single reference.
    */
@@ -130,6 +166,12 @@ export function createReferenceFiller({
 
     if (reference === undefined || others.length > 0) {
       throw new Error("Expected a reference");
+    }
+
+    if (await isKept(reference, file)) {
+      return {
+        unresolved: `"${reference}" in ${file} belongs to an instruction left out`,
+      };
     }
 
     const directory = findRuntimeSkills(file);

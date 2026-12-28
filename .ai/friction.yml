@@ -441,3 +441,13 @@ entries:
     tried: Load one git function in a hook through import of the domain's index
     stopped: The build loaded 322 modules instead of 63; imported a one-function module statically importing it
     created: 2026-12-28T21:22:43Z
+  - id: FR-fb1f6a
+    subject: GitHub rate limit when replaying dispatches
+    tried: Replaying 80 logged dispatches through two builds
+    stopped: Issue reads hit the secondary rate limit; compared the parts of each answer read before it
+    created: 2026-12-28T21:48:02Z
+  - id: FR-604882
+    subject: pnpm refusing to run in a scratch clone
+    tried: pnpm exec engrenage tsdown in a clone whose node_modules is a link
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran node_modules/.bin/engrenage instead
+    created: 2026-12-28T21:48:04Z

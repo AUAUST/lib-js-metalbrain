@@ -30,6 +30,11 @@ taps:
   - {id: FR-9e5569, at: 2026-12-28T17:42:06Z, note: zsh expanding = separators}
   - {id: FR-564140, at: 2026-12-28T18:26:36Z, note: unquoted glob in a grep option under zsh}
   - {id: FR-63f223, at: 2026-12-28T18:28:06Z, note: nexus refusal of an entry names its position}
+  - {id: FR-564140, at: 2026-12-28T20:31:28Z, note: zsh unmatched glob}
+  - {id: FR-1d7226, at: 2026-12-28T20:37:55Z}
+  - {id: FR-564140, at: 2026-12-28T20:37:57Z}
+  - {id: FR-ad7220, at: 2026-12-28T20:41:39Z, note: gate verification of agent records}
+  - {id: FR-564140, at: 2026-12-28T20:41:42Z, note: unquoted glob in zsh}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -421,11 +426,6 @@ entries:
     tried: committing after a passing worktree gate
     stopped: the gate failed, its cause cut from my bounded output, while .ai/friction.yml changed under it; the same commit passed on rerun
     created: 2026-12-28T20:20:08Z
-  - id: FR-0be4b5
-    subject: zsh unmatched glob
-    tried: cat and ls with globs or grep --include=*.ts unquoted
-    stopped: zsh aborts the whole command on no match
-    created: 2026-12-28T20:29:38Z
   - id: FR-699226
     subject: git rev-list --all
     tried: listing the commits a repository refs hold

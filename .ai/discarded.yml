@@ -32,3 +32,10 @@ entries:
     leads:
       - "Linting one file through engrenage 0.34.0 took 3.1 s on 2026-12-28, nearly all in the host: any one-second limit is exceeded"
     created: 2026-12-28T20:22:03Z
+  - id: DS-99183b
+    subject: Lint after each shell command
+    need: Agents learn of lint errors after editing through the shell
+    reason: Two git status calls per shell command in every session, and seconds of lint on half-finished edits
+    leads:
+      - About 550 of 3,572 logged shell commands look like file writes, by text patterns, 2026-12-28, .ai/stats
+    created: 2026-12-28T20:38:05Z

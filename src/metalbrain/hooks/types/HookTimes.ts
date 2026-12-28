@@ -1,18 +1,14 @@
 import type { HookPart } from "#metalbrain/hooks/types/HookPart.ts";
+import type { HookUsage } from "#metalbrain/hooks/types/HookUsage.ts";
 
 /**
  * Where a hook call's time went, in milliseconds.
  */
-export interface HookTimes {
+export interface HookTimes extends HookUsage {
   /**
    * From Node's start.
    */
   readonly total: number;
-  readonly cpu: number;
-  /**
-   * Waiting for input, a timer or another process, the processor free for others.
-   */
-  readonly idle: number;
   /**
    * The machine's load over the last minute, per processor: past 1,
    * processes wait.

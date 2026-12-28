@@ -6,8 +6,10 @@ import { parseHookOrigin } from "#metalbrain/claude/hooks/utils/parseHookOrigin.
 import {
   findHookCause,
   mainAgent,
+  omitHostTime,
   readHookCalls,
-  readHookTimes,
+  readHookTrace,
+  sumHookTimes,
   type HookCall,
 } from "#metalbrain/hooks";
 import {
@@ -24,9 +26,9 @@ function formatSeconds(milliseconds: number): string {
 
 /**
  * Appends this process's hook call to its agent's `.hooks.jsonl` file. Returns
- * what to tell the user: waiting notices, and that the call passed `slowHookTime`,
- * once a session for each check and cause. A subagent's notice waits for the
- * main session, as the user reads no subagent's messages.
+ * what to tell the user: waiting notices, and that the call, host's checks aside,
+ * passed `slowHookTime`, once a session for each check and cause. A subagent's
+ * notice waits for the main session, the only one the user reads.
  */
 export async function recordHookCall(
   root: Directory,
@@ -43,9 +45,11 @@ export async function recordHookCall(
 
   const directory = join(root, statsDirectory, session);
 
-  const times = readHookTimes();
+  const trace = readHookTrace();
 
-  const cause = findHookCause(times);
+  const counted = sumHookTimes(omitHostTime(trace));
+
+  const cause = findHookCause(counted);
 
   async function isNews(): Promise<boolean> {
     const calls = await readHookCalls(directory);
@@ -56,14 +60,14 @@ export async function recordHookCall(
   }
 
   const notifies = (
-    hook.check !== undefined && times.total > slowHookTime && (await isNews())
+    hook.check !== undefined && counted.total > slowHookTime && (await isNews())
   );
 
   const recorded: HookCall = {
     start: new Date(performance.timeOrigin).toISOString(),
     ...hook,
     ...call,
-    ...times,
+    ...sumHookTimes(trace),
     ...(notifies ? { notified: cause.name } : {}),
   };
 
@@ -74,7 +78,7 @@ export async function recordHookCall(
     : `the ${role === undefined ? "" : `${role} `}subagent \`${agent}\``;
 
   const notice = notifies
-    ? `metalbrain's ${hook.check} hook held ${holder} ${formatSeconds(times.total)}, ${formatSeconds(cause.duration)} of it for ${cause.name}: \`pnpm metalbrain agents hooks ${session}\` shows where each call's time went.`
+    ? `metalbrain's ${hook.check} hook held ${holder} ${formatSeconds(counted.total)}, the host's checks aside, ${formatSeconds(cause.duration)} of it for ${cause.name}: \`pnpm metalbrain agents hooks ${session}\` shows where each call's time went.`
     : undefined;
 
   await mkdir(directory, { recursive: true });

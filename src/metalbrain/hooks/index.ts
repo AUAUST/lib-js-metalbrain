@@ -11,7 +11,8 @@ export { measureHookPart } from "#metalbrain/hooks/operations/measureHookPart.ts
 export { measureThoroughness } from "#metalbrain/hooks/operations/measureThoroughness.ts";
 export { readAppendedLines } from "#metalbrain/hooks/operations/readAppendedLines.ts";
 export { readHookCalls } from "#metalbrain/hooks/operations/readHookCalls.ts";
-export { readHookTimes } from "#metalbrain/hooks/operations/readHookTimes.ts";
+export { readHookTrace } from "#metalbrain/hooks/operations/readHookTrace.ts";
+export { readHookUsage } from "#metalbrain/hooks/operations/readHookUsage.ts";
 export { readModelFacts } from "#metalbrain/hooks/operations/readModelFacts.ts";
 export { readShippedJson } from "#metalbrain/hooks/operations/readShippedJson.ts";
 export { readThoroughnessLimits } from "#metalbrain/hooks/operations/readThoroughnessLimits.ts";
@@ -31,6 +32,7 @@ export { isRecord } from "#metalbrain/hooks/utils/isRecord.ts";
 export { isText } from "#metalbrain/hooks/utils/isText.ts";
 export { isThoroughnessLevel } from "#metalbrain/hooks/utils/isThoroughnessLevel.ts";
 export { measureContext } from "#metalbrain/hooks/utils/measureContext.ts";
+export { omitHostTime } from "#metalbrain/hooks/utils/omitHostTime.ts";
 export { parseHookCall } from "#metalbrain/hooks/utils/parseHookCall.ts";
 export { parseModelFacts } from "#metalbrain/hooks/utils/parseModelFacts.ts";
 export { parseThoroughnessLimits } from "#metalbrain/hooks/utils/parseThoroughnessLimits.ts";
@@ -38,6 +40,7 @@ export { parseThoroughnessState } from "#metalbrain/hooks/utils/parseThoroughnes
 export { priceMessage } from "#metalbrain/hooks/utils/priceMessage.ts";
 export { priceTokens } from "#metalbrain/hooks/utils/priceTokens.ts";
 export { resolveHookDirectory } from "#metalbrain/hooks/utils/resolveHookDirectory.ts";
+export { sumHookTimes } from "#metalbrain/hooks/utils/sumHookTimes.ts";
 // @end
 
 // @barrel types

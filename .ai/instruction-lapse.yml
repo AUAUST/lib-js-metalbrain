@@ -5,6 +5,7 @@ taps:
   - {id: IL-7a23c0, at: 2026-12-28T00:20:25Z, note: "shape session: skill files, sources and a package manifest printed whole in five calls"}
   - {id: IL-7a23c0, at: 2026-12-28T01:28:59Z, note: unbounded command output}
   - {id: IL-0da07a, at: 2026-12-28T17:42:11Z, note: issues read through gh}
+  - {id: IL-06b174, at: 2026-12-28T20:41:36Z, note: issue read through gh}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from

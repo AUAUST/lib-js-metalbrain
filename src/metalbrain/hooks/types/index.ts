@@ -5,6 +5,8 @@ export type * from "#metalbrain/hooks/types/HookContext.ts";
 export type * from "#metalbrain/hooks/types/HookPart.ts";
 export type * from "#metalbrain/hooks/types/HookSpan.ts";
 export type * from "#metalbrain/hooks/types/HookTimes.ts";
+export type * from "#metalbrain/hooks/types/HookTrace.ts";
+export type * from "#metalbrain/hooks/types/HookUsage.ts";
 export type * from "#metalbrain/hooks/types/MessagePrice.ts";
 export type * from "#metalbrain/hooks/types/MessageTokens.ts";
 export type * from "#metalbrain/hooks/types/ModelFact.ts";

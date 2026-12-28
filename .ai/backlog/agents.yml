@@ -6,6 +6,7 @@ taps:
   - {id: BL-e3a05c, at: 2026-12-22T00:40:29Z, note: "Corrects the 2026-12-22 note: two workers, not three, thoroughness-stopped and were refused once before the hand-back passed"}
   - {id: BL-65a246, at: 2026-12-24T15:38:58Z, note: "until fixed, dispatching.md keeps 'each ready alone', and walk check prints Followers no instruction explains"}
   - {id: BL-e0b8ed, at: 2026-12-28T19:51:37Z, note: An error the agent just caused is quick to fix; one met at the gate has a fresh agent read the code again}
+  - {id: BL-9b08f9, at: 2026-12-28T20:40:02Z, note: "Fourteen warnings came with one subagent hand-back while the session ran three short commands, 2026-12-28: they follow the subagent's calls"}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing
@@ -284,3 +285,19 @@ entries:
       - "Each call already leaves its times by part and the machine load in its session statistics, seen 2026-12-28 at 0cd3831: the data to compare"
       - "A baseline over recent calls alone follows a gradual slowdown and hides it, reasoned 2026-12-28: weigh the period compared"
     created: 2026-12-28T20:23:14Z
+  - id: BL-88d786
+    title: A scratch copy removal preview names only the latest stash
+    sites:
+      - src/metalbrain/scratch/operations/findUnsavedWork.ts
+    why: Older stashes are reachable only through the reflog, which the search for unsaved commits leaves out; whoever accepts the loss does not see them
+    want: The preview names every stash the copy holds
+    created: 2026-12-28T20:32:47Z
+  - id: BL-946611
+    title: Scratch copies left when a session ends are told to nobody
+    sites:
+      - src/metalbrain/scratch
+    why: "Waits for #82, whose events it would join; follows #74"
+    want: At a session's end, the user is told which copies it leaves, nothing being deleted
+    leads:
+      - Claude Code's `SessionEnd` cannot block, shows its errors to the user alone and gives all its hooks 1.5 s, documentation read in part 2026-12-28
+    created: 2026-12-28T20:39:57Z

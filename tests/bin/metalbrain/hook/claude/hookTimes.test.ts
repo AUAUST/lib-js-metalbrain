@@ -10,13 +10,30 @@ const edit = {
   tool_input: { file_path: "package.json" },
 };
 
-const slowHost = `
+const sleep = `
   import { execFile } from "node:child_process";
   import { promisify } from "node:util";
 
+  function sleep() {
+    return promisify(execFile)("sleep", ["3"]);
+  }
+`;
+
+const slowConfig = `
+  ${sleep}
+  import { host } from "./host.mjs";
+
+  await sleep();
+
+  export default { host };
+`;
+
+const slowHost = `
+  ${sleep}
+
   export const host = {
     async lintEdit() {
-      await promisify(execFile)("sleep", ["3"]);
+      await sleep();
 
       return "lint says no";
     },
@@ -28,14 +45,14 @@ test(
   () => {
     const project = createHookedProject();
 
-    project.write(".config/host.mjs", slowHost);
+    project.write(".config/metalbrain.mjs", slowConfig);
 
     const first = project.trace(["PostToolUse", "lintEdit"], edit);
 
     const output = JSON.parse(first.stdout) as Record<string, unknown>;
 
     expect(output.systemMessage).toMatch(
-      /^metalbrain's lintEdit hook held the agent \d\.\d s, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
+      /^metalbrain's lintEdit hook held the agent \d\.\d s, the host's checks aside, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
     );
 
     expect(output.hookSpecificOutput).toStrictEqual({
@@ -120,7 +137,7 @@ test(
   () => {
     const project = createHookedProject();
 
-    project.write(".config/host.mjs", slowHost);
+    project.write(".config/metalbrain.mjs", slowConfig);
 
     const slow = project.trace(["PostToolUse", "lintEdit"], {
       ...edit,
@@ -139,13 +156,39 @@ test(
 
     expect(JSON.parse(next.stdout)).toStrictEqual({
       systemMessage: expect.stringMatching(
-        /^metalbrain's lintEdit hook held the worker subagent `a1` \d\.\d s, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
+        /^metalbrain's lintEdit hook held the worker subagent `a1` \d\.\d s, the host's checks aside, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
       ) as unknown,
     });
 
     const later = project.trace(hookCalls.guard, hookCalls.runs("ls"));
 
     expect(later.stdout).toBe("");
+  },
+  binaryTimeout,
+);
+
+test(
+  "tells nothing of a hook slow through its host's checks alone, whose time it still shows",
+  () => {
+    const project = createHookedProject();
+
+    project.write(".config/host.mjs", slowHost);
+
+    const slow = project.trace(["PostToolUse", "lintEdit"], edit);
+
+    expect(slow.stdout).toContain("lint says no");
+    expect(slow.stdout).not.toContain("systemMessage");
+
+    const shown = runExecutable(project.root, [
+      "metalbrain",
+      "agents",
+      "hooks",
+      "session",
+    ]);
+
+    expect(shown.stdout).toMatch(
+      /PostToolUse lintEdit \| Edit \| answered .* sleep 3\d{3} \| sleep \|/v,
+    );
   },
   binaryTimeout,
 );

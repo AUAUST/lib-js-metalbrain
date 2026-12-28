@@ -61,6 +61,7 @@ export const hookNoticesFile = "notices.txt" satisfies File;
 export const hookMeasurePrefix = "metalbrain:hook:";
 
 /**
- * Milliseconds past which the user is told of a hook call holding an agent.
+ * Milliseconds past which the user is told of a hook call holding an agent, its
+ * host's checks left out.
  */
 export const slowHookTime = 1000;

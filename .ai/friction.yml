@@ -332,3 +332,8 @@ entries:
     tried: planning issue check on four issues, then dispatching a worker on them
     stopped: a 10s connect timeout on any one request fails the whole check, and the dispatch hook with it, while curl answered; passed after caching the plan tree and retrying
     created: 2026-12-28T14:02:59Z
+  - id: FR-6cd968
+    subject: worker briefed with several issues lands one per run
+    tried: "briefing #67 to #72 together, three workers in a row"
+    stopped: "each ended on a thoroughness stop after one outcome, #69 with #70, then #68, then #67; a new worker was dispatched for the rest each time"
+    created: 2026-12-28T14:21:24Z

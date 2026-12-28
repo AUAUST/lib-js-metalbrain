@@ -56,5 +56,11 @@ export async function checkShellTraps(
     },
   );
 
-  return findShellTrap(command, finders);
+  try {
+    return findShellTrap(command, finders);
+  } catch (error) {
+    fail(error);
+
+    return findShellTrap(command);
+  }
 }

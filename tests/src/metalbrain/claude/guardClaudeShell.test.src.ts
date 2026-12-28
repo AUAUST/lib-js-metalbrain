@@ -110,6 +110,33 @@ test("denies a trap its host states for its own program", async () => {
   ).resolves.toEqual({ decision: "deny", reason: "skiff needs a harbour" });
 });
 
+test("denies its own trap when one its host states fails", async () => {
+  const trap = {
+    words: ["skiff"],
+    load: () => {
+      return Promise.resolve(() => {
+        throw new Error("skiff sank");
+      });
+    },
+  };
+
+  await expect(
+    guard(
+      "pnpm skiff sail; npx prettier x.md",
+      createOwnHosts(createTestReporter, {
+        listBinaryTraps: () => {
+          return [trap];
+        },
+      }).claudeHost,
+    ),
+  ).resolves.toEqual({
+    decision: "deny",
+    reason: expect.stringMatching(
+      /pnpm exec <bin>.*\n.*`shellTraps` \(core\): skiff sank/v,
+    ),
+  });
+});
+
 test("loads no trap for a git command holding no trap's word", async () => {
   const trap = createSkiffTrap();
 

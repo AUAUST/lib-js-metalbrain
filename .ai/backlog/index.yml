@@ -125,7 +125,6 @@ instruction-files:
     - BL-aab2db
     - BL-633e23
     - BL-befa1c
-    - BL-55e0e7
     - BL-c47a24
     - BL-62d3b7
     - BL-2ebb5e
@@ -138,6 +137,8 @@ instruction-files:
     - BL-ceaf22
     - BL-612c0e
     - BL-540a3b
+    - BL-1de6cb
+    - BL-83ad0a
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:

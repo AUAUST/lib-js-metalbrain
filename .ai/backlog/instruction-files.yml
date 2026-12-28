@@ -217,15 +217,6 @@ entries:
     facts:
       - "With skills/merging renamed in source, gate --worktree failed sync --check on 2026-12-26: no skill reviewing, merging.md unresolved."
     created: 2026-12-26T18:09:02Z
-  - id: BL-55e0e7
-    title: A rule naming an unknown reader registers without an error
-    sites:
-      - src/metalbrain/instructions/operations/createInstructionRegistry.ts
-    why: A stale name silently leaves the rule out of what the renamed skill reads
-    want: Loading the contribution names the unknown reader and its likely replacement
-    facts:
-      - collectRuleReadings takes any reader name; only findReadingViolations, run by the agent file check, reports one (read, 2026-12-26)
-    created: 2026-12-26T21:39:32Z
   - id: BL-c47a24
     title: Adding a skill naming the issues rule fails fragment-files without the command installing that rule
     sites:
@@ -316,3 +307,19 @@ entries:
     title: A later sync part writing unmarked rules fails word-caps as project text
     why: seen with a trial fifth part writing into .claude/rules, 2026-12-28 at 572470d
     created: 2026-12-28T16:01:09Z
+  - id: BL-1de6cb
+    title: Nexus names a refused entry only by its position inside a message
+    sites:
+      - src/metalbrain/instructions/operations/collectContributors.ts
+    why: metalbrain compares names written and read to know which installed files to keep, and its warning no longer names the instruction
+    want: nexus, their owner, gives the position and name as fields of the finding; metalbrain then drops its comparison
+    facts:
+      - nexus 0.0.3 states a refused entry position in the finding key and message alone (types and run, 5628126)
+    created: 2026-12-28T17:46:02Z
+  - id: BL-83ad0a
+    title: Engrenage refuses an inline extension holding instructions without naming the config option for them
+    sites:
+      - AUAUST/lib-js-metalbrain#37
+    why: "waits on #37, which adds that option; engrenage owns the message"
+    want: the refusal points to the metalbrain option instructions
+    created: 2026-12-28T17:46:04Z

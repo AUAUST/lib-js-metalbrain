@@ -261,3 +261,8 @@ entries:
     tried: committing with an 80-character subject
     stopped: refused at 72 only after the whole gate ran; shortened it and ran the gate again
     created: 2026-12-27T23:23:30Z
+  - id: FR-459abb
+    subject: commit gate on a base with a failing test
+    tried: committing work whose files the test covers
+    stopped: the test fails at the base commit too; left uncommitted
+    created: 2026-12-28T00:29:42Z

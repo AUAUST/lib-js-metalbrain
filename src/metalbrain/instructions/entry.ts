@@ -47,6 +47,7 @@ export type {
   GeneratedFrontmatter,
   GeneratedRule,
   HarnessFiles,
+  InstructionContribution,
   InstructionEntry,
   InstructionFormatter,
   InstructionHint,

@@ -133,6 +133,18 @@ describe("a configuration failing to load", { timeout: binaryTimeout }, () => {
     expect(output.permissionDecisionReason.split(cause)).toHaveLength(2);
   });
 
+  test("keeps refusing a git command it cannot read", () => {
+    const { hookSpecificOutput: output } = JSON.parse(
+      runHook(
+        createProject(),
+        ["PreToolUse", "guardToolUse"],
+        bash("git status ${=d}"),
+      ),
+    ) as { hookSpecificOutput: { permissionDecision: string } };
+
+    expect(output.permissionDecision).toBe("deny");
+  });
+
   test("keeps recording the files an agent's shell call changes", () => {
     const project = createProject();
 

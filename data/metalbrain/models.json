@@ -18,37 +18,43 @@
       "id": "pricing",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "title": "Pricing",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "models",
       "url": "https://platform.claude.com/docs/en/models/overview",
       "title": "Models overview",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "prompt-caching",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "title": "Prompt caching",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "context-windows",
       "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
       "title": "Context windows",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "fast-mode",
       "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
       "title": "Fast mode (API)",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "batch",
       "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
       "title": "Batch processing",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "compaction-on-demand",
@@ -66,7 +72,8 @@
       "id": "deprecations",
       "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
       "title": "Model deprecations",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "cc-costs",
@@ -78,13 +85,15 @@
       "id": "cc-model-config",
       "url": "https://code.claude.com/docs/en/model-config.md",
       "title": "Claude Code: model configuration",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "cc-prompt-caching",
       "url": "https://code.claude.com/docs/en/prompt-caching.md",
       "title": "Claude Code: prompt caching",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "cc-context-window",
@@ -96,13 +105,26 @@
       "id": "cc-fast-mode",
       "url": "https://code.claude.com/docs/en/fast-mode.md",
       "title": "Claude Code: fast mode",
-      "readOn": "2026-11-20"
+      "readOn": "2026-11-20",
+      "readFor56On": "2026-12-28"
     },
     {
       "id": "claude-api-skill",
       "url": "bundled skill claude-api (no URL; model table cached 2026-11-03 per the skill)",
       "title": "Bundled claude-api skill",
       "readOn": "2026-11-20"
+    },
+    {
+      "id": "opus-5-6",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "title": "Claude Opus 5.6",
+      "readOn": "2026-12-28"
+    },
+    {
+      "id": "sonnet-5-6",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "title": "Claude Sonnet 5.6",
+      "readOn": "2026-12-28"
     }
   ],
   "billing": {
@@ -228,7 +250,12 @@
         },
         {
           "multiplier": 0.05,
-          "models": ["claude-opus-5-5", "claude-sonnet-5-5"]
+          "models": [
+            "claude-opus-5-6",
+            "claude-opus-5-5",
+            "claude-sonnet-5-6",
+            "claude-sonnet-5-5"
+          ]
         }
       ],
       "sourceIds": ["pricing", "prompt-caching"],
@@ -273,7 +300,8 @@
           "claude-opus-4-7",
           "claude-opus-4-6",
           "claude-sonnet-4-6"
-        ]
+        ],
+        "unsupportedModels": ["claude-opus-5-6", "claude-sonnet-5-6"]
       },
       "explicitInputOutputPrices": "Pricing page lists batch input/output for every model, each exactly 0.5x standard (Haiku 5.5 also 0.5x for both prompt-length tiers).",
       "cachePricesInBatch": "Not listed explicitly; 0.5x of the standard cache prices by the stacking statement.",
@@ -288,7 +316,7 @@
       "usageValues": ["fast", "standard"],
       "multiplierOnStandardInputOutput": 2.0,
       "multiplierInferred": true,
-      "multiplierNote": "Fable 5.2/Mythos 5.2 16/80 vs 8/40, Opus 5.5 8/40 vs 4/20, Opus 5/4.8 10/50 vs 5/25: all exactly 2x; the docs call it 'a multiplier on standard rates' without stating 2x. The claude-api skill does say 2x for Opus 5.5.",
+      "multiplierNote": "Fable 5.2/Mythos 5.2 16/80 vs 8/40, Opus 5.6 and Opus 5.5 8/40 vs 4/20, Opus 5/4.8 10/50 vs 5/25: all exactly 2x; the docs call it 'a multiplier on standard rates' without stating 2x. The claude-api skill does say 2x for Opus 5.5.",
       "flatAcrossContext": "Applies across the full context window, including requests over 200K input tokens.",
       "cacheStacking": "Cache multipliers apply on top of fast pricing.",
       "separateCache": true,
@@ -301,6 +329,16 @@
           {
             "model": "claude-opus-4-8",
             "removalDate": "2026-11-30"
+          }
+        ],
+        "cloudPlatformsOnly": [
+          {
+            "model": "claude-opus-5-6",
+            "platforms": [
+              "Claude Models on Google Cloud (Anthropic managed)",
+              "Claude Models on Google Cloud (Google managed), at prices Google Cloud sets"
+            ],
+            "elsewhere": "Claude Code runs it at standard speed with /fast on."
           }
         ]
       },
@@ -336,6 +374,9 @@
     "toolUseOverheadTokens": {
       "note": "System prompt tokens the API adds when tools are present (tool_choice auto/none; any/tool in parentheses).",
       "byModel": {
+        "claude-opus-5-6": {
+          "autoNone": 285
+        },
         "claude-opus-5-5": {
           "autoNone": 286
         },
@@ -358,6 +399,9 @@
         "claude-opus-4-5-20251101": {
           "autoNone": 496,
           "anyTool": 588
+        },
+        "claude-sonnet-5-6": {
+          "autoNone": 285
         },
         "claude-sonnet-5-5": {
           "autoNone": 286
@@ -407,10 +451,10 @@
   "claudeCode": {
     "modelAliases": {
       "anthropicApi": {
-        "default": "claude-opus-5-5",
-        "best": "claude-opus-5-5",
-        "opus": "claude-opus-5-5",
-        "sonnet": "claude-sonnet-5-5",
+        "default": "claude-opus-5-6",
+        "best": "claude-opus-5-6",
+        "opus": "claude-opus-5-6",
+        "sonnet": "claude-sonnet-5-6",
         "haiku": "claude-haiku-5-5",
         "fable": "claude-fable-5-2",
         "opusplan": "opus in plan mode, sonnet otherwise"
@@ -418,28 +462,32 @@
       "claudeAppsGatewayFable": "claude-fable-5",
       "otherProviders": {
         "Claude Platform on AWS": {
-          "opus": "Opus 5.5",
-          "sonnet": "Sonnet 4.6",
+          "opus": "Opus 5.6",
+          "sonnet": "Sonnet 5.6",
           "haiku": "Haiku 4.5"
         },
         "Claude Models on Google Cloud (Anthropic managed)": {
-          "opus": "Opus 5.5",
-          "sonnet": "Sonnet 5.5",
+          "opus": "Opus 5.6",
+          "sonnet": "Sonnet 5.6",
           "haiku": "Haiku 4.5"
         },
         "Amazon Bedrock / Google Cloud Agent Platform": {
-          "opus": "Opus 5.5",
-          "sonnet": "Sonnet 4.5",
+          "opus": "Opus 5.6",
+          "sonnet": "Sonnet 5.6",
           "haiku": "Haiku 4.5"
         },
         "Microsoft Foundry": {
-          "opus": "Opus 4.6",
-          "sonnet": "Sonnet 4.5",
+          "opus": "Opus 5.6",
+          "sonnet": "Sonnet 5.6",
           "haiku": "Haiku 4.5",
-          "default": "Sonnet 4.5"
+          "default": "Sonnet 5.6"
         }
       },
       "versionHistory": [
+        {
+          "claudeCodeVersion": "2.1.354",
+          "change": "opus -> Opus 5.6; sonnet -> Sonnet 5.6"
+        },
         {
           "claudeCodeVersion": "2.1.321",
           "change": "fable -> Fable 5.2; best -> same as opus"
@@ -476,7 +524,8 @@
       "suffix": "[1m] selects the 1M window for Opus 4.6 / Sonnet 4.6; no effect on models with a native 1M window. The suffix is stripped before the ID is sent, so transcripts carry the plain model ID.",
       "suffixStrippedInferred": false,
       "sourceIds": ["cc-model-config"],
-      "inferred": false
+      "inferred": false,
+      "enterpriseDefault": "claude-opus-5-5"
     },
     "contextWindow": {
       "native1M": [
@@ -520,7 +569,16 @@
       "compactionCost": "The summarization is a separate request that repeats the system prompt, tools and history; warm cache reads the prefix, a cold cache reprocesses it as uncached input.",
       "afterCompaction": "The next request rebuilds the conversation cache; re-reads up to 5 recent files (over 5,000 tokens: path only); skill bodies capped 5,000 each / 25,000 total.",
       "statusLineNote": "status line used_percentage measures against the model's full window, not the compaction trigger.",
-      "sourceIds": ["cc-model-config", "cc-context-window", "cc-prompt-caching"]
+      "sourceIds": [
+        "cc-model-config",
+        "cc-context-window",
+        "cc-prompt-caching"
+      ],
+      "models56": {
+        "windowTokens": 400000,
+        "triggerTokens": 367000,
+        "fromClaudeCodeVersion": "2.1.334"
+      }
     },
     "promptCacheTtl": {
       "mainConversation": {
@@ -556,7 +614,9 @@
     "effortDefaults": {
       "claudeCode": {
         "fable-5.2": "medium",
+        "opus-5.6": "medium",
         "opus-5.5": "medium",
+        "sonnet-5.6": "medium",
         "sonnet-5.5": "medium",
         "haiku-5.5": "medium",
         "opus-4.7": "xhigh",
@@ -564,11 +624,13 @@
       },
       "api": {
         "fable-5.2": "high",
+        "opus-5.6": "medium",
         "opus-5.5": "medium",
+        "sonnet-5.6": "medium",
         "sonnet-5.5": "high",
         "haiku-5.5": "medium"
       },
-      "cacheNote": "Changing effort mid-session keeps the cache on Fable 5.1+, Opus 5.5, Sonnet 5.5, Haiku 5.5 with API key or subscription; elsewhere it invalidates the cache.",
+      "cacheNote": "Changing effort mid-session keeps the cache on Fable 5.1+, Opus 5.5+, Sonnet 5.5+, Haiku 5.5 with API key or subscription; elsewhere it invalidates the cache.",
       "sourceIds": ["cc-model-config", "models", "cc-prompt-caching"],
       "inferred": false
     },
@@ -591,8 +653,10 @@
         "claude-mythos-5-2",
         "claude-fable-5-1",
         "claude-mythos-5-1",
+        "claude-opus-5-6",
         "claude-opus-5-5",
         "claude-opus-5",
+        "claude-sonnet-5-6",
         "claude-sonnet-5-5",
         "claude-fable-5",
         "claude-mythos-5",
@@ -975,6 +1039,75 @@
         }
       ]
     },
+    "claude-opus-5-6": {
+      "displayName": "Claude Opus 5.6",
+      "family": "opus",
+      "aliases": [],
+      "status": "active",
+      "availability": "general",
+      "lifecycle": {
+        "deprecatedOn": null,
+        "retiresNotBefore": "2027-12-21",
+        "retiredOn": null
+      },
+      "tokenizer": "new-4.7+",
+      "cacheReadMultiplier": 0.05,
+      "minCacheableTokens": 512,
+      "supportsBatch": true,
+      "sourceIds": [
+        "pricing",
+        "models",
+        "deprecations",
+        "prompt-caching",
+        "context-windows",
+        "opus-5-6"
+      ],
+      "defaultEffortApi": "medium",
+      "defaultEffortClaudeCode": "medium",
+      "claudeCodeAlias": "opus",
+      "thinkingAlwaysOn": true,
+      "claudeCodeAutoCompactTokens": 367000,
+      "claudeCodeAutoCompactInferred": false,
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "tiers": [
+        {
+          "name": "standard",
+          "condition": {},
+          "prices": {
+            "input": 4,
+            "cacheWrite5m": 5,
+            "cacheWrite1h": 8,
+            "cacheRead": 0.2,
+            "output": 20
+          },
+          "sourceIds": ["pricing"],
+          "inferred": false,
+          "inferredFields": []
+        },
+        {
+          "name": "fast",
+          "condition": {
+            "speed": "fast"
+          },
+          "prices": {
+            "input": 8,
+            "cacheWrite5m": 10.0,
+            "cacheWrite1h": 16,
+            "cacheRead": 0.4,
+            "output": 40
+          },
+          "sourceIds": ["pricing", "fast-mode"],
+          "inferred": true,
+          "inferredFields": [
+            "prices.cacheWrite5mPerMTok",
+            "prices.cacheWrite1hPerMTok",
+            "prices.cacheReadPerMTok"
+          ],
+          "note": "On the Claude API this model has no fast mode; these prices apply on Claude Models on Google Cloud (Anthropic managed). Input/output are listed on the pricing page; cache prices derived: the pricing page says caching multipliers apply on top of fast mode pricing."
+        }
+      ]
+    },
     "claude-opus-5-5": {
       "displayName": "Claude Opus 5.5",
       "family": "opus",
@@ -999,7 +1132,6 @@
       ],
       "defaultEffortApi": "medium",
       "defaultEffortClaudeCode": "medium",
-      "claudeCodeAlias": "opus",
       "thinkingAlwaysOn": true,
       "claudeCodeAutoCompactTokens": 967000,
       "claudeCodeAutoCompactInferred": false,
@@ -1392,6 +1524,54 @@
         }
       ]
     },
+    "claude-sonnet-5-6": {
+      "displayName": "Claude Sonnet 5.6",
+      "family": "sonnet",
+      "aliases": [],
+      "status": "active",
+      "availability": "general",
+      "lifecycle": {
+        "deprecatedOn": null,
+        "retiresNotBefore": "2027-12-21",
+        "retiredOn": null
+      },
+      "tokenizer": "new-4.7+",
+      "cacheReadMultiplier": 0.05,
+      "minCacheableTokens": 512,
+      "supportsBatch": true,
+      "sourceIds": [
+        "pricing",
+        "models",
+        "deprecations",
+        "prompt-caching",
+        "context-windows",
+        "sonnet-5-6"
+      ],
+      "defaultEffortApi": "medium",
+      "defaultEffortClaudeCode": "medium",
+      "claudeCodeAlias": "sonnet",
+      "claudeCodeAutoCompactTokens": 367000,
+      "claudeCodeAutoCompactInferred": false,
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "tiers": [
+        {
+          "name": "standard",
+          "condition": {},
+          "prices": {
+            "input": 2,
+            "cacheWrite5m": 2.5,
+            "cacheWrite1h": 4,
+            "cacheRead": 0.1,
+            "output": 10
+          },
+          "sourceIds": ["pricing"],
+          "inferred": false,
+          "inferredFields": []
+        }
+      ],
+      "thinkingAlwaysOn": true
+    },
     "claude-sonnet-5-5": {
       "displayName": "Claude Sonnet 5.5",
       "family": "sonnet",
@@ -1416,7 +1596,6 @@
       ],
       "defaultEffortApi": "high",
       "defaultEffortClaudeCode": "medium",
-      "claudeCodeAlias": "sonnet",
       "claudeCodeAutoCompactTokens": 967000,
       "claudeCodeAutoCompactInferred": false,
       "contextWindow": 1000000,

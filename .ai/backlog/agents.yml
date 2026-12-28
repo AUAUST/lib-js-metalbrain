@@ -209,11 +209,10 @@ entries:
       - Claude Code 2.1.354 sent that reminder to an Opus 5.6 main session, and to none of 18 Opus 5.6 subagents (transcripts, 2026-12-21 to 12-22).
     created: 2026-12-22T00:39:47Z
   - id: BL-47e6cb
-    title: The model facts lack the 5.6 models, so their runs have no cost
+    title: The instruction-writing model facts lack the 5.6 models
     sites:
-      - data/metalbrain/models.json
       - data/metalbrain/skills/instruction-writing/model-facts.md
-    want: Facts, prices and prompting guidance cover Opus 5.6 and Sonnet 5.6.
+    want: Prompting guidance covers Opus 5.6 and Sonnet 5.6.
     facts:
       - Opus 5.6 is the default Opus on most plans since Claude Code 2.1.354, at $4/$20 per Mtok (Claude Code changelog).
     created: 2026-12-22T00:39:49Z
@@ -246,3 +245,11 @@ entries:
     want: Each mechanism compared with an MCP server by need solved, cost in every session and runtimes covered
     done: Each one kept or replaced on a named gain
     created: 2026-12-27T19:43:13Z
+  - id: BL-d1261e
+    title: The model facts state 967K as the default auto-compaction of 1M models
+    sites:
+      - data/metalbrain/models.json
+    want: Each native 1M model states its current default trigger.
+    facts:
+      - Claude Code compacts native 1M models at about 367K tokens by default since 2.1.334 (code.claude.com/docs/en/model-config, read 2026-12-28).
+    created: 2026-12-28T00:28:54Z

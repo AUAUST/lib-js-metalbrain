@@ -86,14 +86,12 @@ export const claudeHooks = [
     event: "PostToolUse",
     matcher: "Bash",
     args: "hook claude PostToolUse limitOutput",
-    async: true,
     program: metalbrainHook,
   },
   {
     event: "PostToolUse",
     matcher: "Edit|MultiEdit|Write",
     args: "hook claude PostToolUse lintEdit",
-    async: true,
     program: metalbrainHook,
   },
   {

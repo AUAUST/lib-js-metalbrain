@@ -44,7 +44,10 @@ async function guardBash(
   { cwd, command }: { readonly cwd: string; readonly command: string },
   skip: (error: unknown) => undefined,
 ): Promise<HookVerdict | undefined> {
-  if (/\bgit\b/.test(command)) {
+  const namesGit = /\bgit\b/.test(command);
+  const namesIssues = /\bgh\b/.test(command) && /issue/i.test(command);
+
+  if (namesGit) {
     const {
       guardGit,
     } = await import("#metalbrain/claude/checks/operations/guardGit.ts");
@@ -64,23 +67,27 @@ async function guardBash(
 
   const traps = (await listHostTraps().catch(skip)) ?? [];
 
-  if (holdsTrapWord(traps, command)) {
+  const isTrapped = holdsTrapWord(traps, command);
+
+  if (namesGit || namesIssues || isTrapped) {
     const {
       guardShell,
     } = await import("#metalbrain/claude/checks/operations/guardShell.ts");
 
-    const verdict = await guardShell(traps, payload).catch((error: unknown) => {
-      skip(error);
+    const verdict = await guardShell(isTrapped ? traps : [], payload).catch(
+      (error: unknown) => {
+        skip(error);
 
-      return guardShell([], payload);
-    });
+        return guardShell([], payload);
+      },
+    );
 
     if (verdict !== undefined) {
       return verdict;
     }
   }
 
-  if (!/\bgh\b/.test(command) || !/issue/i.test(command)) {
+  if (!namesIssues) {
     return;
   }
 

@@ -348,6 +348,22 @@ test("finds model facts through aliases and dated ids", async () => {
     facts.models["claude-sonnet-5-5"],
   );
 
+  expect(findModelFact(facts, "claude-opus-5-6")?.tiers[0]?.prices).toEqual({
+    input: 4,
+    cacheWrite5m: 5,
+    cacheWrite1h: 8,
+    cacheRead: 0.2,
+    output: 20,
+  });
+
+  expect(findModelFact(facts, "claude-sonnet-5-6")?.tiers[0]?.prices).toEqual({
+    input: 2,
+    cacheWrite5m: 2.5,
+    cacheWrite1h: 4,
+    cacheRead: 0.1,
+    output: 10,
+  });
+
   expect(findModelFact(facts, "claude-mystery-1")).toBeUndefined();
 });
 
@@ -512,8 +528,8 @@ test("a stop records the same issue whichever form its brief used", async () => 
     ),
   });
 
-  for (const index of forms.keys()) {
-    await recordRun(
+  function record(index: number) {
+    return recordRun(
       claudeHost,
       {
         session_id: "session",
@@ -528,6 +544,16 @@ test("a stop records the same issue whichever form its brief used", async () => 
       },
     );
   }
+
+  const unknown = forms.indexOf("gone.12");
+
+  for (const index of forms.keys()) {
+    if (index !== unknown) {
+      await record(index);
+    }
+  }
+
+  await expect(record(unknown)).rejects.toThrow("gone");
 
   const runs = await readAgentRuns(project.resolve(".ai/stats"));
 

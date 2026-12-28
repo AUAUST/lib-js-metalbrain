@@ -7,5 +7,5 @@ import type { Finding as OptionFinding } from "@auaust/nexus/options";
  */
 export type ProjectFinding = Pick<
   ExtensionFinding | OptionFinding,
-  "key" | "severity" | "message"
+  "key" | "severity" | "message" | "source"
 >;

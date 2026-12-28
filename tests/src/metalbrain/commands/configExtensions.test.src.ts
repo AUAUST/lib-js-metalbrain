@@ -189,6 +189,8 @@ describe("the packages metalbrain's config lists", () => {
     expect(findings.map(({ message }) => message)).toEqual([
       `The agent skill "guide" of ${name} is left out, holding the unknown kind "later". Update @auaust/metalbrain.`,
     ]);
+
+    expect(findings.map(({ source }) => source)).toEqual([name]);
   });
 
   test("keep out an instruction chosen by the bare name of one left out", async () => {

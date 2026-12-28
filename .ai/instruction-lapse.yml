@@ -2,6 +2,7 @@ taps:
   - {id: IL-f9ba29, at: 2026-12-27T08:31:09Z, note: unquoted globs in shell commands}
   - {id: IL-7a23c0, at: 2026-12-27T14:31:52Z, note: "reviewing 0.4.0: whole package.json, workflows and type diffs printed past 10k in several calls"}
   - {id: IL-06b174, at: 2026-12-27T23:02:46Z, note: issue read with gh instead of the planning command}
+  - {id: IL-7a23c0, at: 2026-12-28T00:20:25Z, note: "shape session: skill files, sources and a package manifest printed whole in five calls"}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from
@@ -53,3 +54,8 @@ entries:
     happened: whole files of both checkouts read in few calls, passing the standard limit before settling
     expected: signatures and call sites read first, bodies only where a finding needs them
     created: 2026-12-27T22:41:05Z
+  - id: IL-4bf450
+    subject: transcript search wider than the run searched
+    happened: an empty directory match let a scan read every project transcript, printing excerpts of another project
+    expected: the search stays on the session just run
+    created: 2026-12-28T00:30:19Z

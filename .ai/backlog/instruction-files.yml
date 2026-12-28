@@ -307,3 +307,15 @@ entries:
     facts:
       - refuseFileClashes reads the registry, which holds active instructions, installed or not (read, 20bd90c)
     created: 2026-12-27T22:32:22Z
+  - id: BL-78f5ff
+    title: A definition's condition on an extension of the hosting program reads as unknown, leaving its instruction out
+    sites:
+      - src/metalbrain/instructions/utils/listContributingPackages.ts
+      - src/metalbrain/commands/operations/listFeatures.ts
+    why: "A host names its features without their package, and never its inactive ones, so only a new host contract answers fully; #55 designs it. Left out of 0.5.1 for that, a file condition working around it."
+    want: A definition reads an extension, active or inactive, as the @extension marker does.
+    facts:
+      - listContributingPackages states one extension per package, the listed one, always active (read at a5279c8).
+    leads:
+      - Engrenage condition on tools/changesets left its changesets rule out, while testing .changeset/config.json rendered it (engrenage analyser-metalbrain-freeze.md, 2026-12-28).
+    created: 2026-12-28T00:20:22Z

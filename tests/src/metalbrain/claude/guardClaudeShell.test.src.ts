@@ -60,6 +60,7 @@ test.each([
   "sed -n 1p ${(f)x}",
   'kill 12 "',
   "gh issue view 1 ${=d}",
+  "for f in ${=d}; do git commit --no-verify -m $f; done",
 ])("denies %s, which it cannot read", async (command) => {
   await expect(guard(command)).resolves.toEqual({
     decision: "deny",
@@ -110,11 +111,11 @@ test("denies a trap its host states for its own program", async () => {
   ).resolves.toEqual({ decision: "deny", reason: "skiff needs a harbour" });
 });
 
-test("loads no trap for a command holding no trap's word", async () => {
+test("loads no trap for a git command holding no trap's word", async () => {
   const trap = createSkiffTrap();
 
   await guard(
-    "FOO=1 pnpm vitest --timeout=5 src/metalbrain/a.ts ~/.npm skiffs",
+    "FOO=1 git log; pnpm vitest --timeout=5 src/metalbrain/a.ts ~/.npm skiffs",
     {
       ...claudeHost,
       loadGuards: () => Promise.resolve({ listBinaryTraps: () => [trap] }),

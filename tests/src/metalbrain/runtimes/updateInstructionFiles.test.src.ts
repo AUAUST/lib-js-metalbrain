@@ -5,6 +5,10 @@ import { updateInstructionFiles } from "#metalbrain/runtimes";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
+function refuseWarning(message: string): never {
+  throw new Error(message);
+}
+
 async function sync(
   files: Record<string, string>,
   {
@@ -22,7 +26,10 @@ async function sync(
 
   const source = await loadOwnSource(project.root);
 
-  await updateInstructionFiles(await loadInstructionInputs(source));
+  await updateInstructionFiles({
+    ...(await loadInstructionInputs(source)),
+    warn: refuseWarning,
+  });
 
   return source.filesystem;
 }

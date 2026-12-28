@@ -8,6 +8,7 @@ import { declareClaudeOptions } from "#metalbrain/claude";
 import { extensionsSchema } from "#metalbrain/config/config/schemas/extensionsSchema.ts";
 import { factsSchema } from "#metalbrain/config/config/schemas/factsSchema.ts";
 import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
+import { instructionsSchema } from "#metalbrain/config/config/schemas/instructionsSchema.ts";
 import { declarePlanningOptions, repositorySchema } from "#metalbrain/github";
 import { declareAgentOptions } from "#metalbrain/runtimes";
 
@@ -51,6 +52,7 @@ export const metalbrainSchema = declareObject(
     ),
     extensions: extensionsSchema,
     facts: factsSchema,
+    instructions: instructionsSchema,
     host: hostSchema,
   },
   {

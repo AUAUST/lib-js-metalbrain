@@ -47,6 +47,9 @@ async function createHost() {
     describeOption(name: string) {
       return `\`${name}\` in the host's config`;
     },
+    warn(message: string) {
+      throw new Error(message);
+    },
   } as const;
 }
 

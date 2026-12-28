@@ -1,4 +1,6 @@
 purpose: The backlog, agent logs and debt markers, their IDs and commands.
+taps:
+  - {id: BL-e6f656, at: 2026-12-28T18:27:17Z, note: "More markers name code this repository lacks: formatWordCapFinding.ts:3 and throwViolations.ts:1 in records/utils, instructions/constants.ts:55 (analyser, 2026-12-28, at 51a8165)"}
 entries:
   - id: BL-511109
     title: A tap whose entry another branch closed fails the record check after a union merge, and no command removes it

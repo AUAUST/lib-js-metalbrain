@@ -34,6 +34,7 @@ import {
 import { writeRecordIndex } from "#metalbrain/records";
 import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
+import { installProjectInstructions } from "#metalbrain/runtimes/operations/installProjectInstructions.ts";
 import { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles.ts";
 import { listPlacedGlobs } from "#metalbrain/runtimes/utils/listPlacedGlobs.ts";
 import type { Filesystem } from "#metalbrain/files";
@@ -252,6 +253,10 @@ export async function updateInstructionFiles(config: {
    * Where the host sets the option `name`, as messages say it.
    */
   describeOption(name: "preferred"): string;
+  /**
+   * Told of each file kept in the place of an instruction the project states.
+   */
+  warn(message: string): void;
 }): Promise<void> {
   const { root, filesystem } = config.workspace;
 
@@ -303,6 +308,13 @@ export async function updateInstructionFiles(config: {
   }
 
   const templates = await getInstructionTemplates(config);
+
+  await installProjectInstructions({
+    ...config,
+    filesystem,
+    instructionFiles,
+    templates,
+  });
 
   for (const { files } of templates.agents) {
     for (const { file, content, reference, frontmatter } of files) {

@@ -23,11 +23,13 @@ import { listVisibilities } from "#metalbrain/commands/utils/listVisibilities.ts
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
 import {
   collectContributors,
+  createProjectContributor,
   getPackageName,
   listContributedInstructions,
   listContributingPackages,
   listDeclaredFacts,
   listPublishedDocuments,
+  refuseProjectMistakes,
   resolveFacts,
 } from "#metalbrain/instructions";
 import { gitReader } from "#metalbrain/planning";
@@ -83,23 +85,39 @@ export async function createConfigSource(
   }
 
   /**
-   * Planning and the packages the config lists, with what it takes of each.
+   * Planning, the packages the config lists, with what it takes of each, and the
+   * instructions it states.
    */
   const loadContributors = once(async () => {
-    const [
-      { planning },
-      listed,
-    ] = await Promise.all([config.loadGithub(), config.loadExtensions()]);
+    const [{ planning }, listed, { instructions }] = await Promise.all([
+      config.loadGithub(),
+      config.loadExtensions(),
+      config.loadAgents(),
+    ]);
 
-    return collectContributors(
+    const registry = await collectContributors(
       [createPlanningContributor(textPackage, planning)],
       {
         root,
         source: configFile,
         listed,
+        project: (
+          instructions &&
+          (await createProjectContributor(instructions, {
+            root,
+            source: configFile,
+          }))
+        ),
         locateExport: host.locateExport,
       },
     );
+
+    await refuseProjectMistakes(registry, {
+      source: configFile,
+      ownRoot: textPackage.root,
+    });
+
+    return registry;
   });
 
   /**

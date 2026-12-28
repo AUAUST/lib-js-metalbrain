@@ -29,6 +29,7 @@ export { createDefinitionHost } from "#metalbrain/instructions/operations/create
 export { createDocumentHost } from "#metalbrain/instructions/operations/createDocumentHost.ts";
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 export { createLoadPlan } from "#metalbrain/instructions/operations/createLoadPlan.ts";
+export { createProjectContributor } from "#metalbrain/instructions/operations/createProjectContributor.ts";
 export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
 export { findCitationViolations } from "#metalbrain/instructions/operations/findCitationViolations.ts";
 export { findContributorViolations } from "#metalbrain/instructions/operations/findContributorViolations.ts";
@@ -56,6 +57,7 @@ export { parseInstruction } from "#metalbrain/instructions/operations/parseInstr
 export { readDefinedText } from "#metalbrain/instructions/operations/readDefinedText.ts";
 export { readMarkdownText } from "#metalbrain/instructions/operations/readMarkdownText.ts";
 export { refuseFileClashes } from "#metalbrain/instructions/operations/refuseFileClashes.ts";
+export { refuseProjectMistakes } from "#metalbrain/instructions/operations/refuseProjectMistakes.ts";
 export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
 export { renameReferences } from "#metalbrain/instructions/operations/renameReferences.ts";

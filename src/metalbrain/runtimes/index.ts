@@ -14,6 +14,7 @@ export { findUnreadSkills } from "#metalbrain/runtimes/operations/findUnreadSkil
 export { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 export { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 export { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+export { installProjectInstructions } from "#metalbrain/runtimes/operations/installProjectInstructions.ts";
 export { listAgentSessions } from "#metalbrain/runtimes/operations/listAgentSessions.ts";
 export { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles.ts";
 export { readAgentProgress } from "#metalbrain/runtimes/operations/readAgentProgress.ts";

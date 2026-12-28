@@ -59,21 +59,23 @@ export async function writeInstructionFiles(
 
   const inputs = await loadInstructionInputs(source);
 
+  function warn(message: string) {
+    source.reporter.warn(message);
+  }
+
   if (includes(parts, "generated-rules")) {
     await writeRules(source, inputs);
   }
 
   if (includes(parts, "instructions")) {
-    await updateInstructionFiles(inputs);
+    await updateInstructionFiles({ ...inputs, warn });
   }
 
   if (includes(parts, "references")) {
     await fillReferenceBlocks({
       ...inputs,
       directives: agents.foreignDirectives,
-      warn(message) {
-        source.reporter.warn(message);
-      },
+      warn,
     });
   }
 }

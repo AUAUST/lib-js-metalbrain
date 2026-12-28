@@ -1,8 +1,13 @@
+import { relative } from "node:path";
+
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
+import { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
 import {
   locateInstruction as locate,
+  readPackageName,
   type InstructionOrigin,
 } from "#metalbrain/instructions";
+import { projectOwner } from "#metalbrain/instructions/constants";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { File } from "#types";
 
@@ -16,6 +21,19 @@ export async function locateInstruction(
   file: File,
 ): Promise<InstructionOrigin> {
   const { root } = source;
+
+  if (readPackageName(reference) === projectOwner) {
+    const instructions = await loadInstructionRegistry(source);
+
+    const text = instructions.find((instruction) => {
+      return instruction.reference === reference;
+    });
+
+    return {
+      source: text === undefined ? reference : relative(root, text.source),
+      contributor: undefined,
+    };
+  }
 
   const { snippetsDir } = await source.loadAgents();
 

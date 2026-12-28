@@ -66,3 +66,13 @@ entries:
     happened: a brief opened with its Backlog line before its Issue line; the dispatch was refused and sent again
     expected: Issue line first, as the brief format orders
     created: 2026-12-28T17:38:10Z
+  - id: IL-9e0bd8
+    subject: commit with hooks disabled in a scratch copy
+    happened: ran git commit with core.hooksPath=/dev/null in a scratch copy; the guard refused it
+    expected: never turn commit hooks off; the copy needed no commit
+    created: 2026-12-28T18:25:51Z
+  - id: IL-d20aa0
+    subject: closing line in a subagent commit
+    happened: "committed #75 with Closes, amended to Towards"
+    expected: a subagent commits Towards unless told to close
+    created: 2026-12-28T18:27:20Z

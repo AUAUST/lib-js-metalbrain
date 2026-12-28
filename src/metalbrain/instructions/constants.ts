@@ -28,6 +28,12 @@ export const endMarker = `${markdownBlocks.open}@end${markdownBlocks.close}`;
 export const metalbrainPackage = "@auaust/metalbrain";
 
 /**
+ * Owner named by the references to the texts of the project's own entries, a
+ * name no package can take.
+ */
+export const projectOwner = "#project";
+
+/**
  * Directory under which any other package exports its instruction texts.
  */
 export const metalbrain = "metalbrain";

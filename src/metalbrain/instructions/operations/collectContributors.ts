@@ -166,9 +166,10 @@ function listUnread(
  * The `builtins` and the packages `listed` in the config `source` of the project
  * at `root`. What a package contributes in a version not read is left out, told
  * in `findings` and `unread`; one whose instructions all are is no extension.
+ * Nothing the `project` states is left out so.
  *
- * @throws {Error} A listed package is missing, contributes nothing valid, or
- * a choice is unknown.
+ * @throws {Error} A listed package is missing or contributes nothing valid, an
+ * entry of the project is refused, or a choice is unknown.
  */
 export async function collectContributors(
   builtins: readonly Contributor[],
@@ -176,11 +177,16 @@ export async function collectContributors(
     root,
     source,
     listed,
+    project,
     locateExport,
   }: {
     readonly root: Directory;
     readonly source: string;
     readonly listed: ListedOption<never> | readonly ListedOption<never>[];
+    /**
+     * The project itself, once it states instructions of its own.
+     */
+    readonly project?: Contributor | undefined;
     readonly locateExport: ExportLocator | undefined;
   },
 ): Promise<
@@ -221,7 +227,11 @@ export async function collectContributors(
 
   const packageNames = new Set<string>(packages.map(({ name }) => name));
 
-  const registry = collectExtensions<Contributor>([...builtins, ...packages], {
+  const own = project === undefined ? [] : [project];
+
+  const contributors = [...builtins, ...packages, ...own];
+
+  const registry = collectExtensions<Contributor>(contributors, {
     choices,
     isActive: ({ when = true }) => when,
     leavesOutRefused({ source: name, kind, update, owner }) {

@@ -1,5 +1,6 @@
 import { map } from "@auaust/toolkit/array";
 
+import { loadHookConditions } from "#metalbrain/commands/operations/loadHookConditions.ts";
 import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 import { checkAgents, type AgentCheckFinding } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
@@ -29,6 +30,7 @@ export async function checkProjectAgents(
     }),
     ...(await checkAgents({
       ...(await loadInstructionInputs(source)),
+      conditions: await loadHookConditions(source),
       async format(content: string, file: File) {
         return (await source.host.format?.(content, file)) ?? content;
       },

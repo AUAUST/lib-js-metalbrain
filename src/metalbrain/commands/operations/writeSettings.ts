@@ -4,6 +4,7 @@ import {
   settingsIndentation,
 } from "#metalbrain/claude/constants";
 import { hookRoots } from "#metalbrain/commands/constants";
+import { loadHookConditions } from "#metalbrain/commands/operations/loadHookConditions.ts";
 import { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 
@@ -48,6 +49,7 @@ export async function writeSettings(
   await writeClaudeSettings(await loadWorkspace(source), {
     permissions: claudePermissions,
     roots: hookRoots,
+    conditions: await loadHookConditions(source),
     indentation: settingsIndentation,
     subagentCacheTtl,
     attribution,

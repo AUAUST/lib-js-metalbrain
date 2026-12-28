@@ -15,16 +15,16 @@ import { validate } from "#foundation/validation";
 import {
   claudeHiddenAttribution,
   claudeHookMarkers,
-  claudeHooks,
   claudeSettingsFile,
 } from "#metalbrain/claude/constants";
 import { syncHooks } from "#metalbrain/claude/operations/syncHooks.ts";
+import { listClaudeHooks } from "#metalbrain/claude/utils/listClaudeHooks.ts";
 import { resolveWithin } from "#metalbrain/files";
 import type {
   ClaudePermissions,
   SubagentCacheTtl,
 } from "#metalbrain/claude/types";
-import type { HookRoots } from "#metalbrain/runtimes";
+import type { HookConditions, HookRoots } from "#metalbrain/runtimes";
 import type { Workspace } from "#metalbrain/workspace";
 
 /**
@@ -100,6 +100,7 @@ export async function writeClaudeSettings(
   {
     permissions,
     roots,
+    conditions,
     indentation,
     subagentCacheTtl,
     attribution,
@@ -112,6 +113,10 @@ export async function writeClaudeSettings(
      * Markers each hook command finds the project root by.
      */
     roots: HookRoots;
+    /**
+     * What the hook commands hold for their checks to apply by.
+     */
+    conditions: HookConditions;
     /**
      * Indentation of the values written.
      */
@@ -128,7 +133,7 @@ export async function writeClaudeSettings(
 ): Promise<void> {
   await syncHooks(workspace, {
     file: claudeSettingsFile,
-    hooks: claudeHooks,
+    hooks: listClaudeHooks(conditions),
     markers: claudeHookMarkers,
     roots,
     indentation,

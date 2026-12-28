@@ -28,7 +28,10 @@ export async function openShellCall(
 
   const directory = resolveShellCalls(root, payload);
 
-  const calls = await readShellCalls(directory);
+  const [calls, before] = await Promise.all([
+    readShellCalls(directory),
+    stampUncommittedFiles(checkout.root),
+  ]);
 
   await Promise.all(
     calls.map(async ({ path, call }) => {
@@ -38,7 +41,10 @@ export async function openShellCall(
 
       const settled: ShellCall = {
         checkout: call.checkout,
-        changed: await listCallChanges(call),
+        changed: await listCallChanges(
+          call,
+          call.checkout === checkout.root ? before : undefined,
+        ),
       };
 
       await writeFileAtomically(path, JSON.stringify(settled));
@@ -48,7 +54,7 @@ export async function openShellCall(
   const opened: ShellCall = {
     checkout: checkout.root,
     background: payload.input.run_in_background === true,
-    before: await stampUncommittedFiles(checkout.root),
+    before,
   };
 
   await writeFileAtomically(

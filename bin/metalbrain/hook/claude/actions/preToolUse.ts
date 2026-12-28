@@ -8,14 +8,19 @@ import type { HookHost } from "#metalbrain/commands";
 
 export default async function (
   host: HookHost,
-  check?: "guardToolUse",
+  check: "guardToolUse" | undefined,
+  { words }: { words?: string | undefined },
 ): Promise<void> {
   if (check !== undefined) {
     const {
       default: hostCheck,
     } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
-    return hostCheck(host, check, "PreToolUse");
+    return hostCheck(host, check, "PreToolUse", {
+      ...(words === undefined
+        ? {}
+        : { trapWords: words.split(" ").filter((word) => word !== "") }),
+    });
   }
 
   const time = Date.now();

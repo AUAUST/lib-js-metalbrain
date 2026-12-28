@@ -5,30 +5,36 @@ import { readHookPayload, toHookOutput } from "#metalbrain/claude/hooks";
 import { resolveMainWorktree } from "#metalbrain/hooks";
 import type { HookEvent } from "#metalbrain/claude";
 import type { HookHost } from "#metalbrain/commands";
-import type { HostCheck, HostChecks } from "#metalbrain/runtimes";
+import type {
+  HookConditions,
+  HostCheck,
+  HostChecks,
+} from "#metalbrain/runtimes";
 
 async function loadHostCheck(
   { loadClaude }: HookHost,
   check: keyof HostChecks,
+  conditions: Partial<HookConditions>,
 ): Promise<HostCheck> {
   const [
     { createClaudeChecks },
     claude,
   ] = await Promise.all([import("#metalbrain/claude/checks"), loadClaude()]);
 
-  return createClaudeChecks(claude)[check];
+  return createClaudeChecks(claude, conditions)[check];
 }
 
 export default async function (
   host: HookHost,
   check: keyof HostChecks,
   event: HookEvent,
+  conditions: Partial<HookConditions> = {},
 ): Promise<void> {
   const time = Date.now();
 
   const payload: unknown = await readHookPayload();
 
-  const hostCheck = await loadHostCheck(host, check);
+  const hostCheck = await loadHostCheck(host, check, conditions);
 
   const verdict = await hostCheck(payload, {
     root: await resolveMainWorktree(process.cwd()),

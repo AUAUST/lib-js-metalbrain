@@ -24,6 +24,6 @@ export function createOwnHosts(
 
   return {
     commandHost: createCommandHost(provider, getReporter),
-    claudeHost: createClaudeHost(provider),
+    claudeHost: createClaudeHost(() => Promise.resolve(provider)),
   };
 }

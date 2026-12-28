@@ -28,12 +28,20 @@ export function createClaude(host: HookHost): CommandDeclaration {
             choices: ["guardToolUse"],
           }),
         ],
-        async action(check) {
+        options: [
+          option({
+            name: "words",
+            type: "string",
+            placeholder: "words",
+            description: "space-separated words of the host's own shell traps, read from the project when left out",
+          }),
+        ],
+        async action() {
           const {
             default: run,
           } = await import("#bin/metalbrain/hook/claude/actions/preToolUse.ts");
 
-          return run(host, check);
+          return run.bind(undefined, host);
         },
       }),
       command({
@@ -47,12 +55,20 @@ export function createClaude(host: HookHost): CommandDeclaration {
             choices: ["limitOutput", "lintEdit"],
           }),
         ],
-        async action(check) {
+        options: [
+          option({
+            name: "limit",
+            type: "string",
+            placeholder: "characters",
+            description: "output limit of `limitOutput`, read from the project when left out",
+          }),
+        ],
+        async action() {
           const {
             default: run,
           } = await import("#bin/metalbrain/hook/claude/actions/postToolUse.ts");
 
-          return run(host, check);
+          return run.bind(undefined, host);
         },
       }),
       command({

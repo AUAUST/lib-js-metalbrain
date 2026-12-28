@@ -4,6 +4,7 @@ import {
 } from "#metalbrain/runtimes/constants";
 import type { JsonIndentation } from "#foundation/json";
 import type { HookDefinition } from "#metalbrain/claude/types";
+import type { HookConditions } from "#metalbrain/runtimes";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { Directory, File } from "#types";
 
@@ -72,20 +73,22 @@ export const claudeVariables = {
 export const claudeHookMarkers = [`${metalbrainProgram} hook claude `] as const;
 
 /**
- * Hooks sync writes into Claude Code's settings, each running a metalbrain
- * hook command.
+ * Hooks sync writes into Claude Code's settings, each running a metalbrain hook
+ * command, given the `condition` deciding whether its check applies.
  */
 export const claudeHooks = [
   {
     event: "PreToolUse",
     matcher: "Bash|Agent|Task|SendMessage",
     args: "hook claude PreToolUse guardToolUse",
+    condition: "trapWords",
     program: metalbrainHook,
   },
   {
     event: "PostToolUse",
     matcher: "Bash",
     args: "hook claude PostToolUse limitOutput",
+    condition: "outputLimit",
     program: metalbrainHook,
   },
   {
@@ -129,7 +132,9 @@ export const claudeHooks = [
     async: true,
     program: metalbrainHook,
   },
-] as const satisfies readonly HookDefinition[];
+] as const satisfies readonly (HookDefinition & {
+  readonly condition?: keyof HookConditions;
+})[];
 
 /**
  * Stop hook of an agent whose definition sets `gate`, checking its work

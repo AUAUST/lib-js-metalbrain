@@ -60,7 +60,7 @@ export async function createConfigSource(
 ): Promise<ProjectSource> {
   const {
     findGateBypass: _findGateBypass,
-    listBinaryTraps: _listBinaryTraps,
+    listBinaryTraps,
     checkStop: _checkStop,
     describeOption: describeHostOption,
     ...host
@@ -275,6 +275,11 @@ export async function createConfigSource(
     },
     loadRuntimes() {
       return Promise.resolve(map(ownAgents, ({ name }) => runtimes[name]));
+    },
+    async loadTrapWords() {
+      const traps = (await listBinaryTraps?.()) ?? [];
+
+      return [...new Set(traps.flatMap(({ words }) => words))].toSorted();
     },
     loadRuleGenerators,
     host,

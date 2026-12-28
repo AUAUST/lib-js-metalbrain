@@ -1,11 +1,16 @@
+import { isShortOutput } from "#metalbrain/claude/checks/utils/isShortOutput.ts";
+import { isUnguardedCall } from "#metalbrain/claude/checks/utils/isUnguardedCall.ts";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
-import type { HostChecks } from "#metalbrain/runtimes";
+import type { HookConditions, HostChecks } from "#metalbrain/runtimes";
 
 /**
- * The checks Claude Code's hook events run over `host`, each loading its
- * code when called.
+ * The checks Claude Code's hook events run over `host`, each loaded only for a
+ * call `conditions` leave to it; one left out is read from the project.
  */
-export function createClaudeChecks(host: ClaudeHost): HostChecks {
+export function createClaudeChecks(
+  host: ClaudeHost,
+  conditions: Partial<HookConditions> = {},
+): HostChecks {
   return {
     async startRun(payload, context) {
       const {
@@ -24,11 +29,15 @@ export function createClaudeChecks(host: ClaudeHost): HostChecks {
     },
 
     async guardToolUse(payload, context) {
+      if (isUnguardedCall(payload, conditions)) {
+        return;
+      }
+
       const {
         guardToolUse,
       } = await import("#metalbrain/claude/checks/operations/guardToolUse.ts");
 
-      return guardToolUse(host, payload, context);
+      return guardToolUse(host, payload, context, conditions);
     },
 
     async settleShellCall(payload, context) {
@@ -40,11 +49,15 @@ export function createClaudeChecks(host: ClaudeHost): HostChecks {
     },
 
     async limitOutput(payload) {
+      if (isShortOutput(payload, conditions)) {
+        return;
+      }
+
       const {
         limitOutput,
       } = await import("#metalbrain/claude/checks/operations/limitOutput.ts");
 
-      return limitOutput(host, payload);
+      return limitOutput(host, payload, conditions);
     },
 
     async lintEdit(payload) {

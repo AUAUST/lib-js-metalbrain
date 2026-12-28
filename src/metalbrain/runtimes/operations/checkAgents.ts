@@ -16,7 +16,11 @@ import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
-import type { AgentCheckFinding, HookRoots } from "#metalbrain/runtimes/types";
+import type {
+  AgentCheckFinding,
+  HookConditions,
+  HookRoots,
+} from "#metalbrain/runtimes/types";
 import type { Agent, Workspace } from "#metalbrain/workspace";
 
 export async function checkAgents({
@@ -26,6 +30,7 @@ export async function checkAgents({
   renderer,
   runtimes,
   roots,
+  conditions,
   describeOption,
   format,
 }: {
@@ -35,6 +40,7 @@ export async function checkAgents({
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   roots: HookRoots;
+  conditions: HookConditions;
   /**
    * Where the host sets the option `name`, as messages say it.
    */
@@ -163,7 +169,11 @@ export async function checkAgents({
 
       const check = await loadLazy(settings);
 
-      for (const { status, message } of await check(filesystem, roots)) {
+      for (const { status, message } of await check(
+        filesystem,
+        roots,
+        conditions,
+      )) {
         add(agent, status, message);
       }
     }

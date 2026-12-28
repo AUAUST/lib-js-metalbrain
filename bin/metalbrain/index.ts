@@ -64,12 +64,11 @@ export function createMetalbrain({
     subcommands: [
       createHook({
         async loadClaude() {
-          const [{ createClaudeHost }, provider] = await Promise.all([
-            import("#metalbrain/commands/adapters/createClaudeHost.ts"),
-            loadConfigProvider(loadProvider),
-          ]);
+          const {
+            createClaudeHost,
+          } = await import("#metalbrain/commands/adapters/createClaudeHost.ts");
 
-          return createClaudeHost(provider);
+          return createClaudeHost(() => loadConfigProvider(loadProvider));
         },
       }),
       () => {

@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 
+import { checkClaudeSettings } from "#metalbrain/claude";
 import { writeAgentFiles } from "#metalbrain/commands";
+import { hookRoots } from "#metalbrain/commands/constants";
+import { loadHookConditions } from "#metalbrain/commands/operations/loadHookConditions.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
@@ -35,12 +38,53 @@ describe("Claude Code's settings", () => {
     expect(written).toContain('"Read(**/.env)"');
 
     expect(written).toContain(
-      "metalbrain hook claude PreToolUse guardToolUse;",
+      "metalbrain hook claude PreToolUse guardToolUse --words '';",
     );
 
     expect(written).toContain('"subagentPromptCacheTtl": "5m"');
 
     expect(await sync(project.root)).toEqual([]);
+  });
+
+  test("hold what the hooks apply by, outdated once the config states otherwise", async () => {
+    function createOptions(limit: number, word: string) {
+      return `outputLimit: ${limit}, host: { listBinaryTraps: () => [{ words: ["${word}", "skiff"], load() {} }] }`;
+    }
+
+    async function listOutdated(root: string) {
+      const source = await loadOwnSource(root);
+
+      const findings = await checkClaudeSettings(
+        source.filesystem,
+        hookRoots,
+        await loadHookConditions(source),
+      );
+
+      return findings
+        .filter(({ status }) => status === "conflicting")
+        .map(({ message }) => message);
+    }
+
+    const project = createProject(createOptions(10, "raft"), {
+      [settingsFile]: "{}",
+    });
+
+    await sync(project.root);
+
+    const written = project.read(settingsFile);
+
+    expect(written).toContain("limitOutput --limit 10;");
+    expect(written).toContain("guardToolUse --words 'raft skiff';");
+    expect(await listOutdated(project.root)).toEqual([]);
+
+    const other = createProject(createOptions(20, "canoe"), {
+      [settingsFile]: written,
+    });
+
+    expect(await listOutdated(other.root)).toEqual([
+      expect.stringContaining("PreToolUse Bash|Agent|Task|SendMessage"),
+      expect.stringContaining("PostToolUse Bash"),
+    ]);
   });
 
   test("make an agent wait for the hooks answering it, replacing entries it did not wait for", async () => {

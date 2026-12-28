@@ -1,12 +1,10 @@
 import { looseObject, optional, parse, string } from "valibot";
 
-import {
-  commandPathPrefix,
-  trappedPrograms,
-} from "#metalbrain/runtimes/constants";
+import { holdsTrapWord } from "#metalbrain/claude/checks/utils/holdsTrapWord.ts";
+import { readCommandNeeds } from "#metalbrain/claude/checks/utils/readCommandNeeds.ts";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { HookContext } from "#metalbrain/hooks";
-import type { BinaryTrap, HookVerdict } from "#metalbrain/runtimes";
+import type { HookConditions, HookVerdict } from "#metalbrain/runtimes";
 
 const payloadSchema = looseObject({
   cwd: string(),
@@ -18,22 +16,6 @@ const payloadSchema = looseObject({
   }),
 });
 
-function holdsTrapWord(binaryTraps: readonly BinaryTrap[], command: string) {
-  const words = [
-    ...trappedPrograms,
-    ...binaryTraps.flatMap((trap) => trap.words),
-  ];
-
-  const alternatives = words.map((word) => RegExp.escape(word)).join("|");
-  const prefix = RegExp.escape(commandPathPrefix);
-
-  return (
-    new RegExp(String.raw`(?<![\w.-])(?:${alternatives})(?![\w./-])`).test(
-      command,
-    ) || new RegExp(`(?<![^\\s;&|()\`])${prefix}`).test(command)
-  );
-}
-
 /**
  * Runs the guards a shell command needs, each apart, `skip` receiving what
  * kept one from running.
@@ -42,12 +24,12 @@ async function guardBash(
   host: ClaudeHost,
   payload: unknown,
   { cwd, command }: { readonly cwd: string; readonly command: string },
+  { trapWords }: Partial<HookConditions>,
   skip: (error: unknown) => undefined,
 ): Promise<HookVerdict | undefined> {
-  const namesGit = /\bgit\b/.test(command);
-  const namesIssues = /\bgh\b/.test(command) && /issue/i.test(command);
+  const needs = readCommandNeeds(command);
 
-  if (namesGit) {
+  if (needs.git) {
     const {
       guardGit,
     } = await import("#metalbrain/claude/checks/operations/guardGit.ts");
@@ -60,34 +42,36 @@ async function guardBash(
   }
 
   async function listHostTraps() {
+    if (trapWords !== undefined && !holdsTrapWord(command, trapWords)) {
+      return [];
+    }
+
     const { listBinaryTraps } = await host.loadGuards(cwd);
 
-    return listBinaryTraps?.();
+    const listed = (await listBinaryTraps?.()) ?? [];
+
+    return listed.filter(({ words }) => holdsTrapWord(command, words));
   }
 
   const traps = (await listHostTraps().catch(skip)) ?? [];
 
-  const isTrapped = holdsTrapWord(traps, command);
-
-  if (namesGit || namesIssues || isTrapped) {
+  if (needs.git || needs.issues || needs.traps || traps.length > 0) {
     const {
       guardShell,
     } = await import("#metalbrain/claude/checks/operations/guardShell.ts");
 
-    const verdict = await guardShell(isTrapped ? traps : [], payload).catch(
-      (error: unknown) => {
-        skip(error);
+    const verdict = await guardShell(traps, payload).catch((error: unknown) => {
+      skip(error);
 
-        return guardShell([], payload);
-      },
-    );
+      return guardShell([], payload);
+    });
 
     if (verdict !== undefined) {
       return verdict;
     }
   }
 
-  if (!namesIssues) {
+  if (!needs.issues) {
     return;
   }
 
@@ -109,9 +93,9 @@ function addFailure(verdict: HookVerdict, failure: string): HookVerdict {
 }
 
 /**
- * PreToolUse on Bash, Agent, Task and SendMessage: runs the guards the tool call
- * needs, loading each only then, and returns the first denial or notice. Opens
- * each shell call an agent's run may make, to tell the files it changes.
+ * PreToolUse on Bash, Agent, Task and SendMessage: returns the first denial or
+ * notice of the guards the tool call needs, each loaded only then. Opens each
+ * shell call an agent's run may make, to tell the files it changes.
  *
  * @throws What kept a guard from running, once the others let the call through.
  */
@@ -119,6 +103,7 @@ export async function guardToolUse(
   host: ClaudeHost,
   payload: unknown,
   { root }: HookContext,
+  conditions: Partial<HookConditions> = {},
 ): Promise<HookVerdict | undefined> {
   const {
     cwd,
@@ -135,6 +120,7 @@ export async function guardToolUse(
       host,
       payload,
       { cwd, command },
+      conditions,
       (error) => {
         failures.push(error);
       },

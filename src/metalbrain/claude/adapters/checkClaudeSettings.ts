@@ -3,8 +3,9 @@ import { boolean, looseObject, optional } from "valibot";
 import { readJsonValue } from "#foundation/json";
 import { describeThrown } from "#foundation/thrown";
 import { validate } from "#foundation/validation";
-import { claudeHooks, claudeSettingsFile } from "#metalbrain/claude/constants";
+import { claudeSettingsFile } from "#metalbrain/claude/constants";
 import { hasHook } from "#metalbrain/claude/utils/hasHook.ts";
+import { listClaudeHooks } from "#metalbrain/claude/utils/listClaudeHooks.ts";
 import { readHookGroups } from "#metalbrain/claude/utils/readHookGroups.ts";
 import type { AgentCheckFinding } from "#metalbrain/runtimes";
 import type { RuntimeSettingsCheck } from "#metalbrain/runtimes/ports";
@@ -23,6 +24,7 @@ type Finding = Pick<AgentCheckFinding, "status" | "message">;
 export const checkClaudeSettings: RuntimeSettingsCheck = async (
   filesystem,
   roots,
+  conditions,
 ) => {
   const findings: Finding[] = [];
 
@@ -38,7 +40,7 @@ export const checkClaudeSettings: RuntimeSettingsCheck = async (
     } else {
       const present = readHookGroups(content, claudeSettingsFile);
 
-      for (const hook of claudeHooks) {
+      for (const hook of listClaudeHooks(conditions)) {
         const found = hasHook(present, hook, roots);
 
         add(

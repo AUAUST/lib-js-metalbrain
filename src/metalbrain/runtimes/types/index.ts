@@ -25,6 +25,7 @@ export type * from "#metalbrain/runtimes/types/AgentToolResult.ts";
 export type * from "#metalbrain/runtimes/types/AgentTranscript.ts";
 export type * from "#metalbrain/runtimes/types/AgentUsage.ts";
 export type * from "#metalbrain/runtimes/types/Effort.ts";
+export type * from "#metalbrain/runtimes/types/HookConditions.ts";
 export type * from "#metalbrain/runtimes/types/HookProgram.ts";
 export type * from "#metalbrain/runtimes/types/HookRoots.ts";
 export type * from "#metalbrain/runtimes/types/HookVerdict.ts";

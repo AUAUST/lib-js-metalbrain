@@ -65,7 +65,11 @@ test("answers every command without any host function but listing comments", asy
 test("runs every hook check without any host function", async () => {
   const { root, provider } = await createBareProvider();
 
-  const checks = createClaudeChecks(createClaudeHost(provider));
+  const checks = createClaudeChecks(
+    createClaudeHost(() => {
+      return Promise.resolve(provider);
+    }),
+  );
 
   const context = { root, time: Date.now() };
 

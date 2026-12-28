@@ -212,7 +212,7 @@ test(
 test("a hook's references resolve to the stated repository, at the config's root alone", async () => {
   const { root } = createOwnProject('{ github: { repository: "acme/site" } }');
 
-  const host = createClaudeHost(createProvider());
+  const host = createClaudeHost(() => Promise.resolve(createProvider()));
 
   expect(await (await host.loadReferences(root)).repository()).toBe(
     "acme/site",

@@ -2,18 +2,27 @@ import type { ClaudeHost } from "#metalbrain/claude";
 import type { SourceProvider } from "#metalbrain/commands/ports";
 
 /**
- * Metalbrain's answers to its Claude Code hook checks, in the projects `provider`
- * finds, each loading its code when called.
+ * Metalbrain's answers to its Claude Code hook checks, in the projects the
+ * provider `loadProvider` answers finds, each loading its code when called.
  */
-export function createClaudeHost(provider: SourceProvider): ClaudeHost {
+export function createClaudeHost(
+  loadProvider: () => Promise<SourceProvider>,
+): ClaudeHost {
   return {
     async loadGuards(directory) {
+      const provider = await loadProvider();
+
       return provider.loadGuards(directory);
     },
     async loadReferences(root) {
-      const [{ gitReader }, { createReferenceContext }] = await Promise.all([
+      const [
+        { gitReader },
+        { createReferenceContext },
+        provider,
+      ] = await Promise.all([
         import("#metalbrain/planning"),
         import("#metalbrain/commands/operations/createReferenceContext.ts"),
+        loadProvider(),
       ]);
 
       return createReferenceContext(
@@ -39,6 +48,8 @@ export function createClaudeHost(provider: SourceProvider): ClaudeHost {
       return isBacklogEntryId;
     },
     async loadProject(directory) {
+      const provider = await loadProvider();
+
       const [source, { createClaudeProject }] = await Promise.all([
         provider.load(directory),
         import("#metalbrain/commands/adapters/createClaudeProject.ts"),

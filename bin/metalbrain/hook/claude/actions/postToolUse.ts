@@ -4,7 +4,11 @@ import {
   readHookPayload,
   shareReport,
 } from "#metalbrain/claude/hooks";
-import { resolveMainWorktree, type HookContext } from "#metalbrain/hooks";
+import {
+  isFiniteNumber,
+  resolveMainWorktree,
+  type HookContext,
+} from "#metalbrain/hooks";
 import type { HookHost } from "#metalbrain/commands";
 
 async function settleShellCall(
@@ -20,16 +24,29 @@ async function settleShellCall(
   await createClaudeChecks(claude).settleShellCall(payload, context);
 }
 
+function readLimit(limit: string): number {
+  const characters = Number(limit);
+
+  if (!isFiniteNumber(characters)) {
+    throw new Error(`Invalid output limit: ${limit}`);
+  }
+
+  return characters;
+}
+
 export default async function (
   host: HookHost,
-  check?: "limitOutput" | "lintEdit",
+  check: "limitOutput" | "lintEdit" | undefined,
+  { limit }: { limit?: string | undefined },
 ): Promise<void> {
   if (check !== undefined) {
     const {
       default: hostCheck,
     } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
-    return hostCheck(host, check, "PostToolUse");
+    return hostCheck(host, check, "PostToolUse", {
+      ...(limit === undefined ? {} : { outputLimit: readLimit(limit) }),
+    });
   }
 
   const time = Date.now();

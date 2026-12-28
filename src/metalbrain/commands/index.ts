@@ -27,6 +27,7 @@ export { listGeneratedRules } from "#metalbrain/commands/operations/listGenerate
 export { listRuleOwners } from "#metalbrain/commands/operations/listRuleOwners.ts";
 export { listUnresolvedFindings } from "#metalbrain/commands/operations/listUnresolvedFindings.ts";
 export { loadFragmentRenderer } from "#metalbrain/commands/operations/loadFragmentRenderer.ts";
+export { loadHookConditions } from "#metalbrain/commands/operations/loadHookConditions.ts";
 export { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 export { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
 export { loadIssueCheckouts } from "#metalbrain/commands/operations/loadIssueCheckouts.ts";

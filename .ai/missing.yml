@@ -36,3 +36,8 @@ entries:
     need: suggest a rule's reader in a contributor's check
     instead: nexus's `closedObjectSchema` over the known names, in `findDefinitionViolations`, as nexus keeps `findClosestName` private
     created: 2026-12-28T17:57:26Z
+  - id: MI-d92b70
+    subject: module and command trace of a run
+    need: holding what a hook loads and starts to a ceiling
+    instead: tests/helpers/traceExecutable.ts, a preload over registerHooks and ChildProcess
+    created: 2026-12-28T19:47:40Z

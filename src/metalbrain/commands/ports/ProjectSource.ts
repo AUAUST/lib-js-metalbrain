@@ -120,6 +120,10 @@ export interface ProjectSource {
     readonly unread?: readonly UnreadContribution[];
   }>;
   /**
+   * The words of the host's own shell traps, each once.
+   */
+  loadTrapWords(): Promise<readonly string[]>;
+  /**
    * The rule generators active in the project, each with the package contributing
    * it, none for the project's own.
    */

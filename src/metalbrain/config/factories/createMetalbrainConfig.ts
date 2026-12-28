@@ -15,6 +15,7 @@ import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
 import { readOwnPackage } from "#metalbrain/config/operations/readOwnPackage.ts";
 import { readStatedOptions } from "#metalbrain/config/operations/readStatedOptions.ts";
 import { createUnknownWarning } from "#metalbrain/config/utils/createUnknownWarning.ts";
+import { listOptionNames } from "#metalbrain/config/utils/listOptionNames.ts";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
 import type { Directory, File } from "#types";
 
@@ -32,6 +33,8 @@ const hostKeySchema = declareObject(
     optional: true,
   },
 );
+
+const hostNames = listOptionNames(hostKeySchema.entries, ["host"]);
 
 /** @effectful */
 async function loadSchema() {
@@ -65,7 +68,9 @@ export function createMetalbrainConfig({
   async function computeValue(name: string): Promise<unknown> {
     const value = stated[name];
 
-    return name !== "host" && isFunction(value) ? await value() : value;
+    return !hostNames.includes(name) && isFunction(value)
+      ? await value()
+      : value;
   }
 
   const readValue = cacheAsync(computeValue);
@@ -89,7 +94,9 @@ export function createMetalbrainConfig({
     findings.set(finding.key, finding);
   }
 
-  const { host } = stated;
+  const host = hostNames
+    .map((name) => stated[name])
+    .find((value) => value !== undefined);
 
   function reportUnknown(option: readonly string[]) {
     const owner = isPlainObject(host) ? host["package"] : undefined;
@@ -126,10 +133,11 @@ export function createMetalbrainConfig({
     });
   }
 
-  // @debt reads the top-level options by their current names alone, so one renamed with `formerNames` would pass the check, then resolve to its default
   /** @effectful */
   async function resolve(names: readonly string[]) {
-    const reading = await read(await loadSchema(), names);
+    const schema = await loadSchema();
+
+    const reading = await read(schema, listOptionNames(schema.entries, names));
 
     return reading.resolve({ repository: undefined });
   }
@@ -138,8 +146,10 @@ export function createMetalbrainConfig({
   async function validateOptions() {
     const schema = await loadSchema();
 
+    const optionNames = listOptionNames(schema.entries, keys(schema.entries));
+
     const [known, unknown] = partition(keys(stated), (name) => {
-      return host === undefined || Object.hasOwn(schema.entries, name);
+      return host === undefined || optionNames.includes(name);
     });
 
     for (const name of unknown) {
@@ -188,7 +198,7 @@ export function createMetalbrainConfig({
 
   /** @effectful */
   async function loadHost() {
-    const reading = await read(hostKeySchema, ["host"]);
+    const reading = await read(hostKeySchema, hostNames);
 
     return reading.resolve({}).host;
   }

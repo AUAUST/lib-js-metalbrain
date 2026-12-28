@@ -359,3 +359,8 @@ entries:
     tried: mapping a refused contributed entry to what it installed
     stopped: the finding holds the position only in its key and message; compared the names written and read
     created: 2026-12-28T17:42:56Z
+  - id: FR-7c7490
+    subject: "`@octokit/plugin-retry` per-request `retries`"
+    tried: enabling retries by setting `request.retries` on repeatable requests
+    stopped: it then retries every failed status at once, 304 and 404 included; set the retries on the client and 0 on the others
+    created: 2026-12-28T17:54:53Z

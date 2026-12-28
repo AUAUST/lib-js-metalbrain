@@ -18,7 +18,7 @@ src/  The published package, within the Compass.  (global roles: types constants
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ validation  Validate data against a schema, naming each issue, and the schemas of paths and globs.
-└─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < git < instructions < runtimes < planning < claude < config < lint < commands  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.
+└─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < git < instructions < runtimes < planning < claude < config < lint < commands < hosting  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.
    ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
    ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
    │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs, the files each run changed and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
@@ -32,6 +32,7 @@ src/  The published package, within the Compass.  (global roles: types constants
    ├─ git  What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts.
    ├─ github  Own the options a project states under `github`, as declared and resolved: the current and registered repositories, the owners, the labels, whether planning runs, and the issue contract's names with what each means.
    ├─ hooks*  The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply.
+   ├─ hosting*  The versioned functions a tool runs metalbrain through on a project it hosts, declaring all it calls on what that tool hands in.
    ├─ instructions*{builtins{agents documents skills} form}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
    │  ├─ builtins{agents documents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
    │  │  ├─ agents  The built-in agent entries, each naming the skill body it shares.

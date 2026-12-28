@@ -181,6 +181,47 @@ console.log(JSON.stringify({ lacking, agents: ownAgents.map(({ name, variables }
 );
 
 test(
+  "the packed host entry opens without eslint or a project's configuration",
+  { timeout: workflowTimeout * 2 },
+  async () => {
+    const { consumer } = await installPacked({
+      ".config/metalbrain.ts": "throw new Error('read');\n",
+    });
+
+    const { stdout } = await run(
+      process.execPath,
+      [
+        "--input-type=module",
+        "--eval",
+        `const entry = await import("${manifest.name}/hosting/v1");
+entry.listAgents();
+entry.listFiles();
+await entry.getContributionSlots();
+console.log(JSON.stringify(Object.keys(entry).filter((name) => typeof entry[name] === "function")));
+`,
+      ],
+      { cwd: consumer.root },
+    );
+
+    expect(JSON.parse(stdout)).toEqual([
+      "checkProject",
+      "fillReference",
+      "findDisclosure",
+      "findRelatedRecords",
+      "getContributionSlots",
+      "listAgents",
+      "listFiles",
+      "listGeneratedRules",
+      "listReferenceFiles",
+      "loadLintPlugin",
+      "openProject",
+      "reportProject",
+      "syncProject",
+    ]);
+  },
+);
+
+test(
   "the packed package types, builds and checks what another package contributes in code",
   { timeout: workflowTimeout * 2 },
   async () => {

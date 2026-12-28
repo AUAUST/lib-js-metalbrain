@@ -1,4 +1,4 @@
-import { rulesDirectory } from "#metalbrain/instructions/constants";
+import { listRuleGlobs } from "#metalbrain/instructions";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { File } from "#types";
 
@@ -14,12 +14,9 @@ export async function listGeneratedRules(
   const generated = new Map<File, string | undefined>();
 
   for (const { generator, contributor } of generators) {
-    const { name } = generator;
-
-    for (const file of await source.filesystem.glob([
-      `${rulesDirectory}/${name}.md`,
-      `${rulesDirectory}/${name}/**/*.md`,
-    ])) {
+    for (const file of await source.filesystem.glob(
+      listRuleGlobs(generator.name),
+    )) {
       generated.set(file, contributor);
     }
   }

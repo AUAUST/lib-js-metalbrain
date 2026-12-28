@@ -13,6 +13,7 @@
     "claude",
     "config",
     "lint",
-    "commands"
+    "commands",
+    "hosting"
   ]
 }

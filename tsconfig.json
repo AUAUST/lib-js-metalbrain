@@ -34,6 +34,7 @@
       "@auaust/metalbrain/hooks/constants": [
         "./src/metalbrain/hooks/constants.ts"
       ],
+      "@auaust/metalbrain/hosting/v1": ["./src/metalbrain/hosting/entry.ts"],
       "@auaust/metalbrain/instructions": [
         "./src/metalbrain/instructions/entry.ts"
       ],

@@ -1,0 +1,4 @@
+{
+  "specifier": "hosting/v1",
+  "purpose": "The versioned functions a tool runs metalbrain through on a project it hosts, declaring all it calls on what that tool hands in."
+}

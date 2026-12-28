@@ -312,7 +312,7 @@ entries:
     sites:
       - src/metalbrain/instructions/utils/listContributingPackages.ts
       - src/metalbrain/commands/operations/listFeatures.ts
-    why: "A host names its features without their package, and never its inactive ones, so only a new host contract answers fully; #55 designs it. Left out of 0.5.1 for that, a file condition working around it."
+    why: "Only a listed package is stated, always active. The answer belongs in the project configuration, beside extensions, not in hosting/v1: a condition must read the same when the project syncs without the tool."
     want: A definition reads an extension, active or inactive, as the @extension marker does.
     facts:
       - listContributingPackages states one extension per package, the listed one, always active (read at a5279c8).

@@ -94,6 +94,7 @@ export { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocu
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
+export { listRuleGlobs } from "#metalbrain/instructions/utils/listRuleGlobs.ts";
 export { listTextSections } from "#metalbrain/instructions/utils/listTextSections.ts";
 export { listUnknownKinds } from "#metalbrain/instructions/utils/listUnknownKinds.ts";
 export { listUnknownNames } from "#metalbrain/instructions/utils/listUnknownNames.ts";

@@ -1,0 +1,280 @@
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+import { expect, test, vi } from "vitest";
+
+import {
+  checkProject,
+  fillReference,
+  findDisclosure,
+  findRelatedRecords,
+  getContributionSlots,
+  listAgents,
+  listFiles,
+  listGeneratedRules,
+  listReferenceFiles,
+  loadLintPlugin,
+  openProject,
+  reportProject,
+  syncProject,
+  type HostFilesystem,
+} from "@auaust/metalbrain/hosting/v1";
+
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
+
+const reference = "@auaust/metalbrain/sections/shell.md";
+
+/**
+ * A host's files on disk, offering only what the entry declares it calls.
+ */
+function createHostFilesystem(root: string): HostFilesystem {
+  const {
+    globSync,
+    existsSync,
+    statSync,
+  } = process.getBuiltinModule("node:fs");
+
+  function glob(patterns: string | readonly string[]) {
+    return globSync(patterns, { cwd: root }).toSorted();
+  }
+
+  return {
+    async read(file) {
+      return existsSync(join(root, file))
+        ? readFileSync(join(root, file), "utf-8")
+        : undefined;
+    },
+    async exists(file) {
+      return existsSync(join(root, file));
+    },
+    async isDirectory(directory) {
+      return (
+        statSync(join(root, directory), {
+          throwIfNoEntry: false,
+        })?.isDirectory() === true
+      );
+    },
+    async glob(patterns) {
+      return glob(patterns);
+    },
+    async list(directory) {
+      return glob(`${directory}/**/*.*`);
+    },
+    async write(file, content) {
+      mkdirSync(dirname(join(root, file)), { recursive: true });
+      writeFileSync(join(root, file), content);
+    },
+    async remove(file) {
+      rmSync(join(root, file), { force: true });
+    },
+    changes: () => [],
+  };
+}
+
+async function open(
+  {
+    preferred,
+    ...stated
+  }: { readonly preferred?: readonly string[]; readonly github?: object } = {},
+  files: Readonly<Record<string, string>> = {},
+) {
+  const project = createTemporaryProject({
+    ".git/HEAD": "",
+    "package.json": '{"type":"module"}',
+    ".config/metalbrain.mjs": `export default ${JSON.stringify(stated)};`,
+    "AGENTS.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
+    ".claude/rules/plain.md": "Plain.\n",
+    ...files,
+  });
+
+  linkPackage(
+    "@auaust/metalbrain",
+    project.resolve("node_modules/@auaust/metalbrain"),
+  );
+
+  const reporter = { warn: vi.fn(), info: vi.fn() };
+
+  const opened = await openProject(project.root, {
+    reporter,
+    filesystem: createHostFilesystem(project.root),
+    preferred,
+  });
+
+  if (opened === undefined) {
+    throw new Error("The project holds no configuration");
+  }
+
+  return {
+    files: project,
+    project: opened,
+    reporter,
+  };
+}
+
+test("a project without configuration opens as nothing", async () => {
+  const { root } = createTemporaryProject({ "package.json": "{}" });
+
+  expect(
+    await openProject(root, {
+      reporter: { warn: vi.fn(), info: vi.fn() },
+      filesystem: createHostFilesystem(root),
+    }),
+  ).toBeUndefined();
+});
+
+test("a project is synced, checked and reported over the host's own objects", async () => {
+  const { project, files, reporter } = await open({ preferred: ["claude"] });
+
+  expect(await listReferenceFiles(project)).toEqual(["AGENTS.md"]);
+
+  await syncProject(project, {
+    parts: ["instructions", "references", "settings"],
+    settings: true,
+  });
+
+  expect(files.read("AGENTS.md")).toContain("## Shell");
+  expect(files.read(".claude/settings.json")).toContain("hook claude");
+  expect(await checkProject(project)).toEqual([]);
+
+  await reportProject(project, { reports: ["missing-compass"] });
+
+  expect(reporter.info).toHaveBeenCalledExactlyOnceWith(
+    expect.stringContaining("no Compass"),
+  );
+});
+
+test("a failing check is answered by its name, an unknown one refused", async () => {
+  const { project } = await open(
+    { preferred: ["claude"] },
+    { ".ai/friction.yml": "nonsense: [" },
+  );
+
+  expect(await checkProject(project)).toContainEqual(
+    expect.objectContaining({ check: "records" }),
+  );
+
+  await expect(checkProject(project, { checks: ["later"] })).rejects.toThrow(
+    'no check "later"',
+  );
+});
+
+test("a project preferring no agent has no agent files", async () => {
+  const { project } = await open();
+
+  expect(await listReferenceFiles(project)).toEqual([]);
+  expect(await listGeneratedRules(project)).toEqual([]);
+  expect(await checkProject(project)).toEqual([]);
+});
+
+test("a reference is filled, or what keeps it from resolving told", async () => {
+  const { project } = await open({ preferred: ["claude"] });
+
+  expect(
+    await fillReference(project, { args: [reference], file: "AGENTS.md" }),
+  ).toEqual({ body: expect.stringContaining("## Shell") });
+
+  expect(
+    await fillReference(project, {
+      args: ["@auaust/metalbrain/sections/absent.md"],
+      file: "AGENTS.md",
+    }),
+  ).toEqual({ unresolved: expect.any(String) });
+});
+
+test("the rules planning generates are listed before they are written", async () => {
+  const { project } = await open({
+    preferred: ["claude"],
+    github: { repository: "acme/lib", planning: true },
+  });
+
+  expect(await listGeneratedRules(project)).toEqual([
+    ".claude/rules/planning-sheet.md",
+    ".claude/rules/planning-sheet/**/*.md",
+  ]);
+});
+
+test("a commit finds its records by its subject and the debt it adds", async () => {
+  const { project } = await open(
+    {},
+    {
+      ".ai/backlog/tooling.yml": `purpose: Tools.
+entries:
+  - id: BL-aaaaaa
+    title: Quokka enclosure leaks water
+    created: 2026-01-01T00:00:00Z
+  - id: BL-bbbbbb
+    title: Printer jams on glossy paper
+    created: 2026-01-01T00:00:00Z
+`,
+    },
+  );
+
+  async function find(subject: string, added: readonly string[] = []) {
+    return (
+      await findRelatedRecords(project, {
+        subject,
+        files: [],
+        added,
+      })
+    ).join("\n");
+  }
+
+  expect(await find("quokka enclosure leaks water")).toContain("BL-aaaaaa");
+  expect(await find("unrelated")).toBe("");
+
+  expect(
+    await find("unrelated", ["  // @debt quokka enclosure leaks water"]),
+  ).toContain("BL-aaaaaa");
+});
+
+test("a text naming a private repository is refused", async () => {
+  const { project } = await open({
+    github: {
+      repository: "acme/lib",
+      repositories: {
+        lib: { repository: "acme/lib", visibility: "public" },
+        app: { repository: "acme/app", visibility: "private" },
+      },
+    },
+  });
+
+  expect(
+    await findDisclosure(project, {
+      subject: "The text",
+      text: "See acme/app",
+    }),
+  ).toContain("The text references `acme/app`");
+
+  expect(
+    await findDisclosure(project, {
+      subject: "The text",
+      text: "See acme/lib",
+    }),
+  ).toBeUndefined();
+});
+
+test("what needs no project is given as plain data", async () => {
+  expect(listAgents()).toEqual([
+    { name: "claude", shellVariable: "CLAUDECODE" },
+  ]);
+
+  const local = listFiles().filter(({ local }) => local);
+
+  expect(local.flatMap(({ globs }) => globs)).toEqual([
+    ".ai/issues/",
+    ".ai/handoffs/",
+    ".ai/reports/",
+  ]);
+
+  const slots = await getContributionSlots();
+
+  expect(Object.keys(slots)).toEqual(["agents.instructions", "agents.rules"]);
+
+  expect({ ...slots["agents.rules"] }).toMatchObject({
+    version: "1.0",
+    package: { name: "@auaust/metalbrain" },
+  });
+
+  expect((await loadLintPlugin()).rules).toBeTypeOf("object");
+});

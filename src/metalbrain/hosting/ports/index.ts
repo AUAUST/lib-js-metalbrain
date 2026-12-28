@@ -2,3 +2,4 @@
 
 export type * from "#metalbrain/hosting/ports/HostFilesystem.ts";
 export type * from "#metalbrain/hosting/ports/HostReporter.ts";
+export type * from "#metalbrain/hosting/ports/SetupPart.ts";

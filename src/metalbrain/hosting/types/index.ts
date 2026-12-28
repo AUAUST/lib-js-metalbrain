@@ -4,3 +4,5 @@ export type * from "#metalbrain/hosting/types/CheckFailure.ts";
 export type * from "#metalbrain/hosting/types/HostedAgent.ts";
 export type * from "#metalbrain/hosting/types/HostedProject.ts";
 export type * from "#metalbrain/hosting/types/MetalbrainFile.ts";
+export type * from "#metalbrain/hosting/types/MissingSetup.ts";
+export type * from "#metalbrain/hosting/types/SetupChoice.ts";

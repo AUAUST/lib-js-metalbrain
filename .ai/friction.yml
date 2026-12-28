@@ -284,3 +284,8 @@ entries:
     tried: testing hosting/v1 through createSurfaceOpener
     stopped: the lockfile holds 0.0.1; ran the opener from the nexus checkout dist
     created: 2026-12-28T01:55:40Z
+  - id: FR-c0f93a
+    subject: zsh glob without match
+    tried: listing files with unmatched globs in one compound command
+    stopped: zsh aborted the rest of the command; reran with paths found first
+    created: 2026-12-28T02:04:59Z

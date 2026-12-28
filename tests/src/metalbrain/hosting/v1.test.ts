@@ -9,9 +9,11 @@ import {
   findDisclosure,
   findRelatedRecords,
   getContributionSlots,
+  installSetup,
   listAgents,
   listFiles,
   listGeneratedRules,
+  listMissingSetup,
   listReferenceFiles,
   loadLintPlugin,
   openProject,
@@ -124,13 +126,15 @@ test("a project without configuration opens as nothing", async () => {
 });
 
 test("a project is synced, checked and reported over the host's own objects", async () => {
-  const { project, files, reporter } = await open({ preferred: ["claude"] });
+  const { project, files, reporter } = await open(
+    { preferred: ["claude"] },
+    { ".claude/settings.json": "{}\n" },
+  );
 
   expect(await listReferenceFiles(project)).toEqual(["AGENTS.md"]);
 
   await syncProject(project, {
     parts: ["instructions", "references", "settings"],
-    settings: true,
   });
 
   expect(files.read("AGENTS.md")).toContain("## Shell");
@@ -142,6 +146,100 @@ test("a project is synced, checked and reported over the host's own objects", as
   expect(reporter.info).toHaveBeenCalledExactlyOnceWith(
     expect.stringContaining("no Compass"),
   );
+});
+
+test("a tool sets a project up by installing what is listed until nothing is", async () => {
+  const { project, files } = await open({ preferred: ["claude"] });
+
+  rmSync(files.resolve("AGENTS.md"));
+
+  const installed: string[] = [];
+
+  for (
+    let [next] = await listMissingSetup(project);
+    next !== undefined;
+    [next] = await listMissingSetup(project)
+  ) {
+    expect(installed).not.toContain(next.part);
+
+    await installSetup(project, { part: next.part });
+
+    installed.push(next.part);
+  }
+
+  expect(installed).toEqual([
+    "agents-file",
+    "rules",
+    "backlog",
+    "claude-settings",
+  ]);
+
+  expect(files.read("AGENTS.md")).toContain("sections/backlog.md");
+  expect(files.read(".claude/rules/git.md")).toContain("@reference");
+  expect(files.read(".claude/rules/backlog.md")).toContain("@reference");
+
+  expect(files.read(".claude/skills/curation/SKILL.md")).toContain(
+    "@reference",
+  );
+
+  expect(files.read(".claude/agents/analyser.md")).toContain("@reference");
+  expect(files.read(".ai/backlog/index.yml")).toContain("Generated");
+  expect(files.read(".ai/scratchpad.md")).toContain("# Scratchpad");
+  expect(files.read(".claude/settings.json")).toContain("hook claude");
+
+  await syncProject(project, { parts: ["instructions", "references"] });
+
+  expect(await checkProject(project)).toEqual([]);
+  expect(await listMissingSetup(project)).toEqual([]);
+});
+
+test("only the chosen rules are installed, among those offered", async () => {
+  const { project, files } = await open({ preferred: ["claude"] });
+
+  const listed = await listMissingSetup(project);
+
+  const rules = listed.find(({ part }) => part === "rules");
+
+  expect(rules?.choices).toContainEqual({ name: "git", isDefault: true });
+
+  expect(rules?.choices).not.toContainEqual(
+    expect.objectContaining({ name: "backlog" }),
+  );
+
+  await installSetup(project, { part: "rules", choices: ["debt"] });
+
+  expect(files.read(".claude/rules/debt.md")).toContain("@reference");
+
+  const after = await listMissingSetup(project);
+
+  expect(after.find(({ part }) => part === "rules")?.choices).toContainEqual({
+    name: "git",
+    isDefault: true,
+  });
+
+  await expect(
+    installSetup(project, { part: "rules", choices: ["backlog"] }),
+  ).rejects.toThrow('no choice "backlog"');
+});
+
+test("setup refuses a part it does not know or list, and lists none without an agent", async () => {
+  const { project, files } = await open({ preferred: ["claude"] });
+
+  const before = files.read("AGENTS.md");
+
+  await expect(installSetup(project, { part: "later" })).rejects.toThrow(
+    'no setup part "later"',
+  );
+
+  await expect(installSetup(project, { part: "agents-file" })).rejects.toThrow(
+    "cannot be installed now",
+  );
+
+  expect(files.read("AGENTS.md")).toBe(before);
+
+  const { project: agentless } = await open();
+
+  expect(await listMissingSetup(agentless)).toEqual([]);
 });
 
 test("a failing check is answered by its name, an unknown one refused", async () => {

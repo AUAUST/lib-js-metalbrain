@@ -4,9 +4,11 @@ export {
   findDisclosure,
   findRelatedRecords,
   getContributionSlots,
+  installSetup,
   listAgents,
   listFiles,
   listGeneratedRules,
+  listMissingSetup,
   listReferenceFiles,
   loadLintPlugin,
   openProject,
@@ -20,4 +22,6 @@ export type {
   HostFilesystem,
   HostReporter,
   MetalbrainFile,
+  MissingSetup,
+  SetupChoice,
 } from "#metalbrain/hosting";

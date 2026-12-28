@@ -4,6 +4,7 @@ taps:
   - {id: IL-06b174, at: 2026-12-27T23:02:46Z, note: issue read with gh instead of the planning command}
   - {id: IL-7a23c0, at: 2026-12-28T00:20:25Z, note: "shape session: skill files, sources and a package manifest printed whole in five calls"}
   - {id: IL-7a23c0, at: 2026-12-28T01:28:59Z, note: unbounded command output}
+  - {id: IL-0da07a, at: 2026-12-28T17:42:11Z, note: issues read through gh}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from
@@ -60,3 +61,8 @@ entries:
     happened: an empty directory match let a scan read every project transcript, printing excerpts of another project
     expected: the search stays on the session just run
     created: 2026-12-28T00:30:19Z
+  - id: IL-287e74
+    subject: opening line order of a brief
+    happened: a brief opened with its Backlog line before its Issue line; the dispatch was refused and sent again
+    expected: Issue line first, as the brief format orders
+    created: 2026-12-28T17:38:10Z

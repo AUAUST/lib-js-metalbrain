@@ -165,7 +165,7 @@ describe("the packages metalbrain's config lists", () => {
         },
       },
       instructions: {
-        version: "2.0",
+        version: "2.1",
         entries: [
           {
             kind: "rule",
@@ -195,7 +195,9 @@ describe("the packages metalbrain's config lists", () => {
     const findings = await (await loadSource(project)).loadFindings();
 
     expect(findings.map(({ message }) => message)).toEqual([
-      `The agent skill "guide" of ${name} is left out, holding the unknown kind "later". Update @auaust/metalbrain.`,
+      expect.stringMatching(
+        /entry 2 is refused.*Update @auaust\/metalbrain\.$/u,
+      ),
     ]);
 
     expect(findings.map(({ source }) => source)).toEqual([name]);
@@ -212,7 +214,7 @@ describe("the packages metalbrain's config lists", () => {
           },
         },
         instructions: {
-          version: "2.0",
+          version: "2.1",
           entries: [
             {
               kind: "rule",
@@ -645,6 +647,13 @@ describe("what a package installed", () => {
         },
       },
     ],
+    [
+      "form",
+      {
+        ...later,
+        title: { later: "Guide" },
+      },
+    ],
   ])("stays alone once its entry holds an unknown %s", async (_, entry) => {
     const { found: before } = await sync({
       instructions: entries,
@@ -652,7 +661,7 @@ describe("what a package installed", () => {
     });
 
     const { found, failures } = await sync({
-      instructions: { version: "2.0", entries: [entry] },
+      instructions: { version: "2.1", entries: [entry] },
       files: before,
     });
 
@@ -661,6 +670,81 @@ describe("what a package installed", () => {
     expect(dropped).toBeDefined();
     expect(found).toEqual(kept);
     expect(failures).toEqual([]);
+  });
+
+  test.each([
+    { instructions: "3.0", rules: "1.0" },
+    { instructions: "1.0", rules: "1.1" },
+  ])(
+    "stays beside what it contributes that can be read, instructions in $instructions and rules in $rules",
+    async (versions) => {
+      const load = versions.rules === "1.0"
+        ? 'async () => [{ name: "map", text: "The new map." }]'
+        : '"map.js"';
+
+      const { found: before } = await sync({
+        instructions: entries,
+        install: true,
+      });
+
+      const packaged = renderInstructionPackage(
+        name,
+        {},
+        {
+          "rules/subject.md": "",
+          "skills/guide.md": "",
+        },
+      );
+
+      const file = `${directory}/package.json`;
+      const manifest = JSON.parse(packaged[file] ?? "") as { exports: object };
+
+      const { found, failures } = await sync({
+        instructions: {
+          version: versions.instructions,
+          entries,
+        },
+        text: body.replace("Know the subject.", "Master the subject."),
+        extensions: [name],
+        files: {
+          ...before,
+          [file]: JSON.stringify({
+            ...manifest,
+            exports: { ...manifest.exports, "./agents/rules": "./rules.js" },
+          }),
+          [`${directory}/rules.js`]: `export default { version: "${versions.rules}", entries: [{ name: "map", load: ${load} }] };`,
+        },
+      });
+
+      const isRead = versions.instructions === "1.0";
+
+      expect(failures).toEqual([]);
+      expect(Object.keys(found)).toEqual(installed);
+
+      expect(found[".claude/rules/subject.md"]).toContain(
+        isRead ? "Master the subject." : "Know the subject.",
+      );
+
+      expect(found[".claude/rules/map.md"]).toContain(
+        isRead ? "The map." : "The new map.",
+      );
+    },
+  );
+
+  test("stops the load on an entry its own version does not allow", async () => {
+    await expect(
+      sync({
+        instructions: {
+          version: "2.0",
+          entries: [
+            {
+              ...later,
+              title: { later: "Guide" },
+            },
+          ],
+        },
+      }),
+    ).rejects.toThrow(`Update ${name}.`);
   });
 
   test("goes once its package leaves the config, another left unread", async () => {

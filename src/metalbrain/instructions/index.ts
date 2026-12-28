@@ -86,7 +86,6 @@ export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFile
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
 export { isUnreadReference } from "#metalbrain/instructions/utils/isUnreadReference.ts";
 export { isWithdrawnReference } from "#metalbrain/instructions/utils/isWithdrawnReference.ts";
-export { leaveOutUnknownEntries } from "#metalbrain/instructions/utils/leaveOutUnknownEntries.ts";
 export { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/leaveOutUnresolvedInstructions.ts";
 export { listContributingPackages } from "#metalbrain/instructions/utils/listContributingPackages.ts";
 export { listEntryNames } from "#metalbrain/instructions/utils/listEntryNames.ts";
@@ -99,7 +98,6 @@ export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenc
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
 export { listRuleGlobs } from "#metalbrain/instructions/utils/listRuleGlobs.ts";
 export { listTextSections } from "#metalbrain/instructions/utils/listTextSections.ts";
-export { listUnknownKinds } from "#metalbrain/instructions/utils/listUnknownKinds.ts";
 export { listUnknownNames } from "#metalbrain/instructions/utils/listUnknownNames.ts";
 export { listUnreadPaths } from "#metalbrain/instructions/utils/listUnreadPaths.ts";
 export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";

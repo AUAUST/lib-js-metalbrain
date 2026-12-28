@@ -236,18 +236,6 @@ entries:
     leads:
       - "Installing every skill in an empty test project, 2026-12-27: analysis, debugging, curation and shape name the absent .claude/rules/issues.md"
     created: 2026-12-27T01:33:37Z
-  - id: BL-d5e001
-    title: Metalbrain filters unreadable contributed entries itself because nexus stops on any refused entry
-    sites:
-      - src/metalbrain/instructions/operations/collectContributors.ts
-      - AUAUST/lib-js-metalbrain#45
-    want: nexus, their owner, leaves out the refused entry or contribution with its finding, and metalbrain's own handling goes
-    facts:
-      - nexus 0.0.1's collectExtensions throws ExtensionsError on any refusal, naming a refused entry only by position in the message (run in a test, ee6709f)
-      - nexus 0.0.3's collectExtensions takes leavesOutRefused, telling per refusal whether to go on, findings then naming the package to update (its CHANGELOG)
-    leads:
-      - a refused entry of a known kind in a 2.1 contribution stops engrenage sync, on metalbrain 0.6.0, reported from engrenage 2026-12-28
-    created: 2026-12-27T21:25:36Z
   - id: BL-62d3b7
     title: Two packages publishing a document of one name stop the sync
     sites:
@@ -282,7 +270,7 @@ entries:
     title: A definition reading a document left out for an unknown kind is told to update the publisher, not metalbrain
     sites:
       - src/metalbrain/instructions/utils/listUnknownNames.ts
-      - src/metalbrain/instructions/utils/leaveOutUnknownEntries.ts
+      - src/metalbrain/instructions/operations/collectContributors.ts
     want: The warning names the package whose update brings the document back
     created: 2026-12-27T22:29:59Z
   - id: BL-1d16fa

@@ -1,25 +1,21 @@
 import {
   collectExtensions,
-  ExtensionsError,
   isModuleEntry,
   loadListedPackage,
   readListedExtensions,
   type Contribution,
   type EntryShape,
+  type Finding,
   type ListedOption,
   type ListedPackage,
   type Registry,
-  type StatedChoice,
 } from "@auaust/nexus/extensions";
 import { isArray, isPlainObject } from "@auaust/toolkit";
-import { filterMap } from "@auaust/toolkit/array";
-import { omit } from "@auaust/toolkit/object";
+import { filterMap, partition } from "@auaust/toolkit/array";
 
 import { findInstalledPackage, type ExportLocator } from "#foundation/data";
 import { loadLazy } from "#foundation/modules";
 import { rulesPackageSource } from "#metalbrain/instructions/constants";
-import { leaveOutUnknownEntries } from "#metalbrain/instructions/utils/leaveOutUnknownEntries.ts";
-import { listEntryNames } from "#metalbrain/instructions/utils/listEntryNames.ts";
 import { listGeneratorNames } from "#metalbrain/instructions/utils/listGeneratorNames.ts";
 import { listUnreadPaths } from "#metalbrain/instructions/utils/listUnreadPaths.ts";
 import type {
@@ -29,10 +25,13 @@ import type {
 } from "#metalbrain/instructions/types";
 import type { Directory } from "#types";
 
-const unreadVersions: ReadonlySet<string> = new Set([
-  "format",
-  "newer",
-  "dropped",
+/**
+ * The refusals of one entry, any other being of a whole contribution.
+ */
+const entryRefusals: ReadonlySet<string> = new Set([
+  "unreadable",
+  "misupgraded",
+  "stopped",
 ]);
 
 function listEntries(
@@ -65,52 +64,6 @@ async function loadRules({
 }
 
 /**
- * What the config takes of a package, without the instructions it names among
- * those `leftOut`; a bare name one of the `kept` also has stays theirs.
- */
-function dropChoices(
-  stated: StatedChoice,
-  {
-    leftOut,
-    kept,
-  }: {
-    readonly leftOut: readonly EntryShape[];
-    readonly kept: readonly EntryShape[];
-  },
-): StatedChoice {
-  const { choice } = stated;
-
-  if (!isPlainObject(choice)) {
-    return stated;
-  }
-
-  const chosen = choice["agents.instructions"];
-
-  if (!isPlainObject(chosen)) {
-    return stated;
-  }
-
-  const keptNames = new Set(kept.flatMap(listEntryNames));
-
-  const dropped = leftOut.flatMap((entry) => {
-    return listEntryNames(entry).flatMap((name) => {
-      return [
-        ...(keptNames.has(name) ? [] : [name]),
-        ...("kind" in entry ? [`${String(entry.kind)}/${name}`] : []),
-      ];
-    });
-  });
-
-  return {
-    ...stated,
-    choice: {
-      ...choice,
-      "agents.instructions": omit(chosen, ...dropped),
-    },
-  };
-}
-
-/**
  * A built-in contributor opening the rules slot to the module packages state.
  */
 function openRules(builtin: Contributor) {
@@ -125,35 +78,87 @@ function openRules(builtin: Contributor) {
   };
 }
 
-function listUnread(
-  read: readonly {
-    readonly extension: Pick<ListedPackage, "contributes" | "name">;
-    readonly leftOut: readonly EntryShape[];
-    readonly kept: readonly EntryShape[];
-  }[],
-  packages: ReadonlySet<string>,
-): readonly UnreadContribution[] {
-  return filterMap(read, ({ extension, leftOut, kept }) => {
-    const { name, contributes } = extension;
+function formatEntry({ kind, name }: EntryShape & { kind?: unknown }): string {
+  return `${String(kind)}/${String(name)}`;
+}
 
-    if (packages.has(name)) {
-      return {
-        package: name,
-        generators: listGeneratorNames(contributes["agents.rules"]),
-      };
+// @debt nexus tells a refused entry by its position in a message alone, so those left out are found by the names of the ones read
+// @debt an entry left out whose form no longer states its name as `name` leaves what it installed unknown, so sync removes it
+/**
+ * The paths of the instructions `written` by the package `name` that
+ * `registry` did not read.
+ */
+function listLeftOutPaths(
+  written: Contribution<EntryShape> | undefined,
+  registry: Registry<Contributor>,
+  name: string,
+): readonly string[] {
+  const read = new Set(
+    [
+      ...registry.registered("agents.instructions"),
+      ...registry.leftOut("agents.instructions"),
+    ]
+      .filter(({ extension }) => extension.name === name)
+      .map(({ entry }) => formatEntry(entry)),
+  );
+
+  const [kept, leftOut] = partition(
+    listEntries(written).filter((entry) => isPlainObject(entry)),
+    (entry) => read.has(formatEntry(entry)),
+  );
+
+  return listUnreadPaths(leftOut, kept);
+}
+
+/**
+ * What the `packages` contribute that `registry` goes on without, by package.
+ */
+function listUnread(
+  packages: readonly Pick<ListedPackage, "contributes" | "name">[],
+  registry: Registry<Contributor>,
+): readonly UnreadContribution[] {
+  const refusals = registry.findings.filter(({ severity }) => {
+    return severity === "refusal";
+  });
+
+  function listRefused(name: string, slot: string): readonly Finding[] {
+    return refusals.filter((refusal) => {
+      return (
+        refusal.source === name && "place" in refusal && refusal.place === slot
+      );
+    });
+  }
+
+  return filterMap(packages, ({ name, contributes }) => {
+    const instructions = listRefused(name, "agents.instructions");
+    const rules = listRefused(name, "agents.rules");
+
+    if (instructions.length === 0 && rules.length === 0) {
+      return;
     }
 
-    return leftOut.length === 0
-      ? undefined
-      : { package: name, paths: listUnreadPaths(leftOut, kept) };
+    const isWhole = instructions.some(({ kind }) => !entryRefusals.has(kind));
+
+    return {
+      package: name,
+      ...(!isWhole && {
+        paths: listLeftOutPaths(
+          contributes["agents.instructions"],
+          registry,
+          name,
+        ),
+      }),
+      ...(rules.length > 0 && {
+        generators: listGeneratorNames(contributes["agents.rules"]),
+      }),
+    };
   });
 }
 
 /**
  * The `builtins` and the packages `listed` in the config `source` of the project
- * at `root`, with what it takes of each. A package contributing in an unread
- * version is left out, a finding naming the one to update, and an entry holding
- * an unknown kind alone, each told as `unread`.
+ * at `root`. What a package contributes in a version not read is left out, told
+ * in `findings` and `unread`; one whose instructions all are is no extension.
  *
  * @throws {Error} A listed package is missing, contributes nothing valid, or
  * a choice is unknown.
@@ -184,7 +189,7 @@ export async function collectContributors(
 
   const openings = builtins.map(openRules);
 
-  const read = await Promise.all(
+  const packages = await Promise.all(
     names.map(async (name) => {
       const listedPackage = await loadListedPackage(name, {
         find: (installed) => {
@@ -199,98 +204,45 @@ export async function collectContributors(
         statement: choices.get(name)?.statement,
       });
 
-      const contributes = await loadRules(listedPackage);
-
-      const written = contributes["agents.instructions"];
-
-      const { contribution, leftOut, findings } = written === undefined
-        ? {
-            contribution: undefined,
-            leftOut: [],
-            findings: [],
-          }
-        : leaveOutUnknownEntries(written, name);
-
       return {
-        extension: {
-          ...listedPackage,
-          root: new URL(listedPackage.root),
-          isPartial: leftOut.length > 0,
-          contributes: contribution === undefined
-            ? contributes
-            : { ...contributes, "agents.instructions": contribution },
-        },
-        leftOut,
-        kept: listEntries(contribution),
-        findings,
+        ...listedPackage,
+        root: new URL(listedPackage.root),
+        contributes: await loadRules(listedPackage),
       };
     }),
   );
 
-  const packages = read.map(({ extension }) => extension);
-  const unknown = read.flatMap(({ findings }) => findings);
+  const packageNames = new Set<string>(packages.map(({ name }) => name));
 
-  const settledChoices = new Map(
-    [...choices].map(([name, stated]) => {
-      const listedPackage = read.find(({ extension }) => {
-        return extension.name === name;
-      });
+  const registry = collectExtensions<Contributor>([...builtins, ...packages], {
+    choices,
+    isActive: ({ when = true }) => when,
+    leavesOutRefused({ source: name, kind, update, owner }) {
+      return (
+        packageNames.has(name) && (update === owner.name || kind === "dropped")
+      );
+    },
+  });
 
-      return [
-        name,
-        listedPackage === undefined
-          ? stated
-          : dropChoices(stated, listedPackage),
-      ];
-    }),
+  const unread = listUnread(packages, registry);
+
+  const unreadPaths = new Map(
+    unread.map(({ package: name, paths }) => [name, paths]),
   );
 
-  function collect(leftOut: ReadonlySet<string>) {
-    return collectExtensions<Contributor>(
-      [...builtins, ...packages.filter(({ name }) => !leftOut.has(name))],
-      {
-        choices: new Map(
-          [...settledChoices].filter(([name]) => {
-            return !leftOut.has(name);
-          }),
-        ),
-        isActive: ({ when = true }) => when,
-      },
-    );
-  }
+  return {
+    ...registry,
+    extensions: filterMap(registry.extensions, (extension) => {
+      if (!unreadPaths.has(extension.name)) {
+        return extension;
+      }
 
-  try {
-    const registry = collect(new Set());
+      const paths = unreadPaths.get(extension.name);
 
-    return {
-      ...registry,
-      findings: [...unknown, ...registry.findings],
-      unread: listUnread(read, new Set()),
-    };
-  } catch (error) {
-    if (!(error instanceof ExtensionsError)) {
-      throw error;
-    }
-
-    const unread = error.findings.filter(({ kind, source: name }) => {
-      return (
-        unreadVersions.has(kind) &&
-        packages.some((listedPackage) => listedPackage.name === name)
-      );
-    });
-
-    if (unread.length === 0) {
-      throw error;
-    }
-
-    const left = new Set(unread.map((finding) => finding.source));
-
-    const registry = collect(left);
-
-    return {
-      ...registry,
-      findings: [...unknown, ...unread, ...registry.findings],
-      unread: listUnread(read, left),
-    };
-  }
+      return paths === undefined
+        ? undefined
+        : { ...extension, isPartial: paths.length > 0 };
+    }),
+    unread,
+  };
 }

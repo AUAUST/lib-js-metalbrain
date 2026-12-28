@@ -5,7 +5,7 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { skillFileName } from "#metalbrain/runtimes/constants";
-import type { FragmentSources } from "#metalbrain/facts";
+import type { FragmentSources } from "#metalbrain/profile";
 import type { Directory } from "#types";
 
 export async function getSkillDefinitions(config: {

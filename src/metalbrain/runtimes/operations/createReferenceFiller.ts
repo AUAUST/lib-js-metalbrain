@@ -14,7 +14,7 @@ import {
   type InstructionRegistry,
   type InstructionText,
 } from "#metalbrain/instructions";
-import type { FragmentSources } from "#metalbrain/facts";
+import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { ReferenceFill } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";

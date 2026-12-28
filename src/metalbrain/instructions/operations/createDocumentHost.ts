@@ -16,7 +16,6 @@ import { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts"
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 import type { BlockFillers } from "#foundation/blocks";
-import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentEntry } from "#metalbrain/instructions/ports";
 import type {
@@ -24,6 +23,7 @@ import type {
   PublishedDocument,
   SkillRendering,
 } from "#metalbrain/instructions/types";
+import type { MetalbrainProfile } from "#metalbrain/profile";
 import type { File } from "#types";
 
 function getFileName(text: string): string {
@@ -36,14 +36,14 @@ function getFileName(text: string): string {
  */
 export function createDocumentHost(
   {
-    facts,
+    profile,
     instructions,
     filesystem,
     listInstalled,
     renderAgentLimits,
     renderMarkers,
   }: {
-    readonly facts: MetalbrainFacts;
+    readonly profile: MetalbrainProfile;
     readonly instructions: InstructionRegistry;
     readonly filesystem: Pick<Filesystem, "exists">;
     /**
@@ -164,13 +164,13 @@ export function createDocumentHost(
     findFact: findMetalbrainFact,
     readFact(fact) {
       return readMetalbrainFact(fact, {
-        facts,
+        profile,
         agents,
         renderAgentLimits,
       });
     },
     hasExtension({ package: owner, name }) {
-      const declared = facts.fragments.declared.get(owner);
+      const declared = profile.fragments.declared.get(owner);
 
       return declared === undefined ? false : declared.get(name);
     },

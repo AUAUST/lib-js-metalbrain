@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { FactDeclaration } from "#metalbrain/facts/types";
+import type { FactDeclaration } from "#metalbrain/profile/types";
 
 /**
  * Kinds of agent-written text with a word cap.

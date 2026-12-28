@@ -18,8 +18,8 @@ import {
 import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 import type { BlockFillers } from "#foundation/blocks";
-import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
+import type { MetalbrainProfile } from "#metalbrain/profile";
 import type { File, Globs } from "#types";
 
 function createAgentLimitsFiller(
@@ -45,13 +45,13 @@ function createAgentLimitsFiller(
  * file's body, rendered in its includer's context.
  */
 export function createFragmentRenderer({
-  facts,
+  profile,
   instructions,
   fillers: contributed,
   filesystem,
   instructionFiles,
 }: {
-  facts: MetalbrainFacts;
+  profile: MetalbrainProfile;
   instructions: InstructionRegistry;
   fillers: BlockFillers;
   filesystem: Filesystem;
@@ -63,13 +63,13 @@ export function createFragmentRenderer({
 }): FragmentRenderer {
   const fillers: BlockFillers = {
     ...contributed,
-    "word-caps": createWordCapsFiller(facts.wordCaps),
+    "word-caps": createWordCapsFiller(profile.wordCaps),
     "agent-limits": createAgentLimitsFiller(instructions),
-    "owners": () => fillOwners(facts.owners),
+    "owners": () => fillOwners(profile.owners),
   };
 
   const conditions: FragmentConditions = {
-    extensions: facts.fragments.extensions,
+    extensions: profile.fragments.extensions,
     exists: (file) => filesystem.exists(file),
   };
 
@@ -80,7 +80,7 @@ export function createFragmentRenderer({
     skill: SkillRendering | undefined,
   ): BlockFillers[string] {
     return async (...args) => {
-      shared ??= getSharedFiles(facts.fragments);
+      shared ??= getSharedFiles(profile.fragments);
 
       const files = await shared;
 
@@ -163,7 +163,7 @@ export function createFragmentRenderer({
       return renderDefinedText(
         text,
         {
-          facts,
+          profile,
           instructions,
           filesystem,
           listInstalled: (

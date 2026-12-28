@@ -1,11 +1,11 @@
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import { listUnknownNames } from "#metalbrain/instructions/utils/listUnknownNames.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type {
   ContributedInstruction,
   ContributionFinding,
   PublishedDocument,
 } from "#metalbrain/instructions/types";
+import type { FragmentSources } from "#metalbrain/profile";
 
 /**
  * The `contributions` without each definition naming a fact, document or extension

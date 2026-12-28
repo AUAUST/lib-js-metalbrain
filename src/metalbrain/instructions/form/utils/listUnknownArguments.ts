@@ -1,5 +1,5 @@
-import type { FactDeclaration } from "#metalbrain/facts";
 import type { FactPart } from "#metalbrain/instructions/form/types";
+import type { FactDeclaration } from "#metalbrain/profile";
 
 /**
  * The arguments given to a fact that its declaration does not take, or that name

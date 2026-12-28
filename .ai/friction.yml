@@ -289,3 +289,8 @@ entries:
     tried: listing files with unmatched globs in one compound command
     stopped: zsh aborted the rest of the command; reran with paths found first
     created: 2026-12-28T02:04:59Z
+  - id: FR-749c7f
+    subject: hosting setup test timing out under gate load
+    tried: the worktree gate
+    stopped: v1.test.ts setup loop passed 5 s once; a second gate run passed
+    created: 2026-12-28T02:19:05Z

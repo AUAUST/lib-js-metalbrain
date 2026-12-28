@@ -1,4 +1,4 @@
-import type { ContributingPackage } from "#metalbrain/facts/types/ContributingPackage.ts";
+import type { ContributingPackage } from "#metalbrain/profile/types/ContributingPackage.ts";
 import type { PackageName } from "#types";
 
 /**

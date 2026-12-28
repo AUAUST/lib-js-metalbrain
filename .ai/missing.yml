@@ -21,3 +21,8 @@ entries:
     need: rule generators packages contribute, checked against a slot version
     instead: collectContributors loads the ./agents/rules module and hands its content to the versioned slot
     created: 2026-12-28T01:34:58Z
+  - id: MI-a4b89b
+    subject: library publishing no root entry
+    need: engrenage regenerates src/entry.ts and builds `.` whenever a library has none
+    instead: an empty src/entry.ts left out of exports in tsdown.config.ts
+    created: 2026-12-28T02:15:05Z

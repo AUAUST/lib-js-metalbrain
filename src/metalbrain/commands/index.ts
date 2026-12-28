@@ -30,7 +30,7 @@ export { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstr
 export { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
 export { loadIssueCheckouts } from "#metalbrain/commands/operations/loadIssueCheckouts.ts";
 export { loadLoadPlans } from "#metalbrain/commands/operations/loadLoadPlans.ts";
-export { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+export { loadMetalbrainProfile } from "#metalbrain/commands/operations/loadMetalbrainProfile.ts";
 export { loadOwnFillers } from "#metalbrain/commands/operations/loadOwnFillers.ts";
 export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHost.ts";
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";

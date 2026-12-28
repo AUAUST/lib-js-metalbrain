@@ -11,8 +11,8 @@ import {
   planningInstructions,
   planningSheetRule,
 } from "#metalbrain/planning/constants";
-import type { MetalbrainPackage } from "#metalbrain/facts";
 import type { Contributor } from "#metalbrain/instructions";
+import type { MetalbrainPackage } from "#metalbrain/profile";
 
 /**
  * What planning contributes from `textPackage`, applied while `isActive`.

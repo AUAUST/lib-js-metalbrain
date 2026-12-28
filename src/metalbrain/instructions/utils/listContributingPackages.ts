@@ -2,7 +2,7 @@ import { filterMap } from "@auaust/toolkit/array";
 
 import { shipsOthersFlag } from "#metalbrain/instructions/constants";
 import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
-import type { ContributingPackage } from "#metalbrain/facts";
+import type { ContributingPackage } from "#metalbrain/profile";
 
 /**
  * The packages of the `extensions` declaring a root, each with what it states of

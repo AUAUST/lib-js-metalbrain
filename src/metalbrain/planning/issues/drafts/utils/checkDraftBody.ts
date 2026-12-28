@@ -16,7 +16,7 @@ import {
   type IssueFinding,
 } from "#metalbrain/planning/issues/contract";
 import { formatWordCapFinding } from "#metalbrain/records";
-import type { WordCaps } from "#metalbrain/facts";
+import type { WordCaps } from "#metalbrain/profile";
 
 export function checkDraftBody(
   body: string,

@@ -5,7 +5,6 @@ import type {
   SourceOption,
 } from "#metalbrain/commands/types";
 import type { SourceComment } from "#metalbrain/debt";
-import type { WordCaps } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { InstructionHint, LoadPlan } from "#metalbrain/instructions";
 import type {
@@ -14,6 +13,7 @@ import type {
   IssueCheckout,
   LinkedCheckout,
 } from "#metalbrain/planning";
+import type { WordCaps } from "#metalbrain/profile";
 import type {
   CitationPolicy,
   RecordKind,

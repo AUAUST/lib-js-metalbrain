@@ -1,10 +1,10 @@
-import type { FactDeclaration, FactValue } from "#metalbrain/facts";
 import type {
   DocumentReference,
   ExtensionReference,
   FactPart,
   InstructionDocument,
 } from "#metalbrain/instructions/form/types";
+import type { FactDeclaration, FactValue } from "#metalbrain/profile";
 import type { File } from "#types";
 
 /**

@@ -1,14 +1,17 @@
 import { hasOwn } from "@auaust/toolkit/object";
 
-import { defaultCodeFiles, metalbrainFacts } from "#metalbrain/facts/constants";
 import { metalbrainPackage } from "#metalbrain/instructions/constants";
 import { createWordCapsFiller } from "#metalbrain/instructions/utils/createWordCapsFiller.ts";
-import type { FactValue, MetalbrainFacts } from "#metalbrain/facts";
+import {
+  defaultCodeFiles,
+  metalbrainFacts,
+} from "#metalbrain/profile/constants";
 import type { FactPart } from "#metalbrain/instructions/form/types";
 import type { AgentEntry } from "#metalbrain/instructions/ports";
+import type { FactValue, MetalbrainProfile } from "#metalbrain/profile";
 
 /**
- * What the project's `facts` and registered `agents` state of a fact of
+ * What the project's `profile` and registered `agents` state of a fact of
  * metalbrain, none when it is unstated.
  *
  * @throws {Error} Metalbrain declares no such fact, or an argument names nothing.
@@ -16,15 +19,15 @@ import type { AgentEntry } from "#metalbrain/instructions/ports";
 export function readMetalbrainFact(
   { package: owner, name, args = [] }: FactPart,
   {
-    facts,
+    profile,
     agents,
     renderAgentLimits,
   }: {
     /**
      * The values the facts are read from.
      */
-    readonly facts: Pick<
-      MetalbrainFacts,
+    readonly profile: Pick<
+      MetalbrainProfile,
       | "codeFiles"
       | "compass"
       | "compassOption"
@@ -52,27 +55,27 @@ export function readMetalbrainFact(
 
   switch (name) {
     case "compass": {
-      return facts.compass;
+      return profile.compass;
     }
 
     case "compass-option": {
-      return facts.compassOption;
+      return profile.compassOption;
     }
 
     case "sync-command": {
-      return facts.syncCommand;
+      return profile.syncCommand;
     }
 
     case "owners": {
-      return facts.owners;
+      return profile.owners;
     }
 
     case "code-files": {
-      return facts.codeFiles ?? defaultCodeFiles;
+      return profile.codeFiles ?? defaultCodeFiles;
     }
 
     case "word-caps": {
-      return createWordCapsFiller(facts.wordCaps)(...args);
+      return createWordCapsFiller(profile.wordCaps)(...args);
     }
 
     case "agent-limits": {

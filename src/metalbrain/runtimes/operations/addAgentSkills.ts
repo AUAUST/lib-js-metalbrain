@@ -1,9 +1,9 @@
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type {
   FragmentRenderer,
   InstructionRegistry,
 } from "#metalbrain/instructions";
+import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { HookRoots } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";

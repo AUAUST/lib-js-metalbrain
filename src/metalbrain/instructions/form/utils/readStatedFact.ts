@@ -1,6 +1,6 @@
-import type { FactValue } from "#metalbrain/facts";
 import type { DocumentHost } from "#metalbrain/instructions/form/ports";
 import type { FactPart } from "#metalbrain/instructions/form/types";
+import type { FactValue } from "#metalbrain/profile";
 
 /**
  * What the project states of a fact, none when it is unstated or empty.

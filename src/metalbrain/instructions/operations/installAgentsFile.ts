@@ -5,9 +5,9 @@ import { agentsFile, endMarker } from "#metalbrain/instructions/constants";
 import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { InstructionRegistry } from "#metalbrain/instructions/types";
+import type { FragmentSources } from "#metalbrain/profile";
 
 /**
  * Writes the root instruction file from metalbrain's template, referencing

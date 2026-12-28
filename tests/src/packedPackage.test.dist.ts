@@ -18,48 +18,27 @@ const run = promisify(execFile);
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 
-const modules = keys(manifest.exports).filter((path) => {
-  return !path.includes("*") && !path.endsWith(".json");
-});
+const modules = [
+  "./config",
+  "./hosting/v1",
+  "./instructions",
+  "./instructions/check",
+  "./lint",
+];
 
-/**
- * What engrenage takes from the package, by the path exporting it.
- */
-const engrenageNames = {
-  "backlog/constants": [],
-  "commands": [
-    "checkAgentFiles",
-    "createReferenceContext",
-    "isProjectFile",
-    "loadHostedSource",
-    "loadInstructionInputs",
-    "writeAgentFiles",
-  ],
-  "commands/constants": ["ownAgents"],
-  "debt/constants": [],
-  "instructions": [
-    "addAgentRules",
-    "formatReferenceMarker",
-    "formatTextReference",
-    "getMissingRuleTemplates",
-    "installAgentsFile",
-    "listReferenceFiles",
-    "listReferences",
-    "readInstructionPath",
-  ],
-  "instructions/constants": [],
-  "kinds": ["formatRecordTree"],
-  "kinds/constants": [],
-  "lint": ["metalbrainPlugin"],
-  "planning": ["issueDraftsDirectory", "locateGithubSnapshot"],
-  "records": ["findSimilarRecords", "writeRecordIndex"],
-  "runtimes": [
-    "addAgentSkills",
-    "createReferenceFiller",
-    "getInstructionTemplates",
-    "hasPreferredAgents",
-  ],
-};
+test("the package exports only the entries answering a stated need", () => {
+  expect(keys(manifest.exports).toSorted()).toEqual(
+    [
+      ...modules,
+      "./package.json",
+      "./rules/*.md",
+      "./sections/*.md",
+      "./shared/*.md",
+      "./skills/*.md",
+      "./templates/*.md",
+    ].toSorted(),
+  );
+});
 
 function checkTypes(cwd: string) {
   return run(
@@ -141,31 +120,19 @@ test(
 
     const cwd = consumer.root;
 
-    const { stdout } = await run(
-      process.execPath,
-      [
-        "--input-type=module",
-        "--eval",
-        `await Promise.all(${JSON.stringify(modules)}.map((path) => import("${manifest.name}" + path.slice(1))));
-const { readModelFacts, readThoroughnessLimits } = await import("${manifest.name}/hooks");
-await readModelFacts();
-await readThoroughnessLimits();
-const lacking = [];
-for (const [path, names] of Object.entries(${JSON.stringify(engrenageNames)})) {
-  const entry = await import("${manifest.name}/" + path);
-  lacking.push(...names.filter((name) => !(name in entry)).map((name) => path + " " + name));
-}
-const { ownAgents } = await import("${manifest.name}/commands/constants");
-console.log(JSON.stringify({ lacking, agents: ownAgents.map(({ name, variables }) => [name, typeof variables.shell]) }));
-`,
-      ],
-      { cwd },
+    await Promise.all(
+      modules.map((path) => {
+        return run(
+          process.execPath,
+          [
+            "--input-type=module",
+            "--eval",
+            `await import("${manifest.name}${path.slice(1)}");`,
+          ],
+          { cwd },
+        );
+      }),
     );
-
-    expect(JSON.parse(stdout)).toEqual({
-      lacking: [],
-      agents: [["claude", "string"]],
-    });
 
     const program = join(installed, manifest.publishConfig.bin.metalbrain);
 
@@ -175,6 +142,10 @@ console.log(JSON.stringify({ lacking, agents: ownAgents.map(({ name, variables }
     expect(consumer.read(".claude/settings.json")).toContain("hook claude");
 
     await run(process.execPath, [program, "sync", "--check"], { cwd });
+
+    await expect(
+      run(process.execPath, [program, "agents", "stats", "--all"], { cwd }),
+    ).rejects.toThrow("No agent run recorded");
 
     await checkTypes(cwd);
   },

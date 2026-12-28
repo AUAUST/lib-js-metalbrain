@@ -6,7 +6,6 @@ import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocum
 import { listNamedDocuments } from "#metalbrain/instructions/form/utils/listNamedDocuments.ts";
 import { listUnknownArguments } from "#metalbrain/instructions/form/utils/listUnknownArguments.ts";
 import { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
-import type { FactDeclaration } from "#metalbrain/facts";
 import type { DefinitionHost } from "#metalbrain/instructions/form/ports";
 import type {
   DocumentDefinition,
@@ -17,6 +16,7 @@ import type {
   InstructionDefinition,
   InstructionDocument,
 } from "#metalbrain/instructions/form/types";
+import type { FactDeclaration } from "#metalbrain/profile";
 
 /**
  * Why the package `owner` answers nothing of a name: it is unknown itself, or

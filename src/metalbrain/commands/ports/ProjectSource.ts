@@ -7,7 +7,6 @@ import type {
   SourceOption,
 } from "#metalbrain/commands/types";
 import type { HostFunctions } from "#metalbrain/config";
-import type { ContributingPackage, MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
   AgentRuleGenerator,
@@ -15,6 +14,10 @@ import type {
   PublishedDocument,
 } from "#metalbrain/instructions";
 import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
+import type {
+  ContributingPackage,
+  MetalbrainPackage,
+} from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Directory, Globs } from "#types";
 

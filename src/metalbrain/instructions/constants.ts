@@ -27,7 +27,6 @@ import type {
 
 import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
-import type { WordCapKind } from "#metalbrain/facts";
 import type {
   DocumentDefinition,
   DocumentPart,
@@ -50,6 +49,7 @@ import type {
   InstructionContribution,
   InstructionKind,
 } from "#metalbrain/instructions/types";
+import type { WordCapKind } from "#metalbrain/profile";
 import type { Directory, File, Globs } from "#types";
 
 // @debt repeats the marker form `toBlockSyntax` derives from a comment syntax, which this layer below `project` cannot reach

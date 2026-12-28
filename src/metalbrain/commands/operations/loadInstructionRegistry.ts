@@ -1,6 +1,6 @@
 import { cache } from "@auaust/toolkit/function";
 
-import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+import { loadMetalbrainProfile } from "#metalbrain/commands/operations/loadMetalbrainProfile.ts";
 import {
   createInstructionRegistry,
   type InstructionRegistry,
@@ -10,13 +10,13 @@ import type { ProjectSource } from "#metalbrain/commands/ports";
 async function buildRegistry(
   source: ProjectSource,
 ): Promise<InstructionRegistry> {
-  const [facts, { instructions, documents = [] }] = await Promise.all([
-    loadMetalbrainFacts(source),
+  const [profile, { instructions, documents = [] }] = await Promise.all([
+    loadMetalbrainProfile(source),
     source.loadContributions(),
   ]);
 
   return createInstructionRegistry({
-    facts,
+    profile,
     contributions: instructions,
     documents,
   });

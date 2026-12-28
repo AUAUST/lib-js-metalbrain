@@ -1,11 +1,11 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
-import type { WordCaps } from "#metalbrain/facts";
 import type {
   DraftSettler,
   GitReader,
 } from "#metalbrain/planning/issues/host/ports";
 import type { PlanningOptions } from "#metalbrain/planning/issues/host/types/PlanningOptions.ts";
+import type { WordCaps } from "#metalbrain/profile";
 import type { DisclosurePolicy } from "#metalbrain/records";
 import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";

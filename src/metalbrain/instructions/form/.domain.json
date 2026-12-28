@@ -1,3 +1,4 @@
 {
-  "purpose": "The form instructions are defined in: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts."
+  "specifier": "instructions",
+  "purpose": "The form instructions are defined in, with the types of what a package contributes: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts."
 }

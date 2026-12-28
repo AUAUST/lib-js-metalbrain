@@ -14,8 +14,8 @@ import {
   type InstructionDocument,
 } from "#metalbrain/instructions/form";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type { PublishedDocument } from "#metalbrain/instructions/types";
+import type { FragmentSources } from "#metalbrain/profile";
 
 interface UnknownName {
   /**

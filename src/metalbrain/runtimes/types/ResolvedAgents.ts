@@ -1,4 +1,4 @@
-import type { WordCaps } from "#metalbrain/facts";
+import type { WordCaps } from "#metalbrain/profile";
 import type { Agent } from "#metalbrain/workspace";
 import type { Directory, Globs } from "#types";
 

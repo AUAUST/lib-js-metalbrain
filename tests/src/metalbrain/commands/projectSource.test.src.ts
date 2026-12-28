@@ -7,7 +7,7 @@ import {
   loadFragmentRenderer,
   loadIssueCheckouts,
   loadLoadPlans,
-  loadMetalbrainFacts,
+  loadMetalbrainProfile,
   loadPlanningHost,
 } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -82,7 +82,7 @@ test("renders with metalbrain's own names and directives alone without a host's"
     host: {},
   };
 
-  const { fragments } = await loadMetalbrainFacts(source);
+  const { fragments } = await loadMetalbrainProfile(source);
 
   expect([...fragments.extensions]).toEqual([
     "@auaust/metalbrain",

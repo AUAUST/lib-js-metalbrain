@@ -1,6 +1,6 @@
 import { countWords } from "#foundation/markdown";
 import { parseIssueBody } from "#metalbrain/planning/issues/contract/utils/parseIssueBody.ts";
-import type { WordCapKind, WordCaps } from "#metalbrain/facts";
+import type { WordCapKind, WordCaps } from "#metalbrain/profile";
 import type { WordCapFinding } from "#metalbrain/records";
 
 const sectionKinds: Readonly<Partial<Record<string, WordCapKind>>> = {

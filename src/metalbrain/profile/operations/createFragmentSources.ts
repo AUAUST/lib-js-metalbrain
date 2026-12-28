@@ -5,7 +5,7 @@ import type {
   ContributingPackage,
   FragmentSources,
   MetalbrainPackage,
-} from "#metalbrain/facts/types";
+} from "#metalbrain/profile/types";
 
 /**
  * Where a project's instruction fragments come from: metalbrain's package, then

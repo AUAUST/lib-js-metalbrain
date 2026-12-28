@@ -22,6 +22,7 @@ import {
   type HostFilesystem,
 } from "@auaust/metalbrain/hosting/v1";
 
+import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 
@@ -148,50 +149,54 @@ test("a project is synced, checked and reported over the host's own objects", as
   );
 });
 
-test("a tool sets a project up by installing what is listed until nothing is", async () => {
-  const { project, files } = await open({ preferred: ["claude"] });
+test(
+  "a tool sets a project up by installing what is listed until nothing is",
+  { timeout: workflowTimeout },
+  async () => {
+    const { project, files } = await open({ preferred: ["claude"] });
 
-  rmSync(files.resolve("AGENTS.md"));
+    rmSync(files.resolve("AGENTS.md"));
 
-  const installed: string[] = [];
+    const installed: string[] = [];
 
-  for (
-    let [next] = await listMissingSetup(project);
-    next !== undefined;
-    [next] = await listMissingSetup(project)
-  ) {
-    expect(installed).not.toContain(next.part);
+    for (
+      let [next] = await listMissingSetup(project);
+      next !== undefined;
+      [next] = await listMissingSetup(project)
+    ) {
+      expect(installed).not.toContain(next.part);
 
-    await installSetup(project, { part: next.part });
+      await installSetup(project, { part: next.part });
 
-    installed.push(next.part);
-  }
+      installed.push(next.part);
+    }
 
-  expect(installed).toEqual([
-    "agents-file",
-    "rules",
-    "backlog",
-    "claude-settings",
-  ]);
+    expect(installed).toEqual([
+      "agents-file",
+      "rules",
+      "backlog",
+      "claude-settings",
+    ]);
 
-  expect(files.read("AGENTS.md")).toContain("sections/backlog.md");
-  expect(files.read(".claude/rules/git.md")).toContain("@reference");
-  expect(files.read(".claude/rules/backlog.md")).toContain("@reference");
+    expect(files.read("AGENTS.md")).toContain("sections/backlog.md");
+    expect(files.read(".claude/rules/git.md")).toContain("@reference");
+    expect(files.read(".claude/rules/backlog.md")).toContain("@reference");
 
-  expect(files.read(".claude/skills/curation/SKILL.md")).toContain(
-    "@reference",
-  );
+    expect(files.read(".claude/skills/curation/SKILL.md")).toContain(
+      "@reference",
+    );
 
-  expect(files.read(".claude/agents/analyser.md")).toContain("@reference");
-  expect(files.read(".ai/backlog/index.yml")).toContain("Generated");
-  expect(files.read(".ai/scratchpad.md")).toContain("# Scratchpad");
-  expect(files.read(".claude/settings.json")).toContain("hook claude");
+    expect(files.read(".claude/agents/analyser.md")).toContain("@reference");
+    expect(files.read(".ai/backlog/index.yml")).toContain("Generated");
+    expect(files.read(".ai/scratchpad.md")).toContain("# Scratchpad");
+    expect(files.read(".claude/settings.json")).toContain("hook claude");
 
-  await syncProject(project, { parts: ["instructions", "references"] });
+    await syncProject(project, { parts: ["instructions", "references"] });
 
-  expect(await checkProject(project)).toEqual([]);
-  expect(await listMissingSetup(project)).toEqual([]);
-});
+    expect(await checkProject(project)).toEqual([]);
+    expect(await listMissingSetup(project)).toEqual([]);
+  },
+);
 
 test("only the chosen rules are installed, among those offered", async () => {
   const { project, files } = await open({ preferred: ["claude"] });

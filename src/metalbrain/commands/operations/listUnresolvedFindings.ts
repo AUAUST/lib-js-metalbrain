@@ -1,4 +1,4 @@
-import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+import { loadMetalbrainProfile } from "#metalbrain/commands/operations/loadMetalbrainProfile.ts";
 import {
   leaveOutUnresolvedInstructions,
   listKnownDocuments,
@@ -13,14 +13,14 @@ import type { ProjectSource } from "#metalbrain/commands/ports";
 export async function listUnresolvedFindings(
   source: ProjectSource,
 ): Promise<readonly ContributionFinding[]> {
-  const [facts, { instructions, documents = [] }] = await Promise.all([
-    loadMetalbrainFacts(source),
+  const [profile, { instructions, documents = [] }] = await Promise.all([
+    loadMetalbrainProfile(source),
     source.loadContributions(),
   ]);
 
   const { findings } = leaveOutUnresolvedInstructions(instructions, {
-    declared: facts.fragments.declared,
-    published: listKnownDocuments(documents, facts.fragments.metalbrain.root),
+    declared: profile.fragments.declared,
+    published: listKnownDocuments(documents, profile.fragments.metalbrain.root),
   });
 
   return findings;

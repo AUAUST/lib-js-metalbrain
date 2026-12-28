@@ -8,7 +8,7 @@ import {
 } from "#metalbrain/instructions";
 import { markdownBlocks } from "#metalbrain/instructions/constants";
 import { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
-import type { FragmentSources } from "#metalbrain/facts";
+import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { ResolvedAgents } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";

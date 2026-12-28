@@ -1,9 +1,9 @@
 import { hasOwn } from "@auaust/toolkit/object";
 
-import { metalbrainFacts } from "#metalbrain/facts/constants";
 import { metalbrainPackage } from "#metalbrain/instructions/constants";
-import type { FactDeclaration } from "#metalbrain/facts";
+import { metalbrainFacts } from "#metalbrain/profile/constants";
 import type { FactPart } from "#metalbrain/instructions/form/types";
+import type { FactDeclaration } from "#metalbrain/profile";
 
 /**
  * What metalbrain declares of a fact, none when it is not one of its own.

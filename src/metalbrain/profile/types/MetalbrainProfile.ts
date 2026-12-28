@@ -1,12 +1,12 @@
-import type { FragmentSources } from "#metalbrain/facts/types/FragmentSources.ts";
-import type { WordCaps } from "#metalbrain/facts/types/WordCaps.ts";
+import type { FragmentSources } from "#metalbrain/profile/types/FragmentSources.ts";
+import type { WordCaps } from "#metalbrain/profile/types/WordCaps.ts";
 import type { Globs } from "#types";
 
 /**
- * The manifest instructions render from: the config values agents need and the
+ * The profile instructions render from: the config values agents need and the
  * sources of instruction fragments.
  */
-export interface MetalbrainFacts {
+export interface MetalbrainProfile {
   /**
    * What the project does and seeks, `undefined` until it states it.
    */

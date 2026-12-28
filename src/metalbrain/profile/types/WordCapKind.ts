@@ -1,4 +1,4 @@
-import type { wordCapKinds } from "#metalbrain/facts/constants";
+import type { wordCapKinds } from "#metalbrain/profile/constants";
 
 /**
  * Kind of agent-written text with a word cap.

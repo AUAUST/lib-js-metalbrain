@@ -1,15 +1,15 @@
-import { createFragmentSources } from "#metalbrain/facts/operations/createFragmentSources.ts";
+import { createFragmentSources } from "#metalbrain/profile/operations/createFragmentSources.ts";
 import type {
   ContributingPackage,
-  MetalbrainFacts,
   MetalbrainPackage,
-} from "#metalbrain/facts/types";
+  MetalbrainProfile,
+} from "#metalbrain/profile/types";
 
 /**
- * Builds the manifest instructions render from, out of the config values it
- * states and the active extensions.
+ * Builds the profile instructions render from, out of the config values it states
+ * and the active extensions.
  */
-export function createMetalbrainFacts({
+export function createMetalbrainProfile({
   compass,
   compassOption,
   syncCommand,
@@ -20,20 +20,20 @@ export function createMetalbrainFacts({
   metalbrain,
   features,
   packages,
-}: Omit<MetalbrainFacts, "fragments"> & {
+}: Omit<MetalbrainProfile, "fragments"> & {
   /**
    * Package shipping metalbrain's own instructions.
    */
   metalbrain: MetalbrainPackage;
   /**
-   * Active extensions, whose fragments the manifest sources.
+   * Active extensions, whose fragments the profile sources.
    */
   features: Iterable<string>;
   /**
    * The package roots fragments are also sought in.
    */
   packages: readonly ContributingPackage[];
-}): MetalbrainFacts {
+}): MetalbrainProfile {
   return {
     compass,
     compassOption,

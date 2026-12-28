@@ -1,3 +1,15 @@
+export type {
+  AgentEntry,
+  AgentRuleGenerator,
+  DirectoryDescription,
+  GeneratedRule,
+  InstructionEntry,
+  RuleEntry,
+  SectionEntry,
+  SkillEntry,
+} from "#metalbrain/instructions/ports";
+export type { InstructionContribution } from "#metalbrain/instructions/types";
+
 // @barrel operations
 export { findDefinitionViolations } from "#metalbrain/instructions/form/operations/findDefinitionViolations.ts";
 export { renderDocument } from "#metalbrain/instructions/form/operations/renderDocument.ts";

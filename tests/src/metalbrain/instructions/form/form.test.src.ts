@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 
 import { hasOwn } from "@auaust/toolkit/object";
 
-import { defaultWordCaps, metalbrainFacts } from "#metalbrain/facts/constants";
 import {
   collectReadings,
   defineDocument,
@@ -14,7 +13,11 @@ import {
   type DocumentHost,
   type DocumentPart,
 } from "#metalbrain/instructions/form";
-import type { FactDeclaration } from "#metalbrain/facts";
+import {
+  defaultWordCaps,
+  metalbrainFacts,
+} from "#metalbrain/profile/constants";
+import type { FactDeclaration } from "#metalbrain/profile";
 
 const own = "@auaust/metalbrain";
 const other = "@fixture/other";
@@ -51,7 +54,7 @@ function createHost(
     },
     readFact(fact) {
       return readMetalbrainFact(fact, {
-        facts: {
+        profile: {
           owners,
           compass,
           compassOption: "`compass` in `metalbrain.config.ts`",

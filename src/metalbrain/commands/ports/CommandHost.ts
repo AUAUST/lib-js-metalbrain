@@ -1,5 +1,5 @@
 import type { CommandProject } from "#metalbrain/commands/ports/CommandProject.ts";
-import type { WordCaps } from "#metalbrain/facts";
+import type { WordCaps } from "#metalbrain/profile";
 import type { Directory } from "#types";
 
 /**

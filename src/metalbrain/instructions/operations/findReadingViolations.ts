@@ -15,11 +15,11 @@ import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 import { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type {
   InstructionRegistry,
   RegisteredInstruction,
 } from "#metalbrain/instructions/types";
+import type { FragmentSources } from "#metalbrain/profile";
 import type { Directory, File } from "#types";
 
 const extension = ".md";

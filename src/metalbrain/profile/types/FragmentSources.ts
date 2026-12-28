@@ -1,4 +1,4 @@
-import type { MetalbrainPackage } from "#metalbrain/facts/types/MetalbrainPackage.ts";
+import type { MetalbrainPackage } from "#metalbrain/profile/types/MetalbrainPackage.ts";
 
 /**
  * Where instruction fragments come from: the active extensions' names and the

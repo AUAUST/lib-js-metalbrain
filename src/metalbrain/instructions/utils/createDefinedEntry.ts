@@ -5,8 +5,8 @@ import {
   readMetalbrainFact,
   type InstructionDefinition,
 } from "#metalbrain/instructions/form";
-import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type { MetalbrainProfile } from "#metalbrain/profile";
 
 function refuseTable(): never {
   throw new Error("`paths` take no table of agents");
@@ -14,7 +14,7 @@ function refuseTable(): never {
 
 /**
  * The registry entry of a definition: what it states but its texts, its globs
- * read from the facts, a rule whose globs resolve to none not applying.
+ * read from the profile, a rule whose globs resolve to none not applying.
  */
 export function createDefinedEntry(
   definition: InstructionDefinition,
@@ -35,12 +35,12 @@ export function createDefinedEntry(
     return rule;
   }
 
-  function readPaths(facts: MetalbrainFacts): readonly string[] {
+  function readPaths(profile: MetalbrainProfile): readonly string[] {
     return (paths ?? []).flatMap((path) => {
       return isString(path)
         ? path
         : (readMetalbrainFact(path, {
-            facts,
+            profile,
             agents: [],
             renderAgentLimits: refuseTable,
           }) ?? []);
@@ -50,6 +50,6 @@ export function createDefinedEntry(
   return {
     ...rule,
     paths: readPaths,
-    when: (facts) => readPaths(facts).length > 0,
+    when: (profile) => readPaths(profile).length > 0,
   };
 }

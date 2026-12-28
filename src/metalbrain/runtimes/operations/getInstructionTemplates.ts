@@ -10,7 +10,7 @@ import {
 } from "#metalbrain/runtimes/constants";
 import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
-import type { FragmentSources } from "#metalbrain/facts";
+import type { FragmentSources } from "#metalbrain/profile";
 import type {
   AgentRuntime,
   RuntimeFrontmatter,

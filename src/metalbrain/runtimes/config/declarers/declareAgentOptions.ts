@@ -14,13 +14,13 @@ import {
   globsSchema,
 } from "#foundation/validation";
 import { scratchpadFile } from "#metalbrain/backlog/constants";
+import { defaultInstructionFiles } from "#metalbrain/instructions/constants";
 import {
   defaultOutputLimit,
   defaultWordCapMode,
   defaultWordCaps,
   wordCapModes,
-} from "#metalbrain/facts/constants";
-import { defaultInstructionFiles } from "#metalbrain/instructions/constants";
+} from "#metalbrain/profile/constants";
 import { limitSchema } from "#metalbrain/runtimes/config/schemas/limitSchema.ts";
 import { preferredSchema } from "#metalbrain/runtimes/config/schemas/preferredSchema.ts";
 

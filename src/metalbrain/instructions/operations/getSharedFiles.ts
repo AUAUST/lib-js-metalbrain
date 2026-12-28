@@ -5,7 +5,7 @@ import { sort } from "@auaust/toolkit/array";
 
 import { sharedFilesKind } from "#metalbrain/instructions/constants";
 import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
-import type { FragmentSources } from "#metalbrain/facts";
+import type { FragmentSources } from "#metalbrain/profile";
 
 /**
  * The supporting files several skills share, shipped by the given fragment

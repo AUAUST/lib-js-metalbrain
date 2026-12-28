@@ -1,10 +1,10 @@
 import type { SourceOption } from "#metalbrain/commands/types/SourceOption.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
   FragmentRenderer,
   InstructionRegistry,
 } from "#metalbrain/instructions";
+import type { FragmentSources } from "#metalbrain/profile";
 import type {
   AgentRuntime,
   HookRoots,

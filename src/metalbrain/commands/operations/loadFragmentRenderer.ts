@@ -1,7 +1,7 @@
 import { cache } from "@auaust/toolkit/function";
 
 import { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
-import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+import { loadMetalbrainProfile } from "#metalbrain/commands/operations/loadMetalbrainProfile.ts";
 import { loadOwnFillers } from "#metalbrain/commands/operations/loadOwnFillers.ts";
 import { createFragmentRenderer, listPlacedGlobs } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
@@ -9,13 +9,13 @@ import type { FragmentRenderer } from "#metalbrain/instructions";
 
 async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
   const [
-    facts,
+    profile,
     instructions,
     fillers,
     { instructionFiles },
     runtimes,
   ] = await Promise.all([
-    loadMetalbrainFacts(source),
+    loadMetalbrainProfile(source),
     loadInstructionRegistry(source),
     loadOwnFillers(source),
     source.loadAgents(),
@@ -23,7 +23,7 @@ async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
   ]);
 
   return createFragmentRenderer({
-    facts,
+    profile,
     instructions,
     fillers,
     filesystem: source.filesystem,

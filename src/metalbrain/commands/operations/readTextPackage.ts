@@ -2,7 +2,7 @@ import { findPackageJSON } from "node:module";
 import { pathToFileURL } from "node:url";
 
 import { readOwnPackage } from "#metalbrain/config";
-import type { MetalbrainPackage } from "#metalbrain/facts";
+import type { MetalbrainPackage } from "#metalbrain/profile";
 
 /**
  * The package holding this module, which ships metalbrain's own texts,

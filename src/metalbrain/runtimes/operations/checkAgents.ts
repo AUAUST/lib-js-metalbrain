@@ -14,7 +14,7 @@ import {
 import { agentsFile } from "#metalbrain/instructions/constants";
 import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
-import type { FragmentSources } from "#metalbrain/facts";
+import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { AgentCheckFinding, HookRoots } from "#metalbrain/runtimes/types";
 import type { Agent, Workspace } from "#metalbrain/workspace";

@@ -23,7 +23,6 @@ import { createPathResolver } from "#metalbrain/instructions/utils/createPathRes
 import { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 import { leaveOutUnresolvedInstructions } from "#metalbrain/instructions/utils/leaveOutUnresolvedInstructions.ts";
 import { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
-import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,
@@ -32,6 +31,7 @@ import type {
   PublishedDocument,
   RegisteredInstruction,
 } from "#metalbrain/instructions/types";
+import type { MetalbrainProfile } from "#metalbrain/profile";
 import type { File } from "#types";
 
 interface ShippedFile {
@@ -109,7 +109,7 @@ function settleNames<Entry extends InstructionEntry>(
 
 function settlePaths(
   entry: InstructionEntry,
-  facts: MetalbrainFacts,
+  profile: MetalbrainProfile,
 ): RegisteredInstruction["entry"] {
   if (entry.kind !== "rule") {
     return entry;
@@ -117,7 +117,7 @@ function settlePaths(
 
   const { paths: declared, ...rule } = entry;
 
-  const paths = isFunction(declared) ? declared(facts) : declared;
+  const paths = isFunction(declared) ? declared(profile) : declared;
 
   return paths === undefined ? rule : { ...rule, paths };
 }
@@ -147,7 +147,7 @@ function collectRuleReadings(
 
 /**
  * The instruction registry: the built-in entries, then the contributed ones,
- * each resolved to its Markdown body and evaluated against the facts, an agent
+ * each resolved to its Markdown body and evaluated against the profile, an agent
  * sharing an inactive skill's body being inactive too. An inactive contribution
  * without a body is left out. Rules join the `readings` of their `readers`,
  * inactive ones included. `readings` and `readers` name entries by their current
@@ -160,14 +160,14 @@ function collectRuleReadings(
  * would install as one file.
  */
 export async function createInstructionRegistry({
-  facts,
+  profile,
   contributions: contributed,
   documents: published = [],
 }: {
   /**
    * Values the entries' conditions are evaluated against.
    */
-  facts: MetalbrainFacts;
+  profile: MetalbrainProfile;
   /**
    * Entries extensions register, each with the package shipping its body.
    */
@@ -177,13 +177,13 @@ export async function createInstructionRegistry({
    */
   documents?: readonly PublishedDocument[];
 }): Promise<InstructionRegistry> {
-  const { root } = facts.fragments.metalbrain;
+  const { root } = profile.fragments.metalbrain;
 
   const documents = listKnownDocuments(published, root);
 
   const { contributions, partial } = leaveOutUnresolvedInstructions(
     contributed,
-    { declared: facts.fragments.declared, published: documents },
+    { declared: profile.fragments.declared, published: documents },
   );
 
   const registered: readonly {
@@ -221,13 +221,13 @@ export async function createInstructionRegistry({
   );
 
   const shipped = await listShipped([
-    ...facts.fragments.origins,
+    ...profile.fragments.origins,
     ...registered.map(({ origin }) => origin),
   ]);
 
   const checkedOrigins = new Set(
     [
-      ...facts.fragments.origins,
+      ...profile.fragments.origins,
       ...registered.flatMap(({ origin, applied }) => {
         return applied ? [origin] : [];
       }),
@@ -238,7 +238,8 @@ export async function createInstructionRegistry({
     registered
       .filter(({ entry, applied }) => {
         return (
-          entry.kind === "skill" && !(applied && (entry.when?.(facts) ?? true))
+          entry.kind === "skill" &&
+          !(applied && (entry.when?.(profile) ?? true))
         );
       })
       .map(({ entry, origin }) => locate(origin, getInstructionPath(entry))),
@@ -311,12 +312,12 @@ export async function createInstructionRegistry({
 
     return {
       ...instruction,
-      entry: settlePaths(settleNames(entry, resolvePath), facts),
+      entry: settlePaths(settleNames(entry, resolvePath), profile),
       origin,
       active: (
         applied &&
         !inactiveSkills.has(location) &&
-        (entry.when?.(facts) ?? true)
+        (entry.when?.(profile) ?? true)
       ),
       contributed,
     };
@@ -336,7 +337,7 @@ export async function createInstructionRegistry({
     .filter(([location, { origin }]) => {
       return (
         checkedOrigins.has(origin) &&
-        !facts.fragments.unchecked.has(origin) &&
+        !profile.fragments.unchecked.has(origin) &&
         !partial.has(origin) &&
         !registeredBodies.has(location)
       );

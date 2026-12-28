@@ -1,7 +1,7 @@
 import { hookRoots } from "#metalbrain/commands/constants";
 import { loadFragmentRenderer } from "#metalbrain/commands/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
-import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+import { loadMetalbrainProfile } from "#metalbrain/commands/operations/loadMetalbrainProfile.ts";
 import { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { InstructionInputs } from "#metalbrain/commands/types";
@@ -22,7 +22,7 @@ export async function loadInstructionInputs(
   ] = await Promise.all([
     loadWorkspace(source),
     source.loadAgents(),
-    loadMetalbrainFacts(source),
+    loadMetalbrainProfile(source),
     loadInstructionRegistry(source),
     loadFragmentRenderer(source),
     source.loadRuntimes(),

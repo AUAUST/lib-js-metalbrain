@@ -1,6 +1,6 @@
-import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
 import type { ReadNeed } from "#metalbrain/instructions/types";
+import type { MetalbrainProfile } from "#metalbrain/profile";
 
 /**
  * A rule file of the instruction registry.
@@ -11,13 +11,13 @@ export interface RuleEntry extends InstructionMetadata {
    */
   readonly kind: "rule";
   /**
-   * The globs the rule file applies to, written to its frontmatter; it applies
-   * to every file without them. A function takes them from the facts, returning
+   * The globs the rule file applies to, written to its frontmatter; it applies to
+   * every file without them. A function takes them from the profile, returning
    * none where they state none.
    */
   readonly paths?:
     | readonly string[]
-    | ((facts: MetalbrainFacts) => readonly string[] | undefined)
+    | ((profile: MetalbrainProfile) => readonly string[] | undefined)
     | undefined;
   /**
    * Each entry whose readers read the rule, by its path among a package's texts

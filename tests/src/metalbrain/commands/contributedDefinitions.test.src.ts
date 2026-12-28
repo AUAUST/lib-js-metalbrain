@@ -9,7 +9,7 @@ import {
 } from "#metalbrain/commands";
 import { agentFileParts } from "#metalbrain/commands/constants";
 import { listUnresolvedFindings } from "#metalbrain/commands/operations/listUnresolvedFindings.ts";
-import { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+import { loadMetalbrainProfile } from "#metalbrain/commands/operations/loadMetalbrainProfile.ts";
 import { addAgentRules, createDefinedEntry } from "#metalbrain/instructions";
 import { addAgentSkills } from "#metalbrain/runtimes";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -259,7 +259,7 @@ test("definitions a package contributes install, update and go with their slots 
 test("a rule whose globs resolve to none does not apply", async () => {
   const { source } = await sync(createProject());
 
-  const facts = await loadMetalbrainFacts(source);
+  const profile = await loadMetalbrainProfile(source);
 
   const { when } = createDefinedEntry({
     ...described,
@@ -277,8 +277,8 @@ test("a rule whose globs resolve to none does not apply", async () => {
     },
   });
 
-  expect(when?.(facts)).toBe(true);
-  expect(when?.({ ...facts, owners: [] })).toBe(false);
+  expect(when?.(profile)).toBe(true);
+  expect(when?.({ ...profile, owners: [] })).toBe(false);
 });
 
 test("an instruction turned off needs no text", async () => {

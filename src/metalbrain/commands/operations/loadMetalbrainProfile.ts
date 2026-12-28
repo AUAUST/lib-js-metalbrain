@@ -3,11 +3,14 @@ import { cache } from "@auaust/toolkit/function";
 import { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 import { planningFeature } from "#metalbrain/commands/constants";
 import { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";
-import { createMetalbrainFacts, type MetalbrainFacts } from "#metalbrain/facts";
 import { resolveOwners } from "#metalbrain/planning";
+import {
+  createMetalbrainProfile,
+  type MetalbrainProfile,
+} from "#metalbrain/profile";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 
-async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
+async function buildProfile(source: ProjectSource): Promise<MetalbrainProfile> {
   const [
     { compass, wordCaps, outputLimit },
     codeFiles,
@@ -22,7 +25,7 @@ async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
     source.loadGithub(),
   ]);
 
-  return createMetalbrainFacts({
+  return createMetalbrainProfile({
     compass,
     compassOption: source.describeOption("compass"),
     syncCommand: source.syncCommand,
@@ -47,7 +50,7 @@ async function buildFacts(source: ProjectSource): Promise<MetalbrainFacts> {
 }
 
 /**
- * The manifest metalbrain renders the instructions of `source`'s project from,
+ * The profile metalbrain renders the instructions of `source`'s project from,
  * built once per source.
  */
-export const loadMetalbrainFacts = cache(buildFacts);
+export const loadMetalbrainProfile = cache(buildProfile);

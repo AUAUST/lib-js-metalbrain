@@ -204,7 +204,7 @@
   ],
   "dependencies": {
     "@auaust/extendo": "^0.3.0",
-    "@auaust/nexus": "~0.0.1",
+    "@auaust/nexus": "~0.0.3",
     "exsolve": "^1.1.3",
     "ignore": "^7.0.13",
     "mdast-util-from-markdown": "^2.1.0",

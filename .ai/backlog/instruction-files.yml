@@ -244,6 +244,9 @@ entries:
     want: nexus, their owner, leaves out the refused entry or contribution with its finding, and metalbrain's own handling goes
     facts:
       - nexus 0.0.1's collectExtensions throws ExtensionsError on any refusal, naming a refused entry only by position in the message (run in a test, ee6709f)
+      - nexus 0.0.3's collectExtensions takes leavesOutRefused, telling per refusal whether to go on, findings then naming the package to update (its CHANGELOG)
+    leads:
+      - a refused entry of a known kind in a 2.1 contribution stops engrenage sync, on metalbrain 0.6.0, reported from engrenage 2026-12-28
     created: 2026-12-27T21:25:36Z
   - id: BL-62d3b7
     title: Two packages publishing a document of one name stop the sync
@@ -316,3 +319,12 @@ entries:
     facts:
       - Run at 4245aa2 on 2026-12-28; also protomatic FR-1f8500
     created: 2026-12-28T13:31:10Z
+  - id: BL-612c0e
+    title: No stated promise on how long older contribution versions stay readable
+    why: a package or engrenage stating instructions 2.0 could be refused by a later metalbrain under an open range, AUAUST/lib-js-engrenage#1454
+    want: the README states it for contributions as for hosts; addable after 0.6.0
+    created: 2026-12-28T16:01:07Z
+  - id: BL-540a3b
+    title: A later sync part writing unmarked rules fails word-caps as project text
+    why: seen with a trial fifth part writing into .claude/rules, 2026-12-28 at 572470d
+    created: 2026-12-28T16:01:09Z

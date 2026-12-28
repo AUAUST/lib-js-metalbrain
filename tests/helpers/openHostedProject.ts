@@ -14,7 +14,11 @@ export async function openHostedProject(
   {
     preferred,
     ...stated
-  }: { readonly preferred?: readonly string[]; readonly github?: object } = {},
+  }: {
+    readonly preferred?: readonly string[];
+    readonly github?: object;
+    readonly extensions?: readonly string[];
+  } = {},
   files: Readonly<Record<string, string>> = {},
 ) {
   const project = createTemporaryProject({

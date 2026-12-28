@@ -26,6 +26,7 @@ taps:
   - {id: FR-d18ae6, at: 2026-12-28T14:09:13Z, note: "whole module printed at once, again, for reading options"}
   - {id: FR-9e5569, at: 2026-12-28T14:19:20Z, note: zsh expands echo argument starting with =}
   - {id: FR-7996d1, at: 2026-12-28T14:19:22Z, note: gh issue view refused by hook}
+  - {id: FR-bae01a, at: 2026-12-28T15:26:11Z, note: pack repacked with macOS tar}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -342,3 +343,8 @@ entries:
     tried: typing contract copies as function properties so TypeScript compares parameters strictly
     stopped: engrenage/method-signature-style; methods compared through a mapped type instead
     created: 2026-12-28T14:56:24Z
+  - id: FR-90666e
+    subject: copied checkout refused by pnpm
+    tried: run engrenage in a clone of metalbrain with node_modules copied
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN, workspace structure changed; passed --config.verify-deps-before-run=false
+    created: 2026-12-28T15:59:55Z

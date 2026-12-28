@@ -5,9 +5,3 @@ entries:
     why: this gate runs installed 0.2.0
     owner: depop skill
     created: 2026-12-26T18:32:51Z
-  - id: PD-2a8081
-    subject: engrenage branch adapted to the reshaped host entry
-    what: "after #69, #70: one worker in engrenage .claude/worktrees/hosting-v1, unpushed"
-    why: "waits on final signatures. Consented by the user: \"Go ahead\", answering \"May I dispatch that agent and commit its work on engrenage's `hosting-v1` branch, in its existing worktree?\""
-    owner: AUAUST/lib-js-engrenage#1455
-    created: 2026-12-28T13:55:35Z

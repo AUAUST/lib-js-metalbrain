@@ -73,6 +73,21 @@ test("a project is synced, checked and reported over the host's own objects", as
   );
 });
 
+test("a host receives what resolves a finding with it", async () => {
+  const { project, reporter } = await openHostedProject({
+    preferred: ["claude"],
+    github: { repository: "acme/shop", planning: true },
+  });
+
+  await syncProject(project, { parts: ["generated-rules"] });
+
+  expect(reporter.warn).toHaveBeenCalledExactlyOnceWith(
+    expect.stringMatching(
+      /No GitHub snapshot[^\n]*\n.*metalbrain github fetch/,
+    ),
+  );
+});
+
 test(
   "a tool sets a project up by installing what is listed until nothing is",
   { timeout: workflowTimeout },
@@ -238,6 +253,61 @@ test("the rules planning generates are listed before they are written", async ()
     ".claude/rules/planning-sheet.md",
     ".claude/rules/planning-sheet/**/*.md",
   ]);
+});
+
+test("what a package too new to read installed is left as written", async () => {
+  const guide = "<!-- @reference acme/guide.md -->\nInstalled.\n<!-- @end -->\n";
+
+  const { project, files, reporter } = await openHostedProject(
+    {
+      preferred: ["claude"],
+      extensions: ["acme"],
+    },
+    {
+      "node_modules/acme/package.json": JSON.stringify({
+        name: "acme",
+        version: "9.0.0",
+        type: "module",
+        exports: {
+          "./agents": "./agents.js",
+          "./agents/rules": "./rules.js",
+          "./*.md": "./*.md",
+        },
+      }),
+      "node_modules/acme/agents.js": `export default ${JSON.stringify({
+        instructions: {
+          version: "9.0",
+          entries: [{ kind: "rule", name: "guide" }],
+        },
+      })};`,
+      "node_modules/acme/rules.js": `export default { version: "9.0", entries: [{ name: "acme-map" }] };`,
+      "node_modules/acme/guide.md": "Newer.\n",
+      ".claude/rules/guide.md": guide,
+      ".claude/rules/acme-map.md": "Installed map.\n",
+    },
+  );
+
+  expect(
+    await fillReference(project, {
+      args: ["acme/guide.md"],
+      file: ".claude/rules/guide.md",
+    }),
+  ).toEqual({ unresolved: expect.stringContaining("acme") });
+
+  expect(await listGeneratedRules(project)).toContain(
+    ".claude/rules/acme-map.md",
+  );
+
+  await syncProject(project);
+
+  expect(files.read(".claude/rules/guide.md")).toBe(guide);
+  expect(files.read(".claude/rules/acme-map.md")).toBe("Installed map.\n");
+
+  await reportProject(project);
+
+  expect(reporter.warn).toHaveBeenCalledWith(
+    expect.stringContaining("@auaust/metalbrain"),
+  );
 });
 
 test("a commit finds its records by its subject and the debt it adds", async () => {

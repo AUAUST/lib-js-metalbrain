@@ -24,7 +24,7 @@ Whatever release of metalbrain a project installs, as long as it offers `hosting
 - An entry of the slot `agents.instructions` keeps `kind` and `name`.
 - A renamed option or instruction is followed from its former name.
 - An option or host function the installed metalbrain does not know is ignored beside a `host`. Commands reporting on agent files, such as `sync` and `agents check`, warn of it, naming the package to update; the others say nothing.
-- A contribution too new to read is left out, naming the package to update, and what it installed stays. `fillReference` then answers `unresolved` for its blocks: leave each as written.
+- A contribution too new to read is left out, naming the package to update, and what it installed stays. `fillReference` then answers `unresolved` for its blocks: leave each as written. This covers what metalbrain reads: a tool collecting the slot `agents.instructions` into its own config decides there whether one too new stops it.
 - Project files get no marker that metalbrain did not already write.
 
 A `findGateBypass` that cannot read a command throws an error whose `name` is `ShellSyntaxError`.

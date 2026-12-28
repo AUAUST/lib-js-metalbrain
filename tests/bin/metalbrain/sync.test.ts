@@ -15,13 +15,14 @@ const reference = "<!-- @reference @auaust/metalbrain/rules/debt.md -->";
 function createProject(preferred: string, files: Record<string, string> = {}) {
   const project = createTemporaryProject({
     ".git/HEAD": "",
-    "AGENTS.md": "# Agents\n",
+    "AGENTS.md": "# Agents\n\n<!-- @foreign -->\n<!-- @end -->\n",
     [rule]: `${reference}\n<!-- @end -->\n`,
     ".config/metalbrain.mjs": `export default {
   preferred: ${preferred},
   compass: "Test.",
+  claudePermissions: { deny: ["Bash(denied *)"] },
+  foreignDirectives: () => ["foreign"],
   host: {
-    listDeniedPermissions: () => ["Bash(denied *)"],
     listRuleGenerators: () => [
       {
         name: "hosted",

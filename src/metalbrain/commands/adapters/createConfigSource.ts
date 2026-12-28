@@ -11,7 +11,11 @@ import {
   type Filesystem,
 } from "#foundation/filesystem";
 import { claudeAgentRuntime } from "#metalbrain/claude";
-import { ownAgents, planningFeature } from "#metalbrain/commands/constants";
+import {
+  ownAgents,
+  ownLocalFiles,
+  planningFeature,
+} from "#metalbrain/commands/constants";
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 import { createPlanningContributor } from "#metalbrain/commands/utils/createPlanningContributor.ts";
@@ -136,6 +140,7 @@ export async function createConfigSource(
 
     return {
       ...agents,
+      localFiles: agents.localFiles ?? ownLocalFiles,
       preferred: (
         agents.preferred &&
         selectPreferredAgents(agents.preferred, {

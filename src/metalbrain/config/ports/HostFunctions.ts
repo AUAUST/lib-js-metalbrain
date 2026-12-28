@@ -3,7 +3,7 @@ import type { HookGuards } from "#metalbrain/claude";
 import type { HostRuleGenerator } from "#metalbrain/config/ports/HostRuleGenerator.ts";
 import type { SourceComment } from "#metalbrain/debt";
 import type { LinkedCheckout } from "#metalbrain/planning";
-import type { Directory, File, Globs, PackageName } from "#types";
+import type { Directory, File, PackageName } from "#types";
 
 /**
  * The answers only the program hosting metalbrain can give, each optional.
@@ -34,11 +34,6 @@ export interface HostFunctions extends HookGuards {
     | Readonly<Record<string, LinkedCheckout>>
     | Promise<Readonly<Record<string, LinkedCheckout>>>;
   /**
-   * Every file kept local to a checkout, in .gitignore syntax, given metalbrain's
-   * `own`. Without it, only `own`, beside what Git ignores.
-   */
-  listLocalFiles?(own: Globs): Globs | Promise<Globs>;
-  /**
    * The directory keeping the cache `name`. Without it, the folder of that name
    * in `.cache`, in `node_modules`.
    */
@@ -55,12 +50,6 @@ export interface HostFunctions extends HookGuards {
    */
   listFeatures?(): readonly string[] | Promise<readonly string[]>;
   /**
-   * The names, without `@`, of the directives and line markers others fill or
-   * own in instruction files, left as they are. Without it, any directive but
-   * metalbrain's own fails.
-   */
-  listDirectives?(): readonly string[] | Promise<readonly string[]>;
-  /**
    * The content of each directive the host fills, by its name without `@`, none
    * being one of metalbrain's own. Without it, only those are filled.
    */
@@ -71,11 +60,6 @@ export interface HostFunctions extends HookGuards {
    */
   listRuleGenerators?():
     readonly HostRuleGenerator[] | Promise<readonly HostRuleGenerator[]>;
-  /**
-   * The permission rules the harness settings deny, added to the settings' own.
-   * Without it, none is added.
-   */
-  listDeniedPermissions?(): readonly string[] | Promise<readonly string[]>;
   /**
    * The absolute path of the module the listed package `name` exports as `path`,
    * without `./`, or `undefined` for the installed one. Without it, each is the

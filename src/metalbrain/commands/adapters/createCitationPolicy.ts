@@ -2,7 +2,6 @@ import { homedir } from "node:os";
 
 import { filter } from "@auaust/toolkit/array";
 
-import { ownLocalFiles } from "#metalbrain/commands/constants";
 import {
   createIgnoreMatcher,
   listUnsharedPaths,
@@ -30,13 +29,10 @@ export function createCitationPolicy(source: ProjectSource): CitationPolicy {
       return [];
     }
 
-    const [{ citations }, local] = await Promise.all([
-      source.loadAgents(),
-      source.host.listLocalFiles?.(ownLocalFiles) ?? ownLocalFiles,
-    ]);
+    const { citations, localFiles } = await source.loadAgents();
 
     const unshared = new Set(
-      await listUnsharedPaths(source.root, paths, local),
+      await listUnsharedPaths(source.root, paths, localFiles),
     );
 
     const isTransient = createIgnoreMatcher(citations.transient);

@@ -27,6 +27,7 @@ export async function writeSettings(
   const {
     preferred = [],
     claudeSettings,
+    claudePermissions,
     attribution,
     subagentCacheTtl,
   } = await source.loadAgents();
@@ -45,9 +46,7 @@ export async function writeSettings(
   }
 
   await writeClaudeSettings(await loadWorkspace(source), {
-    permissions: {
-      deny: (await source.host.listDeniedPermissions?.()) ?? [],
-    },
+    permissions: claudePermissions,
     roots: hookRoots,
     indentation: settingsIndentation,
     subagentCacheTtl,

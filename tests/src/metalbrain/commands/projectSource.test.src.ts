@@ -42,23 +42,20 @@ test("answers planning without any host function", async () => {
   expect(await loadIssueCheckouts(source, source.root)).toEqual([]);
 });
 
-test("keeps metalbrain's own files uncitable without `listLocalFiles`", async () => {
-  const source = await loadSource(
-    '{ host: { listLocalFiles: () => ["kept.md"] } }',
-  );
-
+test("keeps `localFiles` uncitable, by default metalbrain's own", async () => {
   const paths = ["kept.md", ".ai/issues/1.draft.md"];
 
-  expect(await createCitationPolicy(source).findUncitablePaths(paths)).toEqual([
+  async function findUncitable(options: string) {
+    const policy = createCitationPolicy(await loadSource(options));
+
+    return policy.findUncitablePaths(paths);
+  }
+
+  expect(await findUncitable('{ localFiles: () => ["kept.md"] }')).toEqual([
     "kept.md",
   ]);
 
-  expect(
-    await createCitationPolicy({
-      ...source,
-      host: {},
-    }).findUncitablePaths(paths),
-  ).toEqual([".ai/issues/1.draft.md"]);
+  expect(await findUncitable("{}")).toEqual([".ai/issues/1.draft.md"]);
 });
 
 test("names where the host takes an option from, its own config for the others", async () => {

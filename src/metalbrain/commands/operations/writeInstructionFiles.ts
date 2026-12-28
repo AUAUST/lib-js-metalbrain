@@ -51,7 +51,9 @@ export async function writeInstructionFiles(
   source: ProjectSource,
   parts: readonly AgentFilePart[],
 ): Promise<void> {
-  if (!hasPreferredAgents(await source.loadAgents())) {
+  const agents = await source.loadAgents();
+
+  if (!hasPreferredAgents(agents)) {
     return;
   }
 
@@ -68,7 +70,7 @@ export async function writeInstructionFiles(
   if (includes(parts, "references")) {
     await fillReferenceBlocks({
       ...inputs,
-      directives: (await source.host.listDirectives?.()) ?? [],
+      directives: agents.foreignDirectives,
       warn(message) {
         source.reporter.warn(message);
       },

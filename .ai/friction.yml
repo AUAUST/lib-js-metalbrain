@@ -20,6 +20,8 @@ taps:
   - {id: FR-7996d1, at: 2026-12-27T23:09:21Z}
   - {id: FR-7996d1, at: 2026-12-27T23:21:10Z}
   - {id: FR-0aab11, at: 2026-12-27T23:21:10Z}
+  - {id: FR-7996d1, at: 2026-12-28T00:58:49Z, note: reading a GitHub issue}
+  - {id: FR-7996d1, at: 2026-12-28T01:25:35Z, note: three issues read in one loop}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -271,8 +273,3 @@ entries:
     tried: sync after adding a sub-domain with only utils
     stopped: no index created, imports unresolved; wrote it by hand
     created: 2026-12-28T00:45:30Z
-  - id: FR-410911
-    subject: reading a GitHub issue
-    tried: gh issue view
-    stopped: a hook refused it; read it with planning issue read
-    created: 2026-12-28T00:58:01Z

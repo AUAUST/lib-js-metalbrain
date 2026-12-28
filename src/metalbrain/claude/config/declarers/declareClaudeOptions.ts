@@ -1,6 +1,6 @@
-import { boolean, picklist } from "valibot";
+import { array, boolean, picklist, string } from "valibot";
 
-import { declare, unset } from "@auaust/nexus/options";
+import { declare, declareObject, unset } from "@auaust/nexus/options";
 
 import {
   defaultSubagentCacheTtl,
@@ -28,6 +28,18 @@ export function declareClaudeOptions({
       ],
       optional: unset(settingsDefault),
     }),
+    claudePermissions: declareObject(
+      {
+        deny: declare(array(string()), {
+          description: "Permission rules in Claude Code's own syntax, such as `Bash(git push *)`, added to those its settings deny.",
+          optional: { value: [] },
+        }),
+      },
+      {
+        description: "The permissions written to Claude Code's settings.",
+        optional: true,
+      },
+    ),
     subagentCacheTtl: declare(picklist(subagentCacheTtls), {
       description: [
         "Prompt cache lifetime of subagent requests, written to Claude Code's settings.",

@@ -7,9 +7,8 @@ import {
 } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
 import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import { splitCitedPath, type CitationPolicy } from "#metalbrain/texts";
 import type { Filesystem } from "#metalbrain/files";
-import type { CitationPolicy } from "#metalbrain/records/ports";
 
 const forms = "`<path>`, `<path>:<line>`, `<path>:<start>-<end>`, any issue reference, such as `<n>`, `<repo>.<n>` or `<owner>/<repo>#<n>`, or `<owner>/<repo>` or its GitHub URL";
 
@@ -18,7 +17,7 @@ async function resolvePath(
   citations: Pick<CitationPolicy, "isLasting">,
   site: string,
 ) {
-  const { path, start, end } = splitRecordSite(site);
+  const { path, start, end } = splitCitedPath(site);
 
   if (
     path === "" ||
@@ -114,7 +113,7 @@ export async function resolveRecordSite(
 
   if (resolved === undefined) {
     throw new Error(
-      `site \`${splitRecordSite(site).path}\` names no file or directory: write its path from the project root, or a site as ${forms}`,
+      `site \`${splitCitedPath(site).path}\` names no file or directory: write its path from the project root, or a site as ${forms}`,
     );
   }
 

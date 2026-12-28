@@ -1,4 +1,4 @@
-import { formatWordCapFinding, type WordCapFinding } from "#metalbrain/records";
+import { formatWordCapFinding, type WordCapFinding } from "#metalbrain/texts";
 import type { WordCapMode } from "#metalbrain/profile";
 import type { HookVerdict } from "#metalbrain/runtimes/types";
 

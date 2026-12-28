@@ -7,7 +7,7 @@ import {
 import { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 import { resolveOwners } from "#metalbrain/planning";
 import type { ProjectSource } from "#metalbrain/commands/ports";
-import type { DisclosurePolicy } from "#metalbrain/records";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 
 /**
  * The disclosure policy of `source`'s project, from the visibilities

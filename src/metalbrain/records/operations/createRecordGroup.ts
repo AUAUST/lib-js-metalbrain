@@ -11,8 +11,8 @@ import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
 import type { Filesystem } from "#metalbrain/files";
-import type { DisclosurePolicy } from "#metalbrain/records/ports";
 import type { GroupedRecordKind } from "#metalbrain/records/types";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 import type { File } from "#types";
 
 const groupNamePattern = /^[a-z\d]+(?:-[a-z\d]+)*$/u;

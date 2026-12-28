@@ -1,6 +1,5 @@
-import type { WordCapFinding } from "#metalbrain/records/types";
+import type { WordCapFinding } from "#metalbrain/texts/types";
 
-// @debt word caps bound records and the agent-written texts of `tools/metalbrain` alike, so the finding sits in the record core for want of a word-cap owner below it
 /**
  * The message reporting a word cap finding, asking to link or split rather
  * than truncate.

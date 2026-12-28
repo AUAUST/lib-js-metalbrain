@@ -1,4 +1,4 @@
-import type { DisclosurePolicy } from "#metalbrain/records";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 
 /**
  * A disclosure policy refusing no reference, withholding no repository and

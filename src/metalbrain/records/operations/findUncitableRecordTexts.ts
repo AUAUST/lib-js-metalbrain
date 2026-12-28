@@ -1,9 +1,11 @@
 import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
-import { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 import { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
+import {
+  formatUncitableCitations,
+  splitCitedPath,
+  type CitationPolicy,
+} from "#metalbrain/texts";
 import type { Filesystem } from "#metalbrain/files";
-import type { CitationPolicy } from "#metalbrain/records/ports";
 import type { RecordKind } from "#metalbrain/records/types";
 
 async function findUncitableSites(
@@ -14,7 +16,7 @@ async function findUncitableSites(
   const paths = new Map<string, string>();
 
   for (const site of sites) {
-    const { path } = splitRecordSite(site);
+    const { path } = splitCitedPath(site);
 
     if (await namesEntry(filesystem, path)) {
       paths.set(site, path);

@@ -1,4 +1,4 @@
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 
 /**
  * A citation policy finding every path citable.

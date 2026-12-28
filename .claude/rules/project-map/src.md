@@ -18,7 +18,7 @@ src/  The published package, within the Compass.  (global roles: types constants
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ validation  Validate data against a schema, naming each issue, and the schemas of paths and globs.
-└─ metalbrain/  #metalbrain/…  files < workspace < profile < records < * < git < instructions < runtimes < planning < claude < config < lint < commands < hosting  The agent layer the `metalbrain` commands and the tools hosting metalbrain serve: the profile instructions render from, agent records and their kinds, instruction files, runtime hooks, issue planning and the versioned entry of those tools.
+└─ metalbrain/  #metalbrain/…  files < workspace < profile < texts < hooks < instructions < runtimes < records < * < git < planning < claude < config < lint < commands < hosting  The agent layer the `metalbrain` commands and the tools hosting metalbrain serve: the profile instructions render from, agent records and their kinds, instruction files, runtime hooks, issue planning and the versioned entry of those tools.
    ├─ backlog  The backlog record kind: its declaration, its categories and how its entries list.
    ├─ claude{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
    │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs, the files each run changed and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
@@ -53,10 +53,11 @@ src/  The published package, within the Compass.  (global roles: types constants
    │     ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
    │     └─ writes  Write issues of registered repositories outside drafts: comments and closing.
    ├─ profile  The project's profile, what it tells the instructions rendered for it: the config values agents need, word caps and output limit, and the sources of instruction fragments.
-   ├─ records{ids matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index.
+   ├─ records{ids matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search and the generated index.
    │  ├─ ids  Recognise and read the IDs of record entries.
    │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
    │  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
    ├─ runtimes  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
+   ├─ texts  What bounds the texts agents write: the findings on their word caps, the paths they may cite and the repositories they may name.
    └─ workspace  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ```

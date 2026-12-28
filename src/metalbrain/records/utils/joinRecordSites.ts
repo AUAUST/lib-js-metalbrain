@@ -1,4 +1,4 @@
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import { splitCitedPath } from "#metalbrain/texts";
 
 interface SiteLine {
   readonly path: string;
@@ -15,7 +15,7 @@ export function joinRecordSites(sites: readonly string[]): string[] {
   const joined: SiteLine[] = [];
 
   for (const site of sites) {
-    const { path, start, end } = splitRecordSite(site);
+    const { path, start, end } = splitCitedPath(site);
 
     const previous = joined.at(-1);
 

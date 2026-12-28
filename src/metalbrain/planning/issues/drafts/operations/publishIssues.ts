@@ -57,7 +57,7 @@ import type {
   Resplit,
 } from "#metalbrain/planning/issues/drafts/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 
 function failed(lines: readonly string[]): IssuesCheck {
   return { lines, passed: false };

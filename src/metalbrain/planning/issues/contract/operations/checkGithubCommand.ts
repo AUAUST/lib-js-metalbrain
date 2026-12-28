@@ -3,7 +3,7 @@ import { checkGithubWrite } from "#metalbrain/planning/issues/contract/operation
 import { parseDirectIssueCalls } from "#metalbrain/planning/issues/contract/operations/parseDirectIssueCalls.ts";
 import type { DirectIssueCall } from "#metalbrain/planning/issues/contract/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 import type { Directory } from "#types";
 
 const tool = "pnpm metalbrain planning issue";

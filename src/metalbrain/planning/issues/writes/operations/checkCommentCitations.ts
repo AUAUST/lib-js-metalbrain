@@ -1,7 +1,7 @@
 import {
   formatUncitableCitations,
   type CitationPolicy,
-} from "#metalbrain/records";
+} from "#metalbrain/texts";
 
 /**
  * Fails when the comment `body` for the issue `reference` names cites what

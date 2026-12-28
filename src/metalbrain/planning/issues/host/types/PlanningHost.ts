@@ -6,7 +6,7 @@ import type {
 } from "#metalbrain/planning/issues/host/ports";
 import type { PlanningOptions } from "#metalbrain/planning/issues/host/types/PlanningOptions.ts";
 import type { WordCaps } from "#metalbrain/profile";
-import type { DisclosurePolicy } from "#metalbrain/records";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";
 

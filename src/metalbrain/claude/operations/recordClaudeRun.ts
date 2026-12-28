@@ -10,6 +10,7 @@ import {
   writeAgentRun,
   type AgentRun,
   type AgentRunThoroughness,
+  type BacklogEntryCheck,
   type IssueParser,
 } from "#metalbrain/runtimes";
 import type { Directory, File } from "#types";
@@ -69,10 +70,12 @@ export async function recordClaudeRun(
   transcript: File,
   {
     parseIssue,
+    isBacklogEntry,
     warn,
     ...options
   }: {
     parseIssue: IssueParser;
+    isBacklogEntry: BacklogEntryCheck;
     warn?: ((message: string) => void) | undefined;
     stopped?: boolean;
   },
@@ -105,7 +108,10 @@ export async function recordClaudeRun(
         {
           ...run,
           ...summarizeAgentCalls(read),
-          ...(await summarizeAgentTask(run, read, parseKnownIssue)),
+          ...(await summarizeAgentTask(run, read, {
+            parseIssue: parseKnownIssue,
+            isBacklogEntry,
+          })),
           ...(await readRunThoroughness(directory, run, warn)),
         },
         options,

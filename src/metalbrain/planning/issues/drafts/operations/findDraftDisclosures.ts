@@ -14,7 +14,7 @@ import type {
   Draft,
   DraftsContext,
 } from "#metalbrain/planning/issues/drafts/types";
-import type { DisclosurePolicy } from "#metalbrain/records";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 
 function resolveMention(
   reference: string,

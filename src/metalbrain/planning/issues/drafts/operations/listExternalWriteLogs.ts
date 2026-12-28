@@ -10,7 +10,7 @@ import type {
   PlanLog,
   PublishedDraft,
 } from "#metalbrain/planning/issues/drafts/types";
-import type { DisclosurePolicy } from "#metalbrain/records";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 
 /**
  * One external-write log line, the publishing repository where `disclosure` lets

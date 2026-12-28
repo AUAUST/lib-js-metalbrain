@@ -5,7 +5,7 @@ import { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenc
 import type { Filesystem } from "#metalbrain/files";
 import type { FragmentRenderer } from "#metalbrain/instructions/ports";
 import type { InstructionRegistry } from "#metalbrain/instructions/types";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 import type { File, Globs } from "#types";
 
 type FileCitations = Pick<CitationPolicy, "findUncitablePaths">;

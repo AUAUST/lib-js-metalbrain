@@ -7,6 +7,7 @@ import {
   formatSkippedFiles,
   readRunningAgents,
   resolveAgentRunFile,
+  type BacklogEntryCheck,
   type IssueParser,
 } from "#metalbrain/runtimes";
 import type { Directory, File } from "#types";
@@ -22,9 +23,11 @@ export async function reconcileClaudeRuns(
   sessions: readonly string[],
   {
     parseIssue,
+    isBacklogEntry,
     warn,
   }: {
     parseIssue: IssueParser;
+    isBacklogEntry: BacklogEntryCheck;
     warn?: ((message: string) => void) | undefined;
   },
 ): Promise<void> {
@@ -55,6 +58,7 @@ export async function reconcileClaudeRuns(
         transcript,
         {
           parseIssue,
+          isBacklogEntry,
           warn,
           stopped: false,
         },

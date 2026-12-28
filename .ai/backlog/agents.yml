@@ -253,3 +253,12 @@ entries:
     facts:
       - Claude Code compacts native 1M models at about 367K tokens by default since 2.1.334 (code.claude.com/docs/en/model-config, read 2026-12-28).
     created: 2026-12-28T00:28:54Z
+  - id: BL-e0b8ed
+    title: Agents edit files through the shell, which the lint after an edit never sees
+    sites:
+      - src/metalbrain/claude/checks/operations/lintEdit.ts
+    why: Only the commit gate and targeted checks lint those edits
+    want: An agent learns of lint errors soon after any edit, however it made it
+    leads:
+      - 29 sessions of this repository logged 3,335 shell commands and 15 Write calls, Edit not among the eight most used tools, 2026-12-28
+    created: 2026-12-28T19:32:09Z

@@ -4,6 +4,7 @@ import { declare, declareObject, unset } from "@auaust/nexus/options";
 import { toArray } from "@auaust/toolkit/array";
 
 import { globsSchema } from "#foundation/validation";
+import { scratchpadFile } from "#metalbrain/backlog/constants";
 import { declareClaudeOptions } from "#metalbrain/claude";
 import { extensionsSchema } from "#metalbrain/config/config/schemas/extensionsSchema.ts";
 import { factsSchema } from "#metalbrain/config/config/schemas/factsSchema.ts";
@@ -14,7 +15,7 @@ import { declareAgentOptions } from "#metalbrain/runtimes";
 
 export const metalbrainSchema = declareObject(
   {
-    ...declareAgentOptions(),
+    ...declareAgentOptions({ transientDefault: [scratchpadFile] }),
     ...declareClaudeOptions(),
     localFiles: declare(globsSchema, {
       description: "Every file kept local to a checkout beside what Git ignores, in project-root-relative .gitignore syntax, which no lasting text may cite.",

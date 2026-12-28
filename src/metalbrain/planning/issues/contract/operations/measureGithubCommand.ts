@@ -4,7 +4,7 @@ import { readGithubBody } from "#metalbrain/planning/issues/contract/operations/
 import { measureIssueWrite } from "#metalbrain/planning/issues/contract/utils/measureIssueWrite.ts";
 import type { GithubWrite } from "#metalbrain/planning/issues/contract/types";
 import type { WordCaps } from "#metalbrain/profile";
-import type { WordCapFinding } from "#metalbrain/records";
+import type { WordCapFinding } from "#metalbrain/texts";
 import type { Directory } from "#types";
 
 async function readMeasuredBody(

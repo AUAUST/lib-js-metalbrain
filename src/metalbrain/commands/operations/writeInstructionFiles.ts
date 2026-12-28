@@ -1,7 +1,10 @@
 import { includes } from "@auaust/toolkit/array";
 
+import { backlog, backlogRecordIndex } from "#metalbrain/backlog/constants";
 import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
+import { debtDirective } from "#metalbrain/debt/constants";
 import { listRuleGlobs } from "#metalbrain/instructions";
+import { writeRecordIndex } from "#metalbrain/records";
 import {
   fillReferenceBlocks,
   hasPreferredAgents,
@@ -44,8 +47,8 @@ async function writeRules(
 
 /**
  * Stages the `parts` that are instruction files in `source`'s project: its
- * generated rules, its installed skills, agents and rules, then their `@reference`
- * blocks. Stages nothing without a preferred agent.
+ * generated rules, its installed skills, agents and rules with the backlog index,
+ * then their `@reference` blocks. Stages nothing without a preferred agent.
  */
 export async function writeInstructionFiles(
   source: ProjectSource,
@@ -69,12 +72,16 @@ export async function writeInstructionFiles(
 
   if (includes(parts, "instructions")) {
     await updateInstructionFiles({ ...inputs, warn });
+
+    if (await source.filesystem.exists(backlogRecordIndex)) {
+      await writeRecordIndex(source.filesystem, backlog);
+    }
   }
 
   if (includes(parts, "references")) {
     await fillReferenceBlocks({
       ...inputs,
-      directives: agents.foreignDirectives,
+      directives: [debtDirective, ...agents.foreignDirectives],
       warn,
     });
   }

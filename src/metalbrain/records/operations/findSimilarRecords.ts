@@ -8,7 +8,7 @@ import {
 } from "#metalbrain/records/constants";
 import { createTextQuery, rankDocuments } from "#metalbrain/records/matching";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import { splitCitedPath } from "#metalbrain/texts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
@@ -28,7 +28,7 @@ function namesFile(
       type === "sites" &&
       isArray(sites) &&
       sites.some((site) => {
-        return isString(site) && files.has(splitRecordSite(site).path);
+        return isString(site) && files.has(splitCitedPath(site).path);
       })
     );
   });

@@ -1,5 +1,5 @@
 import { listInlineCode } from "#foundation/markdown";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import { splitCitedPath } from "#metalbrain/texts/utils/splitCitedPath.ts";
 
 const pathShape = /^[.~/]|\//u;
 
@@ -13,7 +13,7 @@ export function listCitations(text: string): ReadonlyMap<string, string> {
   const citations = new Map<string, string>();
 
   for (const span of listInlineCode(text)) {
-    const { path } = splitRecordSite(span);
+    const { path } = splitCitedPath(span);
 
     if (pathShape.test(path) && !globCharacter.test(path)) {
       citations.set(span, path);

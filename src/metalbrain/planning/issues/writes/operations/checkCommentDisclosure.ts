@@ -1,5 +1,5 @@
 import type { RepositoryMention } from "#foundation/references";
-import type { DisclosurePolicy } from "#metalbrain/records";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 
 /**
  * Fails when what is written to the issue `reference` names, of `repository`,

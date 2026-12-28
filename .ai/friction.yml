@@ -386,3 +386,18 @@ entries:
     tried: git show $R:src/… to read a file at a commit
     stopped: zsh read :s as a substitution modifier and mangled the path; braced ${R} in the next command
     created: 2026-12-28T18:39:05Z
+  - id: FR-e04061
+    subject: hook settings of this repository differ from the sources
+    tried: took .claude/settings.json as how the sources declare each hook
+    stopped: installed metalbrain 0.2.1 wrote it, with two hooks async that the sources make synchronous; read claudeHooks and 4fc5b57
+    created: 2026-12-28T19:29:20Z
+  - id: FR-ad7220
+    subject: worktree gate fails when another agent writes a record
+    tried: gate --worktree beside a running agent
+    stopped: files changed while verifying; ran the whole gate again
+    created: 2026-12-28T19:31:38Z
+  - id: FR-70e90b
+    subject: perl program interpolates @ in a regex
+    tried: perl -pi removing an @debt line
+    stopped: pattern matched nothing silently; used sed
+    created: 2026-12-28T19:31:40Z

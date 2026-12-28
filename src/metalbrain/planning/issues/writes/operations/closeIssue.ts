@@ -20,7 +20,7 @@ import { writeIssueComment } from "#metalbrain/planning/issues/writes/operations
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
 import type { CloseReason } from "#metalbrain/planning/issues/writes/types";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 
 const issueSchema = object({ id: number() });
 

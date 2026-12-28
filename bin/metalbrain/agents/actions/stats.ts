@@ -1,5 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { isBacklogEntryId } from "#metalbrain/backlog";
 import { reconcileClaudeRuns } from "#metalbrain/claude";
 import { readModelFacts, resolveMainWorktree } from "#metalbrain/hooks";
 import {
@@ -77,6 +78,7 @@ export default async function (
 
   await reconcileClaudeRuns(directory, await listAgentSessions(directory), {
     parseIssue: createIssueParser(await project.loadReferences()),
+    isBacklogEntry: isBacklogEntryId,
     warn(message) {
       reporter.warn(message);
     },

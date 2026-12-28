@@ -1,6 +1,6 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import { splitCitedPath } from "#metalbrain/texts";
 import type { RecordKind } from "#metalbrain/records/types";
 
 /**
@@ -18,5 +18,5 @@ export function listRecordPaths(
 
       return isArray(sites) ? sites.filter(isString) : [];
     })
-    .map((site) => splitRecordSite(site).path.replace(/\/+$/u, ""));
+    .map((site) => splitCitedPath(site).path.replace(/\/+$/u, ""));
 }

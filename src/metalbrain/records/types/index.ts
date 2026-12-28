@@ -24,4 +24,3 @@ export type * from "#metalbrain/records/types/RecordWaitKind.ts";
 export type * from "#metalbrain/records/types/RecordWriteOptions.ts";
 export type * from "#metalbrain/records/types/SearchedRecord.ts";
 export type * from "#metalbrain/records/types/SimilarRecord.ts";
-export type * from "#metalbrain/records/types/WordCapFinding.ts";

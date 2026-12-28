@@ -13,7 +13,6 @@ import {
   globSchema,
   globsSchema,
 } from "#foundation/validation";
-import { scratchpadFile } from "#metalbrain/backlog/constants";
 import { defaultInstructionFiles } from "#metalbrain/instructions/constants";
 import {
   defaultOutputLimit,
@@ -23,20 +22,26 @@ import {
 } from "#metalbrain/profile/constants";
 import { limitSchema } from "#metalbrain/runtimes/config/schemas/limitSchema.ts";
 import { preferredSchema } from "#metalbrain/runtimes/config/schemas/preferredSchema.ts";
+import type { Globs } from "#types";
 
 /**
  * Declares the options agents act on whatever their runtime, for a host to
  * compose into its config.
  */
 export function declareAgentOptions({
+  transientDefault,
   codeFilesDefault = "none, so each rule on code loads whatever the file",
 }: {
+  /**
+   * The files agents clear or delete when the project states none.
+   */
+  readonly transientDefault: Globs;
   /**
    * The globs of code the host fills in when the project states none, in the
    * words the option's description gives them.
    */
   readonly codeFilesDefault?: string;
-} = {}) {
+}) {
   return {
     compass: declare(pipe(string(), nonEmpty()), {
       description: [
@@ -93,7 +98,7 @@ export function declareAgentOptions({
             "Files agents clear or delete, in project-root-relative .gitignore syntax, which no lasting text may cite.",
             "A path git ignores, a file kept local to its checkout and an absolute path under the project or home directory are uncitable without being listed.",
           ],
-          optional: { value: [scratchpadFile] },
+          optional: { value: transientDefault },
         }),
         lasting: declareList(globSchema, {
           description: "Paths a lasting text may cite although git ignores them, in project-root-relative .gitignore syntax: files every checkout is expected to hold under the same name, such as an environment file.",

@@ -1,0 +1,15 @@
+entries:
+  - id: DS-88138e
+    subject: cache of the resolved config for hooks
+    need: a hook answering without loading the project config
+    reason: stale, it runs wrong checks silently unless every file the config imports is tracked
+    facts:
+      - loading the config and host takes about 50 ms before a plain shell command (built 3cb0521, engrenage 0.34.0, 2026-12-28)
+    created: 2026-12-28T19:29:36Z
+  - id: DS-fcd859
+    subject: lasting process answering hooks
+    need: hooks without the cost of starting and loading at each call
+    reason: its life, upgrades and crashes cost more than the 20 ms it could save above Node
+    facts:
+      - Node alone takes 32 ms and the smallest metalbrain hook 55 ms (built 3cb0521, 2026-12-28)
+    created: 2026-12-28T19:29:38Z

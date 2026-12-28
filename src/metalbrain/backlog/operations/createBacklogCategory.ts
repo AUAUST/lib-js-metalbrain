@@ -1,6 +1,7 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { createRecordGroup, type DisclosurePolicy } from "#metalbrain/records";
+import { createRecordGroup } from "#metalbrain/records";
 import type { Filesystem } from "#metalbrain/files";
+import type { DisclosurePolicy } from "#metalbrain/texts";
 import type { File } from "#types";
 
 /**

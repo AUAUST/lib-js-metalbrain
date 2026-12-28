@@ -58,11 +58,8 @@ export { findNamespaceViolations } from "#metalbrain/records/utils/findNamespace
 export { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
 export { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 export { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
-export { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
-export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
 export { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 export { joinRecordSites } from "#metalbrain/records/utils/joinRecordSites.ts";
-export { listCitations } from "#metalbrain/records/utils/listCitations.ts";
 export { listRecordKeys } from "#metalbrain/records/utils/listRecordKeys.ts";
 export { listRecordPaths } from "#metalbrain/records/utils/listRecordPaths.ts";
 export { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
@@ -74,12 +71,7 @@ export { replaceRelatedId } from "#metalbrain/records/utils/replaceRelatedId.ts"
 export { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile.ts";
 export { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
 export { splitRecordLinks } from "#metalbrain/records/utils/splitRecordLinks.ts";
-export { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 export { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
 export { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
 export { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
-// @end
-
-// @barrel ports
-export type * from "#metalbrain/records/ports";
 // @end

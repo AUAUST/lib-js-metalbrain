@@ -5,10 +5,9 @@ import { describeThrown } from "#foundation/thrown";
 import { statementWordCap } from "#metalbrain/records/constants";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
-import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
 import { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
+import { formatWordCapFinding, type CitationPolicy } from "#metalbrain/texts";
 import type { Filesystem } from "#metalbrain/files";
-import type { CitationPolicy } from "#metalbrain/records/ports";
 import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 import type { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 

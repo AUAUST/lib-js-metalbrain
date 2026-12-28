@@ -1,6 +1,6 @@
 import type { InstructionRegistry } from "#metalbrain/instructions";
 import type { BriefHost } from "#metalbrain/planning";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 import type { Directory, File } from "#types";
 
 /**

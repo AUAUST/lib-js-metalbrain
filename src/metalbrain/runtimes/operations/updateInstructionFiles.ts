@@ -1,6 +1,5 @@
 import { posix, resolve } from "node:path";
 
-import { backlog, backlogRecordIndex } from "#metalbrain/backlog/constants";
 import {
   createInstructionFile,
   formatReferenceMarker,
@@ -31,7 +30,6 @@ import {
   rulesDirectory,
   sharedFilesKind,
 } from "#metalbrain/instructions/constants";
-import { writeRecordIndex } from "#metalbrain/records";
 import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import { installProjectInstructions } from "#metalbrain/runtimes/operations/installProjectInstructions.ts";
@@ -232,10 +230,10 @@ async function installSharedFiles(config: {
 }
 
 /**
- * Updates the instruction files of a workspace whose agents it lists: the backlog
- * index, attribution rules, the shared files the main session and instructions
- * without a directory read, generated skill and agent files and the frontmatter
- * of the rules. Their `@reference` blocks are filled by `createReferenceFiller`.
+ * Updates the instruction files of a workspace whose agents it lists: the
+ * attribution rules, the shared files the main session and instructions without
+ * a directory read, generated skill and agent files and the frontmatter of the
+ * rules. Their `@reference` blocks are filled by `createReferenceFiller`.
  */
 export async function updateInstructionFiles(config: {
   workspace: Workspace;
@@ -272,10 +270,6 @@ export async function updateInstructionFiles(config: {
   );
 
   await placeSkillFiles(config);
-
-  if (await filesystem.exists(backlogRecordIndex)) {
-    await writeRecordIndex(filesystem, backlog);
-  }
 
   await syncAttributionRules(
     { filesystem, ...config },

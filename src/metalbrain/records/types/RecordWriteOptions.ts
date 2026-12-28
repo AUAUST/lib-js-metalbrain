@@ -1,7 +1,4 @@
-import type {
-  CitationPolicy,
-  DisclosurePolicy,
-} from "#metalbrain/records/ports";
+import type { CitationPolicy, DisclosurePolicy } from "#metalbrain/texts";
 
 /**
  * Options of a write that checks the written entry against its kind's schema.

@@ -1,12 +1,13 @@
 import { defined } from "@auaust/toolkit/object";
 
 import { renderReference } from "#foundation/references";
-import { backlog } from "#metalbrain/backlog/constants";
 import { mainAgent } from "#metalbrain/hooks/constants";
-import { parseRecordId } from "#metalbrain/records";
 import { reportMarkers } from "#metalbrain/runtimes/constants";
 import { readBriefLines } from "#metalbrain/runtimes/utils/readBriefLines.ts";
-import type { IssueParser } from "#metalbrain/runtimes/ports";
+import type {
+  BacklogEntryCheck,
+  IssueParser,
+} from "#metalbrain/runtimes/ports";
 import type {
   AgentOutcome,
   AgentRun,
@@ -36,7 +37,10 @@ function findOutcome(report: string | undefined): AgentOutcome {
 export async function summarizeAgentTask(
   { agent }: Pick<AgentRun, "agent">,
   { brief = "", report }: Pick<AgentTranscript, "brief" | "report">,
-  parseIssue: IssueParser,
+  {
+    parseIssue,
+    isBacklogEntry,
+  }: { parseIssue: IssueParser; isBacklogEntry: BacklogEntryCheck },
 ): Promise<AgentTask> {
   const locations = await Promise.all(
     readBriefLines(brief, "Issue").map(parseIssue),
@@ -49,7 +53,7 @@ export async function summarizeAgentTask(
   const draft = readBriefLines(brief, "Draft").find((value) => value !== "");
 
   const entries = readBriefLines(brief, "Backlog").filter((entry) => {
-    return parseRecordId(entry)?.namespace === backlog.namespace;
+    return isBacklogEntry(entry);
   });
 
   return {

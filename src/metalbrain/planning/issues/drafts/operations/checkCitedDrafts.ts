@@ -4,7 +4,7 @@ import {
   formatUncitableCitations,
   type CitationPolicy,
   type DisclosurePolicy,
-} from "#metalbrain/records";
+} from "#metalbrain/texts";
 import type { IssueFinding } from "#metalbrain/planning/issues/contract";
 import type {
   Draft,

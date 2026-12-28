@@ -22,7 +22,7 @@ import { checkCommentWordCap } from "#metalbrain/planning/issues/writes/operatio
 import { writeIssueComment } from "#metalbrain/planning/issues/writes/operations/writeIssueComment.ts";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
 import type { CommentPost } from "#metalbrain/planning/issues/writes/types";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 
 const commentSchema = object({ id: number(), issue_url: string() });
 

@@ -3,9 +3,9 @@ import { findUncitableRecordTexts } from "#metalbrain/records/operations/findUnc
 import { listAddedTexts } from "#metalbrain/records/operations/listAddedTexts.ts";
 import { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
-import { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
+import { formatUncitableCitations } from "#metalbrain/texts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordDocument,

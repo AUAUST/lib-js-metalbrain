@@ -14,11 +14,7 @@ import type {
   LinkedCheckout,
 } from "#metalbrain/planning";
 import type { WordCaps } from "#metalbrain/profile";
-import type {
-  CitationPolicy,
-  RecordKind,
-  RecordWriteOptions,
-} from "#metalbrain/records";
+import type { RecordKind, RecordWriteOptions } from "#metalbrain/records";
 import type {
   AgentCheckFinding,
   AgentCommit,
@@ -26,6 +22,7 @@ import type {
   AgentReport,
   AgentRuntime,
 } from "#metalbrain/runtimes";
+import type { CitationPolicy } from "#metalbrain/texts";
 import type { Directory } from "#types";
 
 /**

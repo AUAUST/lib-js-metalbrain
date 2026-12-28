@@ -33,6 +33,11 @@ export function createClaudeHost(provider: SourceProvider): ClaudeHost {
         },
       );
     },
+    async loadBacklogEntryCheck() {
+      const { isBacklogEntryId } = await import("#metalbrain/backlog");
+
+      return isBacklogEntryId;
+    },
     async loadProject(directory) {
       const [source, { createClaudeProject }] = await Promise.all([
         provider.load(directory),

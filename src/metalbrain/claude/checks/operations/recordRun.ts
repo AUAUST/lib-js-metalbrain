@@ -37,7 +37,12 @@ export async function recordRun(
 
   const directory = join(root, statsDirectory);
 
-  const parseIssue = createIssueParser(await host.loadReferences(root));
+  const [references, isBacklogEntry] = await Promise.all([
+    host.loadReferences(root),
+    host.loadBacklogEntryCheck(),
+  ]);
+
+  const parseIssue = createIssueParser(references);
 
   const omissions: string[] = [];
 
@@ -56,6 +61,7 @@ export async function recordRun(
     agentTranscript,
     {
       parseIssue,
+      isBacklogEntry,
       warn,
     },
   );
@@ -63,6 +69,7 @@ export async function recordRun(
   if (agent === mainAgent) {
     await reconcileClaudeRuns(directory, [session], {
       parseIssue,
+      isBacklogEntry,
       warn,
     });
   }

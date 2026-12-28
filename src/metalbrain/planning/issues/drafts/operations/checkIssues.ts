@@ -28,7 +28,7 @@ import type {
   IssuesCheck,
 } from "#metalbrain/planning/issues/drafts/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
-import type { CitationPolicy } from "#metalbrain/records";
+import type { CitationPolicy } from "#metalbrain/texts";
 
 async function checkPublished(
   host: PlanningHost,

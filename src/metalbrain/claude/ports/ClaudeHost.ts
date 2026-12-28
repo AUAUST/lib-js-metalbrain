@@ -1,6 +1,7 @@
 import type { ReferenceContext } from "#foundation/references";
 import type { ClaudeProject } from "#metalbrain/claude/ports/ClaudeProject.ts";
 import type { HookGuards } from "#metalbrain/claude/ports/HookGuards.ts";
+import type { BacklogEntryCheck } from "#metalbrain/runtimes";
 import type { Directory } from "#types";
 
 /**
@@ -17,6 +18,10 @@ export interface ClaudeHost {
    * The context issue references resolve in at `root`.
    */
   loadReferences(root: Directory): Promise<ReferenceContext>;
+  /**
+   * What tells the backlog entries a brief names.
+   */
+  loadBacklogEntryCheck(): Promise<BacklogEntryCheck>;
   /**
    * The project a hook runs in, from any `directory` it holds.
    */

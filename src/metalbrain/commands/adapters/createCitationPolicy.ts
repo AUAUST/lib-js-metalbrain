@@ -7,7 +7,7 @@ import {
   listUnsharedPaths,
   normalizeInnerPath,
 } from "#metalbrain/git";
-import { listCitations, type CitationPolicy } from "#metalbrain/records";
+import { listCitations, type CitationPolicy } from "#metalbrain/texts";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { Directory } from "#types";
 

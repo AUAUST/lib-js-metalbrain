@@ -6,4 +6,5 @@ export { selectBacklogEntries } from "#metalbrain/backlog/operations/selectBackl
 // @barrel utils
 export { formatBacklogEntryLine } from "#metalbrain/backlog/utils/formatBacklogEntryLine.ts";
 export { formatBacklogEntryTitle } from "#metalbrain/backlog/utils/formatBacklogEntryTitle.ts";
+export { isBacklogEntryId } from "#metalbrain/backlog/utils/isBacklogEntryId.ts";
 // @end

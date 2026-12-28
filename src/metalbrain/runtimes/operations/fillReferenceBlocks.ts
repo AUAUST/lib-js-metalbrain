@@ -1,6 +1,5 @@
 import { syncBlocks } from "#foundation/blocks";
 import { describeThrown } from "#foundation/thrown";
-import { debtMarker } from "#metalbrain/debt/constants";
 import {
   listReferenceFiles,
   type FragmentRenderer,
@@ -13,8 +12,6 @@ import type { FragmentSources } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { ResolvedAgents } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";
-
-const debtDirective = debtMarker.slice(1);
 
 /**
  * Fills the `@reference` blocks of a workspace's instruction files, leaving each
@@ -46,7 +43,7 @@ export async function fillReferenceBlocks({
 
   const fill = createReferenceFiller(config);
 
-  const known = new Set([debtDirective, ...directives]);
+  const known = new Set(directives);
 
   const files = await listReferenceFiles({
     filesystem,

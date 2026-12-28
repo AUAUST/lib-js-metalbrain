@@ -10,7 +10,7 @@ import { findContractMeaning } from "#metalbrain/planning/issues/contract/utils/
 import {
   formatUncitableCitations,
   type CitationPolicy,
-} from "#metalbrain/records";
+} from "#metalbrain/texts";
 import type { GithubWrite } from "#metalbrain/planning/issues/contract/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
 import type { Directory } from "#types";

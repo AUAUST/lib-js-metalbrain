@@ -1,11 +1,11 @@
 /**
- * The path a path site names and its line or line range, as `<path>`,
+ * The path a citation names and its line or line range, as `<path>`,
  * `<path>:<line>` or `<path>:<start>-<end>`; the whole site as its path when
  * it ends with no line.
  *
  * @pure
  */
-export function splitRecordSite(site: string): {
+export function splitCitedPath(site: string): {
   readonly path: string;
   readonly start?: number;
   readonly end?: number;

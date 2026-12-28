@@ -1,5 +1,5 @@
 import { measureIssueWrite } from "#metalbrain/planning/issues/contract";
-import { formatWordCapFinding } from "#metalbrain/records";
+import { formatWordCapFinding } from "#metalbrain/texts";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
 
 /**

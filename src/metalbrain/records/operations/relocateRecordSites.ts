@@ -6,7 +6,7 @@ import { readRecordDocument } from "#metalbrain/records/operations/readRecordDoc
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import { splitCitedPath } from "#metalbrain/texts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
@@ -19,7 +19,7 @@ function normalizePath(path: string): string {
 }
 
 function relocateSite(site: string, from: string, to: string) {
-  const { path } = splitRecordSite(site);
+  const { path } = splitCitedPath(site);
 
   if (path !== from && !path.startsWith(`${from}/`)) {
     return;

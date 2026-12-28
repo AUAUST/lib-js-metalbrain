@@ -3,6 +3,7 @@
 export type * from "#metalbrain/runtimes/ports/AgentCommitLister.ts";
 export type * from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
 export type * from "#metalbrain/runtimes/ports/AgentRuntime.ts";
+export type * from "#metalbrain/runtimes/ports/BacklogEntryCheck.ts";
 export type * from "#metalbrain/runtimes/ports/BinaryTrap.ts";
 export type * from "#metalbrain/runtimes/ports/BinaryTrapFinder.ts";
 export type * from "#metalbrain/runtimes/ports/HostCheck.ts";

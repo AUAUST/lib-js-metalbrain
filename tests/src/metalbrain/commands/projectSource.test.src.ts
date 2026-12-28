@@ -61,6 +61,24 @@ test("keeps metalbrain's own files uncitable without `listLocalFiles`", async ()
   ).toEqual([".ai/issues/1.draft.md"]);
 });
 
+test("names where the host takes an option from, its own config for the others", async () => {
+  const source = await loadSource(`{
+    host: {
+      describeOption: (name) => {
+        return name === "preferred" ? "\`agents.preferred\` in \`host.ts\`" : undefined;
+      },
+    },
+  }`);
+
+  expect(source.describeOption("preferred")).toBe(
+    "`agents.preferred` in `host.ts`",
+  );
+
+  expect(source.describeOption("compass")).toBe(
+    "`compass` in `.config/metalbrain.mjs`",
+  );
+});
+
 test("renders with metalbrain's own names and directives alone without a host's", async () => {
   const source = {
     ...(await loadSource('{ preferred: ["claude"] }')),

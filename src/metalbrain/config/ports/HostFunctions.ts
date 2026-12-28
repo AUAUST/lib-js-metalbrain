@@ -44,6 +44,12 @@ export interface HostFunctions extends HookGuards {
    */
   locateCache?(name: string): Directory | Promise<Directory>;
   /**
+   * Where the project sets metalbrain's option `name`, such as `preferred` or
+   * `github.repository`, as messages say it, or `undefined` for one its metalbrain
+   * config sets. Without it, each is said to be set there.
+   */
+  describeOption?(name: string): string | undefined;
+  /**
    * The names `@extension` blocks test, beside metalbrain's own. Without
    * it, only those.
    */

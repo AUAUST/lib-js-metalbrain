@@ -271,3 +271,8 @@ entries:
     tried: sync after adding a sub-domain with only utils
     stopped: no index created, imports unresolved; wrote it by hand
     created: 2026-12-28T00:45:30Z
+  - id: FR-410911
+    subject: reading a GitHub issue
+    tried: gh issue view
+    stopped: a hook refused it; read it with planning issue read
+    created: 2026-12-28T00:58:01Z

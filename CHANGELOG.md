@@ -77,7 +77,7 @@
     1. In `.config/metalbrain/word-caps.json`, rename `agent:merger` to `agent:reviewer`, `skill:merging` to `skill:reviewing`.
     2. Rename `merger`, `skills/merging` in your own instructions and `readers`.
     3. Rename held `merger/review-*` branches to `reviewer/review-*`.
-    4. Sync.
+    4. Sync. Where it fails on the word cap of a text this package ships, `reviewer` and `reviewing` growing most, raise that cap in `.config/metalbrain/word-caps.json` to the word count the error gives, then sync again.
 
 ### Patch Changes
 

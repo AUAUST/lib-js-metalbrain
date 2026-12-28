@@ -61,9 +61,9 @@ export interface ProjectSource {
   readonly textPackage: MetalbrainPackage;
   /**
    * The answers only the program hosting metalbrain can give, its hooks' guards
-   * coming from `SourceProvider`.
+   * coming from `SourceProvider` and its options' places from `describeOption`.
    */
-  readonly host: Omit<HostFunctions, keyof HookGuards>;
+  readonly host: Omit<HostFunctions, keyof HookGuards | "describeOption">;
   /**
    * Where the project sets the option `name`, as messages say it.
    */

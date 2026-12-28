@@ -57,6 +57,7 @@ export async function createConfigSource(
     findGateBypass: _findGateBypass,
     listBinaryTraps: _listBinaryTraps,
     checkStop: _checkStop,
+    describeOption: describeHostOption,
     ...host
   } = given;
 
@@ -124,7 +125,10 @@ export async function createConfigSource(
   }
 
   function describeOption(name: SourceOption): string {
-    return `\`${name}\` in \`${relative(root, configFile)}\``;
+    return (
+      describeHostOption?.(name) ??
+      `\`${name}\` in \`${relative(root, configFile)}\``
+    );
   }
 
   async function loadAgents(): Promise<SourceAgents> {

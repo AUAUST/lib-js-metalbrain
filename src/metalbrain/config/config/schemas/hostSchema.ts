@@ -26,6 +26,7 @@ const functions = {
   listLinkedCheckouts: functionSchema<"listLinkedCheckouts">(),
   listLocalFiles: functionSchema<"listLocalFiles">(),
   locateCache: functionSchema<"locateCache">(),
+  describeOption: functionSchema<"describeOption">(),
   listFeatures: functionSchema<"listFeatures">(),
   listDirectives: functionSchema<"listDirectives">(),
   listFillers: functionSchema<"listFillers">(),

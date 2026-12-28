@@ -2,17 +2,19 @@ import { looseObject, optional } from "valibot";
 
 import {
   declareObject,
-  readOptions,
   type Declaration,
   type Finding,
 } from "@auaust/nexus/options";
-import { isFunction } from "@auaust/toolkit";
+import { isFunction, isPlainObject, isString } from "@auaust/toolkit";
+import { partition } from "@auaust/toolkit/array";
 import { cacheAsync, once } from "@auaust/toolkit/function";
 import { fromEntries, keys } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/validation";
 import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
 import { readOwnPackage } from "#metalbrain/config/operations/readOwnPackage.ts";
+import { readStatedOptions } from "#metalbrain/config/operations/readStatedOptions.ts";
+import { createUnknownWarning } from "#metalbrain/config/utils/createUnknownWarning.ts";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
 import type { Directory, File } from "#types";
 
@@ -83,6 +85,24 @@ export function createMetalbrainConfig({
 
   const findings = new Map<string, Finding>();
 
+  function report(finding: Finding) {
+    findings.set(finding.key, finding);
+  }
+
+  const { host } = stated;
+
+  function reportUnknown(option: readonly string[]) {
+    const owner = isPlainObject(host) ? host["package"] : undefined;
+
+    report(
+      createUnknownWarning({
+        source: file,
+        option,
+        host: isString(owner) ? owner : undefined,
+      }),
+    );
+  }
+
   /**
    * What `declaration` makes of the values the file states under `names`.
    *
@@ -97,18 +117,12 @@ export function createMetalbrainConfig({
       value,
     ] = await Promise.all([readOwnPackage(), readValues(names)]);
 
-    return readOptions(declaration, {
+    return readStatedOptions(declaration, {
       owner,
-      sources: [
-        {
-          name: file,
-          kind: "statement",
-          value,
-        },
-      ],
-      report(finding) {
-        findings.set(finding.key, finding);
-      },
+      file,
+      value,
+      report,
+      ...(host !== undefined && { reportUnknown }),
     });
   }
 
@@ -122,7 +136,17 @@ export function createMetalbrainConfig({
 
   /** @effectful */
   async function validateOptions() {
-    await read(await loadSchema(), keys(stated));
+    const schema = await loadSchema();
+
+    const [known, unknown] = partition(keys(stated), (name) => {
+      return host === undefined || Object.hasOwn(schema.entries, name);
+    });
+
+    for (const name of unknown) {
+      reportUnknown([name]);
+    }
+
+    await read(schema, known);
 
     await Promise.all([loadAgents(), loadGithub(), loadExtensions()]);
   }

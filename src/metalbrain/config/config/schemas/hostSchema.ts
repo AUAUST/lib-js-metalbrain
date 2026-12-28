@@ -1,14 +1,11 @@
 import { custom, exactOptional, looseObject, string } from "valibot";
 
-import {
-  declare,
-  renderOptionPath,
-  type OptionPath,
-  type Resolution,
-} from "@auaust/nexus/options";
+import { declare } from "@auaust/nexus/options";
 import { isFunction } from "@auaust/toolkit";
 import { entries, fromEntries, keys } from "@auaust/toolkit/object";
 
+import { createOptionWarning } from "#metalbrain/config/utils/createOptionWarning.ts";
+import { createUnknownWarning } from "#metalbrain/config/utils/createUnknownWarning.ts";
 import type { HostFunctions } from "#metalbrain/config/ports";
 
 function functionSchema<Name extends keyof HostFunctions>() {
@@ -32,25 +29,6 @@ const functions = {
   checkStop: functionSchema<"checkStop">(),
 } satisfies Record<keyof HostFunctions, unknown>;
 
-function warn(
-  { locate, report }: Resolution<unknown>,
-  kind: "unknown" | "unmatched",
-  option: OptionPath,
-  reason: string,
-) {
-  const source = locate?.(option) ?? "";
-
-  report?.({
-    key: JSON.stringify([kind, source, option]),
-    kind,
-    severity: "warning",
-    source,
-    option,
-    reason,
-    message: `${source}: ${renderOptionPath(option)} ${reason}`,
-  });
-}
-
 export const hostSchema = declare(
   looseObject({
     package: exactOptional(string()),
@@ -61,16 +39,25 @@ export const hostSchema = declare(
     optional: {
       value: {},
     },
-    adjust({ package: owner, ...given }, _fallback, resolution): HostFunctions {
+    adjust(
+      { package: owner, ...given },
+      _fallback,
+      { path, locate, report },
+    ): HostFunctions {
       for (const name of keys(given)) {
-        if (!Object.hasOwn(functions, name)) {
-          warn(
-            resolution,
-            "unknown",
-            [...resolution.path, name],
-            `is ignored, as this version of metalbrain does not know it: update @auaust/metalbrain, check its spelling, or, where metalbrain dropped it, update ${owner ?? "the package giving it"}`,
-          );
+        if (Object.hasOwn(functions, name)) {
+          continue;
         }
+
+        const option = [...path, name];
+
+        report?.(
+          createUnknownWarning({
+            source: locate?.(option) ?? "",
+            option,
+            host: owner,
+          }),
+        );
       }
 
       const missing = keys(functions).filter((name) => {
@@ -78,15 +65,15 @@ export const hostSchema = declare(
       });
 
       if (owner !== undefined && missing.length > 0) {
-        warn(
-          resolution,
-          "unmatched",
-          resolution.path,
-          `gives neither a function nor \`false\` for ${missing
-            .map((name) => {
-              return `\`${name}\``;
-            })
-            .join(", ")}, left at metalbrain's default: update ${owner}`,
+        const names = missing.map((name) => `\`${name}\``).join(", ");
+
+        report?.(
+          createOptionWarning({
+            kind: "unmatched",
+            source: locate?.(path) ?? "",
+            option: path,
+            reason: `gives neither a function nor \`false\` for ${names}, left at metalbrain's default: update ${owner}`,
+          }),
         );
       }
 

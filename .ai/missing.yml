@@ -26,3 +26,8 @@ entries:
     need: engrenage regenerates src/entry.ts and builds `.` whenever a library has none
     instead: an empty src/entry.ts left out of exports in tsdown.config.ts
     created: 2026-12-28T02:15:05Z
+  - id: MI-e3095c
+    subject: nexus options reading that ignores unknown keys with a warning
+    need: options a newer host states
+    instead: readStatedOptions omitting refused keys and reading again, in metalbrain/config
+    created: 2026-12-28T14:09:15Z

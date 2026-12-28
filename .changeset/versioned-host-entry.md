@@ -3,3 +3,4 @@
 ---
 
 - Add the entry `./hosting/v1`, through which a tool opens a project, installs the setup it lacks, syncs its agent files, all or but the parts the tool writes itself, checks and reports on them, fills its references, and finds related records and disclosures; open it with `createSurfaceOpener` of `@auaust/nexus/surfaces`
+- Change an option metalbrain does not know, top-level or inside another, to be ignored with a warning naming the package to update when the config states a `host`; without one it is still refused

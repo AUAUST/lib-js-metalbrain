@@ -251,6 +251,108 @@ test("names the package of a host to update for a function it neither gives nor 
   expect(finding?.message).not.toMatch(/`(?:format|lintEdit)`/u);
 });
 
+test("leaves out the options a host states and metalbrain does not know, warning once of each", async () => {
+  const computeFuture = vi.fn();
+
+  const config = createMetalbrainConfig({
+    root: "/project",
+    file: "metalbrain.ts",
+    input: {
+      futureOption: computeFuture,
+      claudePermissions: () => {
+        return {
+          deny: ["Read"],
+          ask: [],
+          allow: [],
+        };
+      },
+      citations: {
+        lasting: { append: ["a.md"], replace: ["b.md"] },
+      },
+      github: {
+        repositories: {
+          lib: {
+            repository: "acme/lib",
+            visibility: "public",
+            branch: "main",
+          },
+        },
+      },
+      extensions: ["@acme/ui"],
+      host: {
+        package: "@acme/host",
+        listBinaryTraps: false,
+      },
+    },
+  });
+
+  await config.validate();
+
+  expect(await config.loadAgents()).toMatchObject({
+    claudePermissions: { deny: ["Read"] },
+    citations: { lasting: expect.arrayContaining(["a.md"]) },
+  });
+
+  expect(await config.loadGithub()).toMatchObject({
+    repositories: {
+      lib: { visibility: "public" },
+    },
+  });
+
+  expect(computeFuture).not.toHaveBeenCalled();
+
+  const unknown = config.findings().filter(({ kind }) => kind === "unknown");
+
+  expect(unknown.map(({ option }) => option.join(".")).toSorted()).toEqual([
+    "citations.lasting.replace",
+    "claudePermissions.allow",
+    "claudePermissions.ask",
+    "futureOption",
+    "github.repositories.lib.branch",
+  ]);
+
+  for (const { severity, message } of unknown) {
+    expect(severity).toBe("warning");
+
+    expect(message).toMatch(
+      /^metalbrain\.ts: .*update @auaust\/metalbrain.*update @acme\/host$/u,
+    );
+  }
+});
+
+test.each([
+  [
+    {
+      futureOption: true,
+    },
+    /futureOption/u,
+  ],
+  [
+    {
+      claudePermissions: { ask: [] },
+    },
+    /claudePermissions\.ask/u,
+  ],
+  [
+    {
+      host: {},
+      claudePermissions: { ask: [], deny: 1 },
+    },
+    /permissions\.deny/iu,
+  ],
+])(
+  "refuses %o, a mistake no host's version explains",
+  async (input, message) => {
+    const config = createMetalbrainConfig({
+      root: "/project",
+      file: "metalbrain.ts",
+      input,
+    });
+
+    await expect(config.validate()).rejects.toThrow(message);
+  },
+);
+
 test("computes only the options asked for, each once", async () => {
   const computeCompass = vi.fn(() => "Sells shoes.");
   const computeGithub = vi.fn();

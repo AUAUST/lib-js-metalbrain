@@ -92,6 +92,7 @@
     "#metalbrain/instructions/form/ports",
     "#metalbrain/instructions/form/types",
     "#metalbrain/instructions/ports",
+    "#metalbrain/instructions/slots/constants",
     "#metalbrain/instructions/types",
     "#metalbrain/kinds",
     "#metalbrain/kinds/constants",

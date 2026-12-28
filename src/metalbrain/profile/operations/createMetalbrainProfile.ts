@@ -17,6 +17,7 @@ export function createMetalbrainProfile({
   outputLimit,
   codeFiles,
   owners,
+  facts,
   metalbrain,
   features,
   packages,
@@ -42,6 +43,7 @@ export function createMetalbrainProfile({
     outputLimit,
     codeFiles,
     owners,
+    facts,
     fragments: createFragmentSources(metalbrain, { features, packages }),
   };
 }

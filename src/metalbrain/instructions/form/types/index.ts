@@ -8,6 +8,7 @@ export type * from "#metalbrain/instructions/form/types/DocumentPiece.ts";
 export type * from "#metalbrain/instructions/form/types/DocumentReading.ts";
 export type * from "#metalbrain/instructions/form/types/DocumentReference.ts";
 export type * from "#metalbrain/instructions/form/types/ExtensionReference.ts";
+export type * from "#metalbrain/instructions/form/types/FactDefinition.ts";
 export type * from "#metalbrain/instructions/form/types/FactPart.ts";
 export type * from "#metalbrain/instructions/form/types/InstructionDefinition.ts";
 export type * from "#metalbrain/instructions/form/types/InstructionDocument.ts";

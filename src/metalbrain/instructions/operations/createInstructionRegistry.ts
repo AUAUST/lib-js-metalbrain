@@ -181,10 +181,14 @@ export async function createInstructionRegistry({
 
   const documents = listKnownDocuments(published, root);
 
-  const { contributions, partial } = leaveOutUnresolvedInstructions(
-    contributed,
-    { declared: profile.fragments.declared, published: documents },
-  );
+  const {
+    contributions,
+    partial,
+  } = leaveOutUnresolvedInstructions(contributed, {
+    declared: profile.fragments.declared,
+    facts: profile.facts,
+    published: documents,
+  });
 
   const registered: readonly {
     readonly entry: InstructionEntry;

@@ -15,7 +15,8 @@ import { filterMap, partition } from "@auaust/toolkit/array";
 
 import { findInstalledPackage, type ExportLocator } from "#foundation/data";
 import { loadLazy } from "#foundation/modules";
-import { rulesPackageSource } from "#metalbrain/instructions/constants";
+import { rulesPackageSource } from "#metalbrain/instructions/slots/constants";
+import { listEntryNames } from "#metalbrain/instructions/utils/listEntryNames.ts";
 import { listGeneratorNames } from "#metalbrain/instructions/utils/listGeneratorNames.ts";
 import { listUnreadPaths } from "#metalbrain/instructions/utils/listUnreadPaths.ts";
 import type {
@@ -85,14 +86,14 @@ function formatEntry({ kind, name }: EntryShape & { kind?: unknown }): string {
 // @debt nexus tells a refused entry by its position in a message alone, so those left out are found by the names of the ones read
 // @debt an entry left out whose form no longer states its name as `name` leaves what it installed unknown, so sync removes it
 /**
- * The paths of the instructions `written` by the package `name` that
- * `registry` did not read.
+ * The entries `written` by the package `name`, apart those `registry` read and
+ * those it left out unread.
  */
-function listLeftOutPaths(
+function splitEntries(
   written: Contribution<EntryShape> | undefined,
   registry: Registry<Contributor>,
   name: string,
-): readonly string[] {
+) {
   const read = new Set(
     [
       ...registry.registered("agents.instructions"),
@@ -107,7 +108,7 @@ function listLeftOutPaths(
     (entry) => read.has(formatEntry(entry)),
   );
 
-  return listUnreadPaths(leftOut, kept);
+  return { kept, leftOut };
 }
 
 /**
@@ -139,14 +140,20 @@ function listUnread(
 
     const isWhole = instructions.some(({ kind }) => !entryRefusals.has(kind));
 
+    const {
+      kept,
+      leftOut,
+    } = splitEntries(contributes["agents.instructions"], registry, name);
+
     return {
       package: name,
       ...(!isWhole && {
-        paths: listLeftOutPaths(
-          contributes["agents.instructions"],
-          registry,
-          name,
-        ),
+        paths: listUnreadPaths(leftOut, kept),
+        facts: leftOut.flatMap((entry) => {
+          return "kind" in entry && entry.kind === "fact"
+            ? listEntryNames(entry)
+            : [];
+        }),
       }),
       ...(rules.length > 0 && {
         generators: listGeneratorNames(contributes["agents.rules"]),

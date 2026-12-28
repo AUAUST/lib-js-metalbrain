@@ -3,6 +3,7 @@ import type { RegisteredEntry } from "@auaust/nexus/extensions";
 
 import { createDefinedEntry } from "#metalbrain/instructions/utils/createDefinedEntry.ts";
 import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
+import { isInstruction } from "#metalbrain/instructions/utils/isInstruction.ts";
 import type {
   ContributedInstruction,
   InstructionContribution,
@@ -14,7 +15,7 @@ function readContribution({
   formerNames,
 }: RegisteredEntry<unknown, InstructionContribution>):
   Pick<ContributedInstruction, "definition" | "entry"> | undefined {
-  if (entry.kind === "document") {
+  if (!isInstruction(entry)) {
     return;
   }
 
@@ -31,8 +32,8 @@ function readContribution({
 }
 
 /**
- * Every instruction `registry` holds, documents aside, each shipped under its
- * extension's root, inactive with it in `scope` or once left out.
+ * Every instruction `registry` holds, documents and facts aside, each shipped
+ * under its extension's root, inactive with it in `scope` or once left out.
  *
  * @throws {Error} An active extension contributes one but declares no root.
  */

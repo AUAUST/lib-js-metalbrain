@@ -2,7 +2,7 @@ import { isString } from "@auaust/toolkit";
 import { omit } from "@auaust/toolkit/object";
 
 import {
-  readMetalbrainFact,
+  readFact,
   type InstructionDefinition,
 } from "#metalbrain/instructions/form";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
@@ -39,7 +39,7 @@ export function createDefinedEntry(
     return (paths ?? []).flatMap((path) => {
       return isString(path)
         ? path
-        : (readMetalbrainFact(path, {
+        : (readFact(path, {
             profile,
             agents: [],
             renderAgentLimits: refuseTable,

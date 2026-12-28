@@ -23,6 +23,7 @@ async function resolveInstructions(source: ProjectSource): Promise<{
 
   const unresolved = leaveOutUnresolvedInstructions(instructions, {
     declared: profile.fragments.declared,
+    facts: profile.facts,
     published: listKnownDocuments(documents, profile.fragments.metalbrain.root),
     unread,
   });

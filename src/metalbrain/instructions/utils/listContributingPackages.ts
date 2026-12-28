@@ -1,6 +1,6 @@
 import { filterMap } from "@auaust/toolkit/array";
 
-import { shipsOthersFlag } from "#metalbrain/instructions/constants";
+import { shipsOthersFlag } from "#metalbrain/instructions/slots/constants";
 import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
 import type { ContributingPackage } from "#metalbrain/profile";
 

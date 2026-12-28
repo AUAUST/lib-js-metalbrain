@@ -18,6 +18,7 @@ import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
 import type {
   ContributingPackage,
   MetalbrainPackage,
+  PackageFacts,
 } from "#metalbrain/profile";
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Directory, Globs } from "#types";
@@ -108,6 +109,11 @@ export interface ProjectSource {
      * Every document they publish, none without it.
      */
     readonly documents?: readonly PublishedDocument[];
+    /**
+     * Every fact they declare, with what the project states of each,
+     * none without it.
+     */
+    readonly facts?: PackageFacts;
     /**
      * What is left out of it unread, none without it.
      */

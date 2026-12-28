@@ -364,3 +364,8 @@ entries:
     tried: enabling retries by setting `request.retries` on repeatable requests
     stopped: it then retries every failed status at once, 304 and 404 included; set the retries on the client and 0 on the others
     created: 2026-12-28T17:54:53Z
+  - id: FR-eff054
+    subject: module of constants growing past max-lines
+    tried: adding a valibot schema to instructions/constants.ts, then form/constants.ts, then form/config/schemas
+    stopped: max-lines, readonly-constants, then private import and evaluation ceiling each refused it; left on readonly-constants
+    created: 2026-12-28T18:09:33Z

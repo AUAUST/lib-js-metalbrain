@@ -8,8 +8,8 @@ import {
   mainSharedFiles,
 } from "#metalbrain/instructions/constants";
 import {
-  findMetalbrainFact,
-  readMetalbrainFact,
+  findFact,
+  readFact,
   type DocumentHost,
 } from "#metalbrain/instructions/form";
 import { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts";
@@ -161,9 +161,9 @@ export function createDocumentHost(
       return false;
     },
     locate,
-    findFact: findMetalbrainFact,
+    findFact: (fact) => findFact(fact, profile.facts),
     readFact(fact) {
-      return readMetalbrainFact(fact, {
+      return readFact(fact, {
         profile,
         agents,
         renderAgentLimits,

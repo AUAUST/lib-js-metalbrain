@@ -1,13 +1,21 @@
 export {
   defineDocument,
+  defineFact,
   defineInstruction,
 } from "#metalbrain/instructions/form";
+export {
+  contributionSlots,
+  instructionSlot,
+  instructionVersion,
+  ruleVersion,
+} from "#metalbrain/instructions/slots/constants";
 export type {
   DocumentCondition,
   DocumentDefinition,
   DocumentPart,
   DocumentReference,
   ExtensionReference,
+  FactDefinition,
   FactPart,
   InstructionDefinition,
   InstructionDocument,
@@ -37,6 +45,7 @@ export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFil
 export { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts";
 export { installAgentsFile } from "#metalbrain/instructions/operations/installAgentsFile.ts";
 export { listContributedInstructions } from "#metalbrain/instructions/operations/listContributedInstructions.ts";
+export { listDeclaredFacts } from "#metalbrain/instructions/operations/listDeclaredFacts.ts";
 export { listInstalledReferences } from "#metalbrain/instructions/operations/listInstalledReferences.ts";
 export { listPublishedDocuments } from "#metalbrain/instructions/operations/listPublishedDocuments.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
@@ -52,6 +61,7 @@ export { removeReferenceBlock } from "#metalbrain/instructions/operations/remove
 export { renameReferences } from "#metalbrain/instructions/operations/renameReferences.ts";
 export { renderDefinedText } from "#metalbrain/instructions/operations/renderDefinedText.ts";
 export { resolveAgentReference } from "#metalbrain/instructions/operations/resolveAgentReference.ts";
+export { resolveFacts } from "#metalbrain/instructions/operations/resolveFacts.ts";
 export { resolveSnippet } from "#metalbrain/instructions/operations/resolveSnippet.ts";
 export { settleWordCaps } from "#metalbrain/instructions/operations/settleWordCaps.ts";
 export { syncFrontmatter } from "#metalbrain/instructions/operations/syncFrontmatter.ts";
@@ -81,6 +91,7 @@ export { formatTextReference } from "#metalbrain/instructions/utils/formatTextRe
 export { getInstructionPath } from "#metalbrain/instructions/utils/getInstructionPath.ts";
 export { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
 export { getTextsSubpath } from "#metalbrain/instructions/utils/getTextsSubpath.ts";
+export { isInstruction } from "#metalbrain/instructions/utils/isInstruction.ts";
 export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";

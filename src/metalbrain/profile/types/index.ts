@@ -6,6 +6,7 @@ export type * from "#metalbrain/profile/types/FactValue.ts";
 export type * from "#metalbrain/profile/types/FragmentSources.ts";
 export type * from "#metalbrain/profile/types/MetalbrainPackage.ts";
 export type * from "#metalbrain/profile/types/MetalbrainProfile.ts";
+export type * from "#metalbrain/profile/types/PackageFacts.ts";
 export type * from "#metalbrain/profile/types/WordCapKind.ts";
 export type * from "#metalbrain/profile/types/WordCapMode.ts";
 export type * from "#metalbrain/profile/types/WordCaps.ts";

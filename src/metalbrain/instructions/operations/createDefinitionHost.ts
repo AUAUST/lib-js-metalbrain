@@ -4,14 +4,13 @@ import type { Registry } from "@auaust/nexus/extensions";
 
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import { metalbrainPackage } from "#metalbrain/instructions/constants";
-import {
-  findMetalbrainFact,
-  type DefinitionHost,
-} from "#metalbrain/instructions/form";
+import { findFact, type DefinitionHost } from "#metalbrain/instructions/form";
 import { getTextFile } from "#metalbrain/instructions/operations/getTextFile.ts";
+import { listDeclaredFacts } from "#metalbrain/instructions/operations/listDeclaredFacts.ts";
 import { listPublishedDocuments } from "#metalbrain/instructions/operations/listPublishedDocuments.ts";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
+import { isInstruction } from "#metalbrain/instructions/utils/isInstruction.ts";
 import { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
 import { listReaderPaths } from "#metalbrain/instructions/utils/listReaderPaths.ts";
 import type { Contributor } from "#metalbrain/instructions/types";
@@ -34,11 +33,13 @@ export function createDefinitionHost(
     ownRoot,
   );
 
+  const facts = listDeclaredFacts(registry);
+
   const contributed = [
     ...registry.registered("agents.instructions"),
     ...registry.leftOut("agents.instructions"),
   ].flatMap(({ entry, formerNames }) => {
-    return entry.kind === "document" ? [] : { ...entry, formerNames };
+    return isInstruction(entry) ? { ...entry, formerNames } : [];
   });
 
   const instructions = [...builtInInstructions, ...contributed];
@@ -71,7 +72,7 @@ export function createDefinitionHost(
     findDocument(reference) {
       return findPublishedDocument(documents, reference);
     },
-    findFact: findMetalbrainFact,
+    findFact: (fact) => findFact(fact, facts),
     registersAgent(name) {
       return agents.has(name);
     },

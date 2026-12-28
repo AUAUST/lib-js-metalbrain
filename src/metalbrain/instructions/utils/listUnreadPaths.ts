@@ -26,6 +26,7 @@ export function listUnreadPaths(
   const known = new Set<string>([
     ...Object.keys(instructionDirectories),
     "document",
+    "fact",
   ]);
 
   function list(entry: EntryShape) {

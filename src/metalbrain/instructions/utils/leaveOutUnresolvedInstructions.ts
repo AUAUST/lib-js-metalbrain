@@ -7,7 +7,7 @@ import type {
   PublishedDocument,
   UnreadContribution,
 } from "#metalbrain/instructions/types";
-import type { FragmentSources } from "#metalbrain/profile";
+import type { FragmentSources, PackageFacts } from "#metalbrain/profile";
 
 /**
  * The `contributions` without each definition naming what the project does not
@@ -17,10 +17,12 @@ export function leaveOutUnresolvedInstructions(
   contributions: readonly ContributedInstruction[],
   {
     declared,
+    facts,
     published,
     unread: given = [],
   }: {
     readonly declared: FragmentSources["declared"];
+    readonly facts: PackageFacts;
     readonly published: readonly PublishedDocument[];
     /**
      * What was left out before.
@@ -40,12 +42,6 @@ export function leaveOutUnresolvedInstructions(
   const findings: ContributionFinding[] = [];
   const unread: UnreadContribution[] = [];
 
-  const unreadPackages = new Set(
-    given
-      .filter(({ paths }) => paths === undefined)
-      .map(({ package: name }) => name),
-  );
-
   function settle(
     kept: readonly ContributedInstruction[],
   ): readonly ContributedInstruction[] {
@@ -62,9 +58,10 @@ export function leaveOutUnresolvedInstructions(
         ? []
         : listUnknownNames(definition, {
             declared,
+            facts,
             published,
             agents,
-            unread: unreadPackages,
+            unread: given,
           });
 
       if (unknown.length === 0) {

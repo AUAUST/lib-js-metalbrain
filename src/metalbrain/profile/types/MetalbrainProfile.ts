@@ -1,4 +1,5 @@
 import type { FragmentSources } from "#metalbrain/profile/types/FragmentSources.ts";
+import type { PackageFacts } from "#metalbrain/profile/types/PackageFacts.ts";
 import type { WordCaps } from "#metalbrain/profile/types/WordCaps.ts";
 import type { Globs } from "#types";
 
@@ -37,5 +38,9 @@ export interface MetalbrainProfile {
    * the project nor its repository names one.
    */
   readonly owners: readonly string[];
+  /**
+   * The facts packages declare, with what the project states of each.
+   */
+  readonly facts: PackageFacts;
   readonly fragments: FragmentSources;
 }

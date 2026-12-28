@@ -26,7 +26,9 @@ import {
   getPackageName,
   listContributedInstructions,
   listContributingPackages,
+  listDeclaredFacts,
   listPublishedDocuments,
+  resolveFacts,
 } from "#metalbrain/instructions";
 import { gitReader } from "#metalbrain/planning";
 import { selectPreferredAgents, type AgentRuntime } from "#metalbrain/runtimes";
@@ -98,6 +100,25 @@ export async function createConfigSource(
         locateExport: host.locateExport,
       },
     );
+  });
+
+  /**
+   * The facts packages declare, as the config states them.
+   */
+  const loadFacts = once(async () => {
+    const [
+      { facts },
+      registry,
+    ] = await Promise.all([config.loadAgents(), loadContributors()]);
+
+    const { extensions, unread } = registry;
+
+    return resolveFacts(facts, {
+      source: configFile,
+      declared: listDeclaredFacts(registry),
+      extensions,
+      unread,
+    });
   });
 
   async function listPackages() {
@@ -209,6 +230,8 @@ export async function createConfigSource(
 
       const packages = await listPackages();
 
+      const { facts } = await loadFacts();
+
       return {
         packages: listContributingPackages(packages),
         instructions: await listContributedInstructions(registry, {
@@ -216,13 +239,21 @@ export async function createConfigSource(
           ownRoot: textPackage.root,
         }),
         documents: listPublishedDocuments(registry),
+        facts,
         unread: registry.unread,
       };
     },
     async loadFindings() {
-      const { findings } = await loadContributors();
+      const [
+        contributors,
+        facts,
+      ] = await Promise.all([loadContributors(), loadFacts()]);
 
-      return [...config.findings(), ...findings];
+      return [
+        ...config.findings(),
+        ...contributors.findings,
+        ...facts.findings,
+      ];
     },
     loadRuntimes() {
       return Promise.resolve(map(ownAgents, ({ name }) => runtimes[name]));

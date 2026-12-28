@@ -1,5 +1,6 @@
 import type {
   DocumentDefinition,
+  FactDefinition,
   InstructionDefinition,
 } from "#metalbrain/instructions/form";
 import type { FormerInstruction } from "#metalbrain/instructions/types/FormerInstruction.ts";
@@ -10,4 +11,5 @@ import type { FormerInstruction } from "#metalbrain/instructions/types/FormerIns
 export type InstructionContribution =
   | InstructionDefinition
   | DocumentDefinition
+  | FactDefinition
   | FormerInstruction;

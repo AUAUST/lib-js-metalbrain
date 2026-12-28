@@ -14,7 +14,7 @@ async function buildProfile(source: ProjectSource): Promise<MetalbrainProfile> {
   const [
     { compass, wordCaps, outputLimit },
     codeFiles,
-    { packages },
+    { packages, facts = new Map() },
     features,
     { owners: configured, planning },
   ] = await Promise.all([
@@ -32,6 +32,7 @@ async function buildProfile(source: ProjectSource): Promise<MetalbrainProfile> {
     wordCaps,
     outputLimit,
     codeFiles,
+    facts,
     owners: await resolveOwners({
       git: createProjectGitReader(source),
       root: source.root,

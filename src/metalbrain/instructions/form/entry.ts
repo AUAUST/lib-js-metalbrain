@@ -1,5 +1,6 @@
 export {
   defineDocument,
+  defineFact,
   defineInstruction,
 } from "#metalbrain/instructions/form";
 export type {
@@ -8,6 +9,7 @@ export type {
   DocumentPart,
   DocumentReference,
   ExtensionReference,
+  FactDefinition,
   FactPart,
   InstructionDefinition,
   InstructionDocument,

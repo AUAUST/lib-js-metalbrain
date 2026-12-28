@@ -1,9 +1,8 @@
 import { isString } from "@auaust/toolkit";
 import { values } from "@auaust/toolkit/object";
 
-import { metalbrainPackage } from "#metalbrain/instructions/constants";
 import {
-  findMetalbrainFact,
+  findFact,
   isDocumentReference,
   listNamedDocuments,
   listUnknownArguments,
@@ -14,8 +13,11 @@ import {
   type InstructionDocument,
 } from "#metalbrain/instructions/form";
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
-import type { PublishedDocument } from "#metalbrain/instructions/types";
-import type { FragmentSources } from "#metalbrain/profile";
+import type {
+  PublishedDocument,
+  UnreadContribution,
+} from "#metalbrain/instructions/types";
+import type { FragmentSources, PackageFacts } from "#metalbrain/profile";
 
 interface UnknownName {
   /**
@@ -45,20 +47,22 @@ export function listUnknownNames(
   definition: InstructionDefinition,
   {
     declared,
+    facts,
     published,
     agents,
     unread,
   }: {
     readonly declared: FragmentSources["declared"];
+    readonly facts: PackageFacts;
     readonly published: readonly PublishedDocument[];
     /**
      * The names of every registered agent.
      */
     readonly agents: ReadonlySet<string>;
     /**
-     * The names of the listed packages left out whole.
+     * What was left out of the listed packages before.
      */
-    readonly unread: ReadonlySet<string>;
+    readonly unread: readonly UnreadContribution[];
   },
 ): readonly UnknownName[] {
   const unknown = new Map<string, UnknownName>();
@@ -72,13 +76,28 @@ export function listUnknownNames(
     });
   }
 
+  function addLack(name: string, owner: string, fact?: string) {
+    const left = unread.find((candidate) => candidate.package === owner);
+
+    if (fact !== undefined && left?.facts?.includes(fact) === true) {
+      add(name, `What declares it in ${owner} is left out too.`);
+    } else if (declared.has(owner)) {
+      add(name, update(owner));
+    } else if (left !== undefined && left.paths === undefined) {
+      add(name, `What ${owner} contributes is left out too.`);
+    } else {
+      add(name, `Add ${owner} to the project's extensions.`, true);
+    }
+  }
+
   function checkFact(fact: FactPart) {
-    const declaration = findMetalbrainFact(fact);
+    const declaration = findFact(fact, facts);
 
     if (declaration === undefined) {
-      return void add(
+      return void addLack(
         `fact "${fact.name}" of ${fact.package}`,
-        update(metalbrainPackage),
+        fact.package,
+        fact.name,
       );
     }
 
@@ -93,22 +112,14 @@ export function listUnknownNames(
       } else {
         add(
           `argument "${arg}" of the fact "${fact.name}"`,
-          update(metalbrainPackage),
+          update(fact.package),
         );
       }
     }
   }
 
   function addDocument({ package: owner, document }: DocumentReference) {
-    const name = `document "${document}" of ${owner}`;
-
-    if (declared.has(owner)) {
-      add(name, update(owner));
-    } else if (unread.has(owner)) {
-      add(name, `What ${owner} contributes is left out too.`);
-    } else {
-      add(name, `Add ${owner} to the project's extensions.`, true);
-    }
+    addLack(`document "${document}" of ${owner}`, owner);
   }
 
   function checkCondition(test: DocumentCondition) {

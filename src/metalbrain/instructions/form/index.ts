@@ -27,7 +27,9 @@ export type * from "#metalbrain/instructions/form/types";
 // @barrel utils
 export { collectReadings } from "#metalbrain/instructions/form/utils/collectReadings.ts";
 export { defineDocument } from "#metalbrain/instructions/form/utils/defineDocument.ts";
+export { defineFact } from "#metalbrain/instructions/form/utils/defineFact.ts";
 export { defineInstruction } from "#metalbrain/instructions/form/utils/defineInstruction.ts";
+export { findFact } from "#metalbrain/instructions/form/utils/findFact.ts";
 export { findMetalbrainFact } from "#metalbrain/instructions/form/utils/findMetalbrainFact.ts";
 export { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
 export { joinItems } from "#metalbrain/instructions/form/utils/joinItems.ts";
@@ -36,6 +38,7 @@ export { listDefinedTexts } from "#metalbrain/instructions/form/utils/listDefine
 export { listNamedDocuments } from "#metalbrain/instructions/form/utils/listNamedDocuments.ts";
 export { listUnknownArguments } from "#metalbrain/instructions/form/utils/listUnknownArguments.ts";
 export { parseDocument } from "#metalbrain/instructions/form/utils/parseDocument.ts";
+export { readFact } from "#metalbrain/instructions/form/utils/readFact.ts";
 export { readMetalbrainFact } from "#metalbrain/instructions/form/utils/readMetalbrainFact.ts";
 export { readStatedFact } from "#metalbrain/instructions/form/utils/readStatedFact.ts";
 export { resolveDocument } from "#metalbrain/instructions/form/utils/resolveDocument.ts";

@@ -13,6 +13,10 @@ export interface UnreadContribution {
    */
   readonly paths?: readonly string[];
   /**
+   * The names of the facts left out, when `paths` are stated.
+   */
+  readonly facts?: readonly string[];
+  /**
    * The names of the rule generators left out.
    */
   readonly generators?: readonly string[];

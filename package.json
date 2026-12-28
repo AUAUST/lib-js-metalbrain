@@ -125,6 +125,7 @@
     "#metalbrain/instructions/form/ports": "./src/metalbrain/instructions/form/ports/index.ts",
     "#metalbrain/instructions/form/types": "./src/metalbrain/instructions/form/types/index.ts",
     "#metalbrain/instructions/ports": "./src/metalbrain/instructions/ports/index.ts",
+    "#metalbrain/instructions/slots/constants": "./src/metalbrain/instructions/slots/constants.ts",
     "#metalbrain/instructions/types": "./src/metalbrain/instructions/types/index.ts",
     "#metalbrain/kinds": "./src/metalbrain/kinds/index.ts",
     "#metalbrain/kinds/constants": "./src/metalbrain/kinds/constants.ts",

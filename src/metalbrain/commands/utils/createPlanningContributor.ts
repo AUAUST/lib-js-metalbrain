@@ -5,13 +5,13 @@ import {
   contributionSlots,
   instructionVersion,
   ruleVersion,
-} from "#metalbrain/instructions/constants";
+  type Contributor,
+} from "#metalbrain/instructions";
 import { generatePlanningSheetRules } from "#metalbrain/planning";
 import {
   planningInstructions,
   planningSheetRule,
 } from "#metalbrain/planning/constants";
-import type { Contributor } from "#metalbrain/instructions";
 import type { MetalbrainPackage } from "#metalbrain/profile";
 
 /**

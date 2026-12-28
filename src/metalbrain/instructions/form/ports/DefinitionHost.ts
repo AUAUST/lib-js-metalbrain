@@ -18,6 +18,11 @@ export interface DefinitionHost extends Pick<
    */
   registersAgent(name: string): boolean;
   /**
+   * The entries a rule may name as its readers, by path, under their current
+   * and former names.
+   */
+  readonly readers: readonly string[];
+  /**
    * Whether the package declares the extension.
    */
   declaresExtension(extension: ExtensionReference): boolean;

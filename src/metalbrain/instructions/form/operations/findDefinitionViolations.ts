@@ -1,5 +1,8 @@
+import { unknown as anything, optional, safeParse } from "valibot";
+
+import { closedObjectSchema } from "@auaust/nexus/options";
 import { isString } from "@auaust/toolkit";
-import { keys, values } from "@auaust/toolkit/object";
+import { keys, record, values } from "@auaust/toolkit/object";
 
 import { describeThrown } from "#foundation/thrown";
 import { isDocumentReference } from "#metalbrain/instructions/form/utils/isDocumentReference.ts";
@@ -53,6 +56,29 @@ function listFactProblems(
   return unknown.length === 0
     ? []
     : [`gives the fact "${name}" the unknown ${unknown.join(", ")}`];
+}
+
+/**
+ * What is wrong with the `readers` a rule names, each unknown one with
+ * the closest known.
+ */
+function listReaderProblems(
+  readers: Readonly<Record<string, unknown>>,
+  host: DefinitionHost,
+): readonly string[] {
+  const schema = closedObjectSchema(
+    record(
+      host.readers.map((path) => {
+        return [path, optional(anything())] as const;
+      }),
+    ),
+  );
+
+  return keys(readers).flatMap((reader) => {
+    const { issues = [] } = safeParse(schema, { [reader]: readers[reader] });
+
+    return issues.map(({ message }) => message);
+  });
 }
 
 function listRegionProblems(
@@ -243,6 +269,12 @@ export async function findDefinitionViolations(
   }
 
   if (definition.kind === "rule") {
+    for (const problem of listReaderProblems(definition.readers ?? {}, host)) {
+      violations.push(
+        `rule "${definition.name}": \`readers\` names one neither metalbrain nor a package named to the check holds: ${problem}`,
+      );
+    }
+
     for (const path of definition.paths ?? []) {
       if (isString(path)) {
         continue;

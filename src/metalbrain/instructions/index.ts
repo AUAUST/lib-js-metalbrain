@@ -94,6 +94,7 @@ export { listInstructionHints } from "#metalbrain/instructions/utils/listInstruc
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 export { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
+export { listReaderPaths } from "#metalbrain/instructions/utils/listReaderPaths.ts";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
 export { listRuleGlobs } from "#metalbrain/instructions/utils/listRuleGlobs.ts";

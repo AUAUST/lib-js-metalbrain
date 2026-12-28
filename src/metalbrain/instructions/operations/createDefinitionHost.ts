@@ -13,6 +13,7 @@ import { listPublishedDocuments } from "#metalbrain/instructions/operations/list
 import { findPublishedDocument } from "#metalbrain/instructions/utils/findPublishedDocument.ts";
 import { getPackageName } from "#metalbrain/instructions/utils/getPackageName.ts";
 import { listKnownDocuments } from "#metalbrain/instructions/utils/listKnownDocuments.ts";
+import { listReaderPaths } from "#metalbrain/instructions/utils/listReaderPaths.ts";
 import type { Contributor } from "#metalbrain/instructions/types";
 
 /**
@@ -33,14 +34,17 @@ export function createDefinitionHost(
     ownRoot,
   );
 
+  const contributed = [
+    ...registry.registered("agents.instructions"),
+    ...registry.leftOut("agents.instructions"),
+  ].flatMap(({ entry, formerNames }) => {
+    return entry.kind === "document" ? [] : { ...entry, formerNames };
+  });
+
+  const instructions = [...builtInInstructions, ...contributed];
+
   const agents = new Set(
-    [
-      ...builtInInstructions,
-      ...registry.registered("agents.instructions").map(({ entry }) => entry),
-      ...registry.leftOut("agents.instructions").map(({ entry }) => entry),
-    ]
-      .filter(({ kind }) => kind === "agent")
-      .map(({ name }) => name),
+    instructions.filter(({ kind }) => kind === "agent").map(({ name }) => name),
   );
 
   const roots = new Map([
@@ -51,6 +55,7 @@ export function createDefinitionHost(
   ]);
 
   return {
+    readers: listReaderPaths(instructions),
     holdsPackage(name) {
       return roots.has(name);
     },

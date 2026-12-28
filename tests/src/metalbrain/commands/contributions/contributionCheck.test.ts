@@ -162,3 +162,43 @@ test("a package's check refuses a name no package registers, and apart a package
     "documents/method: nothing fills {{detail}}",
   ]);
 });
+
+test("a package's check refuses a rule's unknown reader with the closest name, taking a former one", async () => {
+  function createRule(name: string, reader: string) {
+    return {
+      kind: "rule",
+      name,
+      category: "fixture",
+      title: "Rule",
+      description: "A rule.",
+      readers: {
+        [reader]: "always",
+      },
+      body: {
+        text: "documents/method",
+        slots: { detail: limits() },
+      },
+    };
+  }
+
+  const { root } = createPackage({}, [
+    createRule("current", "skills/implement"),
+    createRule("former", "skills/merging"),
+    createRule("contributed", "agents/helper"),
+    createRule("misspelled", "skills/implment"),
+  ]);
+
+  const violations = await findContributionViolations({
+    name: own,
+    root,
+    packages: [other],
+  });
+
+  expect(
+    violations.filter((violation) => violation.includes("readers")),
+  ).toEqual([
+    expect.stringMatching(
+      /^rule "misspelled": .*"skills\/implment".*skills\/implement/u,
+    ),
+  ]);
+});

@@ -337,3 +337,8 @@ entries:
     tried: "briefing #67 to #72 together, three workers in a row"
     stopped: "each ended on a thoroughness stop after one outcome, #69 with #70, then #68, then #67; a new worker was dispatched for the rest each time"
     created: 2026-12-28T14:21:24Z
+  - id: FR-6246b1
+    subject: function property signatures refused by lint
+    tried: typing contract copies as function properties so TypeScript compares parameters strictly
+    stopped: engrenage/method-signature-style; methods compared through a mapped type instead
+    created: 2026-12-28T14:56:24Z

@@ -4,7 +4,9 @@ import type { LinkedCheckout } from "#metalbrain/planning";
 import type { Directory, File, PackageName } from "#types";
 
 /**
- * The answers only the program hosting metalbrain can give, each optional.
+ * The answers only the program hosting metalbrain can give, each optional. One
+ * whose arguments or answer change for a host takes a new name, as hosts keep
+ * giving the former one.
  */
 export interface HostFunctions extends HookGuards {
   /**

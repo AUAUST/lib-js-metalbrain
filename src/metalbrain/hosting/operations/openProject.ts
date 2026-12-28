@@ -12,8 +12,10 @@ import type { HostFilesystem, HostReporter } from "#metalbrain/hosting/ports";
 import type { HostedProject } from "#metalbrain/hosting/types";
 
 /**
- * The project metalbrain's configuration at `root` states, to pass to the other
- * functions, or `undefined` when `root` itself holds none.
+ * The project metalbrain's configuration at `root` states, to pass to the
+ * other functions, or `undefined` when `root` itself holds none. It keeps the
+ * configuration read then, over the files as staged at each call: open the
+ * project again once its configuration changes.
  *
  * @throws {Error} The configuration, or a package it lists, is invalid, or
  * metalbrain has no runtime for an agent of `preferred`.

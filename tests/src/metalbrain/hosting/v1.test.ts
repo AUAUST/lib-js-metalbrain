@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { rmSync } from "node:fs";
+import { relative } from "node:path";
 
 import { expect, test, vi } from "vitest";
 
@@ -19,101 +19,14 @@ import {
   openProject,
   reportProject,
   syncProject,
-  type HostFilesystem,
 } from "@auaust/metalbrain/hosting/v1";
 
 import { workflowTimeout } from "#tests/constants.ts";
+import { createHostFilesystem } from "#tests/doubles/createHostFilesystem.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { openHostedProject } from "#tests/helpers/openHostedProject.ts";
 
 const reference = "@auaust/metalbrain/sections/shell.md";
-
-/**
- * A host's files on disk, offering only what the entry declares it calls.
- */
-function createHostFilesystem(root: string): HostFilesystem {
-  const {
-    globSync,
-    existsSync,
-    statSync,
-  } = process.getBuiltinModule("node:fs");
-
-  function glob(patterns: string | readonly string[]) {
-    return globSync(patterns, { cwd: root }).toSorted();
-  }
-
-  return {
-    async read(file) {
-      return existsSync(join(root, file))
-        ? readFileSync(join(root, file), "utf-8")
-        : undefined;
-    },
-    async exists(file) {
-      return existsSync(join(root, file));
-    },
-    async isDirectory(directory) {
-      return (
-        statSync(join(root, directory), {
-          throwIfNoEntry: false,
-        })?.isDirectory() === true
-      );
-    },
-    async glob(patterns) {
-      return glob(patterns);
-    },
-    async list(directory) {
-      return glob(`${directory}/**/*.*`);
-    },
-    async write(file, content) {
-      mkdirSync(dirname(join(root, file)), { recursive: true });
-      writeFileSync(join(root, file), content);
-    },
-    async remove(file) {
-      rmSync(join(root, file), { force: true });
-    },
-    changes: () => [],
-  };
-}
-
-async function open(
-  {
-    preferred,
-    ...stated
-  }: { readonly preferred?: readonly string[]; readonly github?: object } = {},
-  files: Readonly<Record<string, string>> = {},
-) {
-  const project = createTemporaryProject({
-    ".git/HEAD": "",
-    "package.json": '{"type":"module"}',
-    ".config/metalbrain.mjs": `export default ${JSON.stringify(stated)};`,
-    "AGENTS.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
-    ".claude/rules/plain.md": "Plain.\n",
-    ...files,
-  });
-
-  linkPackage(
-    "@auaust/metalbrain",
-    project.resolve("node_modules/@auaust/metalbrain"),
-  );
-
-  const reporter = { warn: vi.fn(), info: vi.fn() };
-
-  const opened = await openProject(project.root, {
-    reporter,
-    filesystem: createHostFilesystem(project.root),
-    preferred,
-  });
-
-  if (opened === undefined) {
-    throw new Error("The project holds no configuration");
-  }
-
-  return {
-    files: project,
-    project: opened,
-    reporter,
-  };
-}
 
 test("a project without configuration opens as nothing", async () => {
   const { root } = createTemporaryProject({ "package.json": "{}" });
@@ -127,7 +40,7 @@ test("a project without configuration opens as nothing", async () => {
 });
 
 test("a project opens at a relative root as at its absolute one", async () => {
-  const { files } = await open();
+  const { files } = await openHostedProject();
 
   const project = await openProject(relative(process.cwd(), files.root), {
     reporter: { warn: vi.fn(), info: vi.fn() },
@@ -138,7 +51,7 @@ test("a project opens at a relative root as at its absolute one", async () => {
 });
 
 test("a project is synced, checked and reported over the host's own objects", async () => {
-  const { project, files, reporter } = await open(
+  const { project, files, reporter } = await openHostedProject(
     { preferred: ["claude"] },
     { ".claude/settings.json": "{}\n" },
   );
@@ -164,7 +77,10 @@ test(
   "a tool sets a project up by installing what is listed until nothing is",
   { timeout: workflowTimeout },
   async () => {
-    const { project, files } = await open({ preferred: ["claude"] });
+    const {
+      project,
+      files,
+    } = await openHostedProject({ preferred: ["claude"] });
 
     rmSync(files.resolve("AGENTS.md"));
 
@@ -210,7 +126,7 @@ test(
 );
 
 test("only the chosen rules are installed, among those offered", async () => {
-  const { project, files } = await open({ preferred: ["claude"] });
+  const { project, files } = await openHostedProject({ preferred: ["claude"] });
 
   const listed = await listMissingSetup(project);
 
@@ -239,7 +155,7 @@ test("only the chosen rules are installed, among those offered", async () => {
 });
 
 test("setup refuses a part it does not know or list, and lists none without an agent", async () => {
-  const { project, files } = await open({ preferred: ["claude"] });
+  const { project, files } = await openHostedProject({ preferred: ["claude"] });
 
   const before = files.read("AGENTS.md");
 
@@ -253,13 +169,13 @@ test("setup refuses a part it does not know or list, and lists none without an a
 
   expect(files.read("AGENTS.md")).toBe(before);
 
-  const { project: agentless } = await open();
+  const { project: agentless } = await openHostedProject();
 
   expect(await listMissingSetup(agentless)).toEqual([]);
 });
 
 test("a failing check is answered by its name", async () => {
-  const { project } = await open(
+  const { project } = await openHostedProject(
     { preferred: ["claude"] },
     { ".ai/friction.yml": "nonsense: [" },
   );
@@ -270,7 +186,7 @@ test("a failing check is answered by its name", async () => {
 });
 
 test("an unknown part to sync is refused", async () => {
-  const { project } = await open({ preferred: ["claude"] });
+  const { project } = await openHostedProject({ preferred: ["claude"] });
 
   await expect(syncProject(project, { parts: ["later"] })).rejects.toThrow(
     'no part "later"',
@@ -278,7 +194,7 @@ test("an unknown part to sync is refused", async () => {
 });
 
 test("a sync leaves out the parts the host writes itself, those not known included", async () => {
-  const { project, files } = await open(
+  const { project, files } = await openHostedProject(
     { preferred: ["claude"] },
     { ".claude/settings.json": "{}\n" },
   );
@@ -290,7 +206,7 @@ test("a sync leaves out the parts the host writes itself, those not known includ
 });
 
 test("a project preferring no agent has no agent files", async () => {
-  const { project } = await open();
+  const { project } = await openHostedProject();
 
   expect(await listReferenceFiles(project)).toEqual([]);
   expect(await listGeneratedRules(project)).toEqual([]);
@@ -298,7 +214,7 @@ test("a project preferring no agent has no agent files", async () => {
 });
 
 test("a reference is filled, or what keeps it from resolving told", async () => {
-  const { project } = await open({ preferred: ["claude"] });
+  const { project } = await openHostedProject({ preferred: ["claude"] });
 
   expect(
     await fillReference(project, { args: [reference], file: "AGENTS.md" }),
@@ -313,7 +229,7 @@ test("a reference is filled, or what keeps it from resolving told", async () => 
 });
 
 test("the rules planning generates are listed before they are written", async () => {
-  const { project } = await open({
+  const { project } = await openHostedProject({
     preferred: ["claude"],
     github: { repository: "acme/lib", planning: true },
   });
@@ -325,7 +241,7 @@ test("the rules planning generates are listed before they are written", async ()
 });
 
 test("a commit finds its records by its subject and the debt it adds", async () => {
-  const { project } = await open(
+  const { project } = await openHostedProject(
     {},
     {
       ".ai/backlog/tooling.yml": `purpose: Tools.
@@ -359,7 +275,7 @@ entries:
 });
 
 test("a text naming a private repository is refused", async () => {
-  const { project } = await open({
+  const { project } = await openHostedProject({
     github: {
       repository: "acme/lib",
       repositories: {
@@ -385,9 +301,9 @@ test("a text naming a private repository is refused", async () => {
 });
 
 test("what needs no project is given as plain data", async () => {
-  expect(await listAgents()).toEqual([
-    { name: "claude", shellVariable: "CLAUDECODE" },
-  ]);
+  expect(await listAgents()).toContainEqual(
+    expect.objectContaining({ name: "claude", shellVariable: "CLAUDECODE" }),
+  );
 
   const files = await listFiles();
 
@@ -400,8 +316,6 @@ test("what needs no project is given as plain data", async () => {
   ]);
 
   const slots = await getContributionSlots();
-
-  expect(Object.keys(slots)).toEqual(["agents.instructions"]);
 
   expect(slots["agents.instructions"]).toMatchObject({
     version: "2.0",

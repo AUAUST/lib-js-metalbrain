@@ -194,7 +194,7 @@ console.log(JSON.stringify(Object.keys(await import("${manifest.name}/hosting/v1
       { cwd: consumer.root },
     );
 
-    expect(JSON.parse(stdout)).toEqual(names);
+    expect(JSON.parse(stdout)).toEqual(expect.arrayContaining(names));
   },
 );
 

@@ -1,14 +1,17 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
+import { takeHookNotices } from "#metalbrain/claude/hooks/operations/takeHookNotices.ts";
 import { parseHookOrigin } from "#metalbrain/claude/hooks/utils/parseHookOrigin.ts";
 import {
   findHookCause,
+  mainAgent,
   readHookCalls,
   readHookTimes,
   type HookCall,
 } from "#metalbrain/hooks";
 import {
+  hookNoticesFile,
   hooksExtension,
   slowHookTime,
   statsDirectory,
@@ -20,9 +23,10 @@ function formatSeconds(milliseconds: number): string {
 }
 
 /**
- * Appends the hook call this process runs to its agent's `.hooks.jsonl` file
- * under the session's stats. Returns what to tell the user when it held the agent
- * past `slowHookTime`, once a session for each check and cause.
+ * Appends this process's hook call to its agent's `.hooks.jsonl` file. Returns
+ * what to tell the user: waiting notices, and that the call passed `slowHookTime`,
+ * once a session for each check and cause. A subagent's notice waits for the
+ * main session, as the user reads no subagent's messages.
  */
 export async function recordHookCall(
   root: Directory,
@@ -35,7 +39,7 @@ export async function recordHookCall(
     return;
   }
 
-  const { session, agent, call } = origin;
+  const { session, agent, role, call } = origin;
 
   const directory = join(root, statsDirectory, session);
 
@@ -63,14 +67,34 @@ export async function recordHookCall(
     ...(notifies ? { notified: cause.name } : {}),
   };
 
+  const isMain = agent === mainAgent;
+
+  const holder = isMain
+    ? "the agent"
+    : `the ${role === undefined ? "" : `${role} `}subagent \`${agent}\``;
+
+  const notice = notifies
+    ? `metalbrain's ${hook.check} hook held ${holder} ${formatSeconds(times.total)}, ${formatSeconds(cause.duration)} of it for ${cause.name}: \`pnpm metalbrain agents hooks ${session}\` shows where each call's time went.`
+    : undefined;
+
   await mkdir(directory, { recursive: true });
+
+  if (notice !== undefined && !isMain) {
+    await appendFile(join(directory, hookNoticesFile), `${notice}\n`);
+  }
 
   await appendFile(
     join(directory, `${agent}${hooksExtension}`),
     `${JSON.stringify(recorded)}\n`,
   );
 
-  return notifies
-    ? `metalbrain's ${hook.check} hook held the agent ${formatSeconds(times.total)}, ${formatSeconds(cause.duration)} of it for ${cause.name}: \`pnpm metalbrain agents hooks ${session}\` shows where each call's time went.`
-    : undefined;
+  if (!isMain || hook.check === undefined) {
+    return;
+  }
+
+  const waiting = await takeHookNotices(directory);
+
+  const notices = [waiting, notice].filter((text) => text !== undefined);
+
+  return notices.length === 0 ? undefined : notices.join("\n");
 }

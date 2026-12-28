@@ -18,7 +18,7 @@ export interface HookCall extends HookTimes {
   readonly transcript?: string;
   readonly outcome: "silent" | "answered" | "failed";
   /**
-   * The cause the user was told of.
+   * The cause the user is told of, for a subagent at the main session's next hook.
    */
   readonly notified?: string;
 }

@@ -5,6 +5,7 @@ taps:
   - {id: BL-e3a05c, at: 2026-12-22T00:39:55Z, note: "Met live 2026-12-21: three workers thoroughness-stopped, the stop gate refused each once, then accepted the hand-back"}
   - {id: BL-e3a05c, at: 2026-12-22T00:40:29Z, note: "Corrects the 2026-12-22 note: two workers, not three, thoroughness-stopped and were refused once before the hand-back passed"}
   - {id: BL-65a246, at: 2026-12-24T15:38:58Z, note: "until fixed, dispatching.md keeps 'each ready alone', and walk check prints Followers no instruction explains"}
+  - {id: BL-e0b8ed, at: 2026-12-28T19:51:37Z, note: An error the agent just caused is quick to fix; one met at the gate has a fresh agent read the code again}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing

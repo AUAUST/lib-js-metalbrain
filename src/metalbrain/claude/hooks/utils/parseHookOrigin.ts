@@ -9,6 +9,7 @@ export function parseHookOrigin(payload: unknown):
   | {
       readonly session: string;
       readonly agent: string;
+      readonly role?: string;
       readonly call: Pick<HookCall, "tool" | "toolUse" | "transcript">;
     }
   | undefined {
@@ -19,6 +20,7 @@ export function parseHookOrigin(payload: unknown):
   const {
     session_id: session,
     agent_id: agent = mainAgent,
+    agent_type: role,
     tool_name: tool,
     tool_use_id: toolUse,
     transcript_path: transcript,
@@ -31,6 +33,7 @@ export function parseHookOrigin(payload: unknown):
   return {
     session,
     agent,
+    ...(isText(role) ? { role } : {}),
     call: {
       ...(isText(tool) ? { tool } : {}),
       ...(isText(toolUse) ? { toolUse } : {}),

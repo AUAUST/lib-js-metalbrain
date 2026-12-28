@@ -11,6 +11,7 @@ export { recordCallStart } from "#metalbrain/claude/hooks/operations/recordCallS
 export { recordHookCall } from "#metalbrain/claude/hooks/operations/recordHookCall.ts";
 export { scanTranscriptTail } from "#metalbrain/claude/hooks/operations/scanTranscriptTail.ts";
 export { shareReport } from "#metalbrain/claude/hooks/operations/shareReport.ts";
+export { takeHookNotices } from "#metalbrain/claude/hooks/operations/takeHookNotices.ts";
 export { toFailOpenOutput } from "#metalbrain/claude/hooks/operations/toFailOpenOutput.ts";
 // @end
 

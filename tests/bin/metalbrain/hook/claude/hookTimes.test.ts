@@ -16,7 +16,7 @@ const slowHost = `
 
   export const host = {
     async lintEdit() {
-      await promisify(execFile)("sleep", ["1.1"]);
+      await promisify(execFile)("sleep", ["3"]);
 
       return "lint says no";
     },
@@ -35,7 +35,7 @@ test(
     const output = JSON.parse(first.stdout) as Record<string, unknown>;
 
     expect(output.systemMessage).toMatch(
-      /^metalbrain's lintEdit hook held the agent \d\.\d s, 1\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
+      /^metalbrain's lintEdit hook held the agent \d\.\d s, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
     );
 
     expect(output.hookSpecificOutput).toStrictEqual({
@@ -98,7 +98,7 @@ test(
     expect(shown.status, shown.output).toBe(0);
 
     expect(shown.stdout).toMatch(
-      /PostToolUse lintEdit \| Edit \| answered .* not measured .* sleep 1\d{3} \| sleep \|/v,
+      /PostToolUse lintEdit \| Edit \| answered .* not measured .* sleep 3\d{3} \| sleep \|/v,
     );
 
     expect(shown.stdout).toMatch(/PreToolUse guardToolUse .* 5\d{4} \|/v);
@@ -111,6 +111,41 @@ test(
     ]);
 
     expect(slowest.stdout).toMatch(/\| PostToolUse lintEdit \| sleep \| 2 \|/v);
+  },
+  binaryTimeout,
+);
+
+test(
+  "tells of a subagent's slow hook at the main session's next hook",
+  () => {
+    const project = createHookedProject();
+
+    project.write(".config/host.mjs", slowHost);
+
+    const slow = project.trace(["PostToolUse", "lintEdit"], {
+      ...edit,
+      agent_id: "a1",
+      agent_type: "worker",
+    });
+
+    expect(slow.stdout).toContain("lint says no");
+    expect(slow.stdout).not.toContain("systemMessage");
+
+    const asynchronous = project.trace(["PostToolUse"], hookCalls.prints(""));
+
+    expect(asynchronous.stdout).toBe("");
+
+    const next = project.trace(hookCalls.guard, hookCalls.runs("ls"));
+
+    expect(JSON.parse(next.stdout)).toStrictEqual({
+      systemMessage: expect.stringMatching(
+        /^metalbrain's lintEdit hook held the worker subagent `a1` \d\.\d s, 3\.\d s of it for sleep: `pnpm metalbrain agents hooks session`/v,
+      ) as unknown,
+    });
+
+    const later = project.trace(hookCalls.guard, hookCalls.runs("ls"));
+
+    expect(later.stdout).toBe("");
   },
   binaryTimeout,
 );

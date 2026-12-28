@@ -401,3 +401,13 @@ entries:
     tried: perl -pi removing an @debt line
     stopped: pattern matched nothing silently; used sed
     created: 2026-12-28T19:31:40Z
+  - id: FR-747182
+    subject: scratchpad shared between agents
+    tried: git worktree add into scratchpad/base, its error output hidden
+    stopped: another agent had a clone there; I rebuilt its dist and compared with the wrong commit; used an own-named directory
+    created: 2026-12-28T20:05:52Z
+  - id: FR-fe0765
+    subject: pnpm in a git worktree with linked dependencies
+    tried: symlinking node_modules into a scratch worktree to build it
+    stopped: pnpm refuses to run scripts when the workspace path differs; installed offline from the lockfile instead
+    created: 2026-12-28T20:18:15Z

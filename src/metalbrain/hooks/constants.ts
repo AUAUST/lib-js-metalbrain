@@ -49,6 +49,12 @@ export const stopRule = "To stop, bring your changes to a first coherent step, t
 export const hooksExtension = ".hooks.jsonl";
 
 /**
+ * File of a session's stats holding, one a line, what its subagents' hook calls
+ * leave the main session to tell the user.
+ */
+export const hookNoticesFile = "notices.txt" satisfies File;
+
+/**
  * Opening of the measures a hook call's parts leave on Node's performance
  * timeline.
  */

@@ -1,7 +1,7 @@
 import { explainUnreadableShell } from "#foundation/shell";
 import { validateBashPayload } from "#metalbrain/claude/checks/operations/validateBashPayload.ts";
 import type { ClaudeHost, HookGuards } from "#metalbrain/claude/ports";
-import type { HookVerdict } from "#metalbrain/runtimes";
+import type { HookVerdict } from "#metalbrain/hooks";
 
 async function findDenial(
   { findGateBypass }: HookGuards,

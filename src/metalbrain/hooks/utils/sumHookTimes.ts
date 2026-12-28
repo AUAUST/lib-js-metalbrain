@@ -1,4 +1,5 @@
 import { attributeHookTime } from "#metalbrain/hooks/utils/attributeHookTime.ts";
+import { sumAnswerTimes } from "#metalbrain/hooks/utils/sumAnswerTimes.ts";
 import type { HookTimes, HookTrace } from "#metalbrain/hooks/types";
 
 /**
@@ -10,6 +11,7 @@ export function sumHookTimes({
   idle,
   load,
   spans,
+  answers = [],
 }: HookTrace): HookTimes {
   const {
     node,
@@ -36,5 +38,8 @@ export function sumHookTimes({
         ? { name: span.name, duration: Math.round(span.end - span.start) }
         : [];
     }),
+    ...(answers.length === 0
+      ? {}
+      : { answers: sumAnswerTimes(answers, spans) }),
   };
 }

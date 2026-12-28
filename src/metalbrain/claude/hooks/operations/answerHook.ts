@@ -7,9 +7,9 @@ import {
   resolveMainWorktree,
   watchHookExternals,
   type HookContext,
+  type HookVerdict,
 } from "#metalbrain/hooks";
 import type { HookEvent } from "#metalbrain/claude/types";
-import type { HookVerdict } from "#metalbrain/runtimes";
 
 interface HookAnswer {
   readonly output: Readonly<Record<string, unknown>>;

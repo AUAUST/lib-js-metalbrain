@@ -6,12 +6,9 @@ import {
   resolveHookDirectory,
   resolveMainWorktree,
   statsDirectory,
-} from "#metalbrain/hooks";
-import {
-  checkAgentResume,
-  validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes";
+} from "#metalbrain/hooks";
+import { checkAgentResume, validateHookPayload } from "#metalbrain/runtimes";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({

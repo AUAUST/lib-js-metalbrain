@@ -75,6 +75,7 @@
     "#metalbrain/github/types",
     "#metalbrain/hooks",
     "#metalbrain/hooks/constants",
+    "#metalbrain/hooks/ports",
     "#metalbrain/hooks/types",
     "#metalbrain/hosting",
     "#metalbrain/hosting/ports",

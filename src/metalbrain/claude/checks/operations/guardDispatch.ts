@@ -2,14 +2,10 @@ import { normalize } from "node:path";
 
 import { object, optional, string } from "valibot";
 
-import { resolveHookDirectory } from "#metalbrain/hooks";
+import { resolveHookDirectory, type HookVerdict } from "#metalbrain/hooks";
 import { reportsDirectory } from "#metalbrain/instructions/constants";
 import { checkAgentDispatch } from "#metalbrain/planning";
-import {
-  readBriefLines,
-  validateHookPayload,
-  type HookVerdict,
-} from "#metalbrain/runtimes";
+import { readBriefLines, validateHookPayload } from "#metalbrain/runtimes";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({

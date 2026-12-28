@@ -1,11 +1,10 @@
 import { looseObject, optional, string } from "valibot";
 
-import { resolveHookDirectory } from "#metalbrain/hooks";
+import { resolveHookDirectory, type HookVerdict } from "#metalbrain/hooks";
 import {
   findOutputOverrun,
   validateHookPayload,
   type HookConditions,
-  type HookVerdict,
 } from "#metalbrain/runtimes";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 

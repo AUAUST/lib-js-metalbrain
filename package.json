@@ -108,6 +108,7 @@
     "#metalbrain/github/types": "./src/metalbrain/github/types/index.ts",
     "#metalbrain/hooks": "./src/metalbrain/hooks/index.ts",
     "#metalbrain/hooks/constants": "./src/metalbrain/hooks/constants.ts",
+    "#metalbrain/hooks/ports": "./src/metalbrain/hooks/ports/index.ts",
     "#metalbrain/hooks/types": "./src/metalbrain/hooks/types/index.ts",
     "#metalbrain/hosting": "./src/metalbrain/hosting/index.ts",
     "#metalbrain/hosting/ports": "./src/metalbrain/hosting/ports/index.ts",

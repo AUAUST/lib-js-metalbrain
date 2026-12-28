@@ -1,7 +1,7 @@
 import { validateBashPayload } from "#metalbrain/claude/checks/operations/validateBashPayload.ts";
-import { resolveHookDirectory } from "#metalbrain/hooks";
+import { resolveHookDirectory, type HookVerdict } from "#metalbrain/hooks";
 import { checkGithubCommand, measureGithubCommand } from "#metalbrain/planning";
-import { findWordCapVerdict, type HookVerdict } from "#metalbrain/runtimes";
+import { findWordCapVerdict } from "#metalbrain/runtimes";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 /**

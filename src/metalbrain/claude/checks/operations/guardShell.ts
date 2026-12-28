@@ -1,9 +1,6 @@
 import { validateBashPayload } from "#metalbrain/claude/checks/operations/validateBashPayload.ts";
-import {
-  findShellTrap,
-  type BinaryTrap,
-  type HookVerdict,
-} from "#metalbrain/runtimes";
+import { findShellTrap, type BinaryTrap } from "#metalbrain/runtimes";
+import type { HookVerdict } from "#metalbrain/hooks";
 
 /**
  * PreToolUse on Bash: denies a command falling into a zsh or macOS shell trap,

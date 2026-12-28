@@ -1,8 +1,8 @@
 import { availableParallelism, loadavg } from "node:os";
 
-import { hookMeasurePrefix } from "#metalbrain/hooks/constants";
+import { answerMeasure, hookMeasurePrefix } from "#metalbrain/hooks/constants";
 import { readHookUsage } from "#metalbrain/hooks/operations/readHookUsage.ts";
-import type { HookSpan, HookTrace } from "#metalbrain/hooks/types";
+import type { AnswerSpan, HookSpan, HookTrace } from "#metalbrain/hooks/types";
 
 type HostUsage = Extract<HookSpan, { readonly part: "host" }>["usage"];
 
@@ -40,6 +40,19 @@ function readSpans(): readonly HookSpan[] {
     });
 }
 
+function readAnswerSpans(): readonly AnswerSpan[] {
+  return performance
+    .getEntriesByName(answerMeasure)
+    .filter((entry) => entry instanceof PerformanceMeasure)
+    .map(({ startTime: start, duration, detail }) => {
+      return {
+        start,
+        end: start + duration,
+        ...(detail as Pick<AnswerSpan, "name" | "owner" | "outcome">),
+      };
+    });
+}
+
 /**
  * This process's hook call, from Node's start until now.
  */
@@ -56,5 +69,6 @@ export function readHookTrace(): HookTrace {
         end: performance.nodeTiming.bootstrapComplete,
       },
     ],
+    answers: readAnswerSpans(),
   };
 }

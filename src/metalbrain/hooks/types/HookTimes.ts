@@ -1,3 +1,4 @@
+import type { AnswerSpan } from "#metalbrain/hooks/types/AnswerSpan.ts";
 import type { HookPart } from "#metalbrain/hooks/types/HookPart.ts";
 import type { HookUsage } from "#metalbrain/hooks/types/HookUsage.ts";
 
@@ -25,4 +26,9 @@ export interface HookTimes extends HookUsage {
     readonly name: string;
     readonly duration: number;
   }[];
+  /**
+   * What each answer took of it, in the order they ran, left out when none ran.
+   */
+  readonly answers?: readonly (Pick<AnswerSpan, "name" | "owner" | "outcome"> &
+    Pick<HookTimes, "total" | "parts">)[];
 }

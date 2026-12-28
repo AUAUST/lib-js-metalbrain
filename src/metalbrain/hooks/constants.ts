@@ -65,3 +65,9 @@ export const hookMeasurePrefix = "metalbrain:hook:";
  * host's checks left out.
  */
 export const slowHookTime = 1000;
+
+/**
+ * Name of the measure each answer to an event leaves on Node's performance
+ * timeline, apart from the parts' as it covers them.
+ */
+export const answerMeasure = "metalbrain:hook-answer";

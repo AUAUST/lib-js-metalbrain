@@ -3,8 +3,8 @@ import { looseObject, optional, parse, string } from "valibot";
 import { holdsTrapWord } from "#metalbrain/claude/checks/utils/holdsTrapWord.ts";
 import { readCommandNeeds } from "#metalbrain/claude/checks/utils/readCommandNeeds.ts";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
-import type { HookContext } from "#metalbrain/hooks";
-import type { HookConditions, HookVerdict } from "#metalbrain/runtimes";
+import type { HookContext, HookVerdict } from "#metalbrain/hooks";
+import type { HookConditions } from "#metalbrain/runtimes";
 
 const payloadSchema = looseObject({
   cwd: string(),

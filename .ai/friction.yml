@@ -431,3 +431,8 @@ entries:
     tried: listing the commits a repository refs hold
     stopped: also counts the HEAD of every linked worktree; --single-worktree excludes them
     created: 2026-12-28T20:29:40Z
+  - id: FR-8e1c23
+    subject: hookTimes test under machine load
+    tried: run the worktree gate at load average 75
+    stopped: the test that a hook slow through its host alone tells nothing fails, metalbrain's own part passing 1 s; reran once the load fell
+    created: 2026-12-28T20:58:31Z

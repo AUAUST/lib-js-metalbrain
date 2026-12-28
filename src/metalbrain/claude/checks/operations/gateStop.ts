@@ -8,6 +8,7 @@ import {
   mainAgent,
   resolveHookDirectory,
   type HookContext,
+  type HookVerdict,
 } from "#metalbrain/hooks";
 import {
   handoffsDirectory,
@@ -15,11 +16,7 @@ import {
 } from "#metalbrain/instructions/constants";
 import { recordFiles } from "#metalbrain/kinds/constants";
 import { issueDraftsDirectory } from "#metalbrain/planning/constants";
-import {
-  getAgentDefinitions,
-  validateHookPayload,
-  type HookVerdict,
-} from "#metalbrain/runtimes";
+import { getAgentDefinitions, validateHookPayload } from "#metalbrain/runtimes";
 import type { ClaudeHost, ClaudeProject } from "#metalbrain/claude/ports";
 import type { Directory, Files } from "#types";
 

@@ -1,5 +1,4 @@
-import type { HookContext } from "#metalbrain/hooks";
-import type { HookVerdict } from "#metalbrain/runtimes/types";
+import type { HookContext, HookVerdict } from "#metalbrain/hooks";
 
 /**
  * Code a hook event runs on the runtime's raw hook `payload`, `context.root`

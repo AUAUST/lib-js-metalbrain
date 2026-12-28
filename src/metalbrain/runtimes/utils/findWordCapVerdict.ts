@@ -1,6 +1,6 @@
 import { formatWordCapFinding, type WordCapFinding } from "#metalbrain/texts";
+import type { HookVerdict } from "#metalbrain/hooks";
 import type { WordCapMode } from "#metalbrain/profile";
-import type { HookVerdict } from "#metalbrain/runtimes/types";
 
 /**
  * The verdict on word-cap findings: a notice shown to the user too in `warn`

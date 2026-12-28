@@ -105,6 +105,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 | `worker`     | medium         | none                            | no limit     |
 | `debugger`   | medium         | `trivial`: low, `complex`: high | no limit     |
 | `writer`     | medium         | `trivial`: low, `complex`: high | no limit     |
+| `reviewer`   | medium         | none                            | 100k context |
 | `consultant` | medium         | none                            | 100k context |
 
 ## Holds, stops and restarts

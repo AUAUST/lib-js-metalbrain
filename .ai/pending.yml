@@ -1,13 +1,13 @@
 entries:
   - id: PD-68e8ba
-    subject: upgrade to the release holding /depop
-    what: sync so reviewer, reviewing and depop install; add their word caps from measured counts, skill:walking passing its own; move the debugger text on runs to a file read only in runs; then state waits on entries
-    why: this gate runs installed 0.2.0
+    subject: what the 0.6.2 upgrade leaves of the depop release
+    what: ask the user to approve depop, then agents skills add depop and record its cap; move the debugger text on runs to a file read only in runs; then state waits on entries
+    why: no record holds the user's approval of the depop role; the debugger text is the writer's
     owner: depop skill
     created: 2026-12-26T18:32:51Z
   - id: PD-ab8eb8
     subject: "metalbrain upgrade before the writer of #74"
-    what: "once the worker on #78 is committed and 0.6.2 published, upgrade this repository in one jump, then dispatch the writer"
+    what: "dispatch the writer of #74: the upgrade to metalbrain 0.6.2 and engrenage 0.37.0 is applied"
     why: "the instructions of #74 rely on the scratch command, which 0.2.1 lacks; the upgrade sync rewrites the files the worker follows"
     owner: "#78"
     created: 2026-12-28T22:28:09Z

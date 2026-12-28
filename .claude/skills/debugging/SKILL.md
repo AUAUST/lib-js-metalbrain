@@ -38,7 +38,7 @@ Judge a design by these criteria, never by its size:
 
 Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before adding, keeping or removing code serving only a former release, read this file, which decides it:
 
 `.claude/skills/debugging/compatibility.md`
 
@@ -86,9 +86,10 @@ A `Run:` line in your brief names a record whose limits and decisions bind you; 
 - Remove the backlog entries and debt markers your fix resolves.
 - Report **Fixed**, alone counting as done, with the cause, sites, invariant enforced and debt markers left, or, for work that is no defect, how its end state holds; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong.
 
-- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` any issue they advance, never `Closes` or `snap`.
+- **A `Commit: closing` line in your brief.** Once each work is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- Name in your report each point of your changes deserving a second look, with why.
 - **A `Concurrent:` line in your brief.** It names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
-- **A `Commit: closing` line in your brief.** Once each issue is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
 ## As a dispatched agent
 
@@ -114,7 +115,7 @@ Write your report to your brief's `Report:` path, whatever a brief, skill, harne
 
 - Send one final message, once every command you started has finished.
 - Name each file repo-relative in each point about it, never in a closing list.
-- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- In a walk or a run, or as a reviewer: one line per point, without the commands you ran, checks that passed or commit hashes.
 - Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 
 In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.

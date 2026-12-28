@@ -2,16 +2,16 @@ import { join } from "node:path";
 
 import { expect, test, vi } from "vitest";
 
-import {
-  createClaudeHost,
-  createCommandHost,
-  createConfigProvider,
-} from "#metalbrain/commands";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
+import {
+  createClaudeHost,
+  createCommandHost,
+  createConfigProvider,
+} from "#workflows/commands";
 
 function run(cwd: string, ...args: readonly string[]) {
   return runExecutable(cwd, ["metalbrain", ...args]);

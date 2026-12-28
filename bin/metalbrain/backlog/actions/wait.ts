@@ -1,7 +1,7 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { resolveCommit } from "#metalbrain/git";
-import { setRecordWaits, type RecordWait } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { resolveCommit } from "#tools/git";
+import { backlog } from "#tools/records/backlog/constants";
+import { setRecordWaits, type RecordWait } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 async function resolveRead(
   root: string,

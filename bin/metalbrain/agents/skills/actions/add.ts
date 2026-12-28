@@ -3,8 +3,8 @@ import { cancel, isCancel, multiselect } from "@clack/prompts";
 import { getRunContext } from "@auaust/extendo";
 import { empty } from "@auaust/toolkit";
 
-import { addAgentSkills, getInstructionTemplates } from "#metalbrain/runtimes";
-import type { CommandHost, InstructionInputs } from "#metalbrain/commands";
+import { addAgentSkills, getInstructionTemplates } from "#runtimes";
+import type { CommandHost, InstructionInputs } from "#workflows/commands";
 
 async function getNames(inputs: InstructionInputs, name: string | undefined) {
   if (name !== undefined) {

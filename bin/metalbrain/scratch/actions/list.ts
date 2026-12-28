@@ -1,16 +1,16 @@
 import { getRunContext } from "@auaust/extendo";
 
 import { formatMarkdownTable } from "#foundation/markdown";
-import { resolveMainWorktree } from "#metalbrain/git/worktrees";
-import { findAgentSession } from "#metalbrain/runtimes";
+import { findAgentSession } from "#runtimes";
+import { resolveMainWorktree } from "#tools/git/worktrees";
 import {
   checkScratchCopy,
   formatBytes,
   readScratchContent,
   readScratchCopies,
   type ScratchCopy,
-} from "#metalbrain/scratch";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/scratch";
+import type { CommandHost } from "#workflows/commands";
 
 async function describeSize(copy: ScratchCopy): Promise<string> {
   const check = await checkScratchCopy(copy);

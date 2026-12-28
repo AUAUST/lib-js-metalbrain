@@ -1,6 +1,6 @@
-import { createRecordKindResolver } from "#metalbrain/kinds";
-import { tapRecords } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { createRecordKindResolver } from "#tools/records/kinds";
+import { tapRecords } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

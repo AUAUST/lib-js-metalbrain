@@ -6,7 +6,7 @@ import {
 import { helpNotes } from "@auaust/extendo/help";
 
 import { createLogCommands } from "#bin/metalbrain/logs";
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Declares the backlog's commands, whose actions ask `host` once they run.

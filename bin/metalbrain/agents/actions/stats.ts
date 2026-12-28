@@ -1,9 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { isBacklogEntryId } from "#metalbrain/backlog";
-import { reconcileClaudeRuns } from "#metalbrain/claude";
-import { resolveMainWorktree } from "#metalbrain/git/worktrees";
-import { readModelFacts } from "#metalbrain/hooks";
+import { reconcileClaudeRuns } from "#harnesses/claude";
+import { readModelFacts } from "#hooks";
 import {
   createIssueParser,
   findAgentSession,
@@ -14,8 +12,10 @@ import {
   readAgentProgress,
   readAgentRuns,
   type AgentRun,
-} from "#metalbrain/runtimes";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#runtimes";
+import { resolveMainWorktree } from "#tools/git/worktrees";
+import { isBacklogEntryId } from "#tools/records/backlog";
+import type { CommandHost } from "#workflows/commands";
 
 function selectSince(
   runs: readonly AgentRun[],

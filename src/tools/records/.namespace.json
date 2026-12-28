@@ -1,0 +1,4 @@
+{
+  "purpose": "What agents record in the project: its backlog, their logs and the debt marked in code.",
+  "layers": ["store", "*", "kinds"]
+}

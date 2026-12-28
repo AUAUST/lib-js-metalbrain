@@ -4,15 +4,15 @@ import { isNumber, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
 import { quoteShellWord } from "#foundation/shell";
-import { findNamedRecordKind, formatRecordTree } from "#metalbrain/kinds";
-import { recordKinds } from "#metalbrain/kinds/constants";
+import { findNamedRecordKind, formatRecordTree } from "#tools/records/kinds";
+import { recordKinds } from "#tools/records/kinds/constants";
 import {
   searchRecords,
   type RecordPeriod,
   type RecordQuery,
-} from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
-import type { Filesystem } from "#metalbrain/files";
+} from "#tools/records/store";
+import type { Filesystem } from "#project/files";
+import type { CommandHost } from "#workflows/commands";
 
 function readQuery(words: readonly string[], text: unknown): RecordQuery {
   if (isString(text) === words.length > 0) {

@@ -1,0 +1,13 @@
+{
+  "purpose": "The published package, within the Compass.",
+  "layers": [
+    "foundation",
+    "project",
+    "hooks",
+    "instructions",
+    "runtimes",
+    "*",
+    "workflows"
+  ],
+  "relation": "isolated"
+}

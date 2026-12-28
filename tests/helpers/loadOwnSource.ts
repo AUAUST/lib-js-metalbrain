@@ -1,6 +1,6 @@
 import { createFilesystem } from "#foundation/filesystem";
-import { loadHostedSource } from "#metalbrain/commands";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { loadHostedSource } from "#workflows/commands";
 import type { Directory } from "#types";
 
 /**

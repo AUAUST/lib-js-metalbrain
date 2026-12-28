@@ -1,6 +1,6 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { statementWordCap } from "#metalbrain/records/constants";
-import type { CommandHost } from "#metalbrain/commands";
+import { backlog } from "#tools/records/backlog/constants";
+import { statementWordCap } from "#tools/records/store/constants";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (host: CommandHost): Promise<string> {
   const wordCaps = await host.loadWordCaps();

@@ -5,15 +5,13 @@
     "noEmit": true,
     "paths": {
       "@auaust/metalbrain": ["./src/entry.ts"],
+      "@auaust/metalbrain/instructions": ["./src/instructions/form/entry.ts"],
       "@auaust/metalbrain/instructions/check": [
-        "./src/metalbrain/commands/contributions/entry.ts"
+        "./src/workflows/commands/contributions/entry.ts"
       ],
-      "@auaust/metalbrain/config": ["./src/metalbrain/config/entry.ts"],
-      "@auaust/metalbrain/hosting/v1": ["./src/metalbrain/hosting/entry.ts"],
-      "@auaust/metalbrain/instructions": [
-        "./src/metalbrain/instructions/form/entry.ts"
-      ],
-      "@auaust/metalbrain/lint": ["./src/metalbrain/lint/entry.ts"]
+      "@auaust/metalbrain/config": ["./src/workflows/config/entry.ts"],
+      "@auaust/metalbrain/hosting/v1": ["./src/workflows/hosting/entry.ts"],
+      "@auaust/metalbrain/lint": ["./src/workflows/lint/entry.ts"]
     }
   },
   "files": [],

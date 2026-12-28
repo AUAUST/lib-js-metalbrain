@@ -2,7 +2,7 @@ import { command, type CommandDeclaration } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
 import { createLabels } from "#bin/metalbrain/github/labels";
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Declares the commands handling GitHub metadata, whose actions ask `host`

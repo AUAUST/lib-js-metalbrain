@@ -1,14 +1,17 @@
 import { getRunContext } from "@auaust/extendo";
 import { lineEntry } from "@auaust/extendo/reports";
 
-import { createRecordKindResolver, formatRecordTree } from "#metalbrain/kinds";
+import {
+  createRecordKindResolver,
+  formatRecordTree,
+} from "#tools/records/kinds";
 import {
   closeRecords,
   listLinkedRecords,
   type SearchedRecord,
-} from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
-import type { Filesystem } from "#metalbrain/files";
+} from "#tools/records/store";
+import type { Filesystem } from "#project/files";
+import type { CommandHost } from "#workflows/commands";
 
 async function listLinked(
   filesystem: Filesystem,

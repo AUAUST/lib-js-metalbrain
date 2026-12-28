@@ -1,12 +1,9 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { createGithubClient } from "#metalbrain/github";
-import {
-  checkIssueTree,
-  formatIssueTreeCheck,
-  resolveIssueReference,
-} from "#metalbrain/planning";
-import type { CommandHost } from "#metalbrain/commands";
+import { createGithubClient } from "#tools/github";
+import { checkIssueTree, formatIssueTreeCheck } from "#tools/planning/contract";
+import { resolveIssueReference } from "#tools/planning/reads";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

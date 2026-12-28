@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { releaseIssues } from "#metalbrain/planning";
-import type { CommandHost } from "#metalbrain/commands";
+import { releaseIssues } from "#tools/planning/drafts";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

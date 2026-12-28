@@ -1,8 +1,8 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { findLogKind } from "#metalbrain/logs/lookup";
-import { countRecords } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { findLogKind } from "#tools/records/logs/lookup";
+import { countRecords } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (host: CommandHost, name: string): Promise<void> {
   const { reporter } = getRunContext();

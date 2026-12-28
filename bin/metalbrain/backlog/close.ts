@@ -1,6 +1,6 @@
 import { argument, command } from "@auaust/extendo";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command removing backlog entries, whose action asks `host` once it runs.

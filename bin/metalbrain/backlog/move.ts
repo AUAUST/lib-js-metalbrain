@@ -1,6 +1,6 @@
 import { argument, command, option } from "@auaust/extendo";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command moving a backlog entry to another category, whose action asks

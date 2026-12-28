@@ -3,7 +3,7 @@ entries:
   - id: BL-583fd8
     title: Toolkit could offer point-in-time parsing of durations and ISO dates
     sites:
-      - src/metalbrain/records/time/utils/parsePointInTime.ts
+      - src/tools/records/store/time/utils/parsePointInTime.ts
     why: Record --since/--until options parse durations and ISO dates locally; agents stats --since accepts any Date.parse text.
     want: A toolkit parser to a point in time.
     facts:
@@ -12,8 +12,8 @@ entries:
   - id: BL-166885
     title: Toolkit regex module for query parsing helpers
     sites:
-      - src/metalbrain/records/matching/utils/parseQuery.ts:47
-      - src/metalbrain/records/matching/utils/parseQuery.ts:54
+      - src/tools/records/store/matching/utils/parseQuery.ts:47
+      - src/tools/records/store/matching/utils/parseQuery.ts:54
     why: Two debt markers say these regex helpers belong in a toolkit regex module.
     want: A regex module hosting them.
     leads:
@@ -22,9 +22,9 @@ entries:
   - id: BL-33bc93
     title: Toolkit entry for guards loadable from node builtins only
     sites:
-      - src/metalbrain/hooks/utils/isText.ts:1
-      - src/metalbrain/hooks/utils/isRecord.ts:1
-      - src/metalbrain/hooks/utils/isFiniteNumber.ts:1
+      - src/hooks/utils/isText.ts:1
+      - src/hooks/utils/isRecord.ts:1
+      - src/hooks/utils/isFiniteNumber.ts:1
     why: The hook restates isString, isObject and isFinite so it loads only Node builtins.
     want: A toolkit entry whose guards the hook can import without loading the rest.
     leads:

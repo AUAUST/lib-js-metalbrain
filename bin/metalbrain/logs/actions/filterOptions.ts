@@ -4,7 +4,7 @@ import {
   type OptionDeclaration,
 } from "@auaust/extendo";
 
-import { findLogKind } from "#metalbrain/logs/lookup";
+import { findLogKind } from "#tools/records/logs/lookup";
 
 export default function (path: CommandPath): readonly OptionDeclaration[] {
   const kind = findLogKind(path.at(-2) ?? "");

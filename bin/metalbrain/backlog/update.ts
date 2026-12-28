@@ -1,7 +1,7 @@
 import { argument, command, option } from "@auaust/extendo";
 
 import { fieldOptions } from "#bin/metalbrain/backlog/fields.ts";
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command changing a backlog entry, whose action asks `host` once it runs.

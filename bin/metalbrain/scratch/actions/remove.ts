@@ -1,16 +1,16 @@
 import { getRunContext } from "@auaust/extendo";
 import { keys } from "@auaust/toolkit/object";
 
-import { resolveMainWorktree } from "#metalbrain/git/worktrees";
-import { findAgentSession } from "#metalbrain/runtimes";
+import { findAgentSession } from "#runtimes";
+import { resolveMainWorktree } from "#tools/git/worktrees";
 import {
   formatBytes,
   hasUnsavedWork,
   previewScratchRemoval,
   removeScratchCopy,
   type UnsavedWork,
-} from "#metalbrain/scratch";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/scratch";
+import type { CommandHost } from "#workflows/commands";
 
 const listedCount = 20;
 

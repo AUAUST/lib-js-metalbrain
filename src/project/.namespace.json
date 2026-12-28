@@ -1,0 +1,4 @@
+{
+  "purpose": "The project agents work in, whatever tools it uses.",
+  "layers": ["files", "workspace", "profile", "texts"]
+}

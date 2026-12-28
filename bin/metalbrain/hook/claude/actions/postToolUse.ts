@@ -2,14 +2,14 @@ import {
   logToolCall,
   parseToolPayload,
   shareReport,
-} from "#metalbrain/claude/hooks";
+} from "#harnesses/claude/hooks";
 import {
   isFiniteNumber,
   parseAnswerConditions,
   type HookContext,
-} from "#metalbrain/hooks";
-import type { ClaudeHost } from "#metalbrain/claude";
-import type { HookHost } from "#metalbrain/commands";
+} from "#hooks";
+import type { ClaudeHost } from "#harnesses/claude";
+import type { HookHost } from "#workflows/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
@@ -18,7 +18,7 @@ async function settleShellCall(
   payload: unknown,
   context: HookContext,
 ): Promise<void> {
-  const { createClaudeChecks } = await import("#metalbrain/claude/checks");
+  const { createClaudeChecks } = await import("#harnesses/claude/checks");
 
   await createClaudeChecks(claude).settleShellCall(payload, context);
 }

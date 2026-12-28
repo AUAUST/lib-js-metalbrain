@@ -1,5 +1,5 @@
-import { createGithubClient, fetchGithubSnapshot } from "#metalbrain/github";
-import type { CommandHost } from "#metalbrain/commands";
+import { createGithubClient, fetchGithubSnapshot } from "#tools/github";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (host: CommandHost): Promise<void> {
   const project = await host.loadProject();

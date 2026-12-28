@@ -1,13 +1,13 @@
 import { getRunContext } from "@auaust/extendo";
 import type { Reporter } from "@auaust/extendo/reports";
 
+import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 import {
   createClaudeHost,
   createCommandHost,
   createConfigProvider,
-} from "#metalbrain/commands";
-import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
-import type { HookGuards } from "#metalbrain/config";
+} from "#workflows/commands";
+import type { HookGuards } from "#workflows/config";
 
 /**
  * Metalbrain's hosts over the projects its own config states, any other failing,

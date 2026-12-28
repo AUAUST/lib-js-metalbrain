@@ -1,6 +1,6 @@
 import { option } from "@auaust/extendo";
 
-import { facts, leads } from "#metalbrain/records/constants";
+import { facts, leads } from "#tools/records/store/constants";
 
 /**
  * The options setting the fields of a backlog entry.

@@ -1,0 +1,147 @@
+import { formatUncitableCitations, type CitationPolicy } from "#project/texts";
+import { createGithubClient, resolveRepository } from "#tools/github";
+import { fetchIssue } from "#tools/planning/contract/operations/fetchIssue.ts";
+import { parseGithubCommand } from "#tools/planning/contract/operations/parseGithubCommand.ts";
+import { readGithubBody } from "#tools/planning/contract/operations/readGithubBody.ts";
+import { checkIssueBody } from "#tools/planning/contract/utils/checkIssueBody.ts";
+import { findContractMeaning } from "#tools/planning/contract/utils/findContractMeaning.ts";
+import type { GithubWrite } from "#tools/planning/contract/types";
+import type { PlanningHost } from "#tools/planning/host";
+import type { Directory } from "#types";
+
+type PlanningWriteHost = Pick<
+  PlanningHost,
+  "disclosure" | "git" | "options" | "repositoryOption"
+>;
+
+async function findDisclosure(
+  { disclosure, git, options, repositoryOption }: PlanningWriteHost,
+  write: GithubWrite,
+  cwd: Directory,
+  subject: string,
+  text: string,
+) {
+  const target = write.repository === undefined
+    ? await git.readRepository(cwd)
+    : await resolveRepository(
+        {
+          git,
+          root: cwd,
+          repositories: options.repositories,
+          repositoryOption,
+        },
+        write.repository,
+      );
+
+  return disclosure.findRefusal(subject, { text }, target);
+}
+
+async function checkWrite(
+  host: PlanningWriteHost,
+  write: GithubWrite,
+  cwd: Directory,
+  citations: CitationPolicy,
+): Promise<string | undefined> {
+  const { git, options, repositoryOption } = host;
+
+  const { contract: contractNames, repositories } = options;
+
+  if (write.title !== undefined) {
+    const refusal = await findDisclosure(
+      host,
+      write,
+      cwd,
+      "the title",
+      write.title,
+    );
+
+    if (refusal !== undefined) {
+      return refusal;
+    }
+  }
+
+  if (write.body === undefined) {
+    return;
+  }
+
+  const body = await readGithubBody(write.body, cwd);
+
+  if (body === undefined && "path" in write.body) {
+    return `the body file \`${write.body.path}\` does not exist when the hook runs, before the command: write it in an earlier call`;
+  }
+
+  if (body === undefined) {
+    return "the hook reads only a literal `--body` or `-f body=` value, a literal `--body-file` or `-F body=@` path (after literal `cd`s), or a heredoc, here-string or `cat` pipe into `--body-file -` or `-F body=@-`; variables, substitutions and other pipes cannot be checked";
+  }
+
+  const uncitable = await citations.findUncitableCitations(body);
+
+  if (uncitable.length > 0) {
+    return formatUncitableCitations(
+      "the body",
+      uncitable,
+      citations.lastingOption,
+    );
+  }
+
+  const refusal = await findDisclosure(host, write, cwd, "the body", body);
+
+  if (refusal !== undefined) {
+    return refusal;
+  }
+
+  if (write.action === "comment") {
+    return;
+  }
+
+  const issue = write.action === "edit" && write.number !== undefined
+    ? await fetchIssue(
+        {
+          repository: await resolveRepository(
+            {
+              git,
+              root: cwd,
+              repositories,
+              repositoryOption,
+            },
+            write.repository,
+          ),
+          client: await createGithubClient(),
+          contractNames,
+        },
+        write.number,
+      )
+    : undefined;
+
+  const findings = checkIssueBody(
+    body,
+    findContractMeaning(contractNames, issue?.type),
+    contractNames,
+    issue?.subIssues.length ?? 0,
+  );
+
+  return findings.length === 0
+    ? undefined
+    : `the issue body breaks the issue contract:\n${findings
+        .map(({ message }) => {
+          return `- ${message}`;
+        })
+        .join("\n")}`;
+}
+
+export async function checkGithubWrite(
+  host: PlanningWriteHost,
+  command: string,
+  cwd: Directory,
+  citations: CitationPolicy,
+): Promise<string | undefined> {
+  const reasons = await Promise.all(
+    parseGithubCommand(command).map(async (write) => {
+      const reason = await checkWrite(host, write, cwd, citations);
+
+      return reason === undefined ? undefined : `${write.label}: ${reason}`;
+    }),
+  );
+
+  return reasons.find((reason) => reason !== undefined);
+}

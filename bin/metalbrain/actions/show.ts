@@ -4,15 +4,15 @@ import { isString } from "@auaust/toolkit";
 import {
   createRecordKindResolver,
   formatRecordDetailTree,
-} from "#metalbrain/kinds";
+} from "#tools/records/kinds";
 import {
   listRecordTaps,
   locateRecords,
   orderRecordEntry,
   readRecordRelations,
   splitRecordLinks,
-} from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

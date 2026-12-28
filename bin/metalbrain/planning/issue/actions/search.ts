@@ -4,8 +4,8 @@ import {
   renderIssueSearch,
   searchIssues,
   type IssueSearchState,
-} from "#metalbrain/planning";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/planning/reads";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

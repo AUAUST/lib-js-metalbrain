@@ -6,7 +6,7 @@ import {
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Declares the issue commands, whose actions ask `host` once they run.

@@ -1,0 +1,4 @@
+{
+  "purpose": "What joins the core, the harnesses and the tools for a project, and offers them to it, to metalbrain's commands and to the tools hosting metalbrain.",
+  "layers": ["config", "lint", "commands", "hosting"]
+}

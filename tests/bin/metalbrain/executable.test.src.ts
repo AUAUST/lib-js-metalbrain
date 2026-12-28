@@ -9,12 +9,12 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
-const hookCores = ["#metalbrain/hooks", "#metalbrain/claude/hooks"];
+const hookCores = ["#hooks", "#harnesses/claude/hooks"];
 
 const followedAliases = [
   "#bin/metalbrain",
   ...hookCores,
-  "#metalbrain/runtimes/constants",
+  "#runtimes/constants",
 ];
 
 const followedLoads = ["#bin/metalbrain/hook"];

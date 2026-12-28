@@ -5,7 +5,7 @@ import {
   type CommandDeclaration,
 } from "@auaust/extendo";
 
-import type { HookHost } from "#metalbrain/commands";
+import type { HookHost } from "#workflows/commands";
 
 /**
  * Declares the Claude Code hooks, whose checks ask `host` once they run.

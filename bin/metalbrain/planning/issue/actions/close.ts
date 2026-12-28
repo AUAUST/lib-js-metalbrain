@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { closeIssue, type CloseReason } from "#metalbrain/planning";
-import type { CommandHost } from "#metalbrain/commands";
+import { closeIssue, type CloseReason } from "#tools/planning/writes";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

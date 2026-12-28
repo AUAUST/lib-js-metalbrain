@@ -1,10 +1,10 @@
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
-import { answerHook } from "#metalbrain/claude/hooks";
-import type { ClaudeHost, HookEvent } from "#metalbrain/claude";
-import type { HookHost } from "#metalbrain/commands";
-import type { HookContext, HookVerdict } from "#metalbrain/hooks";
+import { answerHook } from "#harnesses/claude/hooks";
+import type { ClaudeHost, HookEvent } from "#harnesses/claude";
+import type { HookContext, HookVerdict } from "#hooks";
+import type { HookHost } from "#workflows/commands";
 
 /**
  * Answers the hook `metalbrain hook claude <words>` runs on `event`, `check`

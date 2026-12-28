@@ -1,14 +1,14 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { backlog } from "#metalbrain/backlog/constants";
-import { listMergeHints } from "#metalbrain/kinds";
+import { backlog } from "#tools/records/backlog/constants";
+import { listMergeHints } from "#tools/records/kinds";
 import {
   addRecord,
   relateRecords,
   resolveRecordSites,
   type RecordChanges,
-} from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

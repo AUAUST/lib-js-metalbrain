@@ -6,7 +6,7 @@ import {
   type CommandDeclaration,
 } from "@auaust/extendo";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 function parsePlanDepth(value: string) {
   if (value === "all") {

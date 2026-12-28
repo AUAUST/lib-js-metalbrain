@@ -3,7 +3,7 @@ import { helpNotes } from "@auaust/extendo/help";
 
 import { fieldOptions } from "#bin/metalbrain/backlog/fields.ts";
 import { requireForm } from "#bin/metalbrain/backlog/forms.ts";
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command adding a backlog entry, whose action asks `host` once it runs.

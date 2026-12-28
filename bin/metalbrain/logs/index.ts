@@ -10,8 +10,8 @@ import { helpNotes } from "@auaust/extendo/help";
 import { assemble } from "@auaust/toolkit/array";
 import { cache } from "@auaust/toolkit/function";
 
-import { parsePointInTime } from "#metalbrain/records/time";
-import type { CommandHost } from "#metalbrain/commands";
+import { parsePointInTime } from "#tools/records/store/time";
+import type { CommandHost } from "#workflows/commands";
 
 export const full = option({
   name: "full",

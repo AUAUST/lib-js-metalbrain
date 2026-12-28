@@ -8,8 +8,8 @@ import { helpNotes } from "@auaust/extendo/help";
 
 import { createRules } from "#bin/metalbrain/agents/rules";
 import { createSkills } from "#bin/metalbrain/agents/skills";
-import { efforts } from "#metalbrain/runtimes/constants";
-import type { CommandHost } from "#metalbrain/commands";
+import { efforts } from "#runtimes/constants";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Declares the commands managing the agent integration, whose actions ask

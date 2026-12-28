@@ -1,0 +1,12 @@
+{
+  "purpose": "Work planned as GitHub issues: the options stating it, the issues read, checked, written and drafted, and what planning gives the agents working on them.",
+  "layers": [
+    "options",
+    "host",
+    "contract",
+    "reads",
+    "writes",
+    "drafts",
+    "agents"
+  ]
+}

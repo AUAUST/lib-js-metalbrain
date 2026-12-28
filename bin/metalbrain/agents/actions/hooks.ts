@@ -2,17 +2,17 @@ import { join } from "node:path";
 
 import { getRunContext } from "@auaust/extendo";
 
-import { readClaudeHookDurations } from "#metalbrain/claude";
-import { claudeSessionVariable } from "#metalbrain/claude/constants";
-import { resolveMainWorktree } from "#metalbrain/git/worktrees";
-import { readHookCalls, type HookCall } from "#metalbrain/hooks";
+import { readClaudeHookDurations } from "#harnesses/claude";
+import { claudeSessionVariable } from "#harnesses/claude/constants";
+import { readHookCalls, type HookCall } from "#hooks";
 import {
   formatHookAnswers,
   formatHookCalls,
   formatHookCauses,
   listAgentSessions,
-} from "#metalbrain/runtimes";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#runtimes";
+import { resolveMainWorktree } from "#tools/git/worktrees";
+import type { CommandHost } from "#workflows/commands";
 
 const slowestCount = 20;
 

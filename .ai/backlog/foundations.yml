@@ -11,11 +11,11 @@ entries:
   - id: BL-423fa9
     title: Markdown documents with YAML frontmatter are rendered by hand at each site
     sites:
-      - src/metalbrain/planning/issues/reads/factories/createIssueCache.ts
-      - src/metalbrain/planning/issues/drafts/utils/renderDraft.ts
-      - src/metalbrain/commands/operations/writeInstructionFiles.ts
-      - src/metalbrain/instructions/operations/syncFrontmatter.ts
-      - src/metalbrain/instructions/utils/createInstructionFile.ts
+      - src/tools/planning/reads/factories/createIssueCache.ts
+      - src/tools/planning/drafts/utils/renderDraft.ts
+      - src/workflows/commands/operations/writeInstructionFiles.ts
+      - src/instructions/operations/syncFrontmatter.ts
+      - src/instructions/utils/createInstructionFile.ts
     want: foundation/markdown renders a frontmatter document, the counterpart of splitFrontmatter
     leads:
       - foundation/markdown had splitFrontmatter but no renderer; each site wrote the --- fences itself (grep, before 2026-12-06)
@@ -23,8 +23,8 @@ entries:
   - id: BL-cae9c9
     title: A host cannot tell a finding metalbrain reports from one it reported itself
     sites:
-      - src/metalbrain/hosting/ports/HostReporter.ts
-      - src/metalbrain/hosting/adapters/createHostedReporter.ts
+      - src/workflows/hosting/ports/HostReporter.ts
+      - src/workflows/hosting/adapters/createHostedReporter.ts
     why: Host and metalbrain both read the contributions of listed packages, so each reports their upgrade notices
     want: A finding reaches `HostReporter` with an identity beside its text, as an added argument hosts may ignore
     done: Engrenage drops doubles without comparing texts

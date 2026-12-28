@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { createGithubClient, pruneLabels } from "#metalbrain/github";
-import type { CommandHost } from "#metalbrain/commands";
+import { createGithubClient, pruneLabels } from "#tools/github";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (host: CommandHost): Promise<void> {
   const { reporter } = getRunContext();

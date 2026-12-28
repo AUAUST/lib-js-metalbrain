@@ -2,11 +2,8 @@ import { cancel, isCancel, multiselect } from "@clack/prompts";
 
 import { getRunContext } from "@auaust/extendo";
 
-import {
-  addAgentRules,
-  getMissingRuleTemplates,
-} from "#metalbrain/instructions";
-import type { CommandHost } from "#metalbrain/commands";
+import { addAgentRules, getMissingRuleTemplates } from "#instructions";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

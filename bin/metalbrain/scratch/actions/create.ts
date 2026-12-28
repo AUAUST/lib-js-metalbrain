@@ -2,10 +2,10 @@ import { resolve } from "node:path";
 
 import { getRunContext } from "@auaust/extendo";
 
-import { resolveMainWorktree } from "#metalbrain/git/worktrees";
-import { findAgentSession } from "#metalbrain/runtimes";
-import { createScratchCopy } from "#metalbrain/scratch";
-import type { CommandHost } from "#metalbrain/commands";
+import { findAgentSession } from "#runtimes";
+import { resolveMainWorktree } from "#tools/git/worktrees";
+import { createScratchCopy } from "#tools/scratch";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

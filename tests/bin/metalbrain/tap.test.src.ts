@@ -3,9 +3,6 @@ import { parse } from "yaml";
 
 import { defineLogGroup } from "#bin/metalbrain/logs";
 import { createFilesystem } from "#foundation/filesystem";
-import { recordFiles } from "#metalbrain/kinds/constants";
-import { friction } from "#metalbrain/logs/constants";
-import { findRecordViolations } from "#metalbrain/records";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -14,6 +11,9 @@ import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
+import { recordFiles } from "#tools/records/kinds/constants";
+import { friction } from "#tools/records/logs/constants";
+import { findRecordViolations } from "#tools/records/store";
 
 /**
  * The log as one run of the program declares it, reading its files anew.

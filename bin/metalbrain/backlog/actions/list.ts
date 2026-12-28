@@ -1,11 +1,11 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { selectBacklogEntries } from "#metalbrain/backlog";
-import { backlog } from "#metalbrain/backlog/constants";
-import { listChangedPaths } from "#metalbrain/git";
-import { formatRecordDetailTree, formatRecordTree } from "#metalbrain/kinds";
-import { listRecords, type RecordPeriod } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { listChangedPaths } from "#tools/git";
+import { selectBacklogEntries } from "#tools/records/backlog";
+import { backlog } from "#tools/records/backlog/constants";
+import { formatRecordDetailTree, formatRecordTree } from "#tools/records/kinds";
+import { listRecords, type RecordPeriod } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

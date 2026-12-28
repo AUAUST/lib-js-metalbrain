@@ -1,0 +1,78 @@
+import { rm } from "node:fs/promises";
+
+import { readClaudeAgentMeta } from "#harnesses/claude/operations/readClaudeAgentMeta.ts";
+import { recordClaudeRun } from "#harnesses/claude/operations/recordClaudeRun.ts";
+import { resolveWithin } from "#project/files";
+import {
+  formatSkippedFiles,
+  readRunningAgents,
+  resolveAgentRunFile,
+  type BacklogEntryCheck,
+  type IssueParser,
+} from "#runtimes";
+import type { Directory, File } from "#types";
+
+/**
+ * Records the runs of the given sessions whose marker remains though Claude Code
+ * marks them finished, as runs ended without a stop event; `warn` receives each
+ * problem `recordClaudeRun` records a run despite, and one warning for all the
+ * markers it cannot read.
+ */
+export async function reconcileClaudeRuns(
+  directory: Directory,
+  sessions: readonly string[],
+  {
+    parseIssue,
+    isBacklogEntry,
+    warn,
+  }: {
+    parseIssue: IssueParser;
+    isBacklogEntry: BacklogEntryCheck;
+    warn?: ((message: string) => void) | undefined;
+  },
+): Promise<void> {
+  const skipped: { path: File; error: unknown }[] = [];
+
+  for (const session of sessions) {
+    const markers = await readRunningAgents(resolveWithin(directory, session), {
+      skip(path, error) {
+        skipped.push({ path, error });
+      },
+    });
+
+    for (const { agent, role, transcript } of markers) {
+      const meta = await readClaudeAgentMeta(transcript);
+
+      if (meta?.finished !== true) {
+        continue;
+      }
+
+      await recordClaudeRun(
+        directory,
+        {
+          runtime: "claude",
+          session,
+          agent,
+          role,
+        },
+        transcript,
+        {
+          parseIssue,
+          isBacklogEntry,
+          warn,
+          stopped: false,
+        },
+      );
+
+      await rm(resolveAgentRunFile(directory, { session, agent }, "running"), {
+        force: true,
+      });
+    }
+  }
+
+  const warning = formatSkippedFiles("running agent", skipped);
+
+  if (warning !== undefined) {
+    warn?.(warning);
+  }
+}

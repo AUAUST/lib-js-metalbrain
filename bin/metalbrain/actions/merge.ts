@@ -1,6 +1,6 @@
-import { findNamedRecordKind } from "#metalbrain/kinds";
-import { mergeRecord } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { findNamedRecordKind } from "#tools/records/kinds";
+import { mergeRecord } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

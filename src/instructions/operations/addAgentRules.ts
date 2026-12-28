@@ -1,0 +1,91 @@
+import { values } from "@auaust/toolkit/object";
+
+import { attributionRules, mainSharedDirectory } from "#instructions/constants";
+import { getMissingRuleTemplates } from "#instructions/operations/getMissingRuleTemplates.ts";
+import { getRuleTemplates } from "#instructions/operations/getRuleTemplates.ts";
+import { createInstructionFile } from "#instructions/utils/createInstructionFile.ts";
+import type { FragmentRenderer } from "#instructions/ports";
+import type { InstructionRegistry } from "#instructions/types";
+import type { Filesystem } from "#project/files";
+
+/**
+ * Writes the named rule templates the project lacks, with the documents they read.
+ *
+ * @throws {Error} A name is unknown or follows the `attribution` option.
+ */
+export async function addAgentRules(
+  {
+    filesystem,
+    instructions,
+    renderer,
+    syncCommand,
+    describeOption,
+  }: {
+    filesystem: Filesystem;
+    instructions: InstructionRegistry;
+    renderer: FragmentRenderer;
+    /**
+     * The host's command applying a changed option to the instruction files.
+     */
+    syncCommand: string;
+    /**
+     * Where the host sets the option `name`, as messages say it.
+     */
+    describeOption(name: "attribution"): string;
+  },
+  names: readonly string[],
+) {
+  const templates = await getRuleTemplates({ instructions, renderer });
+
+  const owned = new Set<string>(values(attributionRules));
+
+  for (const name of names) {
+    if (owned.has(name)) {
+      throw new Error(
+        `The "${name}" agent rule follows ${describeOption("attribution")}; set that option and run ${syncCommand} instead`,
+      );
+    }
+
+    if (!templates.some((template) => template.name === name)) {
+      throw new Error(
+        `Unknown agent rule "${name}". Available rules: ${templates
+          .map((template) => {
+            return template.name;
+          })
+          .join(", ")}`,
+      );
+    }
+  }
+
+  const missing = await getMissingRuleTemplates({
+    filesystem,
+    instructions,
+    renderer,
+  });
+
+  for (const { name, file, reference, content } of missing) {
+    if (!names.includes(name)) {
+      continue;
+    }
+
+    await filesystem.write(file, content);
+
+    const rule = instructions.find((candidate) => {
+      return candidate.reference === reference;
+    });
+
+    for (const read of (await rule?.listSupporting()) ?? []) {
+      const installed = `${mainSharedDirectory}/${read.name}`;
+
+      if (!(await filesystem.exists(installed))) {
+        await filesystem.write(
+          installed,
+          createInstructionFile({
+            reference: read.reference,
+            body: await renderer.renderText(read.text),
+          }),
+        );
+      }
+    }
+  }
+}

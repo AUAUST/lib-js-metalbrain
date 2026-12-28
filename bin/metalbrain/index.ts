@@ -6,8 +6,8 @@ import {
 } from "@auaust/extendo";
 
 import { createHook, hookCommand } from "#bin/metalbrain/hook";
-import type { SourceProvider } from "#metalbrain/commands";
 import type { Directory } from "#types";
+import type { SourceProvider } from "#workflows/commands";
 
 const programName = "metalbrain";
 
@@ -19,7 +19,7 @@ async function loadConfigProvider(
 ): Promise<SourceProvider> {
   const {
     createConfigProvider,
-  } = await import("#metalbrain/commands/adapters/createConfigProvider.ts");
+  } = await import("#workflows/commands/adapters/createConfigProvider.ts");
 
   return createConfigProvider({
     loadFallback: loadProvider,
@@ -35,7 +35,7 @@ async function loadBuiltins(
   const [{ listBuiltins }, { createCommandHost }, provider] = await Promise.all(
     [
       import("#bin/metalbrain/builtins.ts"),
-      import("#metalbrain/commands/adapters/createCommandHost.ts"),
+      import("#workflows/commands/adapters/createCommandHost.ts"),
       loadConfigProvider(loadProvider),
     ],
   );
@@ -66,7 +66,7 @@ export function createMetalbrain({
         async loadClaude() {
           const {
             createClaudeHost,
-          } = await import("#metalbrain/commands/adapters/createClaudeHost.ts");
+          } = await import("#workflows/commands/adapters/createClaudeHost.ts");
 
           return createClaudeHost(() => loadConfigProvider(loadProvider));
         },
@@ -83,7 +83,7 @@ async function reportHookFailure(
   { args, reporter }: RunFailure,
 ): Promise<void> {
   const [{ toFailOpenOutput }, { dataEntry, lineEntry }] = await Promise.all([
-    import("#metalbrain/claude/hooks"),
+    import("#harnesses/claude/hooks"),
     import("@auaust/extendo/reports"),
   ]);
 
@@ -117,7 +117,7 @@ export async function reportFailure(
     return;
   }
 
-  const { explainIssueBypass } = await import("#metalbrain/planning");
+  const { explainIssueBypass } = await import("#tools/planning/contract");
 
   const bypass = explainIssueBypass(name, error);
 

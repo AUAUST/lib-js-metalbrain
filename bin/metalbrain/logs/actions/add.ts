@@ -1,13 +1,13 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { listMergeHints } from "#metalbrain/kinds";
-import { findLogKind } from "#metalbrain/logs/lookup";
+import { listMergeHints } from "#tools/records/kinds";
+import { findLogKind } from "#tools/records/logs/lookup";
 import {
   addRecord,
   pickRecordValues,
   type RecordKind,
-} from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

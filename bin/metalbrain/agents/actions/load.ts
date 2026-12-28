@@ -4,10 +4,10 @@ import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 import { fromEntries } from "@auaust/toolkit/object";
 
-import { relativeWithin } from "#metalbrain/files";
-import { formatLoads, type LoadPlan } from "#metalbrain/instructions";
-import type { CommandHost } from "#metalbrain/commands";
+import { formatLoads, type LoadPlan } from "#instructions";
+import { relativeWithin } from "#project/files";
 import type { File } from "#types";
+import type { CommandHost } from "#workflows/commands";
 
 function selectLoads(
   plan: LoadPlan,

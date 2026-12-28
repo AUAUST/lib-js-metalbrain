@@ -94,9 +94,6 @@ export default defineConfig({
   },
   src: {
     roles: [strictUtils, config, plugins, rules],
-    structure: {
-      purpose: "The published package, within the Compass.",
-    },
   },
   tests: {
     mirror: true,

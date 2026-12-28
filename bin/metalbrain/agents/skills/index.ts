@@ -1,6 +1,6 @@
 import { argument, command, type CommandDeclaration } from "@auaust/extendo";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Declares the commands installing shared skills, whose actions ask `host`

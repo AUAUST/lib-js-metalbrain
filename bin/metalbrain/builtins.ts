@@ -11,8 +11,8 @@ import { createGithub } from "#bin/metalbrain/github";
 import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { createPlanning } from "#bin/metalbrain/planning";
 import { createScratch } from "#bin/metalbrain/scratch";
-import { logKinds } from "#metalbrain/logs/constants";
-import type { CommandHost } from "#metalbrain/commands";
+import { logKinds } from "#tools/records/logs/constants";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Lists the commands apart from the hooks, whose actions ask `host` once they run.

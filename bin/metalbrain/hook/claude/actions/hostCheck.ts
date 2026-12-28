@@ -1,10 +1,6 @@
-import type { ClaudeHost, HookEvent } from "#metalbrain/claude";
-import type { HookHost } from "#metalbrain/commands";
-import type {
-  HookConditions,
-  HostCheck,
-  HostChecks,
-} from "#metalbrain/runtimes";
+import type { ClaudeHost, HookEvent } from "#harnesses/claude";
+import type { HookConditions, HostCheck, HostChecks } from "#runtimes";
+import type { HookHost } from "#workflows/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 
@@ -13,7 +9,7 @@ async function loadHostCheck(
   check: keyof HostChecks,
   conditions: Partial<HookConditions>,
 ): Promise<HostCheck> {
-  const { createClaudeChecks } = await import("#metalbrain/claude/checks");
+  const { createClaudeChecks } = await import("#harnesses/claude/checks");
 
   return createClaudeChecks(claude, conditions)[check];
 }

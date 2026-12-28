@@ -137,7 +137,7 @@ entries:
   - id: BL-77a154
     title: Templates beyond compass.md were never scanned for weighing by author
     sites:
-      - src/metalbrain/instructions/builtins/constants.ts
+      - src/instructions/builtins/constants.ts
     want: each template and agent description read against the Basis test
     leads:
       - "The AUAUST/lib-js-engrenage#1107 scan read only compass.md in data/metalbrain/templates and only grepped agent descriptions (1107 scan report, Unchecked)"

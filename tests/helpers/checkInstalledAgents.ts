@@ -1,7 +1,7 @@
 import type { ExecutableAnswer } from "@auaust/extendo/executables";
 
-import { checkProjectAgents, type ProjectSource } from "#metalbrain/commands";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
+import { checkProjectAgents, type ProjectSource } from "#workflows/commands";
 
 /**
  * What `checkProjectAgents` finds in the project of `source`, with `answer` in

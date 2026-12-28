@@ -1,6 +1,6 @@
-import { createBacklogCategory } from "#metalbrain/backlog";
-import { backlog } from "#metalbrain/backlog/constants";
-import type { CommandHost } from "#metalbrain/commands";
+import { createBacklogCategory } from "#tools/records/backlog";
+import { backlog } from "#tools/records/backlog/constants";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

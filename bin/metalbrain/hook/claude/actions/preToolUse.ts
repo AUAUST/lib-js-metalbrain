@@ -1,6 +1,6 @@
-import { parseToolPayload, recordCallStart } from "#metalbrain/claude/hooks";
-import { parseAnswerConditions } from "#metalbrain/hooks";
-import type { HookHost } from "#metalbrain/commands";
+import { parseToolPayload, recordCallStart } from "#harnesses/claude/hooks";
+import { parseAnswerConditions } from "#hooks";
+import type { HookHost } from "#workflows/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 

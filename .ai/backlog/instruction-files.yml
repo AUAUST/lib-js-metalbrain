@@ -13,16 +13,16 @@ entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently
     sites:
-      - src/metalbrain/runtimes/operations/updateInstructionFiles.ts:57
-      - src/metalbrain/runtimes/operations/updateInstructionFiles.ts:193
+      - src/runtimes/operations/updateInstructionFiles.ts:57
+      - src/runtimes/operations/updateInstructionFiles.ts:193
     why: removed extensions leave rules installed; a project file at a wanted rule path keeps it out; upgrades confuse deleted and new default rules.
     want: "sync reports or fails each. Related: AUAUST/lib-js-engrenage#699."
     created: 2026-11-22T00:00:00Z
   - id: BL-2130b9
     title: Instruction markers have no single definition
     sites:
-      - src/metalbrain/instructions/utils/listReferences.ts:4
-      - src/metalbrain/instructions/utils/filterConditionalBlocks.ts:8
+      - src/instructions/utils/listReferences.ts:4
+      - src/instructions/utils/filterConditionalBlocks.ts:8
     why: "`listReferences` counts markers inside code, unlike `listInstructionMarkers`, while `syncBlocks` fills both; the filter guesses blank lines around markers without parsing Markdown."
     want: one Markdown-aware marker reader.
     created: 2026-11-22T00:00:00Z
@@ -47,7 +47,7 @@ entries:
   - id: BL-f2991b
     title: Sync can write and grow word caps without a user decision
     sites:
-      - src/metalbrain/commands/operations/checkAgentFiles.ts:170
+      - src/workflows/commands/operations/checkAgentFiles.ts:170
     want: Only a step the user takes raises a cap; sync only lowers caps
     created: 2026-11-22T00:00:00Z
   - id: BL-359cd9
@@ -59,7 +59,7 @@ entries:
   - id: BL-df9230
     title: Path-scoped built-in rules miss consumers with other test dirs or suffixes
     sites:
-      - src/metalbrain/instructions/builtins/constants.ts:1
+      - src/instructions/builtins/constants.ts:1
     want: Rule paths settable in metalbrain's own configuration, and new default rules reaching existing consumers
     facts:
       - The tests rule paths are fixed globs tests/** and **/*.test.* (AUAUST/lib-js-engrenage#1089 writer pass)
@@ -69,7 +69,7 @@ entries:
   - id: BL-597412
     title: Instruction hints flag "to avoid", "since" for time and quoted terms as rationale clauses
     sites:
-      - src/metalbrain/instructions/utils/listInstructionHints.ts:1
+      - src/instructions/utils/listInstructionHints.ts:1
     want: the rationale pattern matches only purpose clauses, skipping hint words inside quotes or backticks and 'since' not followed by a clause
     leads:
       - "AUAUST/lib-js-engrenage#1102 writer run on 2026-11-30 kept such hints in the instruction-writing skill as legitimate"
@@ -96,14 +96,14 @@ entries:
   - id: BL-dc36ed
     title: Sync accepts a skill naming its supporting file by bare name
     sites:
-      - src/metalbrain/instructions/utils/createSkillFileFiller.ts:5
+      - src/instructions/utils/createSkillFileFiller.ts:5
     why: a bare `consultant.md` outside a `<!-- @skill-file -->` block escapes the path sync renders and validates; `data/metalbrain/skills/planning.md` Modes table still does.
     want: sync fails on a supporting file's name outside a `@skill-file` block of its skill.
     created: 2026-11-22T00:00:00Z
   - id: BL-8511c0
     title: One init or sync run rebuilds the same agent templates and skill definitions many times
     sites:
-      - src/metalbrain/commands/operations/loadFragmentRenderer.ts
+      - src/workflows/commands/operations/loadFragmentRenderer.ts
     why: an init with two runtimes called `getInstructionTemplates` 48 times; the frontmatter memo removes only reparsing, not rereading, validation or rendering.
     want: computed once per run and shared; a run lifecycle contract to decide first.
     created: 2026-11-22T00:00:00Z
@@ -115,7 +115,7 @@ entries:
   - id: BL-274397
     title: A shared file installed beside a skill cannot use @shared-file or @skill-file
     sites:
-      - src/metalbrain/runtimes/operations/getSkillDefinitions.ts:104
+      - src/runtimes/operations/getSkillDefinitions.ts:104
     want: a shared copy renders skill-scoped directives against the skill it sits beside, or the error names that limit
     leads:
       - "The installed copy rendered without skill context, so those directives failed as unknown directives (getSkillDefinitions.ts:104, seen while testing AUAUST/lib-js-engrenage#1096)"
@@ -123,7 +123,7 @@ entries:
   - id: BL-883782
     title: Instruction hints name only the generated line, not the source line it renders from
     sites:
-      - src/metalbrain/commands/operations/hintInstructions.ts:27
+      - src/workflows/commands/operations/hintInstructions.ts:27
     want: Each hint also names its fragment source path and line, so writers edit the source
     leads:
       - agents hints listed lines of generated .claude files, e.g. writer.md:144 (.ai/reports/1100-review-writer.md, finding 8)
@@ -131,7 +131,7 @@ entries:
   - id: BL-da6745
     title: Instruction hints cannot bound a reviewed range's end
     sites:
-      - src/metalbrain/commands/operations/hintInstructions.ts:27
+      - src/workflows/commands/operations/hintInstructions.ts:27
     want: An optional head ref limiting hints to lines changed in base..head
     leads:
       - hints compared the working tree against --base, so a range ending before HEAD listed later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)
@@ -139,7 +139,7 @@ entries:
   - id: BL-ceea23
     title: Installing shared skills after init leaves the gate failing on word caps
     sites:
-      - src/metalbrain/commands/operations/checkAgentFiles.ts
+      - src/workflows/commands/operations/checkAgentFiles.ts
     why: Init records caps for the roles it installs; a skill or agent added later has none, which fails the check
     want: Installing a shared skill or agent records its cap
     leads:
@@ -157,7 +157,7 @@ entries:
   - id: BL-ac74f7
     title: agents rules add and skills add call planning-gated names unknown
     sites:
-      - src/metalbrain/instructions/builtins/constants.ts:130
+      - src/instructions/builtins/constants.ts:130
     want: The error names the condition the rule or skill waits on, GitHub planning
     leads:
       - planning, walking, consultant, merging, github and issue-drafts were reported as Unknown without a GitHub repository; scaffolding admin-invoice with 0.28.3, 2026-12-17
@@ -165,14 +165,14 @@ entries:
   - id: BL-813959
     title: Some instruction citation forms stay unchecked
     sites:
-      - src/metalbrain/instructions/operations/findBrokenCitations.ts
+      - src/instructions/operations/findBrokenCitations.ts
     why: A second name without its own `›` ("Holding work and Dropping work"), an unsectioned one-word rule name ("the structure rule") and skill descriptions are not read.
     want: A renamed target strands none of these forms.
     created: 2026-12-20T15:01:42Z
   - id: BL-09cb2f
     title: Sync overwrites project text added to a skill supporting file or a main session shared file it installs
     sites:
-      - src/metalbrain/runtimes/operations/updateInstructionFiles.ts
+      - src/runtimes/operations/updateInstructionFiles.ts
     why: It writes the whole file where SKILL.md, rules and agents get only their block and frontmatter synced
     want: Text outside the block survives
     created: 2026-12-23T10:57:31Z
@@ -194,14 +194,14 @@ entries:
   - id: BL-aab2db
     title: The word-cap check still treats caps as hard and raises none
     sites:
-      - src/metalbrain/commands/operations/checkAgentFiles.ts:164
+      - src/workflows/commands/operations/checkAgentFiles.ts:164
     why: "user, 2026-11-22: growth a request needs is expected; instruction-writing step 7 now has the writer split into supporting files, cut what the request does not need, then raise the cap. The check's overrun message still says to raise a cap only on the user's decision, and raising means editing `word-caps.json` by hand."
     want: the overrun message asking for that weighing, and a command raising a role's cap to its measured count.
     created: 2026-11-22T00:00:00Z
   - id: BL-633e23
     title: This repository's own instruction texts escape the check that entries state what their readers read
     sites:
-      - src/metalbrain/instructions/operations/findReadingViolations.ts
+      - src/instructions/operations/findReadingViolations.ts
     why: The check judges the texts and entries of the running package, here the installed release
     want: A test of this repository judges the source's texts against the source's entries
     facts:
@@ -214,7 +214,7 @@ entries:
     title: sync renders this repository's texts from its checkout but the built-in registry from the installed release, so renaming or adding a built-in fails its gate
     sites:
       - .config/metalbrain.ts
-      - src/metalbrain/planning/constants.ts
+      - src/tools/planning/agents/constants.ts
     want: Texts and registry come from one version here.
     facts:
       - "With skills/merging renamed in source, gate --worktree failed sync --check on 2026-12-26: no skill reviewing, merging.md unresolved."
@@ -222,7 +222,7 @@ entries:
   - id: BL-c47a24
     title: Adding a skill naming the issues rule fails fragment-files without the command installing that rule
     sites:
-      - src/metalbrain/instructions/operations/getMissingDefaultRules.ts:9
+      - src/instructions/operations/getMissingDefaultRules.ts:9
     want: the failure names the command installing any missing rule metalbrain ships
     facts:
       - getMissingDefaultRules keeps only conditional templates, and the issues rule has no condition (read at f6c11c9)
@@ -232,7 +232,7 @@ entries:
   - id: BL-62d3b7
     title: Two packages publishing a document of one name stop the sync
     sites:
-      - src/metalbrain/instructions/constants.ts
+      - src/instructions/constants.ts
     want: nexus scopes the names of a slot kind by package where references name the package
     facts:
       - nexus 0.0.1 refuses two entries of one name in a kind across packages (run in a test, aad9efc)
@@ -240,7 +240,7 @@ entries:
   - id: BL-2ebb5e
     title: A package shipping a shared file named as another package does stops the sync
     sites:
-      - src/metalbrain/instructions/operations/getSharedFiles.ts
+      - src/instructions/operations/getSharedFiles.ts
     why: Documents published by name need no unique file name, yet texts kept in shared/ do
     facts:
       - getSharedFiles throws when two origins ship a shared/ file of one name (read, 611eba6)
@@ -248,34 +248,34 @@ entries:
   - id: BL-8516da
     title: A package's own check misses two documents installing under one file name
     sites:
-      - src/metalbrain/instructions/operations/refuseFileClashes.ts
-      - src/metalbrain/instructions/operations/findContributorViolations.ts
+      - src/instructions/operations/refuseFileClashes.ts
+      - src/instructions/operations/findContributorViolations.ts
     why: Only a project sync refuses them, so the contributor learns it from its users
     created: 2026-12-27T22:19:51Z
   - id: BL-5098d4
     title: A skill testing a document only it reads renders the condition false when added, true from the next sync
     sites:
-      - src/metalbrain/instructions/operations/createDocumentHost.ts
+      - src/instructions/operations/createDocumentHost.ts
     facts:
       - hasDocument counts a reader once a block names it, and agents skills add renders before writing that block (worker run, 249584a)
     created: 2026-12-27T22:22:11Z
   - id: BL-1988c0
     title: A definition reading a document left out for an unknown kind is told to update the publisher, not metalbrain
     sites:
-      - src/metalbrain/instructions/utils/listUnknownNames.ts
-      - src/metalbrain/instructions/operations/collectContributors.ts
+      - src/instructions/utils/listUnknownNames.ts
+      - src/instructions/operations/collectContributors.ts
     want: The warning names the package whose update brings the document back
     created: 2026-12-27T22:29:59Z
   - id: BL-1d16fa
     title: Reading loads are unverified for instructions defined in code
     sites:
-      - src/metalbrain/instructions/operations/createLoadPlan.ts
+      - src/instructions/operations/createLoadPlan.ts
     why: No test covers a definition reading a shared document in the load plan and word caps
     created: 2026-12-27T22:30:02Z
   - id: BL-59a226
     title: A file clash between documents stops the sync without saying what to turn off
     sites:
-      - src/metalbrain/instructions/operations/refuseFileClashes.ts
+      - src/instructions/operations/refuseFileClashes.ts
     want:
       - the message names the instructions reading each document and the choice that turns one off
       - a rule the project never installed does not count
@@ -285,8 +285,8 @@ entries:
   - id: BL-78f5ff
     title: A definition's condition on an extension of the hosting program reads as unknown, leaving its instruction out
     sites:
-      - src/metalbrain/instructions/utils/listContributingPackages.ts
-      - src/metalbrain/commands/operations/listFeatures.ts
+      - src/instructions/utils/listContributingPackages.ts
+      - src/workflows/commands/operations/listFeatures.ts
     why: "Only a listed package is stated, always active. The answer belongs in the project configuration, beside extensions, not in hosting/v1: a condition must read the same when the project syncs without the tool."
     want: A definition reads an extension, active or inactive, as the @extension marker does.
     facts:
@@ -312,7 +312,7 @@ entries:
   - id: BL-1de6cb
     title: Nexus names a refused entry only by its position inside a message
     sites:
-      - src/metalbrain/instructions/operations/collectContributors.ts
+      - src/instructions/operations/collectContributors.ts
     why: metalbrain compares names written and read to know which installed files to keep, and its warning no longer names the instruction
     want: nexus, their owner, gives the position and name as fields of the finding; metalbrain then drops its comparison
     facts:

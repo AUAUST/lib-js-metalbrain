@@ -3,9 +3,9 @@ import { keys } from "@auaust/toolkit/object";
 
 import { pickForm } from "#bin/metalbrain/backlog/forms.ts";
 import { full, since, until } from "#bin/metalbrain/logs";
-import { backlog } from "#metalbrain/backlog/constants";
-import { isRecordId } from "#metalbrain/records/ids";
-import type { CommandHost } from "#metalbrain/commands";
+import { backlog } from "#tools/records/backlog/constants";
+import { isRecordId } from "#tools/records/store/ids";
+import type { CommandHost } from "#workflows/commands";
 
 function listWaitKinds() {
   return keys(backlog.waits)

@@ -1,6 +1,6 @@
-import { checkThoroughness, parseToolPayload } from "#metalbrain/claude/hooks";
-import { isThoroughnessLevel, measureHookAnswer } from "#metalbrain/hooks";
-import type { HookHost } from "#metalbrain/commands";
+import { checkThoroughness, parseToolPayload } from "#harnesses/claude/hooks";
+import { isThoroughnessLevel, measureHookAnswer } from "#hooks";
+import type { HookHost } from "#workflows/commands";
 
 import answer from "#bin/metalbrain/hook/claude/actions/answer.ts";
 

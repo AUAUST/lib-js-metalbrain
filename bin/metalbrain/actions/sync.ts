@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
 import { describeThrown } from "#foundation/thrown";
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

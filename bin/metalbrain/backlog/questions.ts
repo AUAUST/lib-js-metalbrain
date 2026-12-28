@@ -1,6 +1,6 @@
 import { argument, command } from "@auaust/extendo";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command listing the questions backlog entries await answers to, whose

@@ -1,12 +1,12 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { findLogKind } from "#metalbrain/logs/lookup";
+import { findLogKind } from "#tools/records/logs/lookup";
 import {
   pickRecordValues,
   updateRecord,
   type RecordKind,
-} from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

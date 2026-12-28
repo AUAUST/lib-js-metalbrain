@@ -3,8 +3,8 @@ import { text } from "node:stream/consumers";
 
 import { getRunContext } from "@auaust/extendo";
 
-import { commentIssue } from "#metalbrain/planning";
-import type { CommandHost } from "#metalbrain/commands";
+import { commentIssue } from "#tools/planning/writes";
+import type { CommandHost } from "#workflows/commands";
 
 async function readBody(
   body: string | undefined,

@@ -5,7 +5,7 @@ entries:
   - id: BL-511109
     title: A tap whose entry another branch closed fails the record check after a union merge, and no command removes it
     sites:
-      - src/metalbrain/records/operations/findRecordViolations.ts:67
+      - src/tools/records/store/operations/findRecordViolations.ts:67
       - bin/metalbrain/logs/index.ts:53
     want: A merge leaves no orphan tap, or a command removes orphan taps
     done: An orphan tap after a union merge no longer needs a hand edit
@@ -28,7 +28,7 @@ entries:
   - id: BL-bb0f35
     title: Issue sites take no section marker, as metalbrain has no syntax for an issue reference with a section
     sites:
-      - src/metalbrain/records/operations/resolveRecordSite.ts
+      - src/tools/records/store/operations/resolveRecordSite.ts
       - AUAUST/lib-js-engrenage#1129
     want: one section syntax for issue references, shared by sites and other references
     facts:
@@ -37,8 +37,8 @@ entries:
   - id: BL-60b8f0
     title: Rich output keeps backticks in record titles while field prose paints them as code
     sites:
-      - src/metalbrain/kinds/utils/formatRecordTree.ts
-      - src/metalbrain/kinds/utils/formatRecordDetailTree.ts
+      - src/tools/records/kinds/utils/formatRecordTree.ts
+      - src/tools/records/kinds/utils/formatRecordDetailTree.ts
     want: Record titles use the prose label extendo offers, once it does, agent text unchanged
     created: 2026-12-03T20:13:34Z
   - id: BL-cc5744
@@ -58,7 +58,7 @@ entries:
   - id: BL-29001e
     title: Record field descriptions keep the retired Fact and Lead wording
     sites:
-      - src/metalbrain/records/constants.ts
+      - src/tools/records/store/constants.ts
     want: Align both descriptions to Definitions › Fact and Lead
     facts:
       - A Fact holds without a commit, date or session; a Lead is an observation or marked suspicion (Definitions)
@@ -68,7 +68,7 @@ entries:
   - id: BL-9b6979
     title: findRecordEntryViolations' doc runs over the doc-length cap
     sites:
-      - src/metalbrain/records/operations/findRecordEntryViolations.ts:69
+      - src/tools/records/store/operations/findRecordEntryViolations.ts:69
     want: the doc keeps only what the signature cannot state
     facts:
       - "Repo-wide ESLint at AUAUST/lib-js-engrenage@a199c0c14 warns auaust/doc-length: 57 words against 50"
@@ -78,7 +78,7 @@ entries:
   - id: BL-9e754e
     title: Searching a new entry by its whole text misses duplicates a few keywords find
     sites:
-      - src/metalbrain/kinds/operations/listMergeHints.ts
+      - src/tools/records/kinds/operations/listMergeHints.ts
     want: add finds them without the agent naming keywords, which are then dropped; otherwise keywords stay.
     facts:
       - Replaying 1,755 adds of three projects, entry text found 74 of 146 merged duplicates and text with keywords 144 (2026-12-26).
@@ -89,13 +89,13 @@ entries:
   - id: BL-e6f656
     title: A debt marker on schema issue lines names code that no longer exists
     sites:
-      - src/metalbrain/records/utils/formatSchemaIssues.ts:3
+      - src/tools/records/store/utils/formatSchemaIssues.ts:3
     why: It cites `foundation/options`, now `foundation/validation`, and `tools/github`, which this repository never had
     want: The marker names the current twins, or the shared formatter replaces it
     created: 2026-12-27T14:32:33Z
   - id: BL-2bffb9
     title: Relocating a moved directory names the missing target, not the site whose file moved elsewhere
     sites:
-      - src/metalbrain/records/operations/relocateRecordSites.ts
+      - src/tools/records/store/operations/relocateRecordSites.ts
     want: The refusal names each such site as recorded, and says to relocate it first
     created: 2026-12-28T18:38:12Z

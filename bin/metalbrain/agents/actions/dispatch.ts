@@ -4,9 +4,9 @@ import { resolve } from "node:path";
 import { getRunContext } from "@auaust/extendo";
 import { assemble } from "@auaust/toolkit/array";
 
-import { readTextFile } from "#metalbrain/files";
-import type { CommandHost } from "#metalbrain/commands";
-import type { Effort } from "#metalbrain/runtimes";
+import { readTextFile } from "#project/files";
+import type { Effort } from "#runtimes";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

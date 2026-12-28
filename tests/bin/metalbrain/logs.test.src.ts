@@ -8,12 +8,12 @@ import { get } from "@auaust/toolkit/object";
 
 import { listBuiltins } from "#bin/metalbrain/builtins.ts";
 import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
-import { logKinds } from "#metalbrain/logs/constants";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { logKinds } from "#tools/records/logs/constants";
 
 const { commandHost } = createOwnHosts();
 

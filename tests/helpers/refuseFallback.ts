@@ -1,4 +1,4 @@
-import type { SourceProvider } from "#metalbrain/commands";
+import type { SourceProvider } from "#workflows/commands";
 
 /**
  * Stands for a host's provider where a test runs on metalbrain's own config

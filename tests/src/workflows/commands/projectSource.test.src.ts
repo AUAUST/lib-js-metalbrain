@@ -1,0 +1,130 @@
+import { join } from "node:path";
+
+import { expect, test } from "vitest";
+
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import {
+  createCitationPolicy,
+  loadFragmentRenderer,
+  loadIssueCheckouts,
+  loadLoadPlans,
+  loadMetalbrainProfile,
+  loadPlanningHost,
+} from "#workflows/commands";
+
+async function loadSource(options: string) {
+  const project = createTemporaryProject({
+    ".config/metalbrain.mjs": `export default ${options};`,
+  });
+
+  return loadOwnSource(project.root);
+}
+
+test("answers planning without any host function", async () => {
+  const source = {
+    ...(await loadSource('{ github: { repository: "acme/current" } }')),
+    host: {},
+  };
+
+  const planning = await loadPlanningHost(source);
+
+  expect(planning.cache).toBe(
+    join(source.root, "node_modules", ".cache", "issues"),
+  );
+
+  expect(
+    await planning.settler.formatContent("#  Title", "note.md"),
+  ).toBeUndefined();
+
+  expect(await planning.git.readRepository(source.root)).toBe("acme/current");
+
+  expect(await loadIssueCheckouts(source, source.root)).toEqual([]);
+});
+
+test("keeps `localFiles` uncitable, by default metalbrain's own", async () => {
+  const paths = ["kept.md", ".ai/issues/1.draft.md"];
+
+  async function findUncitable(options: string) {
+    const policy = createCitationPolicy(await loadSource(options));
+
+    return policy.findUncitablePaths(paths);
+  }
+
+  expect(await findUncitable('{ localFiles: () => ["kept.md"] }')).toEqual([
+    "kept.md",
+  ]);
+
+  expect(await findUncitable("{}")).toEqual([".ai/issues/1.draft.md"]);
+});
+
+test("names where the host takes an option from, its own config for the others", async () => {
+  const source = await loadSource(`{
+    host: {
+      describeOption: (name) => {
+        return name === "preferred" ? "\`agents.preferred\` in \`host.ts\`" : undefined;
+      },
+    },
+  }`);
+
+  expect(source.describeOption("preferred")).toBe(
+    "`agents.preferred` in `host.ts`",
+  );
+
+  expect(source.describeOption("compass")).toBe(
+    "`compass` in `.config/metalbrain.mjs`",
+  );
+});
+
+test("renders with metalbrain's own names and directives alone without a host's", async () => {
+  const source = {
+    ...(await loadSource('{ preferred: ["claude"] }')),
+    host: {},
+  };
+
+  const { fragments } = await loadMetalbrainProfile(source);
+
+  expect([...fragments.extensions]).toEqual([
+    "@auaust/metalbrain",
+    "@auaust/metalbrain/claude",
+  ]);
+
+  expect((await loadLoadPlans(source)).has("claude")).toBe(true);
+
+  const { render } = await loadFragmentRenderer(source);
+
+  await expect(
+    render("<!-- @greeting -->\n<!-- @end -->", "note.md"),
+  ).rejects.toThrow(/word-caps/u);
+});
+
+test("fills the Compass and the planning sheet itself, the sheet's directive known only with planning", async () => {
+  async function loadRenderer(options: string) {
+    return loadFragmentRenderer({
+      ...(await loadSource(options)),
+      host: {},
+    });
+  }
+
+  const unset = await loadRenderer("{ github: { planning: false } }");
+
+  await expect(
+    unset.render("<!-- @compass -->\n<!-- @end -->", "note.md"),
+  ).resolves.toContain(
+    "set it as `compass` in `.config/metalbrain.mjs`, then run `pnpm metalbrain sync`",
+  );
+
+  const sheet = "<!-- @planning-sheet -->\n<!-- @end -->";
+
+  await expect(unset.render(sheet, "note.md")).rejects.toThrow(/compass/u);
+
+  const set = await loadRenderer(
+    '{ compass: "Sells boats.", github: { planning: true } }',
+  );
+
+  await expect(
+    set.render("<!-- @compass -->\n<!-- @end -->", "note.md"),
+  ).resolves.toContain("Sells boats.");
+
+  await expect(set.render(sheet, "note.md")).resolves.toContain("Repositories");
+});

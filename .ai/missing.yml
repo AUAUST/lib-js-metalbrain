@@ -41,3 +41,8 @@ entries:
     need: holding what a hook loads and starts to a ceiling
     instead: tests/helpers/traceExecutable.ts, a preload over registerHooks and ChildProcess
     created: 2026-12-28T19:47:40Z
+  - id: MI-efa6a2
+    subject: structure rule granting one isolated peer a lower layer
+    need: refuse `records` and `scratch` importing `github`, open to `planning` alone
+    instead: "`no-restricted-syntax` on import specifiers in `eslint.config.ts`"
+    created: 2026-12-28T23:30:06Z

@@ -1,8 +1,8 @@
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
-import { listDebtMarkers } from "#metalbrain/debt";
-import type { CommandHost } from "#metalbrain/commands";
+import { listDebtMarkers } from "#tools/records/debt";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (host: CommandHost): Promise<void> {
   const { reporter } = getRunContext();

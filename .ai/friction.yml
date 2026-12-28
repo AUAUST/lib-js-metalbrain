@@ -37,6 +37,8 @@ taps:
   - {id: FR-564140, at: 2026-12-28T20:41:42Z, note: unquoted glob in zsh}
   - {id: FR-f43e5b, at: 2026-12-28T22:04:45Z, note: cd in one call moved the next calls directory too}
   - {id: FR-564140, at: 2026-12-28T22:35:06Z, note: unquoted glob in a zsh grep option}
+  - {id: FR-7996d1, at: 2026-12-28T23:17:25Z, note: reading an issue through gh issue view}
+  - {id: FR-1d7226, at: 2026-12-28T23:30:28Z, note: zsh `=` word expansion}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -468,8 +470,8 @@ entries:
     tried: editing one file
     stopped: the hook run by hand held the agent 4.9 s on a .ts file and 2 s on README.md; engrenage 0.37.0 gives no listLintedEndings (AUAUST/lib-js-engrenage#1465); waited
     created: 2026-12-28T23:16:16Z
-  - id: FR-f3dcb9
-    subject: reading an issue through gh issue view
-    tried: gh issue view with --json fields
-    stopped: a hook refuses it; planning issue read used instead
-    created: 2026-12-28T23:16:20Z
+  - id: FR-f9fc1b
+    subject: tests reading files by relative depth
+    tried: moving tests one folder up
+    stopped: three tests of `instructions` read `../../../../`; shortened by hand
+    created: 2026-12-28T23:30:20Z

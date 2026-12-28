@@ -1,7 +1,7 @@
 import { command } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command listing backlog categories, whose action asks `host` once it runs.

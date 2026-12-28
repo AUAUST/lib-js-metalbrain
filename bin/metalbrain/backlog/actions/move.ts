@@ -1,6 +1,6 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { moveRecord } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { backlog } from "#tools/records/backlog/constants";
+import { moveRecord } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

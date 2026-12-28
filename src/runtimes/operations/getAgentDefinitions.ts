@@ -1,0 +1,32 @@
+import { validate } from "#foundation/validation";
+import { agentSchema } from "#runtimes/config/schemas/agentSchema.ts";
+import type { InstructionRegistry } from "#instructions";
+import type { AgentDefinition } from "#runtimes/types";
+
+/**
+ * The active agents of the registry, in its order, each with its body's
+ * text and reference.
+ *
+ * @throws {Error} An agent states an effort, thoroughness or ceiling none takes.
+ */
+export function getAgentDefinitions(
+  instructions: InstructionRegistry,
+): readonly AgentDefinition[] {
+  const definitions: AgentDefinition[] = [];
+
+  for (const { entry, active, text, reference } of instructions) {
+    if (entry.kind !== "agent" || !active) {
+      continue;
+    }
+
+    validate(agentSchema, entry, `Agent "${entry.name}" entry`);
+
+    definitions.push({
+      entry,
+      text,
+      reference,
+    });
+  }
+
+  return definitions;
+}

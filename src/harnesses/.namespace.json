@@ -1,0 +1,3 @@
+{
+  "purpose": "The agent programs metalbrain runs in, each raising the events of an agent's run and filling the ports of the core, without knowing any tool."
+}

@@ -3,7 +3,7 @@ import { helpNotes } from "@auaust/extendo/help";
 
 import { createIssue } from "#bin/metalbrain/planning/issue";
 import { createWalk } from "#bin/metalbrain/planning/walk";
-import type { CommandHost } from "#metalbrain/commands";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * Declares the commands drafting, publishing and walking issues, whose actions

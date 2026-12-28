@@ -1,0 +1,5 @@
+{
+  "purpose": "What agents work with, each tool usable without the others but Git, and answering the events of an agent's run.",
+  "layers": ["git", "github", "*"],
+  "relation": "isolated"
+}

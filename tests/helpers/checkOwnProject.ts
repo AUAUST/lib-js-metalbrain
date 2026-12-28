@@ -1,5 +1,5 @@
-import { checkAgentFiles, type AgentFileCheck } from "#metalbrain/commands";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import { checkAgentFiles, type AgentFileCheck } from "#workflows/commands";
 import type { Directory } from "#types";
 
 /**

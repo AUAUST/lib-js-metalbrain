@@ -1,9 +1,9 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { backlog } from "#metalbrain/backlog/constants";
-import { formatRecordQuestionTree } from "#metalbrain/kinds";
-import { listRecords } from "#metalbrain/records";
-import type { CommandHost } from "#metalbrain/commands";
+import { backlog } from "#tools/records/backlog/constants";
+import { formatRecordQuestionTree } from "#tools/records/kinds";
+import { listRecords } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,

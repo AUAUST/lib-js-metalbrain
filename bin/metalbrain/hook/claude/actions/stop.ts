@@ -1,4 +1,4 @@
-import type { HookHost } from "#metalbrain/commands";
+import type { HookHost } from "#workflows/commands";
 
 import hostCheck from "#bin/metalbrain/hook/claude/actions/hostCheck.ts";
 

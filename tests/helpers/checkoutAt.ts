@@ -1,4 +1,4 @@
-import { gitReader } from "#metalbrain/planning";
+import { gitReader } from "#tools/planning/host";
 
 /**
  * The one checkout, at HEAD, issues of `repository` are checked against.

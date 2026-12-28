@@ -1,0 +1,144 @@
+import { number, object } from "valibot";
+
+import { defined } from "@auaust/toolkit/object";
+
+import { validate } from "#foundation/validation";
+import { splitRepository, type GithubClient } from "#tools/github";
+import { closeReasonParameters } from "#tools/planning/contract/constants";
+import {
+  findIssueDraft,
+  refreshAfterWrites,
+  resolveIssueReadContext,
+  resolveIssueReference,
+} from "#tools/planning/reads";
+import { checkCommentCitations } from "#tools/planning/writes/operations/checkCommentCitations.ts";
+import { checkCommentDisclosure } from "#tools/planning/writes/operations/checkCommentDisclosure.ts";
+import { writeIssueComment } from "#tools/planning/writes/operations/writeIssueComment.ts";
+import type { CitationPolicy } from "#project/texts";
+import type { IssueLocation } from "#tools/planning/contract";
+import type { PlanningHost } from "#tools/planning/host";
+import type { CloseReason } from "#tools/planning/writes/types";
+
+const issueSchema = object({ id: number() });
+
+async function fetchIssueId(
+  client: GithubClient,
+  location: IssueLocation,
+): Promise<number> {
+  const { data } = await client.request(
+    "GET /repos/{owner}/{repo}/issues/{issue_number}",
+    {
+      ...splitRepository(location.repository),
+      issue_number: location.number,
+    },
+  );
+
+  return validate(
+    issueSchema,
+    data,
+    `issue ${location.repository}#${location.number}`,
+  ).id;
+}
+
+/**
+ * Closes the issue `reference` names for `reason`, after posting `comment` on
+ * it when given, linking the issue `duplicateOf` names as its canonical issue,
+ * then refreshes its cached copy.
+ *
+ * @throws {Error} Before any request, when `duplicateOf` and the `duplicate`
+ * reason come apart, or when the issue has a local draft, whose `state`
+ * `publish` sends.
+ */
+export async function closeIssue(
+  host: PlanningHost,
+  citations: CitationPolicy,
+  reference: string,
+  {
+    reason,
+    duplicateOf,
+    comment,
+  }: {
+    reason: CloseReason;
+    duplicateOf: string | undefined;
+    comment: string | undefined;
+  },
+): Promise<IssueLocation> {
+  if (reason === "duplicate" && duplicateOf === undefined) {
+    throw new Error(
+      `${reference}: closing as duplicate takes --duplicate-of <ref>, naming the canonical issue`,
+    );
+  }
+
+  if (reason !== "duplicate" && duplicateOf !== undefined) {
+    throw new Error(
+      `${reference}: --duplicate-of takes the \`duplicate\` reason, not \`${reason}\``,
+    );
+  }
+
+  if (comment?.trim() === "") {
+    throw new Error(`${reference}: the closing comment is empty`);
+  }
+
+  if (comment !== undefined) {
+    await checkCommentCitations(citations, reference, comment);
+  }
+
+  const context = await resolveIssueReadContext(host);
+
+  const location = resolveIssueReference(reference, "close", context);
+
+  const duplicated = duplicateOf === undefined
+    ? undefined
+    : resolveIssueReference(duplicateOf, "close", context);
+
+  await checkCommentDisclosure(
+    host.disclosure,
+    reference,
+    location.repository,
+    {
+      text: comment,
+      links: duplicated === undefined || duplicateOf === undefined
+        ? []
+        : [{ reference: duplicateOf, repository: duplicated.repository }],
+    },
+  );
+
+  const draft = await findIssueDraft(context, location);
+
+  if (draft !== undefined) {
+    throw new Error(
+      `${draft} exists: set its \`state\` and publish it to close ${reference}, or delete it first`,
+    );
+  }
+
+  const client = await context.client();
+
+  const canonical = duplicated === undefined
+    ? undefined
+    : await fetchIssueId(client, duplicated);
+
+  const route = {
+    ...splitRepository(location.repository),
+    issue_number: location.number,
+  };
+
+  return refreshAfterWrites(host, async (wrote) => {
+    wrote(location);
+
+    if (comment !== undefined) {
+      await writeIssueComment(client, location, {
+        body: comment,
+        edit: undefined,
+      });
+    }
+
+    await client.request("PATCH /repos/{owner}/{repo}/issues/{issue_number}", {
+      ...route,
+      state: "closed",
+      state_reason: closeReasonParameters[reason],
+      ...defined({ duplicate_issue_id: canonical }),
+    });
+
+    return location;
+  });
+}

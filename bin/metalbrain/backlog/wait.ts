@@ -1,12 +1,12 @@
 import { argument, command, option } from "@auaust/extendo";
 import { defined, entries } from "@auaust/toolkit/object";
 
-import { backlog } from "#metalbrain/backlog/constants";
+import { backlog } from "#tools/records/backlog/constants";
 import {
   statementWordCap,
   waitReasonWordCap,
-} from "#metalbrain/records/constants";
-import type { CommandHost } from "#metalbrain/commands";
+} from "#tools/records/store/constants";
+import type { CommandHost } from "#workflows/commands";
 
 function describeWaits() {
   return entries(backlog.waits)

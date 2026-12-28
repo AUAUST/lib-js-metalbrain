@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { formatAgentCheck } from "#metalbrain/runtimes";
-import type { CommandHost } from "#metalbrain/commands";
+import { formatAgentCheck } from "#runtimes";
+import type { CommandHost } from "#workflows/commands";
 
 export default async function (host: CommandHost): Promise<void> {
   const { reporter } = getRunContext();

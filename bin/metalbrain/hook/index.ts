@@ -3,7 +3,7 @@ import { chainNotes } from "@auaust/extendo/chain";
 import { helpNotes } from "@auaust/extendo/help";
 
 import { createClaude } from "#bin/metalbrain/hook/claude";
-import type { HookHost } from "#metalbrain/commands";
+import type { HookHost } from "#workflows/commands";
 
 /**
  * Name of the command group running the agent hooks.

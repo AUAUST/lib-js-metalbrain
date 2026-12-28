@@ -314,3 +314,13 @@ entries:
     tried: listing a sub-issue in an item as ref, gist and sections, as a plan does
     stopped: planning issue check blamed YAML quoting; the item takes a plain reference, found after two tries
     created: 2026-12-28T13:40:05Z
+  - id: FR-e0876d
+    subject: grep over an unset file variable
+    tried: grep a file found by an unmatched zsh glob
+    stopped: grep waited on stdin and the tests after it never ran; reran them apart
+    created: 2026-12-28T13:57:04Z
+  - id: FR-d18ae6
+    subject: reading minified nexus
+    tried: print lines of its built options module
+    stopped: one line holds the whole module; cut columns, or read its source checkout
+    created: 2026-12-28T13:57:06Z

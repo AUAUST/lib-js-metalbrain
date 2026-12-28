@@ -28,25 +28,14 @@ const slowConfig = `
   export default { host };
 `;
 
-const slowHost = `
-  ${sleep}
-
-  export const host = {
-    async lintEdit() {
-      await sleep();
-
-      return "lint says no";
-    },
-  };
-`;
+const recordsFile = ".ai/stats/session/main.hooks.jsonl";
 
 test(
-  "tells the user of a slow hook, and shows where its time and that of each check went",
+  "tells the user of a slow hook, and records each check it ran",
   () => {
     const project = createHookedProject();
 
     project.write(".config/metalbrain.mjs", slowConfig);
-    project.write(".config/host.mjs", slowHost);
 
     const slow = project.trace(["PostToolUse", "lintEdit"], edit);
 
@@ -70,10 +59,8 @@ test(
 
     project.trace(hookCalls.limit, hookCalls.prints("x".repeat(20)));
 
-    const file = ".ai/stats/session/main.hooks.jsonl";
-
-    const [call, quick] = project
-      .read(file)
+    const [call, quick, resume, limit] = project
+      .read(recordsFile)
       .trim()
       .split("\n")
       .map((line) => {
@@ -86,6 +73,18 @@ test(
       tool: "Edit",
       toolUse: "call",
       outcome: "answered",
+      externals: [
+        {
+          name: "sleep",
+        },
+      ],
+      answers: [
+        {
+          name: "lint",
+          owner: "host",
+          outcome: "answered",
+        },
+      ],
     });
 
     expect(quick).toMatchObject({
@@ -98,11 +97,95 @@ test(
       },
     });
 
-    const { answers: _answers, ...former } = call ?? {};
+    expect(quick).not.toHaveProperty("answers");
+
+    expect(resume).toMatchObject({
+      answers: [
+        {
+          name: "agentResume",
+          owner: "core",
+          outcome: "silent",
+        },
+      ],
+    });
+
+    expect(limit).toMatchObject({
+      answers: [
+        {
+          name: "outputLimit",
+          owner: "core",
+          outcome: "answered",
+        },
+      ],
+    });
+  },
+  binaryTimeout,
+);
+
+test(
+  "shows where the time of each call and check went, those recorded without checks included",
+  () => {
+    const project = createHookedProject();
+
+    const parts = {
+      node: 40,
+      metalbrain: 60,
+      config: 200,
+      host: 300,
+      external: 3000,
+    };
+
+    const call = {
+      start: "2026-01-01T00:00:00.000Z",
+      event: "PostToolUse",
+      check: "lintEdit",
+      tool: "Edit",
+      toolUse: "call",
+      transcript: project.resolve("transcript.jsonl"),
+      outcome: "answered",
+      total: 3600,
+      cpu: 500,
+      idle: 3000,
+      load: 0.5,
+      parts,
+      externals: [{ name: "sleep", duration: 3000 }],
+    };
+
+    const lint = {
+      name: "lint",
+      owner: "host",
+      outcome: "answered",
+      total: 3500,
+      parts: {
+        ...parts,
+        node: 0,
+        metalbrain: 0,
+      },
+    };
+
+    const guard = {
+      ...call,
+      event: "PreToolUse",
+      check: "guardToolUse",
+      answers: [
+        {
+          ...lint,
+          name: "shellTraps",
+          owner: "core",
+          outcome: "silent",
+          total: 20,
+        },
+      ],
+    };
+
+    project.write(
+      recordsFile,
+      `${JSON.stringify(guard)}\n${JSON.stringify({ ...call, answers: [lint] })}\n`,
+    );
 
     project.write(
       ".ai/stats/former/main.hooks.jsonl",
-      `${JSON.stringify(former)}\n`,
+      `${JSON.stringify(call)}\n`,
     );
 
     project.write(
@@ -112,17 +195,17 @@ test(
           type: "hook_success",
           toolUseID: "call",
           command: "metalbrain hook claude PreToolUse guardToolUse",
-          durationMs: 600_000,
+          durationMs: 60_000,
         },
       })}\n`,
     );
 
-    function show(...args: readonly string[]): string {
+    function show(session: string): string {
       const shown = runExecutable(project.root, [
         "metalbrain",
         "agents",
         "hooks",
-        ...args,
+        session,
       ]);
 
       expect(shown.status, shown.output).toBe(0);
@@ -133,21 +216,13 @@ test(
     const shown = show("session");
 
     expect(shown).toMatch(
-      /PostToolUse lintEdit \| Edit \| answered .* not measured .* sleep \d{4,}, sleep \d{4,} \|/v,
+      /PostToolUse lintEdit \| Edit \| answered .* not measured .* sleep 3000 \| sleep \|/v,
     );
 
-    expect(shown).toMatch(/PreToolUse guardToolUse .* 5\d{5} \|/v);
+    expect(shown).toMatch(/PreToolUse guardToolUse .* 56400 \|/v);
 
-    expect(shown).toMatch(
-      /PostToolUse lintEdit \| lint \| host \| answered \| \d{4,} \|.* \d{4,} \|\n/v,
-    );
-
-    expect(shown).toMatch(
-      /PreToolUse guardToolUse \| agentResume \| core \| silent \| \d+ \|/v,
-    );
-
-    expect(shown).toMatch(
-      /PostToolUse limitOutput \| outputLimit \| core \| answered \| \d+ \|/v,
+    expect(shown).toContain(
+      "PostToolUse lintEdit | lint | host | answered | 3500 | 0 | 200 | 300 | 3000 |",
     );
 
     const formerly = show("former");
@@ -157,9 +232,11 @@ test(
 
     const [calls = "", checks = ""] = show("--all").split("Slowest checks");
 
-    expect(calls).toMatch(/\| PostToolUse lintEdit \| [^\|]+ \| 2 \|/v);
-    expect(checks.match(/\| (?:host|core) \|/gv)).toHaveLength(3);
-    expect(checks.indexOf("lint |")).toBeLessThan(checks.indexOf("| core |"));
+    expect(calls).toContain("| PostToolUse lintEdit | sleep | 2 |");
+
+    expect(
+      [...checks.matchAll(/lint \| host|shellTraps \| core/gv)].map(String),
+    ).toEqual(["lint | host", "shellTraps | core"]);
   },
   binaryTimeout,
 );

@@ -23,6 +23,7 @@ import { listVisibilities } from "#metalbrain/commands/utils/listVisibilities.ts
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
 import {
   collectContributors,
+  getPackageName,
   listContributedInstructions,
   listContributingPackages,
   listPublishedDocuments,
@@ -123,7 +124,7 @@ export async function createConfigSource(
           generator: entry,
           contributor: (await isProjectFile(root, manifest))
             ? undefined
-            : (extension.package?.name ?? extension.name),
+            : getPackageName(extension),
         };
       }),
     );

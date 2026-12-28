@@ -342,6 +342,10 @@ describe("the packages metalbrain's config lists", () => {
     await expect(
       write([generators], '[{ name: "map", load: "map.js" }]'),
     ).rejects.toThrow("Expected a function listing the rules to write");
+
+    await expect(write([generators], "undefined")).rejects.toThrow(
+      "neither a list nor an object holding `entries`",
+    );
   });
 
   test("leave planning's instructions and sheet to the choices on it", async () => {

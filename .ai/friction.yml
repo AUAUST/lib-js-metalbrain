@@ -22,6 +22,7 @@ taps:
   - {id: FR-0aab11, at: 2026-12-27T23:21:10Z}
   - {id: FR-7996d1, at: 2026-12-28T00:58:49Z, note: reading a GitHub issue}
   - {id: FR-7996d1, at: 2026-12-28T01:25:35Z, note: three issues read in one loop}
+  - {id: FR-564140, at: 2026-12-28T01:45:33Z, note: unquoted glob in a zsh command}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

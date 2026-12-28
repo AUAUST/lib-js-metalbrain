@@ -7,6 +7,7 @@ import {
   type Contribution,
   type EntryShape,
   type ListedOption,
+  type ListedPackage,
   type Registry,
   type StatedChoice,
 } from "@auaust/nexus/extensions";
@@ -40,20 +41,22 @@ function listEntries(
 }
 
 /**
- * The rule generators the module of a listed package states, in place of the
- * entry standing for that module.
+ * What a listed package contributes, the module stating its rule
+ * generators loaded.
  */
-async function readRules(
-  written: Contribution<EntryShape> | undefined,
-): Promise<Contribution<EntryShape> | undefined> {
-  const [entry] = listEntries(written);
+async function loadRules({
+  contributes,
+}: ListedPackage): Promise<ListedPackage["contributes"]> {
+  const [located] = listEntries(contributes["agents.rules"]);
 
-  if (entry === undefined || !isModuleEntry(entry)) {
-    return written;
+  if (located === undefined || !isModuleEntry(located)) {
+    return contributes;
   }
 
+  const rules = (await loadLazy(located)) ?? null;
+
   // @debt what the module exports is unknown until its slot reads it, so its type is asserted
-  return (await loadLazy(entry)) as Contribution<EntryShape>;
+  return { ...contributes, "agents.rules": rules as Contribution<EntryShape> };
 }
 
 /**
@@ -108,12 +111,12 @@ function dropChoices(
 
 /**
  * The `builtins` and the packages `listed` in the config `source` of the project
- * at `root`, with what it takes of each. A package whose contributions are written
- * in a version this metalbrain does not read is left out, a finding naming the
- * one to update, and an entry holding a kind it does not know alone.
+ * at `root`, with what it takes of each. A package contributing in an unread
+ * version is left out, a finding naming the one to update, and an entry holding
+ * an unknown kind alone.
  *
- * @throws {Error} A listed package is missing, contributes nothing or something
- * invalid, or a choice is unknown.
+ * @throws {Error} A listed package is missing, contributes nothing valid, or
+ * a choice is unknown.
  */
 export async function collectContributors(
   builtins: readonly Contributor[],
@@ -165,11 +168,7 @@ export async function collectContributors(
         statement: choices.get(name)?.statement,
       });
 
-      const rules = await readRules(listedPackage.contributes["agents.rules"]);
-
-      const contributes = rules === undefined
-        ? listedPackage.contributes
-        : { ...listedPackage.contributes, "agents.rules": rules };
+      const contributes = await loadRules(listedPackage);
 
       const written = contributes["agents.instructions"];
 

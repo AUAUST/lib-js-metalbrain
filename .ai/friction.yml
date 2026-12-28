@@ -304,3 +304,13 @@ entries:
     tried: working in engrenage from a metalbrain session
     stopped: every call prints `Unknown key "describeOption"` and hook checks stay off; ignored them
     created: 2026-12-28T04:27:47Z
+  - id: FR-19482f
+    subject: reading several issues in one shell loop
+    tried: planning issue read with a loop variable
+    stopped: the hook refuses any expanded argument and the command takes one issue; passed them through xargs
+    created: 2026-12-28T13:28:27Z
+  - id: FR-ede439
+    subject: sub-issue form of an item draft
+    tried: listing a sub-issue in an item as ref, gist and sections, as a plan does
+    stopped: planning issue check blamed YAML quoting; the item takes a plain reference, found after two tries
+    created: 2026-12-28T13:40:05Z

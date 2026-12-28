@@ -236,15 +236,6 @@ entries:
     leads:
       - "Installing every skill in an empty test project, 2026-12-27: analysis, debugging, curation and shape name the absent .claude/rules/issues.md"
     created: 2026-12-27T01:33:37Z
-  - id: BL-af2fb7
-    title: Nothing requires a renamed or removed built-in instruction to state its former name
-    sites:
-      - src/metalbrain/instructions/builtins
-    why: Without it, sync deletes the installed files and word caps instead of moving them
-    want: The gate names a built-in of the last release that no current name or former name covers
-    facts:
-      - merging became reviewing in 0.3.0 without formerNames, and 0.4.0, which added formerNames, left it undeclared (read at ce6647a).
-    created: 2026-12-27T15:42:16Z
   - id: BL-d5e001
     title: Metalbrain filters unreadable contributed entries itself because nexus stops on any refused entry
     sites:
@@ -319,3 +310,9 @@ entries:
     leads:
       - Engrenage condition on tools/changesets left its changesets rule out, while testing .changeset/config.json rendered it (engrenage analyser-metalbrain-freeze.md, 2026-12-28).
     created: 2026-12-28T00:20:22Z
+  - id: BL-ceaf22
+    title: Sync without a preferred agent exits 0, writing and saying nothing
+    want: Sync says no agent is preferred and where to state one
+    facts:
+      - Run at 4245aa2 on 2026-12-28; also protomatic FR-1f8500
+    created: 2026-12-28T13:31:10Z

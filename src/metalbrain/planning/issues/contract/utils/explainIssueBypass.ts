@@ -2,6 +2,7 @@ import { RequestError } from "@octokit/request-error";
 
 import { isError } from "@auaust/toolkit/error";
 
+import { isLimitRefusal } from "#metalbrain/planning/issues/api";
 import { issueBypassVariable } from "#metalbrain/planning/issues/contract/constants";
 
 function hasRequestError(error: unknown): boolean {
@@ -13,7 +14,7 @@ function hasRequestError(error: unknown): boolean {
     current = current.cause
   ) {
     if (current instanceof RequestError) {
-      return true;
+      return !isLimitRefusal(current);
     }
 
     seen.add(current);
@@ -24,7 +25,7 @@ function hasRequestError(error: unknown): boolean {
 
 /**
  * The escape a failure of the `planning issue` command named `name` leaves an
- * agent, when a GitHub request failed in its causes.
+ * agent, when a GitHub request failed otherwise than by a limit, `gh` sharing it.
  */
 export function explainIssueBypass(
   name: string,

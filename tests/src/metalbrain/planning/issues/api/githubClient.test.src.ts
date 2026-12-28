@@ -1,5 +1,7 @@
+import { RequestError } from "@octokit/request-error";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { explainIssueBypass } from "#metalbrain/planning/issues/contract/utils/explainIssueBypass.ts";
 import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 
@@ -145,6 +147,95 @@ describe("createGithubClient", () => {
     const fetch = stubFailures(answerServerError);
 
     await expect(send()).rejects.toThrow("failed with 500");
+
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
+  const quota = {
+    "content-type": "application/json",
+    "x-ratelimit-limit": "5000",
+    "x-ratelimit-remaining": "0",
+    "x-ratelimit-reset": String(Date.UTC(2026, 11, 28, 22, 22, 57) / 1000),
+  };
+
+  const exceeded = "API rate limit exceeded for user ID 1.";
+
+  test.each([
+    [
+      "the hourly quota, whatever another counter shows",
+      () => {
+        return new Response(JSON.stringify({ message: exceeded }), {
+          status: 403,
+          headers: { ...quota, "x-ratelimit-resource": "core" },
+        });
+      },
+      readIssue,
+      /^GitHub refused GET .*\/issues\/1: GitHub's hourly quota of 5000 core requests is used up; it lifts at 2026-12-28T22:22:57\.000Z, in 26 min\..*`gh api rate_limit`/u,
+    ],
+    [
+      "GraphQL's hourly quota, answered 200",
+      () => {
+        return new Response(
+          JSON.stringify({
+            errors: [{ type: "RATE_LIMITED", message: exceeded }],
+          }),
+          {
+            headers: { ...quota, "x-ratelimit-resource": "graphql" },
+          },
+        );
+      },
+      () => client.graphql("query { viewer { login } }"),
+      /hourly quota of 5000 graphql requests is used up; it lifts at 2026-12-28T22:22:57\.000Z/u,
+    ],
+    [
+      "the secondary limit and its wait",
+      () => {
+        return new Response(
+          JSON.stringify({
+            message: "You have exceeded a secondary rate limit.",
+          }),
+          {
+            status: 429,
+            headers: {
+              "content-type": "application/json",
+              "retry-after": "120",
+            },
+          },
+        );
+      },
+      readIssue,
+      /secondary limit, on requests sent close together, is hit; it lifts at 2026-12-28T21:59:00\.000Z, in 2 min$/u,
+    ],
+    [
+      "the secondary limit when GitHub states no wait",
+      () => {
+        return new Response(
+          JSON.stringify({
+            message: "You have exceeded a secondary rate limit.",
+          }),
+          { status: 403, headers: quota },
+        );
+      },
+      readIssue,
+      /secondary limit.*GitHub states no end: wait at least a minute$/u,
+    ],
+  ])("names %s, sending once", async (_name, fail, send, message) => {
+    vi.useFakeTimers({
+      now: Date.UTC(2026, 11, 28, 21, 57),
+      toFake: ["Date"],
+    });
+
+    const fetch = vi.fn(() => Promise.resolve(fail()));
+
+    vi.stubGlobal("fetch", fetch);
+
+    const error = await send().catch((thrown: unknown) => thrown);
+
+    expect(error).toHaveProperty("message", expect.stringMatching(message));
+
+    expect(error).not.toBeInstanceOf(RequestError);
+
+    expect(explainIssueBypass("read", error)).toBeUndefined();
 
     expect(fetch).toHaveBeenCalledOnce();
   });

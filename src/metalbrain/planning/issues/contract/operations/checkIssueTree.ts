@@ -18,10 +18,8 @@ import { hasSection } from "#metalbrain/planning/issues/contract/utils/hasSectio
 import { isModelSection } from "#metalbrain/planning/issues/contract/utils/isModelSection.ts";
 import { listFollowers } from "#metalbrain/planning/issues/contract/utils/listFollowers.ts";
 import { listOpenSections } from "#metalbrain/planning/issues/contract/utils/listOpenSections.ts";
-import { listOwnReferences } from "#metalbrain/planning/issues/contract/utils/listOwnReferences.ts";
 import { parseIssueBody } from "#metalbrain/planning/issues/contract/utils/parseIssueBody.ts";
 import { parseProvides } from "#metalbrain/planning/issues/contract/utils/parseProvides.ts";
-import { toIssueKey } from "#metalbrain/planning/issues/contract/utils/toIssueKey.ts";
 import type {
   BatchCandidate,
   ContractMeaning,
@@ -143,38 +141,8 @@ function placeInWalkOrder(
   ];
 }
 
-async function findMissing(
-  access: IssueAccess,
-  placed: readonly Pick<PlacedIssue, "location" | "parsed">[],
-  known: ReadonlySet<string>,
-): Promise<ReadonlySet<string>> {
-  const unknown = new Map<string, Set<number>>();
-
-  for (const { location, parsed } of placed) {
-    for (const number of listOwnReferences(parsed, location.repository)) {
-      const reference = { repository: location.repository, number };
-
-      if (known.has(toIssueKey(reference))) {
-        continue;
-      }
-
-      const numbers = unknown.get(location.repository) ?? new Set();
-
-      unknown.set(location.repository, numbers.add(number));
-    }
-  }
-
-  const missing = await Promise.all(
-    [...unknown].map(async ([repository, numbers]) => {
-      const found = await findMissingReferences({ ...access, repository }, [
-        ...numbers,
-      ]);
-
-      return found.map((number) => toIssueKey({ repository, number }));
-    }),
-  );
-
-  return new Set(missing.flat());
+function toReferencing(issue: LocatedIssue) {
+  return { location: issue, parsed: parseIssueBody(issue.body) };
 }
 
 export async function checkIssueTree(
@@ -206,37 +174,10 @@ export async function checkIssueTree(
     planDepth,
   });
 
-  const missing = await findMissing(
-    access,
-    [
-      ...ancestors.map((ancestor) => {
-        return {
-          location: {
-            repository: ancestor.repository,
-            number: ancestor.number,
-          },
-          parsed: parseIssueBody(ancestor.body),
-        };
-      }),
-      ...placed,
-    ],
-    new Set(
-      [
-        ...ancestors,
-        ...placed.map(({ location }) => {
-          return location;
-        }),
-      ].map(toIssueKey),
-    ),
-  );
-
-  function listMissing(location: IssueLocation, references: readonly number[]) {
-    return references.filter((reference) => {
-      return missing.has(
-        toIssueKey({ repository: location.repository, number: reference }),
-      );
-    });
-  }
+  const listMissing = await findMissingReferences(access.client, [
+    ...ancestors.map(toReferencing),
+    ...placed,
+  ]);
 
   const walked = placed.map(
     ({
@@ -290,10 +231,7 @@ export async function checkIssueTree(
                   contractNames: access.contractNames,
                   parsed,
                   ancestors: chain,
-                  missingReferences: listMissing(
-                    location,
-                    listOwnReferences(parsed, location.repository),
-                  ),
+                  missingReferences: listMissing({ location, parsed }),
                   commits,
                   // @debt `checkIssueReadiness` skips prerequisites, the header chain and missing references for a debugger outside dispatch, so the walk passes `dispatch` for a debugger leaf to match the hook; readiness could take the checks it runs apart from the audience.
                   dispatch: audience === "debugger",
@@ -307,13 +245,7 @@ export async function checkIssueTree(
                   contractNames: access.contractNames,
                   commits,
                   missingReferences(ancestor) {
-                    return listMissing(
-                      ancestor,
-                      listOwnReferences(
-                        parseIssueBody(ancestor.body),
-                        ancestor.repository,
-                      ),
-                    );
+                    return listMissing(toReferencing(ancestor));
                   },
                 },
                 audience,

@@ -77,3 +77,8 @@ entries:
     happened: "committed #75 with Closes, amended to Towards"
     expected: a subagent commits Towards unless told to close
     created: 2026-12-28T18:27:20Z
+  - id: IL-119b71
+    subject: shared external quota spent by a replay
+    happened: A worker replayed 80 logged dispatches through two builds against live GitHub, blocking issue commands of every session for up to 35 minutes
+    expected: Bulk runs answer external services from a double or a cache, or are bounded to a share of the quota
+    created: 2026-12-28T22:04:51Z

@@ -7,7 +7,6 @@ import { checkIssueContract } from "#metalbrain/planning/issues/contract/utils/c
 import { checkIssueReadiness } from "#metalbrain/planning/issues/contract/utils/checkIssueReadiness.ts";
 import { checkIssueSpec } from "#metalbrain/planning/issues/contract/utils/checkIssueSpec.ts";
 import { findContractMeaning } from "#metalbrain/planning/issues/contract/utils/findContractMeaning.ts";
-import { listOwnReferences } from "#metalbrain/planning/issues/contract/utils/listOwnReferences.ts";
 import { parseIssueBody } from "#metalbrain/planning/issues/contract/utils/parseIssueBody.ts";
 import type {
   GithubIssue,
@@ -16,6 +15,7 @@ import type {
   IssueCheck,
   IssueCheckout,
   LocalCommits,
+  LocatedIssue,
   RelatedIssue,
 } from "#metalbrain/planning/issues/contract/types";
 
@@ -62,19 +62,19 @@ export async function checkIssue(
 
   const { contractNames } = access;
 
-  const missingByAncestor = await Promise.all(
-    chain.map((ancestor) => {
-      return findMissingReferences(
-        { ...access, repository: ancestor.repository },
-        listOwnReferences(
-          parseIssueBody(ancestor.body),
-          ancestor.repository,
-        ).filter((reference) => {
-          return reference !== ancestor.number;
-        }),
-      );
-    }),
-  );
+  function toReferencing(ancestor: LocatedIssue) {
+    return { location: ancestor, parsed: parseIssueBody(ancestor.body) };
+  }
+
+  const own = {
+    location: { repository, number },
+    parsed,
+  };
+
+  const listMissing = await findMissingReferences(access.client, [
+    ...chain.map(toReferencing),
+    own,
+  ]);
 
   const ancestorFindings = checkAncestorsReadiness(
     {
@@ -83,7 +83,7 @@ export async function checkIssue(
       contractNames,
       commits,
       missingReferences(ancestor) {
-        return missingByAncestor[chain.indexOf(ancestor)] ?? [];
+        return listMissing(toReferencing(ancestor));
       },
     },
     audience,
@@ -113,13 +113,6 @@ export async function checkIssue(
 
   const [topmost] = chain;
 
-  const missingReferences = await findMissingReferences(
-    access,
-    listOwnReferences(parsed, repository).filter((reference) => {
-      return reference !== number;
-    }),
-  );
-
   findings.push(
     ...(audience === "worker"
       ? checkIssueContract(
@@ -137,7 +130,7 @@ export async function checkIssue(
         contractNames,
         parsed,
         ancestors: chain,
-        missingReferences,
+        missingReferences: listMissing(own),
         commits,
         dispatch,
       },

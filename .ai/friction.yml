@@ -35,6 +35,7 @@ taps:
   - {id: FR-564140, at: 2026-12-28T20:37:57Z}
   - {id: FR-ad7220, at: 2026-12-28T20:41:39Z, note: gate verification of agent records}
   - {id: FR-564140, at: 2026-12-28T20:41:42Z, note: unquoted glob in zsh}
+  - {id: FR-f43e5b, at: 2026-12-28T22:04:45Z, note: cd in one call moved the next calls directory too}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -441,13 +442,13 @@ entries:
     tried: Load one git function in a hook through import of the domain's index
     stopped: The build loaded 322 modules instead of 63; imported a one-function module statically importing it
     created: 2026-12-28T21:22:43Z
-  - id: FR-fb1f6a
-    subject: GitHub rate limit when replaying dispatches
-    tried: Replaying 80 logged dispatches through two builds
-    stopped: Issue reads hit the secondary rate limit; compared the parts of each answer read before it
-    created: 2026-12-28T21:48:02Z
   - id: FR-604882
     subject: pnpm refusing to run in a scratch clone
     tried: pnpm exec engrenage tsdown in a clone whose node_modules is a link
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran node_modules/.bin/engrenage instead
     created: 2026-12-28T21:48:04Z
+  - id: FR-732822
+    subject: gh api rate_limit misses the exhausted counter
+    tried: checking the quota left with gh api rate_limit after a 403
+    stopped: "GitHub counts GET issue apart: that answer said 0 left, rate_limit 1270; read the headers of the refused answer"
+    created: 2026-12-28T22:04:49Z

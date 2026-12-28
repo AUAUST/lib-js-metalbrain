@@ -24,6 +24,7 @@ import { stripExternalWriteMarker } from "#metalbrain/planning/issues/contract/u
 import { stripHeaderChain } from "#metalbrain/planning/issues/contract/utils/stripHeaderChain.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
+import { answerReferences } from "#tests/helpers/answerReferences.ts";
 import { checkoutAt } from "#tests/helpers/checkoutAt.ts";
 import { commitIn } from "#tests/helpers/commitIn.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -594,7 +595,15 @@ function mockGithub(
 ) {
   vi.stubGlobal(
     "fetch",
-    vi.fn((url: string) => {
+    vi.fn((url: string, init?: { body?: string }) => {
+      if (url.endsWith("/graphql")) {
+        return respond(
+          answerReferences(JSON.parse(init?.body ?? "{}"), (_, number) => {
+            return number in issues;
+          }),
+        );
+      }
+
       const [
         ,
         number,
@@ -603,23 +612,50 @@ function mockGithub(
 
       const issue = issues[Number(number)];
 
-      let json: unknown = [];
-      let status = 200;
-
       if (issue === undefined) {
-        status = 404;
-      } else if (rest === "") {
-        json = {
-          id: Number(number),
-          node_id: `I${number}`,
-          number: Number(number),
-          title: "t",
-          body: issue.body,
-          state: "open",
-          type: { name: issue.type },
-        };
-      } else if (rest === "/issue-field-values") {
-        json = assemble(
+        return respond({ message: "Not Found" }, 404);
+      }
+
+      function renderLinked(
+        linked: readonly { number: number; state: string }[] = [],
+      ) {
+        return linked.map((entry) => {
+          return {
+            id: entry.number,
+            repository_url: repositoryUrl,
+            ...entry,
+          };
+        });
+      }
+
+      if (rest === "/sub_issues") {
+        return respond(renderLinked(issue.subIssues));
+      }
+
+      if (rest === "/dependencies/blocked_by") {
+        return respond(renderLinked(issue.blockedBy));
+      }
+
+      return respond({
+        id: Number(number),
+        node_id: `I${number}`,
+        number: Number(number),
+        title: "t",
+        body: issue.body,
+        state: "open",
+        type: {
+          name: issue.type,
+        },
+        parent_issue_url: issue.parent === undefined
+          ? null
+          : `${repositoryUrl}/issues/${issue.parent}`,
+        sub_issues_summary: {
+          total: issue.subIssues?.length ?? 0,
+        },
+        issue_dependencies_summary: {
+          total_blocked_by: issue.blockedBy?.length ?? 0,
+        },
+        issue_field_values: assemble(
           [
             {
               issue_field_name: "Blockers",
@@ -634,35 +670,8 @@ function mockGithub(
               single_select_option: { name: issue.complexity },
             },
           ],
-        );
-      } else if (rest === "/sub_issues") {
-        json = (issue.subIssues ?? []).map((child) => {
-          return {
-            id: child.number,
-            repository_url: repositoryUrl,
-            ...child,
-          };
-        });
-      } else if (rest === "/dependencies/blocked_by") {
-        json = (issue.blockedBy ?? []).map((blocker) => {
-          return {
-            id: blocker.number,
-            repository_url: repositoryUrl,
-            ...blocker,
-          };
-        });
-      } else if (rest === "/parent") {
-        if (issue.parent === undefined) {
-          status = 404;
-        } else {
-          json = {
-            number: issue.parent,
-            repository_url: repositoryUrl,
-          };
-        }
-      }
-
-      return respond(json, status);
+        ),
+      });
     }),
   );
 }
@@ -962,6 +971,38 @@ describe("checkIssue", () => {
     },
   );
 
+  test("spends one request per issue, one per list holding items and one on every reference together", async () => {
+    mockGithub({
+      10: {
+        ...validPlan,
+        body: `${validPlan.body}\nSee #12, #13 and #14.\n`,
+      },
+      11: {
+        body: `${task}\nSee #12, #15 and #16.\n`,
+        type: "Task",
+        parent: 10,
+      },
+      12: plan,
+      13: plan,
+      14: plan,
+      15: plan,
+      16: plan,
+    });
+
+    await checkIssue(access, 11, "worker", { dispatch: true });
+
+    expect(
+      vi.mocked(fetch).mock.calls.map(([url]) => {
+        return String(url).replace("https://api.github.com", "");
+      }),
+    ).toEqual([
+      "/repos/o/r/issues/11",
+      "/repos/o/r/issues/10",
+      "/repos/o/r/issues/10/sub_issues",
+      "/graphql",
+    ]);
+  });
+
   test("reports malformed ancestor sections and missing references", async () => {
     mockGithub({
       10: {
@@ -1246,6 +1287,8 @@ describe("fetchIssue", () => {
             body: task,
             state: "open",
             type: { name: "Task" },
+            sub_issues_summary: { total: 2 },
+            issue_dependencies_summary: { total_blocked_by: 0 },
           });
         }
 
@@ -1275,10 +1318,6 @@ describe("fetchIssue", () => {
               repository_url: "https://api.github.com/repos/o/r",
             },
           ]);
-        }
-
-        if (url === `${base}/parent`) {
-          return respond({ message: "Not Found" }, 404);
         }
 
         return respond([]);

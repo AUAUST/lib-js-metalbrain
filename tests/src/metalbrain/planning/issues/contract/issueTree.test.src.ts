@@ -7,10 +7,12 @@ import { createGithubClient } from "#metalbrain/planning/issues/api/factories/cr
 import { checkIssueTree } from "#metalbrain/planning/issues/contract/operations/checkIssueTree.ts";
 import { resolveIssueCheckouts } from "#metalbrain/planning/issues/contract/operations/resolveIssueCheckouts.ts";
 import { formatIssueTreeCheck } from "#metalbrain/planning/issues/contract/utils/formatIssueTreeCheck.ts";
+import { answerReferences } from "#tests/helpers/answerReferences.ts";
 import { checkoutAt } from "#tests/helpers/checkoutAt.ts";
 import { commitIn } from "#tests/helpers/commitIn.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { respondJson } from "#tests/helpers/respondJson.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 import type { IssueShapeAudience } from "#metalbrain/planning/issues/contract/types";
 
@@ -250,7 +252,15 @@ function mockGraphql() {
   vi.stubGlobal(
     "fetch",
     vi.fn((_url: string, { body }: { body: string }) => {
-      const { variables } = parse(requestSchema, JSON.parse(body));
+      const request: { query: string } = JSON.parse(body);
+
+      const references = answerReferences(request, () => true);
+
+      if (references !== undefined) {
+        return respondJson(references);
+      }
+
+      const { variables } = parse(requestSchema, request);
 
       return Promise.resolve(
         new Response(

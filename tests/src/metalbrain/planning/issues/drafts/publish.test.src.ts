@@ -21,6 +21,7 @@ import { workflowTimeout } from "#tests/constants.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { answerReferences } from "#tests/helpers/answerReferences.ts";
 import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -222,7 +223,19 @@ function findIssue(number: number, repository: MockRepository = "app") {
   return issue;
 }
 
+function findParent(issue: MockIssue) {
+  return [...issues.values()].find((candidate) => {
+    return (
+      issue.repository === "app"
+        ? candidate.subIssues
+        : candidate.toolkitSubIssues
+    ).includes(issue.number);
+  });
+}
+
 function renderIssue(issue: MockIssue) {
+  const parent = findParent(issue);
+
   return {
     id: (issue.repository === "app" ? 1000 : 2000) + issue.number,
     node_id: `${issue.repository === "app" ? "I" : "J"}${issue.number}`,
@@ -238,6 +251,9 @@ function renderIssue(issue: MockIssue) {
     labels: issue.labels.map((name) => {
       return { name };
     }),
+    parent_issue_url: parent === undefined
+      ? null
+      : `https://api.github.com/repos/AUAUST/${parent.repository}/issues/${parent.number}`,
     comments: issue.comments.length,
     sub_issues_summary: {
       total: issue.subIssues.length + issue.toolkitSubIssues.length,
@@ -291,20 +307,37 @@ function toNumber(id: unknown) {
   return Number(id) - 1000;
 }
 
+function routeGraphql(body: Record<string, unknown>) {
+  const variables = body.variables as Record<string, string>;
+
+  const references = answerReferences(
+    { query: String(body.query), variables },
+    (repository, number) => {
+      return store(repository === "AUAUST/toolkit" ? "toolkit" : "app").has(
+        number,
+      );
+    },
+  );
+
+  if (references !== undefined) {
+    return respond(references);
+  }
+
+  findIssue(
+    Number(variables.issueId?.slice(1)),
+    variables.issueId?.startsWith("J") ? "toolkit" : "app",
+  ).type = (
+    variables.issueTypeId?.slice(2) ?? ""
+  );
+
+  return respond({
+    data: {},
+  });
+}
+
 function route(method: string, path: string, body: Record<string, unknown>) {
   if (method === "POST" && path === "/graphql") {
-    const variables = body.variables as Record<string, string>;
-
-    findIssue(
-      Number(variables.issueId?.slice(1)),
-      variables.issueId?.startsWith("J") ? "toolkit" : "app",
-    ).type = (
-      variables.issueTypeId?.slice(2) ?? ""
-    );
-
-    return respond({
-      data: {},
-    });
+    return routeGraphql(body);
   }
 
   const edited = /^\/repos\/AUAUST\/(?:app|toolkit)\/issues\/comments\/(\d+)$/.exec(
@@ -452,13 +485,7 @@ function route(method: string, path: string, body: Record<string, unknown>) {
     }
 
     case "GET /parent": {
-      const parent = [...issues.values()].find((candidate) => {
-        return (
-          issue.repository === "app"
-            ? candidate.subIssues
-            : candidate.toolkitSubIssues
-        ).includes(issue.number);
-      });
+      const parent = findParent(issue);
 
       return parent === undefined
         ? respond({ message: "Not Found" }, 404)

@@ -273,3 +273,8 @@ entries:
     tried: sync after adding a sub-domain with only utils
     stopped: no index created, imports unresolved; wrote it by hand
     created: 2026-12-28T00:45:30Z
+  - id: FR-36b710
+    subject: nexus slot opened to a package module
+    tried: versioned slot whose packages source has no key
+    stopped: nexus refuses it at collection; metalbrain loads the module and gives the versioned slot its content
+    created: 2026-12-28T01:34:47Z

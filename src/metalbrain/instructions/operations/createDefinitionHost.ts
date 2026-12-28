@@ -19,9 +19,9 @@ import type { Contributor } from "#metalbrain/instructions/types";
  * What the packages of `registry`, and metalbrain at `ownRoot`, answer the check
  * of a contributor's definitions, whatever is active or left out.
  */
-export function createDefinitionHost<Rule extends { readonly name: string }>(
+export function createDefinitionHost(
   registry: Pick<
-    Registry<Contributor<Rule>>,
+    Registry<Contributor>,
     "extensions" | "leftOut" | "registered"
   >,
   ownRoot: URL,

@@ -31,11 +31,7 @@ import { gitReader } from "#metalbrain/planning";
 import { selectPreferredAgents, type AgentRuntime } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
-import type {
-  HostFunctions,
-  HostRuleGenerator,
-  MetalbrainConfig,
-} from "#metalbrain/config";
+import type { HostFunctions, MetalbrainConfig } from "#metalbrain/config";
 
 const runtimes = {
   claude: claudeAgentRuntime,
@@ -92,7 +88,7 @@ export async function createConfigSource(
       listed,
     ] = await Promise.all([config.loadGithub(), config.loadExtensions()]);
 
-    return collectContributors<HostRuleGenerator>(
+    return collectContributors(
       [createPlanningContributor(textPackage, planning)],
       {
         root,
@@ -109,7 +105,7 @@ export async function createConfigSource(
     return extensions.filter(({ name }) => name !== planningFeature);
   }
 
-  async function listOwnGenerators() {
+  async function loadRuleGenerators() {
     const registry = await loadContributors();
 
     const contributions = await registry.contributions(
@@ -117,15 +113,20 @@ export async function createConfigSource(
       undefined,
     );
 
-    const manifest = fileURLToPath(new URL("package.json", textPackage.root));
+    return Promise.all(
+      contributions.map(async ({ entry, extension }) => {
+        const manifest = fileURLToPath(
+          new URL("package.json", extension.root ?? textPackage.root),
+        );
 
-    const contributor = (await isProjectFile(root, manifest))
-      ? undefined
-      : textPackage.name;
-
-    return contributions.map(({ entry }) => {
-      return { ...entry, package: contributor };
-    });
+        return {
+          generator: entry,
+          contributor: (await isProjectFile(root, manifest))
+            ? undefined
+            : (extension.package?.name ?? extension.name),
+        };
+      }),
+    );
   }
 
   function describeOption(name: SourceOption): string {
@@ -224,22 +225,7 @@ export async function createConfigSource(
     loadRuntimes() {
       return Promise.resolve(map(ownAgents, ({ name }) => runtimes[name]));
     },
-    host: {
-      ...host,
-      async listFeatures() {
-        const [
-          packages,
-          hosted = [],
-        ] = await Promise.all([listPackages(), host.listFeatures?.()]);
-
-        return [...packages.map(({ name }) => name), ...hosted];
-      },
-      async listRuleGenerators() {
-        return [
-          ...(await listOwnGenerators()),
-          ...((await host.listRuleGenerators?.()) ?? []),
-        ];
-      },
-    },
+    loadRuleGenerators,
+    host,
   };
 }

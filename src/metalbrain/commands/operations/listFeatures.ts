@@ -1,3 +1,6 @@
+import { flatMap } from "@auaust/toolkit/array";
+import { keys } from "@auaust/toolkit/object";
+
 import {
   claudeFeature,
   metalbrainFeature,
@@ -7,20 +10,21 @@ import type { ProjectSource } from "#metalbrain/commands/ports";
 
 /**
  * The names `@extension` blocks know active in `source`'s project: metalbrain's
- * own, planning's only while `github.planning` is on, and its host's.
+ * own, planning's only while `github.planning` is on, and those of the packages
+ * contributing to it.
  */
 export async function listFeatures(
   source: ProjectSource,
 ): Promise<ReadonlySet<string>> {
   const [
     { planning },
-    hosted = [],
-  ] = await Promise.all([source.loadGithub(), source.host.listFeatures?.()]);
+    { packages },
+  ] = await Promise.all([source.loadGithub(), source.loadContributions()]);
 
   return new Set([
     metalbrainFeature,
     claudeFeature,
     ...(planning ? [planningFeature] : []),
-    ...hosted,
+    ...flatMap(packages, ({ extensions = {} }) => keys(extensions)),
   ]);
 }

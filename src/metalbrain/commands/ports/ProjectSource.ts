@@ -10,6 +10,7 @@ import type { HostFunctions } from "#metalbrain/config";
 import type { ContributingPackage, MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
+  AgentRuleGenerator,
   ContributedInstruction,
   PublishedDocument,
 } from "#metalbrain/instructions";
@@ -104,6 +105,16 @@ export interface ProjectSource {
      */
     readonly documents?: readonly PublishedDocument[];
   }>;
+  /**
+   * The rule generators active in the project, each with the package contributing
+   * it, none for the project's own.
+   */
+  loadRuleGenerators(): Promise<
+    readonly {
+      readonly generator: AgentRuleGenerator;
+      readonly contributor: string | undefined;
+    }[]
+  >;
   /**
    * What the project's options and extensions state that metalbrain accepts
    * though its user may have to act on it, each once.

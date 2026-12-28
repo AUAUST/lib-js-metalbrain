@@ -9,12 +9,14 @@ import {
   listGeneratedRules,
   loadInstructionInputs,
   loadInstructionRegistry,
+  writeInstructionFiles,
 } from "#metalbrain/commands";
 import { addAgentRules, getSharedFiles } from "#metalbrain/instructions";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
+import { renderRulePackage } from "#tests/helpers/renderRulePackage.ts";
 
 const name = "@fixtures/subject";
 
@@ -278,7 +280,7 @@ describe("the packages metalbrain's config lists", () => {
     const project = createProject({
       extensions: [name],
       instructions: null,
-      host: `{ locateExport: () => new URL("../source.mjs", import.meta.url).pathname }`,
+      host: `{ locateExport: (_name, path) => path === "agents" ? new URL("../source.mjs", import.meta.url).pathname : undefined }`,
     });
 
     project.write(
@@ -287,6 +289,59 @@ describe("the packages metalbrain's config lists", () => {
     );
 
     expect(await listActive(project)).toContain("rule/subject");
+  });
+
+  test("take the rules a package generates for the project, unless turned off by name", async () => {
+    const generators = "@fixtures/generators";
+    const rule = ".claude/rules/map.md";
+
+    const load = "async (project) => [{ name: 'map', text: JSON.stringify(project) }]";
+
+    async function write(
+      extensions: unknown,
+      rules = `{ version: "1.0", entries: [{ name: "map", load: ${load} }] }`,
+    ) {
+      const project = createTemporaryProject({
+        ".git/HEAD": "",
+        "package.json": '{"type":"module"}',
+        ".config/metalbrain.mjs": `export default ${JSON.stringify({
+          preferred: ["claude"],
+          extensions,
+        })};`,
+        ...renderRulePackage(generators, rules),
+      });
+
+      const source = await loadSource(project);
+
+      await writeInstructionFiles(source, ["generated-rules"]);
+
+      return { source, root: project.root };
+    }
+
+    const { source, root } = await write([generators]);
+
+    expect(JSON.parse((await source.filesystem.read(rule)) ?? "")).toEqual({
+      root,
+      rulesDirectory: ".claude/rules",
+    });
+
+    const off = await write({
+      [generators]: {
+        "agents.rules": { map: false },
+      },
+    });
+
+    expect(await off.source.filesystem.read(rule)).toBeUndefined();
+
+    const newer = await write([generators], '{ version: "2.0", entries: [] }');
+
+    expect(await newer.source.loadFindings()).toEqual([
+      expect.objectContaining({ kind: "newer", source: generators }),
+    ]);
+
+    await expect(
+      write([generators], '[{ name: "map", load: "map.js" }]'),
+    ).rejects.toThrow("Expected a function listing the rules to write");
   });
 
   test("leave planning's instructions and sheet to the choices on it", async () => {

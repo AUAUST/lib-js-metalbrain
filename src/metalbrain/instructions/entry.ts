@@ -1,6 +1,5 @@
 export {
   addAgentRules,
-  bindAgentFillers,
   createInstructionFile,
   createInstructionRegistry,
   createSkillFileFiller,
@@ -38,7 +37,6 @@ export {
 export { defineDocument, defineInstruction } from "#metalbrain/instructions";
 export type {
   AgentEntry,
-  AgentFiller,
   AgentRuleGenerator,
   ContributedInstruction,
   DirectoryDescription,

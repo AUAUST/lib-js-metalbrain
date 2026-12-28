@@ -1,6 +1,7 @@
 import {
   collectExtensions,
   ExtensionsError,
+  isModuleEntry,
   loadListedPackage,
   readListedExtensions,
   type Contribution,
@@ -13,6 +14,8 @@ import { isArray, isPlainObject } from "@auaust/toolkit";
 import { omit } from "@auaust/toolkit/object";
 
 import { findInstalledPackage, type ExportLocator } from "#foundation/data";
+import { loadLazy } from "#foundation/modules";
+import { rulesPackageSource } from "#metalbrain/instructions/constants";
 import { leaveOutUnknownEntries } from "#metalbrain/instructions/utils/leaveOutUnknownEntries.ts";
 import type {
   ContributionFinding,
@@ -34,6 +37,23 @@ function listEntries(
   }
 
   return isArray(contribution) ? contribution : contribution.entries;
+}
+
+/**
+ * The rule generators the module of a listed package states, in place of the
+ * entry standing for that module.
+ */
+async function readRules(
+  written: Contribution<EntryShape> | undefined,
+): Promise<Contribution<EntryShape> | undefined> {
+  const [entry] = listEntries(written);
+
+  if (entry === undefined || !isModuleEntry(entry)) {
+    return written;
+  }
+
+  // @debt what the module exports is unknown until its slot reads it, so its type is asserted
+  return (await loadLazy(entry)) as Contribution<EntryShape>;
 }
 
 /**
@@ -88,17 +108,15 @@ function dropChoices(
 
 /**
  * The `builtins` and the packages `listed` in the config `source` of the project
- * at `root`, with what it takes of each. A package whose instructions are written
+ * at `root`, with what it takes of each. A package whose contributions are written
  * in a version this metalbrain does not read is left out, a finding naming the
  * one to update, and an entry holding a kind it does not know alone.
  *
- * @throws {Error} A listed package is missing, states no instructions or an
- * invalid one, or a choice is unknown.
+ * @throws {Error} A listed package is missing, contributes nothing or something
+ * invalid, or a choice is unknown.
  */
-export async function collectContributors<
-  Rule extends { readonly name: string },
->(
-  builtins: readonly Contributor<Rule>[],
+export async function collectContributors(
+  builtins: readonly Contributor[],
   {
     root,
     source,
@@ -111,13 +129,25 @@ export async function collectContributors<
     readonly locateExport: ExportLocator | undefined;
   },
 ): Promise<
-  Omit<Registry<Contributor<Rule>>, "findings"> & {
+  Omit<Registry<Contributor>, "findings"> & {
     readonly findings: readonly ContributionFinding[];
   }
 > {
   const { extensions: names, choices } = readListedExtensions<never>(listed, {
     source,
     builtins,
+  });
+
+  const openings = builtins.map((builtin) => {
+    return {
+      ...builtin,
+      owns: {
+        slots: {
+          ...builtin.owns?.slots,
+          "agents.rules": { packages: rulesPackageSource },
+        },
+      },
+    };
   });
 
   const read = await Promise.all(
@@ -131,11 +161,16 @@ export async function collectContributors<
           });
         },
         source,
-        extensions: builtins,
+        extensions: openings,
         statement: choices.get(name)?.statement,
       });
 
-      const { contributes } = listedPackage;
+      const rules = await readRules(listedPackage.contributes["agents.rules"]);
+
+      const contributes = rules === undefined
+        ? listedPackage.contributes
+        : { ...listedPackage.contributes, "agents.rules": rules };
+
       const written = contributes["agents.instructions"];
 
       const { contribution, leftOut, findings } = written === undefined
@@ -181,7 +216,7 @@ export async function collectContributors<
   );
 
   function collect(leftOut: ReadonlySet<string>) {
-    return collectExtensions<Contributor<Rule>>(
+    return collectExtensions<Contributor>(
       [...builtins, ...packages.filter(({ name }) => !leftOut.has(name))],
       {
         choices: new Map(

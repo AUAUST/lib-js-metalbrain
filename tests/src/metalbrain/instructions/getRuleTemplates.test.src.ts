@@ -14,7 +14,6 @@ async function renderFixtureRule(options: string, directive: string) {
       "export default {",
       `  ${options}`,
       '  extensions: ["@fixtures/filled-rules"],',
-      '  host: { listFillers: () => ({ table: (...args) => `| ${args.join(" | ")} |` }) },',
       "};",
     ].join("\n"),
     "node_modules/@fixtures/filled-rules/package.json": JSON.stringify({
@@ -52,16 +51,19 @@ async function renderFixtureRule(options: string, directive: string) {
 
 describe("getRuleTemplates", () => {
   test("writes the paths a package registers its rule with to the rule file's frontmatter", async () => {
-    const content = await renderFixtureRule("", "@table a b");
+    const content = await renderFixtureRule("", "@owners");
 
     expect(content).toMatch(/^---\npaths:\n {2}- fixture\/\*\*\n---\n/u);
   });
 
   test("renders filler directives into the rule file it creates", async () => {
-    const content = await renderFixtureRule("", "@table a b");
+    const content = await renderFixtureRule(
+      'compass: "Sells boats.",',
+      "@compass",
+    );
 
-    expect(content).toContain("# Filled rule\n\n| a | b |\n");
-    expect(content).not.toContain("@table");
+    expect(content).toContain("# Filled rule\n\nSells boats.\n");
+    expect(content).not.toContain("@compass");
   });
 
   test("states the configured word caps in the rule a sync renders", async () => {

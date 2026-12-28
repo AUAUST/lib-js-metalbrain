@@ -29,8 +29,9 @@ const optionSchema: GenericSchema<
 
 export const extensionsSchema = declare(optionSchema, {
   description: [
-    "The installed packages contributing agent instructions, each stating them as data in its `./agents` export, and what the project takes of each.",
+    "The installed packages contributing agent instructions, each stating them as data in its `./agents` export, or generators of rules in its `./agents/rules` one, and what the project takes of each.",
     'A map states what to take by package, `agents.instructions` and entry name, `*` standing for the others: `{ "@acme/ui": { "agents.instructions": { "skill/theming": false } } }`.',
+    "Generated rules are chosen under `agents.rules`, by the name of their generator.",
     "Naming an installed package in a map lists it; its own choice beats that of `*`, and everything no choice covers is taken.",
     "`@auaust/metalbrain/planning` names planning's instructions, and the planning sheet under `agents.rules`.",
   ],

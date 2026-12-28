@@ -39,7 +39,6 @@ const engrenageNames = {
   "debt/constants": [],
   "instructions": [
     "addAgentRules",
-    "bindAgentFillers",
     "formatReferenceMarker",
     "formatTextReference",
     "getMissingRuleTemplates",

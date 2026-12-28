@@ -66,7 +66,6 @@ export type * from "#metalbrain/instructions/types";
 // @end
 
 // @barrel utils
-export { bindAgentFillers } from "#metalbrain/instructions/utils/bindAgentFillers.ts";
 export { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
 export { createDefinedEntry } from "#metalbrain/instructions/utils/createDefinedEntry.ts";
 export { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";

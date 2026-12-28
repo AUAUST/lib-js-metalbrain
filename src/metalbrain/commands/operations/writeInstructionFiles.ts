@@ -18,19 +18,19 @@ async function writeRules(
   source: ProjectSource,
   inputs: InstructionInputs,
 ): Promise<void> {
-  const { filesystem, host } = source;
+  const { root, filesystem } = source;
 
-  const generators = (await host.listRuleGenerators?.()) ?? [];
+  const generators = await source.loadRuleGenerators();
 
   await writeGeneratedRules({
     filesystem,
     renderer: inputs.renderer,
-    generators: generators.map((generator) => {
+    generators: generators.map(({ generator, contributor = "the project" }) => {
       return {
         name: generator.name,
-        owner: generator.package ?? "the project",
-        generate(directory) {
-          return generator.generate(directory);
+        owner: contributor,
+        generate(rulesDirectory) {
+          return generator.load({ root, rulesDirectory });
         },
       };
     }),

@@ -1,6 +1,4 @@
-import type { BlockFillers } from "#foundation/blocks";
 import type { HookGuards } from "#metalbrain/claude";
-import type { HostRuleGenerator } from "#metalbrain/config/ports/HostRuleGenerator.ts";
 import type { SourceComment } from "#metalbrain/debt";
 import type { LinkedCheckout } from "#metalbrain/planning";
 import type { Directory, File, PackageName } from "#types";
@@ -44,22 +42,6 @@ export interface HostFunctions extends HookGuards {
    * config sets. Without it, each is said to be set there.
    */
   describeOption?(name: string): string | undefined;
-  /**
-   * The names `@extension` blocks test, beside metalbrain's own. Without
-   * it, only those.
-   */
-  listFeatures?(): readonly string[] | Promise<readonly string[]>;
-  /**
-   * The content of each directive the host fills, by its name without `@`, none
-   * being one of metalbrain's own. Without it, only those are filled.
-   */
-  listFillers?(): Readonly<BlockFillers> | Promise<Readonly<BlockFillers>>;
-  /**
-   * The host's generators of rules and directory descriptions, `package` naming
-   * the one contributing it. Without it, there is none beside metalbrain's own.
-   */
-  listRuleGenerators?():
-    readonly HostRuleGenerator[] | Promise<readonly HostRuleGenerator[]>;
   /**
    * The absolute path of the module the listed package `name` exports as `path`,
    * without `./`, or `undefined` for the installed one. Without it, each is the

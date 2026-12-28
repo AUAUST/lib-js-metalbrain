@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { checkAgentFiles } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import { renderRulePackage } from "#tests/helpers/renderRulePackage.ts";
 
 const capsFile = ".config/metalbrain/word-caps.json";
 
@@ -13,7 +14,11 @@ function reference(name: string, body: string) {
 async function check(files: Record<string, string>) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
-    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], host: { listRuleGenerators: () => [{ name: "project-map", generate: async () => [] }] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], extensions: ["@fixtures/map"] };',
+    ...renderRulePackage(
+      "@fixtures/map",
+      '[{ name: "project-map", load: async () => [] }]',
+    ),
     "src/index.ts": "",
     "AGENTS.md": "one two three\n",
     ".claude/rules/always.md": "four five\n",

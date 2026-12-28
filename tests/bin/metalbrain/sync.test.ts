@@ -5,6 +5,7 @@ import { expect, test } from "vitest";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { renderRulePackage } from "#tests/helpers/renderRulePackage.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 const rule = ".claude/rules/debt.md";
@@ -22,18 +23,13 @@ function createProject(preferred: string, files: Record<string, string> = {}) {
   compass: "Test.",
   claudePermissions: { deny: ["Bash(denied *)"] },
   foreignDirectives: () => ["foreign"],
-  host: {
-    listRuleGenerators: () => [
-      {
-        name: "hosted",
-        generate: async () => [
-          { name: "hosted", text: "Consider this (one, two, three) example." },
-        ],
-      },
-    ],
-  },
+  extensions: ["@fixtures/hosted"],
 };
 `,
+    ...renderRulePackage(
+      "@fixtures/hosted",
+      '[{ name: "hosted", load: async () => [{ name: "hosted", text: "Consider this (one, two, three) example." }] }]',
+    ),
     ...files,
   });
 

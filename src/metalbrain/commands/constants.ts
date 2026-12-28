@@ -42,15 +42,6 @@ export const claudeFeature = "@auaust/metalbrain/claude";
 export const planningFeature = "@auaust/metalbrain/planning";
 
 /**
- * The names `@extension` blocks know metalbrain's own features by.
- */
-export const ownFeatures = freeze([
-  metalbrainFeature,
-  claudeFeature,
-  planningFeature,
-] as const);
-
-/**
  * The agents metalbrain has a runtime for, each with its name and the variables
  * its client sets, for a host to read before any project's config.
  */

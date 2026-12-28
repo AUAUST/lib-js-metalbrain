@@ -98,34 +98,6 @@ test("renders with metalbrain's own names and directives alone without a host's"
   ).rejects.toThrow(/word-caps/u);
 });
 
-test("names a host's directives among the known ones, refusing metalbrain's own", async () => {
-  const source = await loadSource("{}");
-
-  const { render } = await loadFragmentRenderer({
-    ...source,
-    host: {
-      listFillers: () => {
-        return { greeting: () => "Hello" };
-      },
-    },
-  });
-
-  await expect(
-    render("<!-- @unknown -->\n<!-- @end -->", "note.md"),
-  ).rejects.toThrow(/greeting/u);
-
-  await expect(
-    loadFragmentRenderer({
-      ...source,
-      host: {
-        listFillers: () => {
-          return { owners: () => "Hello" };
-        },
-      },
-    }),
-  ).rejects.toThrow("@owners");
-});
-
 test("fills the Compass and the planning sheet itself, the sheet's directive known only with planning", async () => {
   async function loadRenderer(options: string) {
     return loadFragmentRenderer({

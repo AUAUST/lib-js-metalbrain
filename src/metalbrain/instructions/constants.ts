@@ -38,6 +38,7 @@ import type {
 } from "#metalbrain/instructions/form";
 import type {
   AgentEntry,
+  AgentRuleGenerator,
   InstructionEntry,
   InstructionMetadata,
   RuleEntry,
@@ -123,23 +124,6 @@ export const mainSharedDirectory = ".claude/shared" satisfies Directory;
 export const mainSharedFiles = freeze([
   "request-analysis.md",
   "handoffs.md",
-] as const);
-
-/**
- * Block fillers metalbrain provides, which no extension may contribute
- * under the same name.
- */
-export const builtInFillers = freeze([
-  "compass",
-  "planning-sheet",
-  "word-caps",
-  "agent-limits",
-  "owners",
-  "shared-body",
-  "skill-file",
-  "shared-file",
-  "extension",
-  "file",
 ] as const);
 
 /**
@@ -479,9 +463,45 @@ export const instructionSlot = freeze({
 } as const) satisfies SlotDeclaration<InstructionContribution>;
 
 /**
+ * Version of the contract rule generators are contributed in.
+ */
+export const ruleVersion = "1.0";
+
+/**
+ * The module a listed package states its rule generators in: apart from its
+ * instructions, as nexus takes plain data alone from a key of an export.
+ */
+export const rulesPackageSource = freeze({
+  path: "agents/rules",
+} as const) satisfies PackageSource;
+
+/**
+ * Shape of each entry of the `agents.rules` slot.
+ */
+export const ruleContribution: StandardSchemaV1<
+  unknown,
+  Readonly<AgentRuleGenerator>
+> = object({
+  name: string(),
+  load: custom<AgentRuleGenerator["load"]>(
+    isFunction,
+    "Expected a function listing the rules to write",
+  ),
+});
+
+/**
+ * The `agents.rules` slot. It opens to no package itself, as nexus versions no
+ * slot of modules: `collectContributors` reads those of `rulesPackageSource`.
+ */
+export const ruleSlot = freeze({
+  version: ruleVersion,
+  entry: ruleContribution,
+} as const) satisfies SlotDeclaration<AgentRuleGenerator>;
+
+/**
  * The slots a config's `extensions` choose among.
  */
 export const contributionSlots = freeze({
   "agents.instructions": instructionSlot,
-  "agents.rules": {},
+  "agents.rules": ruleSlot,
 } as const);

@@ -16,3 +16,8 @@ entries:
     need: finding contract changes no changeset states; `ProjectSource.loadFindings` was one
     instead: a throwaway script comparing exported types with the TypeScript checker
     created: 2026-12-27T14:23:14Z
+  - id: MI-51d4e0
+    subject: versioned slot taking functions from listed packages
+    need: rule generators packages contribute, checked against a slot version
+    instead: collectContributors loads the ./agents/rules module and hands its content to the versioned slot
+    created: 2026-12-28T01:34:58Z

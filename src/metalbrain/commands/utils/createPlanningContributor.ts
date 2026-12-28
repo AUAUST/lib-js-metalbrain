@@ -4,13 +4,13 @@ import { planningFeature } from "#metalbrain/commands/constants";
 import {
   contributionSlots,
   instructionVersion,
+  ruleVersion,
 } from "#metalbrain/instructions/constants";
 import { generatePlanningSheetRules } from "#metalbrain/planning";
 import {
   planningInstructions,
   planningSheetRule,
 } from "#metalbrain/planning/constants";
-import type { HostRuleGenerator } from "#metalbrain/config";
 import type { MetalbrainPackage } from "#metalbrain/facts";
 import type { Contributor } from "#metalbrain/instructions";
 
@@ -27,7 +27,7 @@ export function createPlanningContributor(
     readonly version: string;
   },
   isActive: boolean,
-): Contributor<HostRuleGenerator> {
+): Contributor {
   return {
     name: planningFeature,
     package: {
@@ -50,12 +50,15 @@ export function createPlanningContributor(
           };
         }),
       },
-      "agents.rules": [
-        {
-          name: planningSheetRule,
-          generate: generatePlanningSheetRules,
-        },
-      ],
+      "agents.rules": {
+        version: ruleVersion,
+        entries: [
+          {
+            name: planningSheetRule,
+            load: generatePlanningSheetRules,
+          },
+        ],
+      },
     },
   };
 }

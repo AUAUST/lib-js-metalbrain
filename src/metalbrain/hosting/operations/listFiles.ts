@@ -8,29 +8,7 @@ import { recordFiles } from "#metalbrain/kinds/constants";
 import { locateGithubSnapshot } from "#metalbrain/planning";
 import { issueDraftsDirectory } from "#metalbrain/planning/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
-import type { ownLocalFiles } from "#metalbrain/commands/constants";
 import type { MetalbrainFile } from "#metalbrain/hosting/types";
-
-const committed = {
-  generated: false,
-  committed: true,
-  appendOnly: false,
-  formatted: true,
-  local: false,
-};
-
-function describeLocalFile(
-  name: string,
-  directory: (typeof ownLocalFiles)[number],
-): MetalbrainFile {
-  return {
-    ...committed,
-    name,
-    globs: [directory],
-    committed: false,
-    local: true,
-  };
-}
 
 /**
  * The files metalbrain keeps in a project beside its instruction files, whether
@@ -40,34 +18,41 @@ function describeLocalFile(
 export function listFiles(): readonly MetalbrainFile[] {
   return [
     {
-      ...committed,
       name: "records",
       globs: recordFiles,
-      appendOnly: true,
-      formatted: false,
+      local: false,
     },
     {
-      ...committed,
       name: "word-caps",
       globs: [`${metalbrainStateDirectory}/${wordCapsFileName}`],
+      local: false,
     },
     {
-      ...committed,
       name: "github-snapshot",
       globs: [
         locateGithubSnapshot({ stateDirectory: metalbrainStateDirectory }),
       ],
-      generated: true,
+      local: false,
     },
     {
-      ...committed,
       name: "agent-stats",
       globs: [`${statsDirectory}/`],
-      committed: false,
-      formatted: false,
+      local: false,
     },
-    describeLocalFile("issue-drafts", issueDraftsDirectory),
-    describeLocalFile("handoffs", handoffsDirectory),
-    describeLocalFile("reports", reportsDirectory),
+    {
+      name: "issue-drafts",
+      globs: [issueDraftsDirectory],
+      local: true,
+    },
+    {
+      name: "handoffs",
+      globs: [handoffsDirectory],
+      local: true,
+    },
+    {
+      name: "reports",
+      globs: [reportsDirectory],
+      local: true,
+    },
   ];
 }

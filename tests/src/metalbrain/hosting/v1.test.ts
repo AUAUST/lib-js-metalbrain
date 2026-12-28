@@ -258,7 +258,7 @@ test("setup refuses a part it does not know or list, and lists none without an a
   expect(await listMissingSetup(agentless)).toEqual([]);
 });
 
-test("a failing check is answered by its name, an unknown one refused", async () => {
+test("a failing check is answered by its name", async () => {
   const { project } = await open(
     { preferred: ["claude"] },
     { ".ai/friction.yml": "nonsense: [" },
@@ -267,9 +267,13 @@ test("a failing check is answered by its name, an unknown one refused", async ()
   expect(await checkProject(project)).toContainEqual(
     expect.objectContaining({ check: "records" }),
   );
+});
 
-  await expect(checkProject(project, { checks: ["later"] })).rejects.toThrow(
-    'no check "later"',
+test("an unknown part to sync is refused", async () => {
+  const { project } = await open({ preferred: ["claude"] });
+
+  await expect(syncProject(project, { parts: ["later"] })).rejects.toThrow(
+    'no part "later"',
   );
 });
 
@@ -385,7 +389,7 @@ test("what needs no project is given as plain data", async () => {
 
   expect(Object.keys(slots)).toEqual(["agents.instructions"]);
 
-  expect({ ...slots["agents.instructions"] }).toMatchObject({
+  expect(slots["agents.instructions"]).toMatchObject({
     version: "2.0",
     package: { name: "@auaust/metalbrain" },
   });

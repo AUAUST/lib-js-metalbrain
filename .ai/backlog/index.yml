@@ -94,6 +94,8 @@ foundations:
   entries:
     - BL-5ad68f
     - BL-423fa9
+    - BL-cae9c9
+    - BL-f5f027
 instruction-files:
   purpose: Rendering, installing, syncing and checking instruction files, their hints and word caps.
   entries:

@@ -1,7 +1,6 @@
 import { resolve } from "node:path";
 
 import { findRegisteredRepository } from "#foundation/references";
-import { readOriginRepository } from "#tools/github";
 import { resolveLocalCheckout } from "#tools/planning/contract/operations/resolveLocalCheckout.ts";
 import type {
   IssueCheckout,
@@ -60,7 +59,7 @@ async function resolveCheckout(
     throw new Error(`\`${ref}\` names no commit in ${checkout}`);
   }
 
-  const origin = await readOriginRepository(git, checkout);
+  const origin = await git.readOriginRepository(checkout);
 
   if (origin?.toLowerCase() !== repository.toLowerCase()) {
     throw new Error(

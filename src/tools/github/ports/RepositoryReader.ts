@@ -5,9 +5,10 @@ import type { Directory } from "#types";
  */
 export interface RepositoryReader {
   /**
-   * The URL of the `origin` remote; `undefined` without one.
+   * The GitHub repository the `origin` remote of `root` names, as `owner/repo`;
+   * `undefined` without one.
    */
-  readOriginUrl(root: Directory): Promise<string | undefined>;
+  readOriginRepository(root: Directory): Promise<string | undefined>;
   /**
    * The current GitHub repository of `root`, as `owner/repo`: the one the host
    * states, otherwise the one `origin` names; `undefined` without either.

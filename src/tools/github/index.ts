@@ -7,7 +7,6 @@ export { fetchRepositoryLabels } from "#tools/github/operations/fetchRepositoryL
 export { fetchSnapshotLabels } from "#tools/github/operations/fetchSnapshotLabels.ts";
 export { pruneLabels } from "#tools/github/operations/pruneLabels.ts";
 export { readGithubSnapshot } from "#tools/github/operations/readGithubSnapshot.ts";
-export { readOriginRepository } from "#tools/github/operations/readOriginRepository.ts";
 export { refreshGithubSnapshot } from "#tools/github/operations/refreshGithubSnapshot.ts";
 export { resolveGithubToken } from "#tools/github/operations/resolveGithubToken.ts";
 export { resolveOwners } from "#tools/github/operations/resolveOwners.ts";

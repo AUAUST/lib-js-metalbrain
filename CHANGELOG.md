@@ -1,5 +1,20 @@
 # @auaust/metalbrain
 
+## 0.6.3
+
+### Patch Changes
+
+- Change the debugging skill to have a debugger read its instructions on `/depop` runs only when such a run dispatched it (c25d66a34)
+- Add to the shared instructions when agents make a scratch copy of a project, and that they delete only their own, through `metalbrain scratch` (aa2e32f0b)
+- Change the search for metalbrain's config outside a Git checkout to take the nearest one above, however far up, no longer the starting directory's alone (9012b8cbb)
+- Fix the check before a run stops, which outside a Git checkout checked nothing: it covers the project's files the run edited, and says that those its shell commands changed are left out (9012b8cbb)
+- Fix that same notice from a subagent, which only its own transcript showed: the main session's next hook tells it (9012b8cbb)
+- Fix the check before resuming a subagent, which let any through when the agent's directory was in another project than its session (9012b8cbb)
+- Fix `planning issue check` failing whole when an issue references a deleted one: it reports the reference as missing (9012b8cbb)
+- Fix GitHub requests sent without a token when `GITHUB_TOKEN` is set empty: the `gh` login's token is used (9012b8cbb)
+- Fix `gh issue new` and `gh issue ls`, which the checks on direct `gh` calls let through: they are refused as `gh issue create` and `gh issue list` are (9012b8cbb)
+- Fix `agents hooks` finding no hook call when `CLAUDE_CODE_SESSION_ID` is set empty: it shows the latest session (9012b8cbb)
+
 ## 0.6.2
 
 ### Patch Changes

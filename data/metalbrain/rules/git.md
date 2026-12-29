@@ -20,7 +20,7 @@ Records: uncommitted changes to the agent log files (agent-records rule), and fi
 
 <!-- @end -->
 
-A message is `<type>: <summary>`, then `Closes #<n>` per issue resolved and `Towards #<n>` per issue advanced; the commit gate checks this form. The summary is the label a reader would recall the main change by: lowercase start, no trailing period, no verb the type carries, no parts, reasons or mechanics; for several changes, what they share, never a list joined by "and".
+A message is `<type>: <summary>`, then `Closes #<n>` per issue resolved and `Towards #<n>` per issue advanced. The summary is the label a reader would recall the main change by: lowercase start, no trailing period, no verb the type carries, no parts, reasons or mechanics; for several changes, what they share, never a list joined by "and".
 
 Types, by main purpose: `feat` new feature; `fix` bug fix; `imp` improvement to something existing; `cq` code change keeping behavior; `docs` comments and documentation for human readers; `brain` what steers agents and what they record; `css` styling and layout; `tests`; `update` dependency updates; `content` content a CMS stores in git; `assets` files the code uses, content aside; `files` adding, renaming or moving files; `snap` unfinished work set aside; `config` configuration and environment files, agents' aside; `debug` a temporary experiment, to revert; `meta` repository matters other than code.
 
@@ -30,7 +30,7 @@ Types, by main purpose: `feat` new feature; `fix` bug fix; `imp` improvement to 
 <!-- @end -->
 
 - Pass `--repo <owner>/<repo>` to `gh` only for another repository than the current one.
-- An issue a commit resolves closes when that commit, with its `Closes` line, reaches the default branch on GitHub, never by hand. As the session dispatching an issue's work, close it by hand only when no commit resolves it, or, judged per issue, when leaving it open until then would block other work.
+- A commit's `Closes` line closes its issue on reaching the default branch on GitHub. Only the session dispatching an issue's work closes it by hand, when no commit resolves it or, judged per issue, when leaving it open until then would block other work.
 
 <!-- @extension @auaust/metalbrain/planning -->
 

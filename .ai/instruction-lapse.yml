@@ -8,6 +8,7 @@ taps:
   - {id: IL-06b174, at: 2026-12-28T20:41:36Z, note: issue read through gh}
   - {id: IL-7a23c0, at: 2026-12-29T00:16:27Z, note: "shape session of plan 78, 2026-12-29: whole instruction files, help and diffs printed together, five calls"}
   - {id: IL-f9ba29, at: 2026-12-29T00:16:30Z, note: "shape session of plan 78, 2026-12-29"}
+  - {id: IL-f9ba29, at: 2026-12-29T00:52:53Z, note: "writer: ls with unquoted glob arguments, twice"}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from

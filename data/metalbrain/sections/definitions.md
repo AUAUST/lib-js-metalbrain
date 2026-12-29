@@ -5,8 +5,6 @@ description: The one meaning of each term the instructions give a special meanin
 
 ## Definitions
 
-Each term keeps this meaning in every instruction; a skill adds only its role's handling.
-
 - **Compass**: what a project, plan or piece of work does and seeks; what it leaves unstated is out of its scope.
 - **`purpose`**: the line stating what a structure member owns.
 - **Reach**: all a change or choice alters.

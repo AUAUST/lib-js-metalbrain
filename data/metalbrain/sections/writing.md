@@ -15,7 +15,7 @@ Apply to everything you write but code:
 
 ### Transfer texts
 
-**Asked for a resume prompt or handoff.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking nothing up until it is written, not even to confirm a point, whatever another instruction asks: what your context leaves unverified is a lead, what it lacks unknown. Work the same request puts before it keeps its own lookups.
+**Asked for a resume prompt or handoff.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking nothing up until it is written, whatever another instruction asks: what your context leaves unverified is a lead, what it lacks unknown. Work the same request puts before it keeps its own lookups.
 
 A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks.
 

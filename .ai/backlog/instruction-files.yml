@@ -9,6 +9,7 @@ taps:
   - {id: BL-befa1c, at: 2026-12-27T14:00:37Z, note: "On 2026-12-27 an edited shared/design.md, included by skills, never reached the installed skills through sync, while an edited compatibility.md, referenced directly, did."}
   - {id: BL-1988c0, at: 2026-12-28T18:09:43Z, note: An instruction naming a document left out as too new is told to update the package publishing it}
   - {id: BL-befa1c, at: 2026-12-28T23:01:51Z, note: The files listed as conflicting under 0.2.1 cleared with 0.6.2 installed; the mismatch returns once a built-in is renamed or added here}
+  - {id: BL-befa1c, at: 2026-12-29T01:00:21Z, note: "A supporting file added to the debugging skill and linked from it failed every sync with 0.6.2 installed; unlinked, it passed"}
 entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently

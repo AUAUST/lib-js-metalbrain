@@ -132,6 +132,7 @@ function fetchIssues(
   );
 
   return readPages(async (after) => {
+    // @debt GitHub's search ends at 1,000 results, so a query matching more loses the rest unsaid
     const response: unknown = await client.graphql(searchQuery, {
       search: [...qualifiers, query].join(" "),
       after,

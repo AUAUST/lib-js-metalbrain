@@ -6,3 +6,5 @@
 - Fix the check before a run stops, which outside a Git checkout checked nothing: it covers the project's files the run edited, and says that those its shell commands changed are left out
 - Fix that same notice from a subagent, which only its own transcript showed: the main session's next hook tells it
 - Fix the check before resuming a subagent, which let any through when the agent's directory was in another project than its session
+- Fix `planning issue check` failing whole when an issue references a deleted one: it reports the reference as missing
+- Fix GitHub requests sent without a token when `GITHUB_TOKEN` is set empty: the `gh` login's token is used

@@ -9,7 +9,7 @@ async function readCliToken(): Promise<string> {
 export async function resolveGithubToken(): Promise<string> {
   const token = process.env["GH_TOKEN"] || process.env["GITHUB_TOKEN"];
 
-  if (token !== undefined) {
+  if (token !== undefined && token !== "") {
     return token;
   }
 

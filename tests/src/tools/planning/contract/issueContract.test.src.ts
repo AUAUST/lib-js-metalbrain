@@ -592,6 +592,7 @@ function mockGithub(
       blockedBy?: { number: number; state: "open" | "closed" }[];
     }
   >,
+  missingStatus: 404 | 410 = 404,
 ) {
   vi.stubGlobal(
     "fetch",
@@ -613,7 +614,7 @@ function mockGithub(
       const issue = issues[Number(number)];
 
       if (issue === undefined) {
-        return respond({ message: "Not Found" }, 404);
+        return respond({ message: "Missing" }, missingStatus);
       }
 
       function renderLinked(
@@ -956,18 +957,27 @@ describe("checkIssue", () => {
         await expectRefused("open-section", "Ancestor #10");
       });
 
-      test("a grandparent's missing reference still blocks the leaf", async () => {
-        mockGithub({
-          9: {
-            ...grandparent,
-            body: `${grandparent.body}\nSee #99.\n`,
-          },
-          10: segment,
-          11: leaf,
-        });
+      test.each([
+        ["missing", 404],
+        ["deleted", 410],
+      ] as const)(
+        "a grandparent's reference to a %s issue still blocks the leaf",
+        async (_name, missingStatus) => {
+          mockGithub(
+            {
+              9: {
+                ...grandparent,
+                body: `${grandparent.body}\nSee #99.\n`,
+              },
+              10: segment,
+              11: leaf,
+            },
+            missingStatus,
+          );
 
-        await expectRefused("missing-reference", "#99");
-      });
+          await expectRefused("missing-reference", "#99");
+        },
+      );
     },
   );
 

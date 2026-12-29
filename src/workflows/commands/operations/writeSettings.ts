@@ -29,6 +29,7 @@ export async function writeSettings(
     preferred = [],
     claudeSettings,
     claudePermissions,
+    claudeSandbox,
     attribution,
     subagentCacheTtl,
   } = await source.loadAgents();
@@ -48,6 +49,7 @@ export async function writeSettings(
 
   await writeClaudeSettings(await loadWorkspace(source), {
     permissions: claudePermissions,
+    sandbox: claudeSandbox,
     roots: hookRoots,
     conditions: await loadHookConditions(source),
     indentation: settingsIndentation,

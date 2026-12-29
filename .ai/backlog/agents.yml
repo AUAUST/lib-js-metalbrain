@@ -336,16 +336,6 @@ entries:
     related:
       - BL-9f7733
     created: 2026-12-29T13:20:02Z
-  - id: BL-103ed6
-    title: Whether the gate and metalbrain commands work inside the Claude Code Bash sandbox is unknown
-    why: The sandbox would confine agents to the project at little cost, but its documentation says GPG-signed commits and gh fail inside it
-    want: Projects get tested sandbox settings, with the commands that must run outside it
-    facts:
-      - settings-reference scopes `sandbox` keys to any settings file; sandbox-reference names only user and local files; read 2026-12-29
-      - "`sandbox.allowUnsandboxedCommands: false` stops the rerun outside the sandbox; excluded commands still run outside, sandbox-setup documentation, read 2026-12-29"
-    leads:
-      - Claude Code sandbox-troubleshooting documentation, read 2026-12-29, lists GPG signing, gh, localhost and .git/config failures
-    created: 2026-12-29T15:47:03Z
   - id: BL-bf60b9
     title: The shell guard misses kills run through a wrapper or a nested shell
     sites:
@@ -355,3 +345,30 @@ entries:
       - findShellTrap passes sudo pkill node, env kill -9 -1, eval, bash -c and xargs -I{} sh -c kills, run 2026-12-29 after BL-8f75b3's change
       - A variable assigned from $! then rebound by read or a for loop also passes, run 2026-12-29
     created: 2026-12-29T16:12:51Z
+  - id: BL-2129e3
+    title: Claude Code runs agents commands in zsh, which breaks the Bash they write
+    sites:
+      - src/harnesses/claude
+      - src/runtimes/operations/findShellTrap.ts
+    why:
+      - zsh globs, `=` words, unsplit variables and modifiers lead command friction in Interscript, engrenage and metalbrain
+      - "Decided by the user: \"Yes, use Bash\", answering \"Should metalbrain run agents' commands in Bash by default?\""
+    want: Sync sets `CLAUDE_CODE_SHELL` to `bash`, on by default, and drops the guards and instructions only zsh needs
+    facts:
+      - "`env.CLAUDE_CODE_SHELL` set to `/bin/bash` in project settings ran unquoted globs, `$h:src` and split lists correctly; Claude Code 2.1.358, 2026-12-29"
+      - Set to `bash`, it runs the first `bash` on PATH; set to a missing path, commands ran in zsh; Claude Code 2.1.358, 2026-12-29
+      - "`/bin/bash` on macOS is 3.2.57, lacking associative arrays and `mapfile`; seen 2026-12-29"
+    leads:
+      - aliases and functions of `.zshrc` would no longer load, seen from the setting, not run
+    created: 2026-12-29T16:45:06Z
+  - id: BL-f46f11
+    title: A host sync writing Claude settings fails inside the Bash sandbox
+    sites:
+      - src/workflows/commands/ports/ProjectSource.ts:63
+    why: Only `pnpm metalbrain sync` is excluded; `pnpm engrenage sync` writes the same file
+    want: A host names the commands of its own to exclude
+    facts:
+      - Inside the sandbox `metalbrain sync` failed with EPERM opening `.claude/settings.json`, 2026-12-29
+    leads:
+      - "`syncCommand` answers `metalbrain sync` for a project on the config source, host or not, read 2026-12-29"
+    created: 2026-12-29T16:57:33Z

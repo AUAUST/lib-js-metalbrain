@@ -160,6 +160,23 @@ export const claudeHiddenAttribution = {
 } as const;
 
 /**
+ * Claude Code's Bash sandbox settings, confining the commands agents run to the
+ * project, but the `excludedCommands` that need credentials it hides, Claude
+ * Code's own files or the GitHub API.
+ */
+export const claudeSandbox = {
+  enabled: true,
+  excludedCommands: [
+    "git commit *",
+    "gh *",
+    "pnpm metalbrain sync *",
+    "pnpm metalbrain github *",
+    "pnpm metalbrain planning issue *",
+    "pnpm metalbrain agents dispatch *",
+  ],
+} as const;
+
+/**
  * Claude Code's scoped rule files, loaded with `CLAUDE.md` at startup.
  */
 export const claudeRulesGlob = ".claude/rules/**/*.md";

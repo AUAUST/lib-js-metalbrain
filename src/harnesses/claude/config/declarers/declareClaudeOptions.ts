@@ -23,7 +23,7 @@ export function declareClaudeOptions({
   return {
     claudeSettings: declare(boolean(), {
       description: [
-        "Whether `.claude/settings.json` (hooks, permissions and attribution) is kept for a project that prefers Claude.",
+        "Whether `.claude/settings.json` (hooks, permissions, sandbox and attribution) is kept for a project that prefers Claude.",
         "`false` leaves it alone.",
       ],
       optional: unset(settingsDefault),
@@ -40,6 +40,13 @@ export function declareClaudeOptions({
         optional: true,
       },
     ),
+    claudeSandbox: declare(boolean(), {
+      description: [
+        "Whether Claude Code's settings confine the shell commands agents run to its Bash sandbox, keeping what the project sets under `sandbox` itself.",
+        "`false` leaves its `sandbox` settings as found.",
+      ],
+      optional: { value: true },
+    }),
     subagentCacheTtl: declare(picklist(subagentCacheTtls), {
       description: [
         "Prompt cache lifetime of subagent requests, written to Claude Code's settings.",

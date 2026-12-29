@@ -16,6 +16,7 @@ import { validate } from "#foundation/validation";
 import {
   claudeHiddenAttribution,
   claudeHookMarkers,
+  claudeSandbox,
   claudeSettingsFile,
 } from "#harnesses/claude/constants";
 import { syncHooks } from "#harnesses/claude/operations/syncHooks.ts";
@@ -33,7 +34,7 @@ import type { HookConditions, HookRoots } from "#runtimes";
  */
 async function updateSetting(
   { root, filesystem }: Workspace,
-  key: string,
+  keys: string[],
   indentation: JsonIndentation,
   choose: (
     current: unknown,
@@ -45,60 +46,93 @@ async function updateSetting(
     (await filesystem.read(claudeSettingsFile)) ?? emptyObjectFile
   );
 
-  const chosen = choose(readJsonValue(content, path, [key]));
+  const chosen = choose(readJsonValue(content, path, keys));
 
   if (chosen !== undefined) {
     await filesystem.write(
       claudeSettingsFile,
-      writeJsonValue(content, path, [key], chosen.value, indentation),
+      writeJsonValue(content, path, keys, chosen.value, indentation),
     );
   }
 }
 
-async function syncPermissions(
+/**
+ * Adds to the list at `keys` each entry it lacks, removing none.
+ */
+async function addListEntries(
   { root, filesystem }: Workspace,
-  permissions: ClaudePermissions,
+  keys: string[],
+  wanted: readonly string[],
   indentation: JsonIndentation,
 ) {
   const path = resolveWithin(root, claudeSettingsFile);
 
   let content = (await filesystem.read(claudeSettingsFile)) ?? emptyObjectFile;
 
-  for (const [list, wanted = []] of entries(permissions)) {
-    const present = (
-      validate(
-        optional(array(string())),
-        readJsonValue(content, path, ["permissions", list]),
-        `${claudeSettingsFile} permissions.${list}`,
-      ) ?? []
-    );
+  const present = (
+    validate(
+      optional(array(string())),
+      readJsonValue(content, path, keys),
+      `${claudeSettingsFile} ${keys.join(".")}`,
+    ) ?? []
+  );
 
-    for (const rule of wanted) {
-      if (!present.includes(rule)) {
-        content = writeJsonValue(
-          content,
-          path,
-          ["permissions", list, -1],
-          rule,
-          indentation,
-          { isArrayInsertion: true },
-        );
-      }
+  for (const entry of wanted) {
+    if (!present.includes(entry)) {
+      content = writeJsonValue(
+        content,
+        path,
+        [...keys, -1],
+        entry,
+        indentation,
+        { isArrayInsertion: true },
+      );
     }
   }
 
   await filesystem.write(claudeSettingsFile, content);
 }
 
+async function syncPermissions(
+  workspace: Workspace,
+  permissions: ClaudePermissions,
+  indentation: JsonIndentation,
+) {
+  for (const [list, wanted = []] of entries(permissions)) {
+    await addListEntries(workspace, ["permissions", list], wanted, indentation);
+  }
+}
+
+async function syncSandbox(workspace: Workspace, indentation: JsonIndentation) {
+  await updateSetting(
+    workspace,
+    ["sandbox", "enabled"],
+    indentation,
+    (current) => {
+      return current === undefined
+        ? { value: claudeSandbox.enabled }
+        : undefined;
+    },
+  );
+
+  await addListEntries(
+    workspace,
+    ["sandbox", "excludedCommands"],
+    claudeSandbox.excludedCommands,
+    indentation,
+  );
+}
+
 /**
- * Writes metalbrain's hooks, the host's `permissions`, the subagent cache TTL
- * and, when set, the attribution into `.claude/settings.json`, keeping the
- * entries it does not own.
+ * Writes metalbrain's hooks, the host's `permissions`, the subagent cache TTL,
+ * the `sandbox` settings unless declined and, when set, the attribution into
+ * `.claude/settings.json`, keeping the entries it does not own.
  */
 export async function writeClaudeSettings(
   workspace: Workspace,
   {
     permissions,
+    sandbox,
     roots,
     conditions,
     indentation,
@@ -109,6 +143,11 @@ export async function writeClaudeSettings(
      * Rules added to the settings' own, removing none.
      */
     permissions: ClaudePermissions;
+    /**
+     * Whether the Bash sandbox is turned on, unless the project's settings state
+     * otherwise; `false` leaves its settings as found.
+     */
+    sandbox: boolean;
     /**
      * Markers each hook command finds the project root by.
      */
@@ -141,9 +180,13 @@ export async function writeClaudeSettings(
 
   await syncPermissions(workspace, permissions, indentation);
 
+  if (sandbox) {
+    await syncSandbox(workspace, indentation);
+  }
+
   await updateSetting(
     workspace,
-    "subagentPromptCacheTtl",
+    ["subagentPromptCacheTtl"],
     indentation,
     (current) => {
       return current === subagentCacheTtl
@@ -153,7 +196,7 @@ export async function writeClaudeSettings(
   );
 
   if (attribution !== undefined) {
-    await updateSetting(workspace, "attribution", indentation, (current) => {
+    await updateSetting(workspace, ["attribution"], indentation, (current) => {
       return isDeepStrictEqual(current, claudeHiddenAttribution) === attribution
         ? { value: attribution ? undefined : claudeHiddenAttribution }
         : undefined;

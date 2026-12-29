@@ -571,3 +571,13 @@ entries:
     tried: measuring scratch create in a loop writing its output to one file
     stopped: IDs are printed once; two copies cannot be removed
     created: 2026-12-29T16:12:48Z
+  - id: FR-c7e52d
+    subject: pnpm metalbrain runs the installed release
+    tried: pnpm metalbrain scratch create --from right after committing the option
+    stopped: the installed release lacks it; ran node bin/metalbrain/executable.ts instead
+    created: 2026-12-29T16:37:40Z
+  - id: FR-dc0671
+    subject: pnpm inside the Claude Code sandbox
+    tried: pnpm metalbrain commands in a sandboxed scratch copy
+    stopped: pnpm version switch refused after 70 s; set pnpm_config_store_dir
+    created: 2026-12-29T16:57:35Z

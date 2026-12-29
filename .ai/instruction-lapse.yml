@@ -112,3 +112,8 @@ entries:
     happened: Transcript dumps of 23k, 16k and 14k characters printed whole
     expected: Output bounded to the needed excerpts
     created: 2026-12-29T12:50:06Z
+  - id: IL-54b793
+    subject: deleting through a path held in a variable
+    happened: rm on paths built from a variable was refused by Claude Code twice in one session, by a main session and a worker, cancelling the rest of the call, a record included
+    expected: each deletion alone in its call, its targets literal absolute paths
+    created: 2026-12-29T16:48:22Z

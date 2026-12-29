@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { checkClaudeSettings } from "#harnesses/claude";
+import { claudeSandbox } from "#harnesses/claude/constants";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hookCalls } from "#tests/helpers/hookCalls.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -162,6 +163,40 @@ describe("Claude Code's settings", () => {
     expect(project.read(settingsFile)).toContain(
       '"subagentPromptCacheTtl": "1h"',
     );
+  });
+
+  test("turn the sandbox on, keeping what the project sets under it", async () => {
+    async function readSandbox(options: string, sandbox?: object) {
+      const project = createProject(options, {
+        [settingsFile]: JSON.stringify({ sandbox }),
+      });
+
+      await sync(project.root);
+
+      expect(await sync(project.root)).toEqual([]);
+
+      return (JSON.parse(project.read(settingsFile)) as { sandbox?: unknown })
+        .sandbox;
+    }
+
+    expect(await readSandbox("")).toEqual(claudeSandbox);
+
+    const own = {
+      enabled: false,
+      excludedCommands: ["docker *", "gh *"],
+      network: { allowLocalBinding: true },
+    };
+
+    expect(await readSandbox("", own)).toEqual({
+      ...own,
+      excludedCommands: [
+        ...own.excludedCommands,
+        ...claudeSandbox.excludedCommands.filter((entry) => entry !== "gh *"),
+      ],
+    });
+
+    expect(await readSandbox("claudeSandbox: false", own)).toEqual(own);
+    expect(await readSandbox("claudeSandbox: false")).toBeUndefined();
   });
 
   test("are created only when asked, unless declined", async () => {

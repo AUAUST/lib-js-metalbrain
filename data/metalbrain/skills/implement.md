@@ -64,7 +64,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 <!-- @end -->
 
-- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each assumption your issue states and lead your brief gives: held, partly held or wrong, and whether it changed the code; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
+- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, despite §Report's bar on commands; each deviation from the specification, by its effect on users and premise; each assumption your issue states and lead your brief gives: held, partly held or wrong, and any change it caused; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 <!-- @shared-body dispatched.md -->
 <!-- @end -->

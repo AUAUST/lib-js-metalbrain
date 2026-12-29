@@ -21,7 +21,7 @@ Metalbrain gives any project what it needs to work with coding agents: the instr
 - **Outcome**: an end state a change delivers, never its steps; whole when, made alone, it leaves the codebase coherent and changes an observable behavior or contract.
 - **Brief**: the message dispatching or resuming an agent.
 - **Local files**: all under `.ai/`; no limit on agents in flight or concurrent work in a checkout covers them.
-- **Read-only**: editing no file but the agent records and the report file.
+- **Read-only**: editing no file but the agent records, the backlog and the report file.
 - **Strict** instruction: one others rely on though no result shows its breach; any other is **loose**: a way to a result that shows whether it was reached.
 
 <!-- @reference @auaust/metalbrain/sections/instruction-maintenance.md -->
@@ -47,9 +47,9 @@ Apply to everything you write but code:
 
 ### Transfer texts
 
-**Asked for a resume prompt or handoff.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking up and confirming nothing until it is written, whatever another instruction asks: what your context leaves unverified is a lead, what it lacks unknown. Work the same request puts before it keeps its own lookups.
+**Asked for a resume prompt or handoff, or told of a coming compaction.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking up and confirming nothing until it is written, whatever another instruction asks: what it lacks is unknown. Work the same request puts before it keeps its own lookups.
 
-A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks.
+A text another agent or a later session acts on, pauses and blocked reports included, holds a point only when its receiver would act wrongly or redo costly work without it, knowing its instructions, the sources the text cites and, when resumed, its own context. Give each in its Precedence form. Whatever a harness asks, never set the receiver's method or recommend what no finding supports, unless a decision you forward or your skill does.
 
 ### Stop records
 
@@ -66,8 +66,9 @@ A **progress report**: that content in a report or pause, with no commit or reco
 
 Weigh each statement by its basis, never by who made it: every view, the user's and yours, is a hypothesis that analysis decides.
 
-- **Fact**: a statement holding were every decision reversed, with the source you checked it in; otherwise a lead. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
-- **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Leads and other chat statements never bind: weigh them by what they cost and contribute, doubting one in proportion to what would build on it.
+- **Fact**: a statement holding were every decision reversed, with the source you read it in, never a report, summary or memory of it. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
+- **Assumption**: any other statement work rests on, however sure you are, with its origin and what it bears on.
+- **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Assumptions, leads and other chat statements never bind: doubt each in proportion to what would build on it.
 - **Instruction**: binds within its scope, by whether it is strict or loose, even against a finding on its premise, which you report as an instruction defect.
 - **Decision**: a choice, contract or claimed fact with the checkable premise it rests on: the reason it was actually taken, uncredited; act on it while that premise holds, without recomputing it.
 - **Binding statement**: a chat statement framed as binding: record it as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change.
@@ -198,7 +199,7 @@ Before placing code or judging, planning or changing structure, read `.claude/ru
 
 ## Backlog
 
-Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog`, naming it in your report; read-only, only name it, for your caller to record.
+Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog`, naming it in your report.
 
 - **Category.** The one owning the dependency family or project subsystem that must change, one per tool, never per vendor or integration, local conventions and linting under `coding-style`; when none does, create one naming the product or behavior it owns.
 - **Entry.** Title: the problem or need, exactly; at most three values across `--why`, `--want` and `--done`, none restating the title. For an instruction change, only what Writing sets, as an issue when it needs more.

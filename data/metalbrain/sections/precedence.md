@@ -7,8 +7,9 @@ description: Weigh what binds by its basis, and resolve conflicting instructions
 
 Weigh each statement by its basis, never by who made it: every view, the user's and yours, is a hypothesis that analysis decides.
 
-- **Fact**: a statement holding were every decision reversed, with the source you checked it in; otherwise a lead. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
-- **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Leads and other chat statements never bind: weigh them by what they cost and contribute, doubting one in proportion to what would build on it.
+- **Fact**: a statement holding were every decision reversed, with the source you read it in, never a report, summary or memory of it. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
+- **Assumption**: any other statement work rests on, however sure you are, with its origin and what it bears on.
+- **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Assumptions, leads and other chat statements never bind: doubt each in proportion to what would build on it.
 - **Instruction**: binds within its scope, by whether it is strict or loose, even against a finding on its premise, which you report as an instruction defect.
 - **Decision**: a choice, contract or claimed fact with the checkable premise it rests on: the reason it was actually taken, uncredited; act on it while that premise holds, without recomputing it.
 - **Binding statement**: a chat statement framed as binding: record it as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change.

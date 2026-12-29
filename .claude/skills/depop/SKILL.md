@@ -73,7 +73,7 @@ File a finding as a GitHub issue, under the issue-drafts rule, only when it is a
 
 ## End
 
-End the run once no group is left to pick, no sort is due or the last found none, and nothing is unreviewed; when the user stops it; or when successive groups are not worth their cost, stating the ground. One agent reporting nothing left never ends it. Mark the record ended.
+End the run once no group is left to pick, no sort is due or the last found none, and nothing is unreviewed; when the user stops it; or when successive groups are not worth their cost, stating the ground. One agent reporting nothing left never ends it. Mark the record ended; delete the run's reports.
 
 Report, in this order:
 

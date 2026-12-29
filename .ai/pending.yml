@@ -5,3 +5,9 @@ entries:
     why: "Consented by the user: \"Yes to both\", answering \"Do you agree to limiting only metalbrain's own part, and to moving the debugger's run instructions?\""
     owner: depop skill
     created: 2026-12-26T18:32:51Z
+  - id: PD-2e725d
+    subject: lapses resolved by the transfer-text rules
+    what: on upgrading to the release holding .changeset/transfer-texts.md, close Interscript IL-63fa26 and engrenage IL-5edca7, and align the Interscript Ledger rule on read-only agents with the Backlog section
+    why: the rules reach those repositories only at their upgrade
+    owner: .changeset/transfer-texts.md
+    created: 2026-12-29T13:20:17Z

@@ -95,3 +95,18 @@ entries:
     happened: reviewer printed many whole files per call, nine calls past the 10k output limit
     expected: bounded excerpts per call
     created: 2026-12-29T00:29:12Z
+  - id: IL-977690
+    subject: unbounded command output
+    happened: gatherer printed help, log and search outputs of 12k to 28k characters
+    expected: output bounded to the relevant excerpts
+    created: 2026-12-29T12:46:07Z
+  - id: IL-9469e5
+    subject: unquoted equals-led shell word
+    happened: gatherer echoed == unquoted; hook refused the command
+    expected: every literal argument single-quoted
+    created: 2026-12-29T12:46:13Z
+  - id: IL-9e3cff
+    subject: unbounded tool output into context
+    happened: Transcript dumps of 23k, 16k and 14k characters printed whole
+    expected: Output bounded to the needed excerpts
+    created: 2026-12-29T12:50:06Z

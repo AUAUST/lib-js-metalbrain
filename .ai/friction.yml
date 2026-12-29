@@ -525,3 +525,18 @@ entries:
     tried: filling Fix and Decisions from the skeleton create --repo wrote
     stopped: check refuses both sections there; moved them to Leads and Done when
     created: 2026-12-29T01:38:56Z
+  - id: FR-feccbf
+    subject: issue state lookup
+    tried: gh issue view for one issue state
+    stopped: the hook refuses it; planning issue read prints the state
+    created: 2026-12-29T02:46:17Z
+  - id: FR-da44e0
+    subject: agents hints run by an older installed metalbrain
+    tried: pnpm metalbrain agents hints after editing instruction sources
+    stopped: installed 0.6.2 cannot read a newer supporting-file marker; ran node dist/bin/metalbrain.mjs after a build
+    created: 2026-12-29T13:20:11Z
+  - id: FR-1c938e
+    subject: word caps known only after a full sync
+    tried: cut instruction words to fit the caps
+    stopped: each measure took a 45 s engrenage sync; seven rounds
+    created: 2026-12-29T13:20:14Z

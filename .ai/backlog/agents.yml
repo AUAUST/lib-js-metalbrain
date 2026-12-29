@@ -327,3 +327,12 @@ entries:
     related:
       - BL-88d786
     created: 2026-12-29T01:05:59Z
+  - id: BL-84e091
+    title: Report directories outlive the work they served unnoticed
+    sites:
+      - src/harnesses/claude/hooks/operations/shareReport.ts
+    why: instructions alone left 117 reports across four checkouts
+    want: a session ending with report directories of finished work is told which, with their `Work:` and `Only here:` lines
+    related:
+      - BL-9f7733
+    created: 2026-12-29T13:20:02Z

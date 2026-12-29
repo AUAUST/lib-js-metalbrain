@@ -7,7 +7,7 @@
   "agent:reviewer": 5683,
   "agent:worker": 5921,
   "agent:writer": 6566,
-  "main": 4160,
+  "main": 4159,
   "rule:backlog": 10,
   "rule:debt": 157,
   "rule:issue-drafts": 1725,
@@ -16,14 +16,14 @@
   "rule:word-caps": 26,
   "skill:analysis": 5511,
   "skill:consultant": 6254,
-  "skill:curation": 6009,
+  "skill:curation": 6007,
   "skill:debugging": 6611,
   "skill:depop": 6453,
   "skill:gathering": 4740,
   "skill:implement": 5921,
   "skill:instruction-writing": 6566,
-  "skill:planning": 10251,
+  "skill:planning": 10250,
   "skill:reviewing": 5928,
-  "skill:shape": 5877,
-  "skill:walking": 7117
+  "skill:shape": 5876,
+  "skill:walking": 7116
 }

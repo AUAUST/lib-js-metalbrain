@@ -5,3 +5,14 @@ entries:
     why: worktree sessions refuse heredocs, chains, `sed -i`, loops and any command naming git, even a `github` path (friction ×15); agents split calls or use the edit tools.
     want: refusals limited to git invocations; meanwhile a hook or the worktree instructions naming the accepted form first (writer deferred by the user, 2026-11-20).
     created: 2026-11-22T00:00:00Z
+  - id: BL-5c5288
+    title: The compaction note rests on Claude Code behavior no check watches
+    sites:
+      - data/metalbrain/shared/handoffs.md
+    done: a check, or a recorded test per Claude Code minor, shows the last reply and the skill survive
+    facts:
+      - Claude Code 2.1.341 to 2.1.358 re-attached the loaded skill in 81 of 81 compactions; 2.1.326 to 2.1.337 missed 19 of 86 (transcripts, 2026-12-29).
+      - All 168 compaction summaries read on 2026-12-29 state that the messages after them are kept verbatim (transcripts under ~/.claude/projects).
+    leads:
+      - A notification landing between the note and /compact may displace the preserved reply; untested on 2026-12-29.
+    created: 2026-12-29T13:19:59Z

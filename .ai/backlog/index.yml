@@ -12,7 +12,6 @@ agent-instructions:
     - BL-d0f942
     - BL-a33d47
     - BL-530fd5
-    - BL-c5e806
     - BL-2799d1
     - BL-89dddf
     - BL-12290b
@@ -83,10 +82,12 @@ agents:
     - BL-6c4f4f
     - BL-c894a4
     - BL-29eb83
+    - BL-84e091
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
     - BL-4583ea
+    - BL-5c5288
 cli:
   purpose: Command definitions, help and program runs.
   entries:

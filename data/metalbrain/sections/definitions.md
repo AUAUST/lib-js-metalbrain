@@ -12,5 +12,5 @@ description: The one meaning of each term the instructions give a special meanin
 - **Outcome**: an end state a change delivers, never its steps; whole when, made alone, it leaves the codebase coherent and changes an observable behavior or contract.
 - **Brief**: the message dispatching or resuming an agent.
 - **Local files**: all under `.ai/`; no limit on agents in flight or concurrent work in a checkout covers them.
-- **Read-only**: editing no file but the agent records and the report file.
+- **Read-only**: editing no file but the agent records, the backlog and the report file.
 - **Strict** instruction: one others rely on though no result shows its breach; any other is **loose**: a way to a result that shows whether it was reached.

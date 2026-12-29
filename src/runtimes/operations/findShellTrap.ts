@@ -4,6 +4,7 @@ import {
   readShellLiteral,
   readShellProgram,
   readShellText,
+  type ShellAssignment,
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell";
@@ -65,7 +66,7 @@ const killValueOptions = new Set(["-n", "-s"]);
 const killListOptions = new Set(["-L", "-l"]);
 
 function findKillOperandsStart(args: readonly ShellWord[]) {
-  const option = readShellLiteral(args[0]);
+  const option = args[0] === undefined ? undefined : readShellText(args[0]);
 
   if (option !== undefined && killListOptions.has(option)) {
     return;
@@ -82,15 +83,55 @@ function findKillOperandsStart(args: readonly ShellWord[]) {
   return readShellLiteral(args[start]) === "--" ? start + 1 : start;
 }
 
-function isSingleProcess(word: ShellWord) {
-  if (word.kind === "expansion") {
-    return true;
+const startedProcess = "!";
+
+function readVariable(word: ShellWord) {
+  if (word.kind !== "expansion") {
+    return;
+  }
+
+  const match = /^\$(?:(?<bare>\w+|!)|\{(?<braced>\w+|!)\})$/.exec(
+    word.source.replace(/^"(.*)"$/s, "$1"),
+  );
+
+  return match?.groups?.bare ?? match?.groups?.braced;
+}
+
+function holdsStartedProcess(
+  name: string,
+  assignments: readonly ShellAssignment[],
+) {
+  const values = assignments
+    .filter((assignment) => assignment.name === name)
+    .map(({ value }) => value)
+    .filter((value) => readShellLiteral(value) !== "");
+
+  return (
+    values.length > 0 &&
+    values.every((value) => readVariable(value) === startedProcess)
+  );
+}
+
+function isSingleProcess(
+  word: ShellWord,
+  assignments: readonly ShellAssignment[],
+) {
+  const variable = readVariable(word);
+
+  if (variable !== undefined) {
+    return (
+      variable === startedProcess || holdsStartedProcess(variable, assignments)
+    );
   }
 
   return /^(?:[1-9]\d*|%.+)$/.test(readShellLiteral(word) ?? "");
 }
 
-function findKillTrap(args: readonly ShellWord[]) {
+function findKillTrap(
+  args: readonly ShellWord[],
+  _program: string,
+  assignments: readonly ShellAssignment[],
+) {
   const start = findKillOperandsStart(args);
 
   if (start === undefined) {
@@ -98,7 +139,7 @@ function findKillTrap(args: readonly ShellWord[]) {
   }
 
   const target = args.slice(start).find((word) => {
-    return !isSingleProcess(word);
+    return !isSingleProcess(word, assignments);
   });
 
   if (target === undefined) {
@@ -107,7 +148,28 @@ function findKillTrap(args: readonly ShellWord[]) {
 
   const source = readShellText(target);
 
-  return `\`kill ${source}\` may signal processes you did not start, apps included: name each process by its PID, such as \`$!\`, or let the tool's timeout end a hung command`;
+  return `\`kill ${source}\` may signal processes you did not start, apps included: name each process you started by its PID, \`$!\` or a variable this same command only assigns from it, as in \`pid=$!; kill "$pid"\`, or let the tool's timeout end a hung command`;
+}
+
+const signalPrograms = new Set(["kill", "killall", "pkill"]);
+
+// @debt the BSD options of `xargs` taking a value are listed by hand, so a GNU long option's separate value reads as the program
+const xargsValueOption = /^-[^EIJLPRSadns]*[EIJLPRSadns]$/;
+
+function findXargsTrap(args: readonly ShellWord[]) {
+  let index = 0;
+  let text = readShellLiteral(args[index]);
+
+  while (text?.startsWith("-") === true) {
+    index += xargsValueOption.test(text) ? 2 : 1;
+    text = readShellLiteral(args[index]);
+  }
+
+  const program = readShellProgram(args[index]);
+
+  if (program !== undefined && signalPrograms.has(program)) {
+    return `\`xargs ${program}\` signals whatever it reads, processes you did not start and apps included: signal only a process you started, with \`kill <pid>\`, or \`pid=$!; kill "$pid"\` in the command starting it`;
+  }
 }
 
 function skipPnpmOptions(args: readonly ShellWord[], start: number) {
@@ -151,6 +213,7 @@ function refusePatternSignal(program: string) {
 type ProgramTrapFinder = (
   args: readonly ShellWord[],
   program: string,
+  assignments: readonly ShellAssignment[],
 ) => string | undefined;
 
 const programTraps: Record<TrappedProgram, ProgramTrapFinder> = {
@@ -166,12 +229,14 @@ const programTraps: Record<TrappedProgram, ProgramTrapFinder> = {
   },
 };
 
-const programTrapFinders = new Map<string, ProgramTrapFinder>(
-  Object.entries(programTraps),
-);
+const programTrapFinders = new Map<string, ProgramTrapFinder>([
+  ...Object.entries(programTraps),
+  ["xargs", findXargsTrap],
+]);
 
 function findCommandTrap(
   { words }: ShellCommand,
+  assignments: readonly ShellAssignment[],
   binaryTraps: readonly BinaryTrapFinder[],
 ) {
   for (const word of words) {
@@ -190,7 +255,7 @@ function findCommandTrap(
   }
 
   if (program !== "pnpm") {
-    return programTrapFinders.get(program)?.(args, program);
+    return programTrapFinders.get(program)?.(args, program, assignments);
   }
 
   const binary = readPnpmBinary(args);
@@ -214,9 +279,9 @@ function findCommandTrap(
 
 /**
  * Finds the first shell trap the Bash `command` falls into under zsh on macOS,
- * `npx`, `npm`, a `metalbrain` argument the shell expands, a signal beyond one
- * PID and those `binaryTraps` find included, returning its fix or `undefined`.
- * A command that is no valid Bash is a trap.
+ * `npx`, `npm`, a `metalbrain` argument the shell expands, a signal to unproven
+ * processes and those `binaryTraps` find included, returning its fix or
+ * `undefined`. A command that is no valid Bash is a trap.
  */
 export function findShellTrap(
   command: string,
@@ -236,8 +301,12 @@ export function findShellTrap(
     return unreadable;
   }
 
+  const assignments = commands.flatMap((shellCommand) => {
+    return shellCommand.assignments;
+  });
+
   for (const shellCommand of commands) {
-    const trap = findCommandTrap(shellCommand, binaryTraps);
+    const trap = findCommandTrap(shellCommand, assignments, binaryTraps);
 
     if (trap !== undefined) {
       return trap;

@@ -350,6 +350,18 @@ entries:
     title: Whether the gate and metalbrain commands work inside the Claude Code Bash sandbox is unknown
     why: The sandbox would confine agents to the project at little cost, but its documentation says GPG-signed commits and gh fail inside it
     want: Projects get tested sandbox settings, with the commands that must run outside it
+    facts:
+      - settings-reference scopes `sandbox` keys to any settings file; sandbox-reference names only user and local files; read 2026-12-29
+      - "`sandbox.allowUnsandboxedCommands: false` stops the rerun outside the sandbox; excluded commands still run outside, sandbox-setup documentation, read 2026-12-29"
     leads:
       - Claude Code sandbox-troubleshooting documentation, read 2026-12-29, lists GPG signing, gh, localhost and .git/config failures
     created: 2026-12-29T15:47:03Z
+  - id: BL-bf60b9
+    title: The shell guard misses kills run through a wrapper or a nested shell
+    sites:
+      - src/runtimes/operations/findShellTrap.ts
+    want: Kills behind sudo, env, command, eval, trap, sh -c or xargs sh -c are judged as direct ones
+    facts:
+      - findShellTrap passes sudo pkill node, env kill -9 -1, eval, bash -c and xargs -I{} sh -c kills, run 2026-12-29 after BL-8f75b3's change
+      - A variable assigned from $! then rebound by read or a for loop also passes, run 2026-12-29
+    created: 2026-12-29T16:12:51Z

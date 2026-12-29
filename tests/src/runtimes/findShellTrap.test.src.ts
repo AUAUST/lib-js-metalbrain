@@ -45,6 +45,31 @@ describe("findShellTrap", () => {
     ["kill of every process", "kill -9 -1", "PID"],
     ["kill of a process group", "kill -s TERM -- -4242", "PID"],
     ["kill of what pgrep finds", "kill $(pgrep -f vitest)", "PID"],
+    ["kill of an unassigned variable", "kill -9 $PIDS", "pid=$!"],
+    ["kill of the parent process", "kill $PPID", "pid=$!"],
+    [
+      "kill of a variable holding what pgrep finds",
+      'pids=$(pgrep node); kill "$pids"',
+      "pid=$!",
+    ],
+    [
+      "kill of a variable also assigned otherwise",
+      'pid=$(cat x.pid); sleep 9 & pid=$!; kill "$pid"',
+      "pid=$!",
+    ],
+    [
+      "kill in a loop over found processes",
+      "pgrep node | while read -r p; do kill $p; done",
+      "pid=$!",
+    ],
+    ["xargs kill", "pgrep node | xargs kill -9", "pid=$!"],
+    [
+      "xargs with options",
+      "lsof -ti :3000 | xargs -0rn 1 -I{} -P4 /bin/kill {}",
+      "pid=$!",
+    ],
+    ["xargs pkill", "xargs pkill < names", "pid=$!"],
+    ["xargs killall", "echo node | xargs killall", "pid=$!"],
   ])("refuses %s", (_case, command, fix) => {
     expect(findShellTrap(command)).toContain(fix);
   });
@@ -73,6 +98,16 @@ describe("findShellTrap", () => {
     ],
     ["an expansion outside metalbrain", 'gh issue view "$n"'],
     ["kill of a started process", "sleep 9 & kill $!"],
+    [
+      "kill of a variable holding a started process",
+      'sleep 9 & pid=$!; sleep 1; kill -TERM "$pid" 2>/dev/null; kill -9 ${pid}',
+    ],
+    [
+      "kill in a function of a process started later",
+      'stop() { local code=$?; kill "$pid"; }; pid=; trap stop EXIT; sleep 9 & pid="$!"',
+    ],
+    ["kill with a variable signal", "sleep 9 & kill -$signal $!"],
+    ["xargs searching for kill", "ls | xargs -n 1 grep kill"],
     ["kill of numbered processes", "kill -9 4242 4243"],
     ["kill of a job", "kill -s INT %1"],
     ["kill listing signals", "kill -l"],

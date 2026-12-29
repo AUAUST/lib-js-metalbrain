@@ -39,3 +39,11 @@ entries:
     leads:
       - About 550 of 3,572 logged shell commands look like file writes, by text patterns, 2026-12-28, .ai/stats
     created: 2026-12-28T20:38:05Z
+  - id: DS-ea8bc0
+    subject: auto mode rules written by metalbrain
+    need: refusing deletions outside the project, kills of foreign processes and full project copies
+    reason: committed settings cannot carry them, and built-in rules cover the first two
+    facts:
+      - Claude Code reads `autoMode` from user and managed settings or `--settings`, never project files; auto-mode-config documentation, read 2026-12-29
+      - "`claude auto-mode defaults` of 2.1.358 lists Irreversible Local Destruction and Interfere With Workloads in soft_deny"
+    created: 2026-12-29T15:58:43Z

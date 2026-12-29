@@ -11,3 +11,9 @@ entries:
     why: the rules reach those repositories only at their upgrade
     owner: .changeset/transfer-texts.md
     created: 2026-12-29T13:20:17Z
+  - id: PD-d57c39
+    subject: instruction on filling scratch copies
+    what: dispatch one writer so agents fill project copies through scratch create, not by copying whole folders
+    why: needs the option landed and the user consent, asked once at the end
+    owner: BL-b41a26
+    created: 2026-12-29T16:00:59Z

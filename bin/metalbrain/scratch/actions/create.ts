@@ -10,10 +10,15 @@ import type { CommandHost } from "#workflows/commands";
 export default async function (
   host: CommandHost,
   parent: string,
-  { outside }: { outside?: string | undefined },
+  {
+    outside,
+    from,
+  }: { outside?: string | undefined; from?: string | undefined },
 ): Promise<void> {
-  if (parent.trim() === "" || outside?.trim() === "") {
-    throw new Error("The parent directory and the reason cannot be empty");
+  if ([parent, outside, from].some((value) => value?.trim() === "")) {
+    throw new Error(
+      "The parent directory, the reason and the project cannot be empty",
+    );
   }
 
   const project = await host.loadProject(
@@ -31,13 +36,22 @@ export default async function (
   const {
     id,
     copy,
+    skipped,
   } = await createScratchCopy(await project.loadStatsDirectory(), {
     parent: resolve(parent),
     session,
     outside,
+    from: from === undefined ? undefined : resolve(from),
   });
 
   getRunContext().reporter.log(
-    `${copy.path}\n\nOnce done with it: metalbrain scratch remove ${id}`,
+    [
+      copy.path,
+      ...(skipped.length === 0
+        ? []
+        : ["", `Left out, as nested repositories: ${skipped.join(", ")}`]),
+      "",
+      `Once done with it: metalbrain scratch remove ${id}`,
+    ].join("\n"),
   );
 }

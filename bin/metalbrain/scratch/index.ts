@@ -19,7 +19,7 @@ export function createScratch(host: CommandHost): CommandDeclaration {
     subcommands: [
       command({
         name: "create",
-        description: "Create an empty directory for a trial, to fill with the least it needs, and record that this session owns it; print its path and the ID removing it takes, shown only then.",
+        description: "Create a directory for a trial, empty or filled with --from, and record that this session owns it; print its path and the ID removing it takes, shown only then. Refuses a volume with less than 10 GB free.",
         annotations: [
           helpNotes({
             consider: "Before copying, cloning, packing or installing a project for a trial.",
@@ -37,6 +37,12 @@ export function createScratch(host: CommandHost): CommandDeclaration {
             type: "string",
             placeholder: "reason",
             description: "why it cannot be in the session's scratchpad, which the command cannot tell apart",
+          }),
+          option({
+            name: "from",
+            type: "string",
+            placeholder: "directory",
+            description: "project directory to fill it from, with the files Git tracks or would track, uncommitted changes included, never ignored files, nested repositories nor `.git`; takes almost no disk space where the volume clones files",
           }),
         ],
         async action() {

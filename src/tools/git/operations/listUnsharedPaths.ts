@@ -8,12 +8,9 @@ import { gitDirectory } from "#tools/git/constants";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { createIgnoreMatcher } from "#tools/git/utils/createIgnoreMatcher.ts";
 import { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
+import { splitNul } from "#tools/git/utils/splitNul.ts";
 import { findCheckout } from "#tools/git/worktrees";
 import type { Directory, Globs } from "#types";
-
-function splitNul(output: string): string[] {
-  return output.split("\0").filter((entry) => entry !== "");
-}
 
 async function isSymbolicLink(path: string): Promise<boolean> {
   try {

@@ -10,7 +10,10 @@ export { resolveScratchRecord } from "#tools/scratch/utils/resolveScratchRecord.
 // @end
 
 // @barrel operations
+export { checkFreeSpace } from "#tools/scratch/operations/checkFreeSpace.ts";
 export { checkScratchCopy } from "#tools/scratch/operations/checkScratchCopy.ts";
+export { cloneFiles } from "#tools/scratch/operations/cloneFiles.ts";
+export { copyProjectFiles } from "#tools/scratch/operations/copyProjectFiles.ts";
 export { createScratchCopy } from "#tools/scratch/operations/createScratchCopy.ts";
 export { findUnsavedWork } from "#tools/scratch/operations/findUnsavedWork.ts";
 export { listDependentWorktrees } from "#tools/scratch/operations/listDependentWorktrees.ts";

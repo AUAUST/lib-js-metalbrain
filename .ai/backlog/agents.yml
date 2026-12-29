@@ -336,16 +336,6 @@ entries:
     related:
       - BL-9f7733
     created: 2026-12-29T13:20:02Z
-  - id: BL-b41a26
-    title: Agents fill scratch copies with plain copies that take their full size on disk
-    sites:
-      - src/tools/scratch
-      - bin/metalbrain/scratch/actions/create.ts
-    why: scratch create only makes an empty directory; nothing steers its filling or checks free space
-    want: A copy is filled by APFS clone where the volume allows it, and creation refuses below a free-space floor
-    facts:
-      - On APFS, cp -Rc of a 300 MB directory used 0 MB and cp -R used 299 MB, measured 2026-12-29
-    created: 2026-12-29T15:47:00Z
   - id: BL-103ed6
     title: Whether the gate and metalbrain commands work inside the Claude Code Bash sandbox is unknown
     why: The sandbox would confine agents to the project at little cost, but its documentation says GPG-signed commits and gh fail inside it

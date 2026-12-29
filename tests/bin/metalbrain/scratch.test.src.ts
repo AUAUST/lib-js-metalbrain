@@ -1,13 +1,19 @@
 import {
+  chmodSync,
   cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
+  readFileSync,
+  readlinkSync,
   renameSync,
+  rmSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import type { statfs } from "node:fs/promises";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -19,6 +25,25 @@ import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
+
+const volume = vi.hoisted(() => {
+  return { free: Infinity };
+});
+
+vi.mock("node:fs/promises", async (importOriginal) => {
+  const original = await importOriginal<{ statfs: typeof statfs }>();
+
+  return {
+    ...original,
+    async statfs(path: string) {
+      return {
+        ...(await original.statfs(path)),
+        bavail: volume.free,
+        bsize: 1,
+      };
+    },
+  };
+});
 
 async function runScratch(...args: string[]): Promise<string> {
   const {
@@ -43,17 +68,16 @@ async function createCopy(...options: string[]) {
 
   const { root: parent } = createTemporaryProject();
 
-  const [
-    path = "",
-    ,
-    last = "",
-  ] = (await runScratch("create", parent, ...options)).split("\n");
+  const output = await runScratch("create", parent, ...options);
+
+  const [path = ""] = output.split("\n");
 
   return {
     project,
     parent,
     path,
-    id: last.split(" ").at(-1) ?? "",
+    id: output.split(" ").at(-1) ?? "",
+    output,
   };
 }
 
@@ -65,6 +89,8 @@ async function previewStamp(id: string): Promise<string> {
 
 describe("metalbrain scratch", { timeout: binaryTimeout }, () => {
   beforeEach(() => {
+    volume.free = 10_000_000_000;
+
     vi.stubEnv("CLAUDE_CODE_SESSION_ID", "mine");
 
     for (const name of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"]) {
@@ -103,6 +129,93 @@ describe("metalbrain scratch", { timeout: binaryTimeout }, () => {
     expect(readdirSync(parent)).toEqual([]);
     expect(outside.read("kept.txt")).toBe("kept");
     expect(await runScratch("list")).toBe("No scratch copy recorded");
+  });
+
+  test("fills a copy with the files Git tracks or would track, as they are on disk", async () => {
+    const source = createCheckout("AUAUST/source", {
+      ".gitignore": ".env\nnode_modules\n",
+      ".env": "secret",
+      "node_modules/x/index.js": "",
+      "src/deep/a.ts": "committed",
+      "src/run.sh": "",
+      "gone.ts": "",
+    });
+
+    const { root } = source;
+
+    chmodSync(join(root, "src/run.sh"), 0o755);
+    symlinkSync("src/deep", join(root, "link"));
+    runGit(root, "add", "-A");
+    commitIn(root, "files");
+
+    writeFileSync(join(root, "src/deep/a.ts"), "changed");
+    writeFileSync(join(root, "src/new é.ts"), "untracked");
+    rmSync(join(root, "gone.ts"));
+    mkdirSync(join(root, "nested"));
+    runGit(join(root, "nested"), "init", "--quiet");
+
+    const { path, id, output } = await createCopy("--from", root);
+
+    expect(readdirSync(path).toSorted()).toEqual([".gitignore", "link", "src"]);
+
+    expect(readdirSync(join(path, "src")).toSorted()).toEqual([
+      "deep",
+      "new é.ts",
+      "run.sh",
+    ]);
+
+    expect(readFileSync(join(path, "src/deep/a.ts"), "utf-8")).toBe("changed");
+    expect(readlinkSync(join(path, "link"))).toBe("src/deep");
+    expect(statSync(join(path, "src/run.sh")).mode & 0o111).toBe(0o111);
+
+    expect(output).toContain("nested repositories: nested/");
+
+    writeFileSync(join(path, "src/deep/a.ts"), "trial");
+
+    expect(source.read("src/deep/a.ts")).toBe("changed");
+    expect(await runScratch("remove", id)).not.toContain("Unsaved");
+  });
+
+  test("leaves neither directory nor record when filling fails", async () => {
+    const { parent, path } = await createCopy();
+
+    const { root: plain } = createTemporaryProject({ "a.txt": "a" });
+
+    const { root: unreadable } = createCheckout("AUAUST/unreadable", {
+      "a.txt": "a",
+      "b.txt": "b",
+    });
+
+    chmodSync(join(unreadable, "b.txt"), 0o000);
+
+    for (const [source, reason] of [
+      [plain, "not a git repository"],
+      [unreadable, "EACCES"],
+    ] as const) {
+      await expect(
+        runScratch("create", parent, "--from", source),
+      ).rejects.toThrow(reason);
+    }
+
+    expect(readdirSync(parent).map((name) => join(parent, name))).toEqual([
+      path,
+    ]);
+
+    expect((await runScratch("list")).match(/scratch-/g)).toHaveLength(1);
+  });
+
+  test("refuses a volume whose free space is below the floor", async () => {
+    const { parent, project } = await createCopy();
+
+    volume.free = 9_900_000_000;
+
+    for (const options of [[], ["--from", project.root]]) {
+      await expect(runScratch("create", parent, ...options)).rejects.toThrow(
+        /9\.9 GB free, below the 10 GB/,
+      );
+    }
+
+    expect(readdirSync(parent)).toHaveLength(1);
   });
 
   test("refuses a copy of another session, and one no record holds", async () => {

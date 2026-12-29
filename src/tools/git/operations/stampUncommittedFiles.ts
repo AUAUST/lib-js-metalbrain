@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { isMissingError } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
+import { splitNul } from "#tools/git/utils/splitNul.ts";
 import type { Directory, File } from "#types";
 
 const statusPrefix = "XY ".length;
@@ -39,10 +40,7 @@ export async function stampUncommittedFiles(
     "--untracked-files=all",
   ]);
 
-  const files = output
-    .split("\0")
-    .filter((entry) => entry !== "")
-    .map((entry) => entry.slice(statusPrefix));
+  const files = splitNul(output).map((entry) => entry.slice(statusPrefix));
 
   return Object.fromEntries(
     await Promise.all(

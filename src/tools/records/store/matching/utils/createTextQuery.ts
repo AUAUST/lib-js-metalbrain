@@ -12,7 +12,6 @@ import { weighLeaf } from "#tools/records/store/matching/utils/weighLeaf.ts";
 import type {
   Matcher,
   PreparedDocuments,
-  QueryLeaf,
   QueryNode,
 } from "#tools/records/store/matching/types";
 
@@ -22,14 +21,20 @@ const identifierMark = /[/._\-#]/u;
 const sentencePunctuation = /^[("'[{]+|[)"'\]},.;:!?]+$/gu;
 const minimumWordLength = 3;
 
+function listTerms(token: string) {
+  return prepareText(token)
+    .words.filter(({ value }) => {
+      return value.length >= minimumWordLength && !stopwords.has(value);
+    })
+    .map(({ value }) => createLiteralLeaf("term", value));
+}
+
 /**
  * Raw `text`'s leaves: backtick spans and tokens holding `/`, `.`, `_`, `-`
  * or `#` as phrases, other words as terms, but stopwords and words under
  * three characters.
  */
 function listLeaves(text: string) {
-  const leaves: QueryLeaf[] = [];
-
   const spans = Array.from(text.matchAll(backtickSpan), (match) => {
     return match[1] ?? "";
   });
@@ -41,35 +46,16 @@ function listLeaves(text: string) {
       return token.replaceAll(sentencePunctuation, "");
     });
 
-  for (const span of spans) {
-    const leaf = createLiteralLeaf("phrase", span);
+  const words = tokens.flatMap((token) => {
+    return identifierMark.test(token)
+      ? createLiteralLeaf("phrase", token)
+      : listTerms(token);
+  });
 
-    if (leaf != null) {
-      leaves.push(leaf);
-    }
-  }
-
-  for (const token of tokens) {
-    if (identifierMark.test(token)) {
-      const leaf = createLiteralLeaf("phrase", token);
-
-      if (leaf != null) {
-        leaves.push(leaf);
-      }
-
-      continue;
-    }
-
-    for (const { value } of prepareText(token).words) {
-      const leaf = value.length < minimumWordLength || stopwords.has(value)
-        ? undefined
-        : createLiteralLeaf("term", value);
-
-      if (leaf != null) {
-        leaves.push(leaf);
-      }
-    }
-  }
+  const leaves = [
+    ...spans.map((span) => createLiteralLeaf("phrase", span)),
+    ...words,
+  ].filter((leaf) => leaf != null);
 
   const seen = new Set<string>();
 

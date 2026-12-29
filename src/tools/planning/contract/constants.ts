@@ -74,15 +74,13 @@ export const pendingPlanningSections = freeze([
 // @debt the skeleton hints restate what the issue-drafts rule defines for each section, two sources an edit to either can split
 const factsHint = "Facts only for inputs this issue's work and its sub-issues' rest on that hold without a commit, date or session and whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
 
-function createLeadsHint(work: string) {
-  return `Leads only for statements steering ${work} that need a commit, date or session to hold, and suspicions marked as such, to check or weigh, never binding: code beside the work or supporting it, never the code it acts on, which **Context** holds; each naming where and when it was observed or what raised it, and what it bears on; delete it otherwise.`;
-}
+const leadsHintScope = "that need a commit, date or session to hold, and suspicions marked as such, to check or weigh, never binding: code beside the work or supporting it, never the code it acts on, which **Context** holds; each naming where and when it was observed or what raised it, and what it bears on; delete it otherwise.";
 
 const decisionsHint = "Decisions only for choices binding this issue's work and every issue below it that no ancestor settles; delete it otherwise.";
 
 const itemEntryHints = freeze({
   [factsSection]: factsHint,
-  [leadsSection]: createLeadsHint("this issue's work"),
+  [leadsSection]: `Leads only for statements steering this issue's work ${leadsHintScope}`,
   [assumptionsSection]: "Assumptions only for what this issue's direction, its reach, home and design, rests on unverified, each with what was read and what it bears on, for its worker to check; delete it otherwise.",
   [decisionsSection]: decisionsHint,
 } as const);
@@ -97,24 +95,19 @@ const problemParentForbidden = freeze({
   Fix: "**Fix** on a parent belongs to the sub-issue applying it: move it there.",
 });
 
-function createParentShapes(forbidden: Readonly<Record<string, string>> = {}) {
-  return [
-    freeze({
-      summary: "with sub-issues and **Housekeeping**",
-      audience: "orchestrator",
-      when: freeze({ subIssues: true, section: housekeepingSection }),
-      required: freeze(["Context", "Done when"] as const),
-      forbidden: freeze({ ...forbidden, Tests: housekeepingTests }),
-    } as const),
-    freeze({
-      summary: "with sub-issues",
-      audience: "worker",
-      when: freeze({ subIssues: true }),
-      required: freeze(["Context", "Done when"] as const),
-      forbidden,
-    } as const),
-  ] as const;
-}
+const housekeepingParentShape = freeze({
+  summary: "with sub-issues and **Housekeeping**",
+  audience: "orchestrator",
+  when: freeze({ subIssues: true, section: housekeepingSection }),
+  required: freeze(["Context", "Done when"] as const),
+} as const);
+
+const parentShape = freeze({
+  summary: "with sub-issues",
+  audience: "worker",
+  when: freeze({ subIssues: true }),
+  required: freeze(["Context", "Done when"] as const),
+} as const);
 
 export const issueContracts = freeze({
   task: freeze({
@@ -133,7 +126,11 @@ export const issueContracts = freeze({
       questionsSection,
     ] as const),
     shapes: freeze([
-      ...createParentShapes(),
+      freeze({
+        ...housekeepingParentShape,
+        forbidden: freeze({ Tests: housekeepingTests }),
+      }),
+      freeze({ ...parentShape, forbidden: freeze({}) }),
       freeze({
         summary: "without sub-issues",
         audience: "worker",
@@ -166,7 +163,14 @@ export const issueContracts = freeze({
       questionsSection,
     ] as const),
     shapes: freeze([
-      ...createParentShapes(problemParentForbidden),
+      freeze({
+        ...housekeepingParentShape,
+        forbidden: freeze({
+          ...problemParentForbidden,
+          Tests: housekeepingTests,
+        }),
+      }),
+      freeze({ ...parentShape, forbidden: problemParentForbidden }),
       freeze({
         summary: "with **Fix**",
         audience: "worker",
@@ -216,7 +220,7 @@ export const issueContracts = freeze({
     ] as const),
     hints: freeze({
       [factsSection]: "Facts only for inputs its sub-issues' work rests on that hold without a commit, date or session and whatever any decision says, beyond its ancestors' facts, each holding for every issue below; delete it otherwise.",
-      [leadsSection]: createLeadsHint("its sub-issues' work"),
+      [leadsSection]: `Leads only for statements steering its sub-issues' work ${leadsHintScope}`,
       [assumptionsSection]: "Assumptions only for what its sub-issues' work rests on unverified, each with what was read and what it bears on, for their workers to check; delete it otherwise.",
       [decisionsSection]: "Decisions only for choices binding every sub-issue that the plan does not settle; delete it otherwise.",
     } as const),
@@ -253,7 +257,7 @@ export const issueContracts = freeze({
     ] as const),
     hints: freeze({
       [factsSection]: "Facts only for inputs this tree's work rests on that hold without a commit, date or session and whatever any decision says, each holding for every issue below; delete it otherwise.",
-      [leadsSection]: createLeadsHint("this tree's work"),
+      [leadsSection]: `Leads only for statements steering this tree's work ${leadsHintScope}`,
       [assumptionsSection]: "Assumptions only for what this tree's work rests on unverified, each with what was read and what it bears on, for its workers to check; delete it otherwise.",
     } as const),
     modelsAfter: roadmapSection,

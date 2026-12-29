@@ -49,6 +49,7 @@ taps:
   - {id: FR-0bf253, at: 2026-12-29T17:24:13Z, note: web-fetch dispatch refused without a Thoroughness line}
   - {id: FR-c06baa, at: 2026-12-29T17:32:49Z, note: "met again reducing the command instructions, 2026-12-29"}
   - {id: FR-9a2b07, at: 2026-12-29T17:51:17Z, note: "again on ^0.6.5, 2026-12-29"}
+  - {id: FR-749c7f, at: 2026-12-29T18:08:07Z, note: "configExtensions.test.src.ts too, at load 73, 2026-12-29"}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -605,3 +606,8 @@ entries:
     tried: gate --worktree in the sandbox
     stopped: 70 tests failed to sign; runGit now disables signing
     created: 2026-12-29T17:51:28Z
+  - id: FR-6bafe5
+    subject: engrenage refuses new suppressions from agents
+    tried: suppressing the errors of rules added by engrenage 0.39.0, as the user allowed
+    stopped: the gate accepts none, even on an upgrade; left the commit to the user
+    created: 2026-12-29T18:01:31Z

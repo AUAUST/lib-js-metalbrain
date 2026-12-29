@@ -1,0 +1,9 @@
+purpose: "Local conventions and linting: rules, their suppressions and limits."
+entries:
+  - id: BL-77c334
+    title: Functions over the complexity and private-function limits are suppressed
+    sites:
+      - eslint-suppressions.json
+    why: "engrenage 0.39.0 brought both limits: 14 complexity and 24 private-function errors, 2026-12-29"
+    done: eslint-suppressions.json holds neither rule
+    created: 2026-12-29T18:01:15Z

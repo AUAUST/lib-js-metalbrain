@@ -22,6 +22,10 @@ function createFragment({ directives }: GeneratedRule): string {
     .join("\n\n");
 }
 
+function renderHeader({ paths }: DirectoryDescription | GeneratedRule): string {
+  return paths === undefined ? "" : `---\n${stringify({ paths })}---\n\n`;
+}
+
 /**
  * Writes the rules and directory descriptions the given generators return, and
  * removes the installed ones none returns any more.
@@ -70,11 +74,7 @@ export async function writeGeneratedRules({
         ? rule.text
         : await renderer.render(createFragment(rule), file);
 
-      const header = rule.paths === undefined
-        ? ""
-        : `---\n${stringify({ paths: rule.paths })}---\n\n`;
-
-      await filesystem.write(file, `${header}${body.trim()}\n`);
+      await filesystem.write(file, `${renderHeader(rule)}${body.trim()}\n`);
 
       written.add(file);
     }

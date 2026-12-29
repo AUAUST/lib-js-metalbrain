@@ -17,7 +17,6 @@ entries:
   - id: BL-5c4e8a
     title: Tests set up git repositories and identities by hand
     sites:
-      - tests/bin/metalbrain/hook/claude/stop.test.ts:28
       - tests/bin/metalbrain/backlog.test.src.ts:603
       - tests/bin/metalbrain/tap.test.src.ts:154
       - tests/src/tools/planning/contract/issueTree.test.src.ts:282

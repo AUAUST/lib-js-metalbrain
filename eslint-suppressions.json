@@ -1,0 +1,183 @@
+{
+  "src/foundation/shell/operations/parseShell.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/harnesses/claude/hooks/operations/logToolCall.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/harnesses/claude/operations/syncHooks.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/hooks/utils/parseModelFacts.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/instructions/form/operations/findDefinitionViolations.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/instructions/operations/collectContributors.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/instructions/operations/createInstructionRegistry.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/instructions/operations/refuseFileClashes.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/instructions/operations/removeReferenceBlock.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/instructions/operations/settleWordCaps.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/instructions/operations/syncFrontmatter.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/instructions/utils/createPathResolver.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/runtimes/operations/findShellTrap.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/runtimes/operations/installProjectInstructions.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/runtimes/utils/formatAgentRuns.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/git/operations/listUnsharedPaths.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/github/operations/fetchGithubSnapshot.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/operations/fetchIssueTree.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/operations/parseDirectIssueCalls.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 2
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/operations/parseGithubCommand.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/utils/checkEntrySections.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/utils/formatIssueTreeCheck.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/utils/readApiRequest.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/contract/utils/renderPlanningSheet.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/drafts/operations/publishIssues.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/drafts/utils/canonicalizeManifest.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/drafts/utils/createManifestSchema.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/reads/factories/createIssueCache.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/planning/reads/operations/refreshIssue.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/records/kinds/utils/formatRecordDetailTree.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/records/store/matching/utils/matchTiered.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/records/store/matching/utils/parseQuery.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/records/store/operations/findRecordViolations.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/records/store/operations/setRecordWaits.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "tests/src/tools/planning/drafts/publish.test.src.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  }
+}

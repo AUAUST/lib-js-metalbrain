@@ -1,5 +1,23 @@
 # @auaust/metalbrain
 
+## 0.6.5
+
+### Patch Changes
+
+- Change `metalbrain sync` to turn on Claude Code's Bash sandbox in `.claude/settings.json`: agents' shell commands write only in the project and temporary folders, and signal no process outside; what the project sets under `sandbox` stays. To turn it off, set `sandbox.enabled` to `false` there. On each machine whose pnpm differs from the one a project pins, run `pnpm config set --global store-dir <store>` once, `<store>` being what `pnpm store path` prints outside the sandbox, without its trailing `/v<n>`: pnpm otherwise loses its store inside the sandbox, and each `pnpm` command fails after about 70 seconds (b920fed6a)
+- Change the commands sync excludes from that sandbox, `git commit`, `gh` and the `metalbrain` ones reaching GitHub, Claude or its settings, to need a Bash call of their own: chained or piped, they stay inside, where `git add … && git commit …` fails to sign (b920fed6a)
+- Add `claudeSandbox`, on by default, whose `false` makes sync leave the `sandbox` settings as found (b920fed6a)
+- Change `metalbrain sync` to make Claude Code run agents' shell commands in Bash, setting `CLAUDE_CODE_SHELL` to `bash` under `env` in `.claude/settings.json` unless the project sets it: the first `bash` on `PATH` runs them, 3.2 on a macOS without another, and the aliases and functions of `.zshrc` no longer load. A session already open keeps its shell until restarted (a803b78bc)
+- Add `claudeBash`, on by default, whose `false` makes sync leave the `env` settings as found (a803b78bc)
+- Change the shell guard to let words starting with `=` through where Claude Code runs commands in Bash (a803b78bc)
+- Fix the guards missing a command held in a variable or loop word that Bash splits, as in `c="kill -9 -1"; $c`, and `kill` signals left unquoted, as in `kill -$signal`: write `kill -"$signal"` (a803b78bc)
+- Change how the shared instructions have agents run commands: written in POSIX sh for macOS's own tools, taken from their context or from help read whole, bounded in output, without `cd`, and each deletion, commit, sync, dispatch or GitHub command alone in its call. Every role grows by 142 words (7ce2ea556)
+- Change the shared instructions to have agents run nothing for the load it creates, show a failure depending on timing by a test controlling it, and raise a time limit only for the test or hook measured to need it (7ce2ea556)
+- Change the shared instructions to state the fields each record command takes, and to fill scratch copies with `metalbrain scratch create --from` (7ce2ea556)
+- Add `metalbrain scratch create --from <directory>`, filling the copy with the files Git tracks or would track, cloned copy-on-write where the volume allows it (45da39f5e)
+- Change `metalbrain scratch create` to refuse a volume with less than 10 GB free (45da39f5e)
+- Change the shell guard to refuse a `kill` whose targets come from `xargs`, or from a variable the command does not assign from `$!` (4121bc135)
+
 ## 0.6.4
 
 ### Patch Changes

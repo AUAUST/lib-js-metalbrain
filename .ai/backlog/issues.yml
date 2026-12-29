@@ -302,3 +302,12 @@ entries:
     leads:
       - One dispatch ran `gh auth` three times, about 170 ms each, seemingly at once (`metalbrain agents hooks --all`, 2026-12-29)
     created: 2026-12-29T00:39:59Z
+  - id: BL-e13ef6
+    title: A repository registered in another letter case than `origin` is registered twice
+    sites:
+      - src/workflows/commands/utils/registerRepositories.ts
+    why: "`registerRepositories` compares names exactly, every other comparison without case."
+    done: one entry, under the configured short name, whatever the case
+    related:
+      - BL-e25ae9
+    created: 2026-12-29T00:44:43Z

@@ -1,8 +1,8 @@
 entries:
   - id: PD-68e8ba
-    subject: what the 0.6.2 upgrade leaves of the depop release
-    what: move the debugger text on runs to a file read only in runs; then state waits on entries
-    why: "the debugger text goes to the writer at the end of #78"
+    subject: debugger text on runs
+    what: writer moves it to a file read only in runs; then state waits on entries
+    why: "Consented by the user: \"Yes to both\", answering \"Do you agree to limiting only metalbrain's own part, and to moving the debugger's run instructions?\""
     owner: depop skill
     created: 2026-12-26T18:32:51Z
   - id: PD-ab8eb8

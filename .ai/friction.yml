@@ -42,6 +42,7 @@ taps:
   - {id: FR-0aab11, at: 2026-12-28T23:49:21Z, note: zsh expansion of unquoted separators and globs}
   - {id: FR-3a17f1, at: 2026-12-28T23:49:24Z, note: output past the 10k limit}
   - {id: FR-7996d1, at: 2026-12-29T00:29:07Z, note: reading a GitHub issue}
+  - {id: FR-22d304, at: 2026-12-29T00:46:15Z, note: "word lists for wc and a node loop, one passed as one name, one refused by the hook"}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

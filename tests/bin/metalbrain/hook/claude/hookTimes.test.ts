@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHookedProject } from "#tests/helpers/createHookedProject.ts";
@@ -200,12 +200,12 @@ test(
       })}\n`,
     );
 
-    function show(session: string): string {
+    function show(...session: readonly string[]): string {
       const shown = runExecutable(project.root, [
         "metalbrain",
         "agents",
         "hooks",
-        session,
+        ...session,
       ]);
 
       expect(shown.status, shown.output).toBe(0);
@@ -224,6 +224,12 @@ test(
     expect(shown).toContain(
       "PostToolUse lintEdit | lint | host | answered | 3500 | 0 | 200 | 300 | 3000 |",
     );
+
+    vi.stubEnv("CLAUDE_CODE_SESSION_ID", "");
+
+    expect(show()).toContain("PostToolUse lintEdit");
+
+    vi.unstubAllEnvs();
 
     const formerly = show("former");
 

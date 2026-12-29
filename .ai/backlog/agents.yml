@@ -307,3 +307,14 @@ entries:
       - src/harnesses/claude/hooks/operations/answerHook.ts
     want: The user learns of it in the main session, as of a slow hook
     created: 2026-12-29T00:24:11Z
+  - id: BL-c894a4
+    title: The host's check before a run stops holds the agent for seconds
+    sites:
+      - src/harnesses/claude/checks/operations/gateStop.ts
+    why: The one-second limit covers only what metalbrain adds, so nothing tracks this wait (#78, Decision 6)
+    want: The same checks refuse a run in less time, most likely by a change in engrenage
+    leads:
+      - Four recorded calls of 2026-12-28 and 29 took 3.6 to 15.6 s, metalbrain about 0.1 s of each (agents hooks)
+    related:
+      - BL-3d5b9a
+    created: 2026-12-29T00:46:28Z

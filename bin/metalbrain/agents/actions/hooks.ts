@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { getRunContext } from "@auaust/extendo";
 
 import { readClaudeHookDurations } from "#harnesses/claude";
-import { claudeSessionVariable } from "#harnesses/claude/constants";
 import { readHookCalls, type HookCall } from "#hooks";
 import {
+  findAgentSession,
   formatHookAnswers,
   formatHookCalls,
   formatHookCauses,
@@ -89,7 +89,9 @@ export default async function (
   }
 
   const session = (
-    requested ?? process.env[claudeSessionVariable] ?? calls.at(-1)?.session
+    requested ??
+    findAgentSession(await project.loadRuntimes(), process.env) ??
+    calls.at(-1)?.session
   );
 
   const selected = calls.filter((call) => call.session === session);

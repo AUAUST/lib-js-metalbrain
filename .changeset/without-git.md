@@ -9,3 +9,4 @@
 - Fix `planning issue check` failing whole when an issue references a deleted one: it reports the reference as missing
 - Fix GitHub requests sent without a token when `GITHUB_TOKEN` is set empty: the `gh` login's token is used
 - Fix `gh issue new` and `gh issue ls`, which the checks on direct `gh` calls let through: they are refused as `gh issue create` and `gh issue list` are
+- Fix `agents hooks` finding no hook call when `CLAUDE_CODE_SESSION_ID` is set empty: it shows the latest session

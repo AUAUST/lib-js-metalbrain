@@ -81,6 +81,7 @@ agents:
     - BL-88d786
     - BL-946611
     - BL-6c4f4f
+    - BL-c894a4
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -185,6 +186,7 @@ issues:
     - BL-63e295
     - BL-f785f6
     - BL-bf2dbc
+    - BL-e13ef6
 records:
   purpose: The backlog, agent logs and debt markers, their IDs and commands.
   entries:

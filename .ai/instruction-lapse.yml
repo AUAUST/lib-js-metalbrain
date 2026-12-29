@@ -54,3 +54,13 @@ entries:
     happened: depop was installed during the upgrade, then removed once no approval was found
     expected: the user approval is checked before installing a skill
     created: 2026-12-28T23:16:10Z
+  - id: IL-dbb5ef
+    subject: issue read through gh
+    happened: gh issue view in a loop, refused by the hook, by the writer reducing the command instructions
+    expected: planning issue read
+    created: 2026-12-29T17:33:24Z
+  - id: IL-4efc1c
+    subject: unbounded command output
+    happened: writer printed a whole commit diff and several files, 30k and 13k characters in two calls, under the 7ce2ea5 text
+    expected: only the excerpts needed
+    created: 2026-12-29T17:33:26Z

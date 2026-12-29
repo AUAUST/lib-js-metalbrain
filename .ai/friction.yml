@@ -47,6 +47,7 @@ taps:
   - {id: FR-564140, at: 2026-12-29T13:28:40Z, note: unquoted --include glob in zsh}
   - {id: FR-0cab5c, at: 2026-12-29T17:23:02Z, note: "met again by the command instructions writer, 2026-12-29"}
   - {id: FR-0bf253, at: 2026-12-29T17:24:13Z, note: web-fetch dispatch refused without a Thoroughness line}
+  - {id: FR-c06baa, at: 2026-12-29T17:32:49Z, note: "met again reducing the command instructions, 2026-12-29"}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

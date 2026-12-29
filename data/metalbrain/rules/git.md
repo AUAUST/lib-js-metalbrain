@@ -12,7 +12,7 @@ Records: uncommitted changes to the agent log files (agent-records rule), and fi
 - **A task's work settled**, no question on it pending, its checks passing: commit it before ending the turn, unasked, each task in its own commit.
 - **Only records uncommitted**: leave them, across turns, for your next commit; commit them alone only when you send a handoff.
 - **A question on the work pending**: leave it uncommitted, its suggested commit message in your report, unless Writing › Stop records applies.
-- Stage by path, in a call before the commit's, only your changes and the records, whoever wrote them, never naming the records in a commit message or report; a task whose work is the records commits like any other.
+- Stage by path only your changes and the records, whoever wrote them, never naming the records in a commit message or report; a task whose work is the records commits like any other.
 
 <!-- @file .ai/backlog/index.yml -->
 

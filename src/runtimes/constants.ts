@@ -102,8 +102,8 @@ export const trappedPrograms = [
 ] as const;
 
 /**
- * Opening of the words zsh expands as a command path, a shell trap
- * wherever they stand.
+ * Opening of the words zsh expands as a command path, a shell trap wherever they
+ * stand in a command Bash does not run.
  */
 export const commandPathPrefix = "=";
 

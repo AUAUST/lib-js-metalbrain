@@ -26,6 +26,20 @@ async function sync(root: string, settings = false) {
   return source.filesystem.flush();
 }
 
+async function readSynced(key: string, options: string, own?: object) {
+  const project = createProject(options, {
+    [settingsFile]: JSON.stringify({ [key]: own }),
+  });
+
+  await sync(project.root);
+
+  expect(await sync(project.root)).toEqual([]);
+
+  return (JSON.parse(project.read(settingsFile)) as Record<string, unknown>)[
+    key
+  ];
+}
+
 describe("Claude Code's settings", () => {
   test("take metalbrain's entries beside the project's, once", async () => {
     const project = createProject("", {
@@ -166,17 +180,8 @@ describe("Claude Code's settings", () => {
   });
 
   test("turn the sandbox on, keeping what the project sets under it", async () => {
-    async function readSandbox(options: string, sandbox?: object) {
-      const project = createProject(options, {
-        [settingsFile]: JSON.stringify({ sandbox }),
-      });
-
-      await sync(project.root);
-
-      expect(await sync(project.root)).toEqual([]);
-
-      return (JSON.parse(project.read(settingsFile)) as { sandbox?: unknown })
-        .sandbox;
+    function readSandbox(options: string, own?: object) {
+      return readSynced("sandbox", options, own);
     }
 
     expect(await readSandbox("")).toEqual(claudeSandbox);
@@ -197,6 +202,24 @@ describe("Claude Code's settings", () => {
 
     expect(await readSandbox("claudeSandbox: false", own)).toEqual(own);
     expect(await readSandbox("claudeSandbox: false")).toBeUndefined();
+  });
+
+  test("run commands in Bash, keeping what the project sets in env", async () => {
+    function readEnvironment(options: string, own?: object) {
+      return readSynced("env", options, own);
+    }
+
+    const own = { CLAUDE_CODE_SHELL: "/bin/zsh", DEBUG: "1" };
+
+    expect(await readEnvironment("")).toEqual({ CLAUDE_CODE_SHELL: "bash" });
+
+    expect(await readEnvironment("", { DEBUG: "1" })).toEqual({
+      DEBUG: "1",
+      CLAUDE_CODE_SHELL: "bash",
+    });
+
+    expect(await readEnvironment("", own)).toEqual(own);
+    expect(await readEnvironment("claudeBash: false")).toBeUndefined();
   });
 
   test("are created only when asked, unless declined", async () => {

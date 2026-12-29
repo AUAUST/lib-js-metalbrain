@@ -47,6 +47,16 @@ export const claudeBinary = "claude";
  */
 export const claudeSessionVariable = "CLAUDE_CODE_SESSION_ID";
 
+/**
+ * The shell Claude Code runs agents' commands in, by the variable a user or the
+ * settings set, and the value sync writes: a name found on `PATH`, as machines
+ * sharing the settings hold it at different paths.
+ */
+export const claudeShell = {
+  variable: "CLAUDE_CODE_SHELL",
+  value: "bash",
+} as const;
+
 // @debt the kept names guess which `CLAUDE` variables a user configures, as Claude Code documents no split from those it sets for its own session and the processes it starts
 /**
  * Claude Code variables a headless run drops: those under `prefix`, but the
@@ -57,6 +67,7 @@ export const claudeVariables = {
   kept: [
     "CLAUDE_CONFIG_DIR",
     "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CODE_SHELL",
     "CLAUDE_CODE_USE_BEDROCK",
     "CLAUDE_CODE_USE_VERTEX",
     "CLAUDE_CODE_USE_FOUNDRY",

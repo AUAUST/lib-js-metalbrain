@@ -1,5 +1,6 @@
 import { looseObject, optional, parse, string } from "valibot";
 
+import { findCommandShell } from "#harnesses/claude/checks/operations/findCommandShell.ts";
 import { raiseClaudeEvent } from "#harnesses/claude/checks/operations/raiseClaudeEvent.ts";
 import { toHookMoment } from "#harnesses/claude/checks/utils/toHookMoment.ts";
 import { measureHookAnswer, type HookContext, type HookVerdict } from "#hooks";
@@ -62,7 +63,11 @@ export async function guardToolUse(
       return raiseClaudeEvent(
         host,
         "command",
-        { ...moment, command: input.command },
+        {
+          ...moment,
+          command: input.command,
+          shell: findCommandShell(process.env),
+        },
         answers,
         agent === undefined && role === undefined ? undefined : openCall,
       );

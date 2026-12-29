@@ -20,6 +20,10 @@ export interface SourceAgents extends ResolvedAgents {
    */
   readonly claudeSandbox: boolean;
   /**
+   * Whether the Claude Code settings make Bash the shell of agents' commands.
+   */
+  readonly claudeBash: boolean;
+  /**
    * Every file kept local to a checkout beside what Git ignores, in
    * .gitignore syntax.
    */

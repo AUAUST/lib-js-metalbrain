@@ -103,5 +103,8 @@
     "commit": "",
     "pr": "",
     "sessionUrl": false
+  },
+  "env": {
+    "CLAUDE_CODE_SHELL": "bash"
   }
 }

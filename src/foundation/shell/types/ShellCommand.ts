@@ -2,6 +2,10 @@ import type { ShellAssignment } from "#foundation/shell/types/ShellAssignment.ts
 import type { ShellRedirect } from "#foundation/shell/types/ShellRedirect.ts";
 import type { ShellWord } from "#foundation/shell/types/ShellWord.ts";
 
+/**
+ * A simple command, its unquoted variables either left as expansions or
+ * split as Bash does.
+ */
 export interface ShellCommand {
   /**
    * A word with an unquoted glob is a `pattern`; with an unquoted brace expansion,

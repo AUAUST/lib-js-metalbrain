@@ -581,3 +581,8 @@ entries:
     tried: pnpm metalbrain commands in a sandboxed scratch copy
     stopped: pnpm version switch refused after 70 s; set pnpm_config_store_dir
     created: 2026-12-29T16:57:35Z
+  - id: FR-908329
+    subject: hooks in a scratch copy
+    tried: linked node_modules to check the source guards
+    stopped: hooks ran the installed release from node_modules/.bin; linked all but .bin
+    created: 2026-12-29T17:13:10Z

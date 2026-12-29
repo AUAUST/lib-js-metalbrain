@@ -28,10 +28,13 @@ import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError.ts";
 import { hasBraceExpansion } from "#foundation/shell/utils/hasBraceExpansion.ts";
 import { hasTilde } from "#foundation/shell/utils/hasTilde.ts";
 import { isNode } from "#foundation/shell/utils/isNode.ts";
+import { isPattern } from "#foundation/shell/utils/isPattern.ts";
 import { isRebound } from "#foundation/shell/utils/isRebound.ts";
+import { listSplitValues } from "#foundation/shell/utils/listSplitValues.ts";
 import { readDialectError } from "#foundation/shell/utils/readDialectError.ts";
 import { readLiteral } from "#foundation/shell/utils/readLiteral.ts";
 import { readParseError } from "#foundation/shell/utils/readParseError.ts";
+import { splitCommand } from "#foundation/shell/utils/splitCommand.ts";
 import { unescapeShell } from "#foundation/shell/utils/unescapeShell.ts";
 import type {
   ShellAssignment,
@@ -64,23 +67,6 @@ function isQuotedDelimiter(delimiter: Word | null) {
       return part.type !== "Lit" || part.value.includes("\\");
     }) ?? false
   );
-}
-
-function hasGlob(part: WordPart) {
-  return (
-    part.type === "ExtGlob" ||
-    (part.type === "Lit" && /[*?[]/.test(part.value.replaceAll(/\\./gs, "")))
-  );
-}
-
-function isPattern(parts: readonly WordPart[]) {
-  const [first, ...others] = parts;
-
-  if (first?.type === "Lit" && first.value === "[" && others.length === 0) {
-    return false;
-  }
-
-  return parts.some(hasGlob);
 }
 
 function isCommandPath(parts: readonly WordPart[]) {
@@ -132,6 +118,7 @@ function createReader(
 
   const toIndex = createSourceIndex(source);
   const bindings = new Map<string, string>();
+  const splitValues = listSplitValues(file.stmts);
 
   function slice(start: number, end: number) {
     return source.slice(toIndex(start), toIndex(end));
@@ -308,7 +295,20 @@ function createReader(
       input,
     };
 
-    sink.push(simple, ...nested);
+    const readings = command.type === "CallExpr"
+      ? splitCommand(command.args, splitValues, (word) => {
+          return readArgument(word, []);
+        })
+      : [];
+
+    sink.push(
+      simple,
+      ...readings.map((split) => {
+        return { ...simple, words: split };
+      }),
+      ...nested,
+    );
+
     top.push(simple);
 
     return simple;
@@ -408,9 +408,10 @@ function createReader(
 }
 
 /**
- * Lists every simple command the Bash `source` runs, in source order, each command
- * nested in a substitution following the command holding it. A `for` loop over
- * literal words lists its body once per word, the loop variable read as that word.
+ * Lists the simple commands the Bash `source` runs, in order, those nested
+ * in a substitution after its command. A `for` loop over literal words
+ * lists its body once per word, and a command each reading Bash splits its
+ * unquoted variables into.
  *
  * @throws {ShellSyntaxError} `source` is no valid Bash, or uses another
  * shell's feature.

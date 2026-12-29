@@ -33,9 +33,16 @@ const pnpmValueOptions = new Set([
   "--changed-files-ignore-pattern",
 ]);
 
-function findWordTrap(word: ShellWord) {
-  if (word.kind === "expansion" && word.source.startsWith(commandPathPrefix)) {
-    return `zsh expands the word \`${word.source}\`, starting with \`=\`, as a command path: quote it or reword it`;
+function findZshTrap({ words }: ShellCommand) {
+  const word = words.find((candidate) => {
+    return (
+      candidate.kind === "expansion" &&
+      candidate.source.startsWith(commandPathPrefix)
+    );
+  });
+
+  if (word !== undefined) {
+    return `zsh expands the word \`${readShellText(word)}\`, starting with \`=\`, as a command path: quote it or reword it`;
   }
 }
 
@@ -81,6 +88,15 @@ function findKillOperandsStart(args: readonly ShellWord[]) {
       : 1;
 
   return readShellLiteral(args[start]) === "--" ? start + 1 : start;
+}
+
+const doubleQuoted = /"(?:\\.|[^"\\])*"/gs;
+
+function isSplit(word: ShellWord) {
+  return (
+    word.kind !== "literal" &&
+    /[$`{]/.test(word.source.replaceAll(doubleQuoted, ""))
+  );
 }
 
 const startedProcess = "!";
@@ -136,6 +152,14 @@ function findKillTrap(
 
   if (start === undefined) {
     return;
+  }
+
+  const split = args.slice(0, start).find(isSplit);
+
+  if (split !== undefined) {
+    const source = readShellText(split);
+
+    return `the shell may split \`${source}\` into processes for \`kill\` to signal: quote what it expands, as in \`-"$signal"\``;
   }
 
   const target = args.slice(start).find((word) => {
@@ -239,14 +263,6 @@ function findCommandTrap(
   assignments: readonly ShellAssignment[],
   binaryTraps: readonly BinaryTrapFinder[],
 ) {
-  for (const word of words) {
-    const trap = findWordTrap(word);
-
-    if (trap !== undefined) {
-      return trap;
-    }
-  }
-
   const [name, ...args] = words;
   const program = readShellProgram(name);
 
@@ -278,14 +294,23 @@ function findCommandTrap(
 }
 
 /**
- * Finds the first shell trap the Bash `command` falls into under zsh on macOS,
- * `npx`, `npm`, a `metalbrain` argument the shell expands, a signal to unproven
- * processes and those `binaryTraps` find included, returning its fix or
- * `undefined`. A command that is no valid Bash is a trap.
+ * Finds the first shell trap the Bash `command` falls into on macOS, under zsh
+ * unless `shell` is `bash`: `npx`, `npm`, a `metalbrain` argument the shell
+ * expands, a signal to unproven processes and those `binaryTraps` find included,
+ * returning its fix or `undefined`. A command that is no valid Bash is a trap.
  */
 export function findShellTrap(
   command: string,
-  binaryTraps: readonly BinaryTrapFinder[] = [],
+  {
+    shell,
+    binaryTraps = [],
+  }: {
+    /**
+     * The name of the shell running `command`, taken for zsh when unknown.
+     */
+    readonly shell?: string | undefined;
+    readonly binaryTraps?: readonly BinaryTrapFinder[];
+  } = {},
 ) {
   let commands;
 
@@ -306,7 +331,10 @@ export function findShellTrap(
   });
 
   for (const shellCommand of commands) {
-    const trap = findCommandTrap(shellCommand, assignments, binaryTraps);
+    const trap = (
+      (shell === "bash" ? undefined : findZshTrap(shellCommand)) ??
+      findCommandTrap(shellCommand, assignments, binaryTraps)
+    );
 
     if (trap !== undefined) {
       return trap;

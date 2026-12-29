@@ -18,6 +18,7 @@ import {
   claudeHookMarkers,
   claudeSandbox,
   claudeSettingsFile,
+  claudeShell,
 } from "#harnesses/claude/constants";
 import { syncHooks } from "#harnesses/claude/operations/syncHooks.ts";
 import { listClaudeHooks } from "#harnesses/claude/utils/listClaudeHooks.ts";
@@ -103,16 +104,23 @@ async function syncPermissions(
   }
 }
 
+async function addMissingSetting(
+  workspace: Workspace,
+  keys: string[],
+  value: JsonValue,
+  indentation: JsonIndentation,
+) {
+  await updateSetting(workspace, keys, indentation, (current) => {
+    return current === undefined ? { value } : undefined;
+  });
+}
+
 async function syncSandbox(workspace: Workspace, indentation: JsonIndentation) {
-  await updateSetting(
+  await addMissingSetting(
     workspace,
     ["sandbox", "enabled"],
+    claudeSandbox.enabled,
     indentation,
-    (current) => {
-      return current === undefined
-        ? { value: claudeSandbox.enabled }
-        : undefined;
-    },
   );
 
   await addListEntries(
@@ -125,14 +133,15 @@ async function syncSandbox(workspace: Workspace, indentation: JsonIndentation) {
 
 /**
  * Writes metalbrain's hooks, the host's `permissions`, the subagent cache TTL,
- * the `sandbox` settings unless declined and, when set, the attribution into
- * `.claude/settings.json`, keeping the entries it does not own.
+ * the `sandbox` settings and Bash as the shell unless declined and, when set, the
+ * attribution into `.claude/settings.json`, keeping the entries it does not own.
  */
 export async function writeClaudeSettings(
   workspace: Workspace,
   {
     permissions,
     sandbox,
+    bash,
     roots,
     conditions,
     indentation,
@@ -148,6 +157,11 @@ export async function writeClaudeSettings(
      * otherwise; `false` leaves its settings as found.
      */
     sandbox: boolean;
+    /**
+     * Whether Claude Code is set to run agents' commands in Bash, unless the
+     * project's settings name a shell; `false` leaves them as found.
+     */
+    bash: boolean;
     /**
      * Markers each hook command finds the project root by.
      */
@@ -182,6 +196,15 @@ export async function writeClaudeSettings(
 
   if (sandbox) {
     await syncSandbox(workspace, indentation);
+  }
+
+  if (bash) {
+    await addMissingSetting(
+      workspace,
+      ["env", claudeShell.variable],
+      claudeShell.value,
+      indentation,
+    );
   }
 
   await updateSetting(

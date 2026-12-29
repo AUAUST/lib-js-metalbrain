@@ -22,7 +22,7 @@ export async function checkShellTraps(
     fail(error: unknown): void;
   },
 ): Promise<string | undefined> {
-  const { command } = moment;
+  const { command, shell } = moment;
 
   function meets(when: HookEvents["command"]["when"]): boolean {
     return meetsCondition("command", moment, when);
@@ -57,10 +57,10 @@ export async function checkShellTraps(
   );
 
   try {
-    return findShellTrap(command, finders);
+    return findShellTrap(command, { shell, binaryTraps: finders });
   } catch (error) {
     fail(error);
 
-    return findShellTrap(command);
+    return findShellTrap(command, { shell });
   }
 }

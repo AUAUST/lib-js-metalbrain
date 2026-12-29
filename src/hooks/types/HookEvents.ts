@@ -10,7 +10,13 @@ export interface HookEvents {
    * A shell command is about to run.
    */
   readonly command: {
-    readonly moment: HookMoment & { readonly command: string };
+    readonly moment: HookMoment & {
+      readonly command: string;
+      /**
+       * The name of the shell about to run it, absent when unknown.
+       */
+      readonly shell?: string | undefined;
+    };
     /**
      * Either one matching is enough.
      */

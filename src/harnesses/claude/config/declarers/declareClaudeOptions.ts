@@ -23,7 +23,7 @@ export function declareClaudeOptions({
   return {
     claudeSettings: declare(boolean(), {
       description: [
-        "Whether `.claude/settings.json` (hooks, permissions, sandbox and attribution) is kept for a project that prefers Claude.",
+        "Whether `.claude/settings.json` (hooks, permissions, sandbox, shell and attribution) is kept for a project that prefers Claude.",
         "`false` leaves it alone.",
       ],
       optional: unset(settingsDefault),
@@ -44,6 +44,13 @@ export function declareClaudeOptions({
       description: [
         "Whether Claude Code's settings confine the shell commands agents run to its Bash sandbox, keeping what the project sets under `sandbox` itself.",
         "`false` leaves its `sandbox` settings as found.",
+      ],
+      optional: { value: true },
+    }),
+    claudeBash: declare(boolean(), {
+      description: [
+        "Whether Claude Code's settings make it run agents' shell commands in the first `bash` on `PATH` instead of the user's shell, keeping a `CLAUDE_CODE_SHELL` the project sets under `env` itself.",
+        "`false` leaves its `env` settings as found.",
       ],
       optional: { value: true },
     }),

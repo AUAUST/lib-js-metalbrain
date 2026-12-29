@@ -62,6 +62,13 @@ describe("findShellTrap", () => {
       "pgrep node | while read -r p; do kill $p; done",
       "pid=$!",
     ],
+    ["kill with a signal the shell splits", "kill -$signal $!", "split"],
+    ["kill in a split variable", 'c="kill -9 -1"; $c', "PID"],
+    [
+      "pkill in a split loop word",
+      'for c in "pkill node"; do $c; done',
+      "every",
+    ],
     ["xargs kill", "pgrep node | xargs kill -9", "pid=$!"],
     [
       "xargs with options",
@@ -72,6 +79,10 @@ describe("findShellTrap", () => {
     ["xargs killall", "echo node | xargs killall", "pid=$!"],
   ])("refuses %s", (_case, command, fix) => {
     expect(findShellTrap(command)).toContain(fix);
+
+    if (fix !== "command path") {
+      expect(findShellTrap(command, { shell: "bash" })).toContain(fix);
+    }
   });
 
   test.each([
@@ -106,7 +117,8 @@ describe("findShellTrap", () => {
       "kill in a function of a process started later",
       'stop() { local code=$?; kill "$pid"; }; pid=; trap stop EXIT; sleep 9 & pid="$!"',
     ],
-    ["kill with a variable signal", "sleep 9 & kill -$signal $!"],
+    ["kill with a variable signal", 'sleep 9 & kill -"$signal" $!'],
+    ["a split variable without a trap", 'c="git log"; $c -1'],
     ["xargs searching for kill", "ls | xargs -n 1 grep kill"],
     ["kill of numbered processes", "kill -9 4242 4243"],
     ["kill of a job", "kill -s INT %1"],
@@ -114,6 +126,14 @@ describe("findShellTrap", () => {
     ["pgrep alone", "pgrep -f vitest"],
   ])("passes %s", (_case, command) => {
     expect(findShellTrap(command)).toBeUndefined();
+  });
+
+  test("passes in Bash a word only zsh expands, not what it hides", () => {
+    expect(findShellTrap("[ a == b ]", { shell: "bash" })).toBeUndefined();
+
+    expect(
+      findShellTrap("[ a == b ]; kill -9 -1", { shell: "bash" }),
+    ).toContain("PID");
   });
 
   test("refuses a command it cannot read", () => {

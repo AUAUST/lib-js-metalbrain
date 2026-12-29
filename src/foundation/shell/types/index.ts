@@ -4,3 +4,4 @@ export type * from "#foundation/shell/types/ShellAssignment.ts";
 export type * from "#foundation/shell/types/ShellCommand.ts";
 export type * from "#foundation/shell/types/ShellRedirect.ts";
 export type * from "#foundation/shell/types/ShellWord.ts";
+export type * from "#foundation/shell/types/SplitValue.ts";

@@ -1,4 +1,4 @@
-import { expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { createClaudeChecks } from "#harnesses/claude/checks";
 import { guardToolUse } from "#harnesses/claude/checks/operations/guardToolUse.ts";
@@ -10,6 +10,15 @@ import { loadHookConditions } from "#workflows/commands/operations/loadHookCondi
 import type { BinaryTrapFinder } from "#runtimes";
 
 const { claudeHost } = createOwnHosts(createTestReporter);
+
+beforeEach(() => {
+  vi.stubEnv("CLAUDE_CODE_SHELL", undefined);
+  vi.stubEnv("SHELL", undefined);
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 function guard(command: string, host = claudeHost) {
   const { root } = createTemporaryProject({
@@ -30,6 +39,16 @@ function guard(command: string, host = claudeHost) {
     },
   );
 }
+
+test("lets through what only zsh expands where Bash runs commands", async () => {
+  vi.stubEnv("SHELL", "/bin/bash");
+
+  await expect(guard("[ a == b ]")).resolves.toBeUndefined();
+
+  await expect(guard("[ a == b ]; kill -9 -1")).resolves.toMatchObject({
+    decision: "deny",
+  });
+});
 
 function createSkiffTrap() {
   const findTrap: BinaryTrapFinder = (name) => {

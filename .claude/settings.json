@@ -106,5 +106,16 @@
   },
   "env": {
     "CLAUDE_CODE_SHELL": "bash"
+  },
+  "sandbox": {
+    "enabled": true,
+    "excludedCommands": [
+      "git commit *",
+      "gh *",
+      "pnpm metalbrain sync *",
+      "pnpm metalbrain github *",
+      "pnpm metalbrain planning issue *",
+      "pnpm metalbrain agents dispatch *"
+    ]
   }
 }

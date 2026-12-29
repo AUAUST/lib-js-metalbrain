@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 
 import { expect, test } from "vitest";
@@ -6,6 +5,7 @@ import { expect, test } from "vitest";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 
 const transcript = JSON.stringify({
   type: "assistant",
@@ -20,14 +20,6 @@ const transcript = JSON.stringify({
 
 function runHook(cwd: string, event: string, payload: object) {
   return runExecutable(cwd, ["metalbrain", "hook", "claude", event], payload);
-}
-
-function git(cwd: string, ...args: string[]) {
-  execFileSync(
-    "git",
-    ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
-    { cwd, stdio: "pipe" },
-  );
 }
 
 function stopSubagent(root: string, agentTranscript: string) {
@@ -85,11 +77,11 @@ test(
 
     const linked = createTemporaryProject({ "agent.jsonl": transcript });
 
-    git(main.root, "init", "--quiet");
+    runGit(main.root, "init", "--quiet");
 
-    git(main.root, "commit", "--quiet", "--allow-empty", "-m", "start");
+    runGit(main.root, "commit", "--quiet", "--allow-empty", "-m", "start");
 
-    git(main.root, "worktree", "add", "--quiet", linked.resolve("checkout"));
+    runGit(main.root, "worktree", "add", "--quiet", linked.resolve("checkout"));
 
     const checkout = linked.resolve("checkout");
 

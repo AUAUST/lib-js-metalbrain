@@ -48,6 +48,7 @@ taps:
   - {id: FR-0cab5c, at: 2026-12-29T17:23:02Z, note: "met again by the command instructions writer, 2026-12-29"}
   - {id: FR-0bf253, at: 2026-12-29T17:24:13Z, note: web-fetch dispatch refused without a Thoroughness line}
   - {id: FR-c06baa, at: 2026-12-29T17:32:49Z, note: "met again reducing the command instructions, 2026-12-29"}
+  - {id: FR-9a2b07, at: 2026-12-29T17:51:17Z, note: "again on ^0.6.5, 2026-12-29"}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -594,3 +595,13 @@ entries:
     tried: pnpm metalbrain agents hints after editing instructions
     stopped: Expected one supporting file of skill debugging; ran the command from source, which passed
     created: 2026-12-29T17:23:05Z
+  - id: FR-ab29d6
+    subject: pnpm version switch inside the Claude Code sandbox
+    tried: every pnpm command with global pnpm 12.31.0 and 12.30.1 locked, store-dir set
+    stopped: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK; pnpm engrenage pnpm upgrade outside the sandbox pinned 12.31.0
+    created: 2026-12-29T17:51:23Z
+  - id: FR-eff9f8
+    subject: test commits signed with the user GPG key
+    tried: gate --worktree in the sandbox
+    stopped: 70 tests failed to sign; runGit now disables signing
+    created: 2026-12-29T17:51:28Z

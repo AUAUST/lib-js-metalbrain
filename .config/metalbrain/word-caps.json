@@ -1,7 +1,7 @@
 {
   "agent:analyser": 5511,
   "agent:consultant": 6254,
-  "agent:debugger": 6558,
+  "agent:debugger": 6454,
   "agent:gatherer": 4495,
   "agent:planner": 8793,
   "agent:reviewer": 5683,
@@ -17,7 +17,7 @@
   "skill:analysis": 5511,
   "skill:consultant": 6254,
   "skill:curation": 6009,
-  "skill:debugging": 6715,
+  "skill:debugging": 6611,
   "skill:depop": 6453,
   "skill:gathering": 4740,
   "skill:implement": 5921,

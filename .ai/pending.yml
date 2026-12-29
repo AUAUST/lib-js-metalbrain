@@ -1,7 +1,7 @@
 entries:
   - id: PD-68e8ba
     subject: debugger text on runs
-    what: apply .ai/reports/writer-74-debugger-runs.patch once BL-befa1c is fixed; then state waits on entries
+    what: state waits on entries
     why: "Consented by the user: \"Yes to both\", answering \"Do you agree to limiting only metalbrain's own part, and to moving the debugger's run instructions?\""
     owner: depop skill
     created: 2026-12-26T18:32:51Z

@@ -57,6 +57,7 @@ export const builtInSkills = freeze([
       "rules/debt": "always",
       "rules/issues": "always",
       "skills/debugging/main-session": "sessions",
+      "skills/debugging/runs": "condition",
       "shared/dispatching": "condition",
       "rules/issue-drafts": "condition",
     },

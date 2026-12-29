@@ -17,7 +17,7 @@ import {
 import { getAgentDefinitions, validateHookPayload } from "#runtimes";
 import type { ClaudeHost, ClaudeProject } from "#harnesses/claude/ports";
 
-const missedCommands = "This project has no Git checkout, which alone tells the files shell commands change: the check before this run stops covered only those it edited.";
+const missedCommands = "This project has no Git checkout, which alone tells the files shell commands change: the check before the run stopped covered only those it edited.";
 
 const payloadSchema = looseObject({
   session_id: string(),

@@ -82,6 +82,8 @@ export async function answerHook(
 
   let answered: HookAnswer | undefined;
 
+  let told: string | undefined;
+
   let outcome: "silent" | "answered" | "failed" = "silent";
 
   try {
@@ -94,6 +96,8 @@ export async function answerHook(
         output: toHookOutput(reply, event),
         text: readReplyText(reply),
       };
+
+      told = reply.decision === "notice" ? reply.notice : undefined;
     }
   } catch (error) {
     outcome = "failed";
@@ -106,11 +110,18 @@ export async function answerHook(
     };
   }
 
-  const notice = await recordHookCall(root, payload, {
-    event,
-    ...(check === undefined ? {} : { check }),
-    outcome,
-  }).catch(() => {});
+  const notice = await recordHookCall(
+    root,
+    payload,
+    {
+      event,
+      ...(check === undefined ? {} : { check }),
+      outcome,
+    },
+    {
+      told,
+    },
+  ).catch(() => {});
 
   return notice === undefined ? answered : addNotice(answered, notice);
 }

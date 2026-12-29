@@ -492,3 +492,8 @@ entries:
     tried: reading the counts behind hookCeilings
     stopped: the test prints only a failure; copied it with a console.log
     created: 2026-12-29T00:13:22Z
+  - id: FR-1a7bca
+    subject: eslint on stdin under a new file name
+    tried: linting trial imports as a file not on disk
+    stopped: the project service refuses it; used existing file names
+    created: 2026-12-29T00:24:34Z

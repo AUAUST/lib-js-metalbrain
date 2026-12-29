@@ -46,3 +46,8 @@ entries:
     need: refuse `records` and `scratch` importing `github`, open to `planning` alone
     instead: "`no-restricted-syntax` on import specifiers in `eslint.config.ts`"
     created: 2026-12-28T23:30:06Z
+  - id: MI-3cf2af
+    subject: listing a directory, empty when missing
+    need: reading records whose directory may not exist
+    instead: restated in about eight modules, tracked by BL-0413fd
+    created: 2026-12-29T00:24:30Z

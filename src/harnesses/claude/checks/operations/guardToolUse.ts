@@ -31,9 +31,11 @@ const payloadSchema = looseObject({
 export async function guardToolUse(
   host: ClaudeHost,
   payload: unknown,
-  { root }: HookContext,
+  context: HookContext,
   { answers }: Partial<HookConditions> = {},
 ): Promise<HookVerdict | undefined> {
+  const { root } = context;
+
   const parsed = parse(payloadSchema, payload);
 
   const {
@@ -89,7 +91,7 @@ export async function guardToolUse(
             guardResume,
           } = await import("#harnesses/claude/checks/operations/guardResume.ts");
 
-          return guardResume(host, payload);
+          return guardResume(host, payload, context);
         },
       );
     }

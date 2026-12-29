@@ -4,3 +4,5 @@
 
 - Change the search for metalbrain's config outside a Git checkout to take the nearest one above, however far up, no longer the starting directory's alone
 - Fix the check before a run stops, which outside a Git checkout checked nothing: it covers the project's files the run edited, and says that those its shell commands changed are left out
+- Fix that same notice from a subagent, which only its own transcript showed: the main session's next hook tells it
+- Fix the check before resuming a subagent, which let any through when the agent's directory was in another project than its session

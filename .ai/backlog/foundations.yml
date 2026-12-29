@@ -31,3 +31,14 @@ entries:
     facts:
       - Engrenage drops findings worded as its own, in `src/tools/metalbrain/adapters/openHostedProject.ts` of its commit 5deaee622
     created: 2026-12-28T04:19:14Z
+  - id: BL-0413fd
+    title: Listing a directory, empty when missing, is restated in about eight modules
+    sites:
+      - src/tools/scratch/operations/readScratchCopies.ts
+      - src/harnesses/claude/checks/operations/readShellCalls.ts
+      - src/tools/planning/reads/factories/createIssueCache.ts
+      - src/runtimes/operations/readAgentRuns.ts
+      - src/runtimes/operations/readRunningAgents.ts
+      - src/hooks/operations/readHookCalls.ts
+    want: One helper in `foundation/filesystem`, within the hook ceilings
+    created: 2026-12-29T00:24:08Z

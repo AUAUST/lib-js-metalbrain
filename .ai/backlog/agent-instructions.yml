@@ -8,6 +8,7 @@ taps:
   - {id: BL-9d6bf2, at: 2026-12-27T01:27:30Z, note: "echo of a run of = refused again, 2026-12-27"}
   - {id: BL-9d6bf2, at: 2026-12-27T21:17:19Z, note: Main session wrote echo with six = as separator; the hook refused it (2026-12-27)}
   - {id: BL-c2b0f4, at: 2026-12-28T19:23:33Z, note: "#79 stated ready though the open Planning and Questions of #78 blocked it; both removed from the plan"}
+  - {id: BL-9d6bf2, at: 2026-12-29T00:16:22Z, note: "met again 2026-12-29: two calls of the shape session of plan 78"}
 entries:
   - id: BL-2ca55f
     title: A restarted walk holds completed leaf work instead of integrating it

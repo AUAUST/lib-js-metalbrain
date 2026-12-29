@@ -57,11 +57,13 @@ const told = "3.1 s, the host's checks aside, 3.0 s of it for sleep: `pnpm metal
 test("tells the user once a session of a slow hook", async () => {
   const { root } = createTemporaryProject();
 
-  expect(await recordHookCall(root, main, hook, slow)).toBe(
+  expect(await recordHookCall(root, main, hook, { trace: slow })).toBe(
     `metalbrain's lintEdit hook held the agent ${told}`,
   );
 
-  expect(await recordHookCall(root, main, hook, slow)).toBeUndefined();
+  expect(
+    await recordHookCall(root, main, hook, { trace: slow }),
+  ).toBeUndefined();
 });
 
 test("tells of a subagent's slow hook at the main session's next hook", async () => {
@@ -75,19 +77,48 @@ test("tells of a subagent's slow hook at the main session's next hook", async ()
 
   const { check: _check, ...asynchronous } = hook;
 
-  expect(await recordHookCall(root, subagent, hook, slow)).toBeUndefined();
+  expect(
+    await recordHookCall(root, subagent, hook, { trace: slow }),
+  ).toBeUndefined();
 
-  expect(await recordHookCall(root, main, asynchronous, quick)).toBeUndefined();
+  expect(
+    await recordHookCall(root, main, asynchronous, { trace: quick }),
+  ).toBeUndefined();
 
-  expect(await recordHookCall(root, main, hook, quick)).toBe(
+  expect(await recordHookCall(root, main, hook, { trace: quick })).toBe(
     `metalbrain's lintEdit hook held the worker subagent \`a1\` ${told}`,
   );
 
-  expect(await recordHookCall(root, main, hook, quick)).toBeUndefined();
+  expect(
+    await recordHookCall(root, main, hook, { trace: quick }),
+  ).toBeUndefined();
+});
+
+test("tells the main session what a subagent's answer told the user", async () => {
+  const { root } = createTemporaryProject();
+
+  const subagent = {
+    ...main,
+    agent_id: "a1",
+    agent_type: "worker",
+  };
+
+  expect(
+    await recordHookCall(root, subagent, hook, {
+      trace: quick,
+      told: "missed",
+    }),
+  ).toBeUndefined();
+
+  expect(await recordHookCall(root, main, hook, { trace: quick })).toBe(
+    "From the worker subagent `a1`: missed",
+  );
 });
 
 test("tells nothing of a hook slow through its host's checks alone", async () => {
   const { root } = createTemporaryProject();
 
-  expect(await recordHookCall(root, main, hook, slowHost)).toBeUndefined();
+  expect(
+    await recordHookCall(root, main, hook, { trace: slowHost }),
+  ).toBeUndefined();
 });

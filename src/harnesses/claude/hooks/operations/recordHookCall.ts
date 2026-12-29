@@ -29,13 +29,19 @@ function formatSeconds(milliseconds: number): string {
  * Appends the hook call `trace` measures to its agent's `.hooks.jsonl` file.
  * Returns what to tell the user: waiting notices, and that the call, host's
  * checks aside, passed `slowHookTime`, once a session for each check and cause.
- * A subagent's waits for the main session, the only one read.
+ * A subagent's, `told` by its answer too, waits for the main session.
  */
 export async function recordHookCall(
   root: Directory,
   payload: unknown,
   hook: Pick<HookCall, "event" | "check" | "outcome">,
-  trace: HookTrace = readHookTrace(),
+  {
+    trace = readHookTrace(),
+    told,
+  }: {
+    readonly trace?: HookTrace;
+    readonly told?: string | undefined;
+  } = {},
 ): Promise<string | undefined> {
   const origin = parseHookOrigin(payload);
 
@@ -83,8 +89,18 @@ export async function recordHookCall(
 
   await mkdir(directory, { recursive: true });
 
-  if (notice !== undefined && !isMain) {
-    await appendFile(join(directory, hookNoticesFile), `${notice}\n`);
+  if (!isMain) {
+    const left = [
+      told === undefined ? undefined : `From ${holder}: ${told}`,
+      notice,
+    ].filter((text) => text !== undefined);
+
+    if (left.length > 0) {
+      await appendFile(
+        join(directory, hookNoticesFile),
+        `${left.join("\n")}\n`,
+      );
+    }
   }
 
   await appendFile(

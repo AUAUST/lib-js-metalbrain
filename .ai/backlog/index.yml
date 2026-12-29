@@ -80,6 +80,7 @@ agents:
     - BL-3d5b9a
     - BL-88d786
     - BL-946611
+    - BL-6c4f4f
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -100,6 +101,7 @@ foundations:
     - BL-5ad68f
     - BL-423fa9
     - BL-cae9c9
+    - BL-0413fd
 instruction-files:
   purpose: Rendering, installing, syncing and checking instruction files, their hints and word caps.
   entries:

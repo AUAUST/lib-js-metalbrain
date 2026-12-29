@@ -301,3 +301,9 @@ entries:
     leads:
       - Claude Code's `SessionEnd` cannot block, shows its errors to the user alone and gives all its hooks 1.5 s, documentation read in part 2026-12-28
     created: 2026-12-28T20:39:57Z
+  - id: BL-6c4f4f
+    title: A hook check failing in a subagent is told only in that subagent's transcript
+    sites:
+      - src/harnesses/claude/hooks/operations/answerHook.ts
+    want: The user learns of it in the main session, as of a slow hook
+    created: 2026-12-29T00:24:11Z

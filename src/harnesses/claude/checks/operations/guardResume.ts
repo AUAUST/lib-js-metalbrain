@@ -2,12 +2,11 @@ import { join } from "node:path";
 
 import { object, string } from "valibot";
 
-import { resolveHookDirectory, statsDirectory, type HookVerdict } from "#hooks";
+import { statsDirectory, type HookContext, type HookVerdict } from "#hooks";
 import { checkAgentResume, validateHookPayload } from "#runtimes";
 import type { ClaudeHost } from "#harnesses/claude/ports";
 
 const payloadSchema = object({
-  cwd: string(),
   session_id: string(),
   tool_input: object({
     to: string(),
@@ -21,20 +20,18 @@ const payloadSchema = object({
 export async function guardResume(
   host: ClaudeHost,
   payload: unknown,
+  { root }: HookContext,
 ): Promise<HookVerdict | undefined> {
   const {
-    cwd,
     session_id: session,
     tool_input: { to: recipient },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const project = await host.loadProject(
-    await host.resolveMainWorktree(resolveHookDirectory(cwd)),
-  );
+  const project = await host.loadProject(root);
 
   const reason = await checkAgentResume(
     {
-      directory: join(project.root, statsDirectory, session),
+      directory: join(root, statsDirectory, session),
       instructions: await project.loadInstructions(),
     },
     recipient,

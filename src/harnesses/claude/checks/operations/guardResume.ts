@@ -2,7 +2,12 @@ import { join } from "node:path";
 
 import { object, string } from "valibot";
 
-import { statsDirectory, type HookContext, type HookVerdict } from "#hooks";
+import {
+  refuseFor,
+  statsDirectory,
+  type HookContext,
+  type HookVerdict,
+} from "#hooks";
 import { checkAgentResume, validateHookPayload } from "#runtimes";
 import type { ClaudeHost } from "#harnesses/claude/ports";
 
@@ -37,5 +42,5 @@ export async function guardResume(
     recipient,
   );
 
-  return reason === undefined ? undefined : { decision: "deny", reason };
+  return refuseFor(reason);
 }

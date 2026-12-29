@@ -1,4 +1,4 @@
-import type { HookAnswer } from "#hooks";
+import { refuseFor, type HookAnswer } from "#hooks";
 import type { PlanningAnswerHost } from "#tools/planning/agents/ports";
 
 /**
@@ -42,9 +42,7 @@ export function createPlanningAnswers(
             brief,
           );
 
-          return reason === undefined
-            ? undefined
-            : { decision: "deny", reason };
+          return refuseFor(reason);
         };
       },
     },

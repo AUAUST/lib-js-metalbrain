@@ -1,5 +1,5 @@
+import { refuseFor, type HookAnswer } from "#hooks";
 import { commandPathPrefix, trappedPrograms } from "#runtimes/constants";
-import type { HookAnswer } from "#hooks";
 import type { BinaryTrap } from "#runtimes/ports";
 import type { Directory } from "#types";
 
@@ -46,9 +46,7 @@ export function createCoreAnswers({
             fail,
           });
 
-          return reason === undefined
-            ? undefined
-            : { decision: "deny", reason };
+          return refuseFor(reason);
         };
       },
     },
@@ -65,9 +63,7 @@ export function createCoreAnswers({
         return ({ brief }) => {
           const reason = checkIsolatedReport(brief);
 
-          return reason === undefined
-            ? undefined
-            : { decision: "deny", reason };
+          return refuseFor(reason);
         };
       },
     },

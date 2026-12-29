@@ -1,4 +1,9 @@
-import { measureHookPart, resolveHookDirectory, type HookAnswer } from "#hooks";
+import {
+  measureHookPart,
+  refuseFor,
+  resolveHookDirectory,
+  type HookAnswer,
+} from "#hooks";
 import type { Directory } from "#types";
 import type { ProjectSource } from "#workflows/commands/ports";
 import type { HookGuards } from "#workflows/config";
@@ -37,9 +42,7 @@ export function createHostAnswers({
             command,
           );
 
-          return reason === undefined
-            ? undefined
-            : { decision: "deny", reason };
+          return refuseFor(reason);
         };
       },
     },
@@ -92,9 +95,7 @@ export function createHostAnswers({
             { ...moment, directory },
           );
 
-          return reason === undefined
-            ? undefined
-            : { decision: "deny", reason };
+          return refuseFor(reason);
         };
       },
     },

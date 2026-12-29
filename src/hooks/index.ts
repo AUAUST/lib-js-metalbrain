@@ -41,6 +41,7 @@ export { parseThoroughnessLimits } from "#hooks/utils/parseThoroughnessLimits.ts
 export { parseThoroughnessState } from "#hooks/utils/parseThoroughnessState.ts";
 export { priceMessage } from "#hooks/utils/priceMessage.ts";
 export { priceTokens } from "#hooks/utils/priceTokens.ts";
+export { refuseFor } from "#hooks/utils/refuseFor.ts";
 export { resolveHookDirectory } from "#hooks/utils/resolveHookDirectory.ts";
 export { sumAnswerTimes } from "#hooks/utils/sumAnswerTimes.ts";
 export { sumHookTimes } from "#hooks/utils/sumHookTimes.ts";

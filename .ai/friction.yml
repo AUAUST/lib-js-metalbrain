@@ -546,3 +546,8 @@ entries:
     tried: gh issue list and gh api to read issues
     stopped: hooks refused both, rerunning whole commands; used metalbrain planning issue search and read
     created: 2026-12-29T13:31:04Z
+  - id: FR-a7bddf
+    subject: pattern search over the Claude Code binary
+    tried: grep -o with wide context on the installed binary to read its sandbox profile
+    stopped: ran past the two-minute timeout; a short mmap script read it at once
+    created: 2026-12-29T15:47:05Z

@@ -12,6 +12,7 @@ import { findGhCommand } from "#tools/planning/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/planning/contract/utils/readApiRequest.ts";
 import { readIssueArgument } from "#tools/planning/contract/utils/readIssueArgument.ts";
 import { readIssueEndpoint } from "#tools/planning/contract/utils/readIssueEndpoint.ts";
+import { readIssueSubcommand } from "#tools/planning/contract/utils/readIssueSubcommand.ts";
 import { readRepositoryFlag } from "#tools/planning/contract/utils/readRepositoryFlag.ts";
 import { readShellFlag } from "#tools/planning/contract/utils/readShellFlag.ts";
 import type {
@@ -189,9 +190,9 @@ function readIssueWrite(
   words: readonly ShellWord[],
   directory: ShellDirectory,
 ): GithubWrite | undefined {
-  const action = actions.find((candidate) => {
-    return candidate === readShellLiteral(words[0]);
-  });
+  const subcommand = readIssueSubcommand(words[0]);
+
+  const action = actions.find((candidate) => candidate === subcommand);
 
   if (action === undefined) {
     return;

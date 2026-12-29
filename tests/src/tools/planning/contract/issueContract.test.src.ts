@@ -1752,6 +1752,8 @@ describe("checkGithubCommand", () => {
     ],
     ["x=$(gh issue view 5 --json body)", "planning issue read"],
     ["gh issue list --state all --search cache", "planning issue search"],
+    ["gh issue ls", "planning issue search"],
+    ["gh issue new --title x", "planning issue create"],
     ["gh issue status", "planning issue search"],
     ["gh search issues cache --repo o/r", "planning issue search"],
     ["gh api 'search/issues?q=cache'", "planning issue search"],

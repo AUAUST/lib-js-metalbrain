@@ -498,3 +498,18 @@ entries:
     tried: linting trial imports as a file not on disk
     stopped: the project service refuses it; used existing file names
     created: 2026-12-29T00:24:34Z
+  - id: FR-0f14af
+    subject: git index.lock held during a commit gate
+    tried: committing in the main checkout with no agent running
+    stopped: the gate failed on write-tree as another git process held the index; the lock was gone seconds later, committed again
+    created: 2026-12-29T00:31:09Z
+  - id: FR-7b6453
+    subject: issue guard refuses gh issue help
+    tried: read gh issue create --help for its aliases
+    stopped: guard denies it as an issue write; read the man page
+    created: 2026-12-29T00:39:26Z
+  - id: FR-6a88a6
+    subject: shell variable in a metalbrain call
+    tried: loop agents hooks over session ids in a variable
+    stopped: guard denies the expansion; used --all
+    created: 2026-12-29T00:39:28Z

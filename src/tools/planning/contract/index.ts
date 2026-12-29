@@ -54,6 +54,7 @@ export { readAttachedValue } from "#tools/planning/contract/utils/readAttachedVa
 export { readFieldValues } from "#tools/planning/contract/utils/readFieldValues.ts";
 export { readIssueArgument } from "#tools/planning/contract/utils/readIssueArgument.ts";
 export { readIssueEndpoint } from "#tools/planning/contract/utils/readIssueEndpoint.ts";
+export { readIssueSubcommand } from "#tools/planning/contract/utils/readIssueSubcommand.ts";
 export { readPlanningLog } from "#tools/planning/contract/utils/readPlanningLog.ts";
 export { readRepositoryFlag } from "#tools/planning/contract/utils/readRepositoryFlag.ts";
 export { readShellFlag } from "#tools/planning/contract/utils/readShellFlag.ts";

@@ -10,6 +10,7 @@ import { issueBypassVariable } from "#tools/planning/contract/constants";
 import { findGhCommand } from "#tools/planning/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/planning/contract/utils/readApiRequest.ts";
 import { readIssueEndpoint } from "#tools/planning/contract/utils/readIssueEndpoint.ts";
+import { readIssueSubcommand } from "#tools/planning/contract/utils/readIssueSubcommand.ts";
 import type {
   DirectIssueCall,
   GithubApiRequest,
@@ -218,9 +219,10 @@ function readCall(
     return;
   }
 
-  const [, command = "", subcommand = ""] = texts.slice(start);
+  const [, command = "", argument = ""] = texts.slice(start);
 
   if (command === "issue") {
+    const subcommand = readIssueSubcommand(words[start + 2]);
     const kind = issueSubcommands.get(subcommand);
 
     return kind === undefined
@@ -235,7 +237,7 @@ function readCall(
   }
 
   if (command === "search") {
-    return subcommand === "issues"
+    return argument === "issues"
       ? { kind: "search", label: "gh search issues" }
       : undefined;
   }

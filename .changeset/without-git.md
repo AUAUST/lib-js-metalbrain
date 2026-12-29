@@ -8,3 +8,4 @@
 - Fix the check before resuming a subagent, which let any through when the agent's directory was in another project than its session
 - Fix `planning issue check` failing whole when an issue references a deleted one: it reports the reference as missing
 - Fix GitHub requests sent without a token when `GITHUB_TOKEN` is set empty: the `gh` login's token is used
+- Fix `gh issue new` and `gh issue ls`, which the checks on direct `gh` calls let through: they are refused as `gh issue create` and `gh issue list` are

@@ -293,3 +293,12 @@ entries:
     leads:
       - A bare private project name passed `planning issue check` on a new draft, removed by hand before publishing (2026-12-27). Bears on what the check matches.
     created: 2026-12-27T01:43:25Z
+  - id: BL-bf2dbc
+    title: A dispatch citing several issues runs `gh auth token` once per issue
+    sites:
+      - src/tools/planning/agents/operations/checkAgentDispatch.ts
+      - src/tools/github/factories/createGithubClient.ts
+    want: one token read per process
+    leads:
+      - One dispatch ran `gh auth` three times, about 170 ms each, seemingly at once (`metalbrain agents hooks --all`, 2026-12-29)
+    created: 2026-12-29T00:39:59Z

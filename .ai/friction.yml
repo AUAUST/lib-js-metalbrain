@@ -43,6 +43,7 @@ taps:
   - {id: FR-3a17f1, at: 2026-12-28T23:49:24Z, note: output past the 10k limit}
   - {id: FR-7996d1, at: 2026-12-29T00:29:07Z, note: reading a GitHub issue}
   - {id: FR-22d304, at: 2026-12-29T00:46:15Z, note: "word lists for wc and a node loop, one passed as one name, one refused by the hook"}
+  - {id: FR-9c1dde, at: 2026-12-29T01:39:15Z, note: package registry lookup}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -514,3 +515,13 @@ entries:
     tried: loop agents hooks over session ids in a variable
     stopped: guard denies the expansion; used --all
     created: 2026-12-29T00:39:28Z
+  - id: FR-192b59
+    subject: issue reference forms
+    tried: engrenage#1468 in planning issue read and backlog --sites
+    stopped: "both refused the short name with #; passed with engrenage.<n>"
+    created: 2026-12-29T01:38:51Z
+  - id: FR-217dea
+    subject: issue drafts for another repository
+    tried: filling Fix and Decisions from the skeleton create --repo wrote
+    stopped: check refuses both sections there; moved them to Leads and Done when
+    created: 2026-12-29T01:38:56Z

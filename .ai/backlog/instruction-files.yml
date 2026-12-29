@@ -10,6 +10,9 @@ taps:
   - {id: BL-1988c0, at: 2026-12-28T18:09:43Z, note: An instruction naming a document left out as too new is told to update the package publishing it}
   - {id: BL-befa1c, at: 2026-12-28T23:01:51Z, note: The files listed as conflicting under 0.2.1 cleared with 0.6.2 installed; the mismatch returns once a built-in is renamed or added here}
   - {id: BL-befa1c, at: 2026-12-29T01:00:21Z, note: "A supporting file added to the debugging skill and linked from it failed every sync with 0.6.2 installed; unlinked, it passed"}
+  - {id: BL-befa1c, at: 2026-12-29T01:07:30Z, note: "Holds back PD-68e8ba; else a release shipping skills/debugging/runs.md registered but unlinked, then the link once it is installed"}
+  - {id: BL-befa1c, at: 2026-12-29T01:14:08Z, note: "On 2026-12-29 cause traced: engrenage opens hosting/v1 from node_modules, references self-resolve to the checkout; with hosting/v1 redirected to source, a new supporting file and a shared/design.md edit both synced. Diagnosis in .ai/reports/debugger-befa1c.md"}
+  - {id: BL-befa1c, at: 2026-12-29T02:25:29Z, note: "On 2026-12-29 engrenage f88774b53, linked, passed sync and check with a supporting file added, renamed and removed and design.md edited; gate passed with the addition"}
 entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently
@@ -216,9 +219,13 @@ entries:
     sites:
       - .config/metalbrain.ts
       - src/tools/planning/agents/constants.ts
+      - AUAUST/lib-js-engrenage#1468
     want: Texts and registry come from one version here.
     facts:
       - "With skills/merging renamed in source, gate --worktree failed sync --check on 2026-12-26: no skill reviewing, merging.md unresolved."
+    wait:
+      on: upstream
+      why: AUAUST/lib-js-engrenage#1468 fixed, released and installed here
     created: 2026-12-26T18:09:02Z
   - id: BL-c47a24
     title: Adding a skill naming the issues rule fails fragment-files without the command installing that rule

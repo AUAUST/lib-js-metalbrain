@@ -20,6 +20,10 @@ export interface SourceAgents extends ResolvedAgents {
    */
   readonly claudeSandbox: boolean;
   /**
+   * Whether that sandbox lets agents' commands open local ports.
+   */
+  readonly claudeLocalPorts: boolean;
+  /**
    * Whether the Claude Code settings make Bash the shell of agents' commands.
    */
   readonly claudeBash: boolean;

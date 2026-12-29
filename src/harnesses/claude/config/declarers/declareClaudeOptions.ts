@@ -47,6 +47,14 @@ export function declareClaudeOptions({
       ],
       optional: { value: true },
     }),
+    claudeLocalPorts: declare(boolean(), {
+      description: [
+        "Whether that sandbox lets agents' commands listen on local ports, for projects whose tests start a server, keeping what the project sets for it under `sandbox` itself.",
+        "It also lets them reach every service on this machine's `localhost`; it has an effect on macOS only.",
+        "`false` leaves the setting as found.",
+      ],
+      optional: { value: false },
+    }),
     claudeBash: declare(boolean(), {
       description: [
         "Whether Claude Code's settings make it run agents' shell commands in the first `bash` on `PATH` instead of the user's shell, keeping a `CLAUDE_CODE_SHELL` the project sets under `env` itself.",

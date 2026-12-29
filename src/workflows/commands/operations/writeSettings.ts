@@ -30,6 +30,7 @@ export async function writeSettings(
     claudeSettings,
     claudePermissions,
     claudeSandbox,
+    claudeLocalPorts,
     claudeBash,
     attribution,
     subagentCacheTtl,
@@ -51,6 +52,7 @@ export async function writeSettings(
   await writeClaudeSettings(await loadWorkspace(source), {
     permissions: claudePermissions,
     sandbox: claudeSandbox,
+    localPorts: claudeLocalPorts,
     bash: claudeBash,
     roots: hookRoots,
     conditions: await loadHookConditions(source),

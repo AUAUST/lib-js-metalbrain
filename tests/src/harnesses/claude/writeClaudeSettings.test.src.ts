@@ -204,6 +204,30 @@ describe("Claude Code's settings", () => {
     expect(await readSandbox("claudeSandbox: false")).toBeUndefined();
   });
 
+  test("open local ports to the sandbox only on request, keeping what the project sets", async () => {
+    const network = { allowLocalBinding: true };
+
+    const closed = {
+      network: { allowLocalBinding: false },
+    };
+
+    expect(await readSynced("sandbox", "claudeLocalPorts: true")).toEqual({
+      ...claudeSandbox,
+      network,
+    });
+
+    expect(
+      await readSynced("sandbox", "claudeLocalPorts: true", closed),
+    ).toEqual({ ...claudeSandbox, ...closed });
+
+    expect(
+      await readSynced(
+        "sandbox",
+        "claudeSandbox: false, claudeLocalPorts: true",
+      ),
+    ).toBeUndefined();
+  });
+
   test("run commands in Bash, keeping what the project sets in env", async () => {
     function readEnvironment(options: string, own?: object) {
       return readSynced("env", options, own);

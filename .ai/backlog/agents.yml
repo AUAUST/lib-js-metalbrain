@@ -356,3 +356,21 @@ entries:
     leads:
       - "`syncCommand` answers `metalbrain sync` for a project on the config source, host or not, read 2026-12-29"
     created: 2026-12-29T16:57:33Z
+  - id: BL-ecb177
+    title: engrenage commit gate guard misses a bypass held in a variable Bash splits
+    sites:
+      - src/foundation/shell/utils/splitCommand.ts
+    why: Agents commands now run in Bash, which splits it; engrenage parses with its own copy of the shell parser
+    want: engrenage refuses c="git commit --no-verify"; $c
+    leads:
+      - engrenage src/tools/metalbrain/operations/findHookBypass.ts parses with its own parseShell; read by the Bash worker, not run, 2026-12-29
+    created: 2026-12-29T17:15:03Z
+  - id: BL-c21037
+    title: Commits in another checkout stay inside the Claude Code sandbox
+    sites:
+      - src/harnesses/claude/constants.ts
+    why: The sandbox excludes `git commit *`, while agents commit in foreign checkouts as `git -C <checkout> commit`
+    want: A walk or dispatch commits in a foreign checkout with the sandbox on
+    leads:
+      - "Claude Code docs, sandbox-troubleshooting: git -C or cd can keep a command sandboxed; read 2026-12-29, not run"
+    created: 2026-12-29T17:23:07Z

@@ -1,37 +1,9 @@
-taps:
-  - {id: IL-f9ba29, at: 2026-12-27T08:31:09Z, note: unquoted globs in shell commands}
-  - {id: IL-7a23c0, at: 2026-12-27T14:31:52Z, note: "reviewing 0.4.0: whole package.json, workflows and type diffs printed past 10k in several calls"}
-  - {id: IL-06b174, at: 2026-12-27T23:02:46Z, note: issue read with gh instead of the planning command}
-  - {id: IL-7a23c0, at: 2026-12-28T00:20:25Z, note: "shape session: skill files, sources and a package manifest printed whole in five calls"}
-  - {id: IL-7a23c0, at: 2026-12-28T01:28:59Z, note: unbounded command output}
-  - {id: IL-0da07a, at: 2026-12-28T17:42:11Z, note: issues read through gh}
-  - {id: IL-06b174, at: 2026-12-28T20:41:36Z, note: issue read through gh}
-  - {id: IL-7a23c0, at: 2026-12-29T00:16:27Z, note: "shape session of plan 78, 2026-12-29: whole instruction files, help and diffs printed together, five calls"}
-  - {id: IL-f9ba29, at: 2026-12-29T00:16:30Z, note: "shape session of plan 78, 2026-12-29"}
-  - {id: IL-f9ba29, at: 2026-12-29T00:52:53Z, note: "writer: ls with unquoted glob arguments, twice"}
-  - {id: IL-7a23c0, at: 2026-12-29T13:28:42Z, note: command outputs past the limit}
-  - {id: IL-0da07a, at: 2026-12-29T13:28:44Z, note: gh issue view instead of planning issue read}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from
     happened: metalbrain's Compass stated what engrenage did and it must not repeat
     expected: state what the package does, readable without knowing engrenage
     created: 2026-12-25T19:23:58Z
-  - id: IL-6d6e55
-    subject: whole files read in batches
-    happened: planning, records and commands modules printed whole in a few calls, passing the thoroughness limit before the first edit
-    expected: read by search and line range only what the next edit needs
-    created: 2026-12-25T22:41:56Z
-  - id: IL-f9ba29
-    subject: unquoted glob argument in a shell command
-    happened: grep --include=*.ts left unquoted, zsh refused it
-    expected: every literal argument single-quoted
-    created: 2026-12-25T23:36:19Z
-  - id: IL-0da07a
-    subject: issue read through gh
-    happened: read an issue with gh issue view, refused by the hook
-    expected: planning issue read
-    created: 2026-12-26T00:02:10Z
   - id: IL-e584c8
     subject: issue drafted from another checkout
     happened: claimed an engrenage issue from metalbrain, whose check refuses Decisions and Leads there, then redid it in engrenage
@@ -42,16 +14,6 @@ entries:
     happened: npm view typed for a registry lookup; the hook refused it, rerun through pnpm
     expected: every package manager command through pnpm
     created: 2026-12-26T17:26:04Z
-  - id: IL-7a23c0
-    subject: shell output past the output limit
-    happened: printed whole files and typecheck logs past 10k characters in most reading calls
-    expected: output bounded to the lines the next edit needs
-    created: 2026-12-27T08:30:56Z
-  - id: IL-06b174
-    subject: issue read and npm view past the project's commands
-    happened: ran gh issue view and npm view, both refused by hooks
-    expected: pnpm metalbrain planning issue read and pnpm view
-    created: 2026-12-27T14:23:12Z
   - id: IL-663345
     subject: role installed under its former name
     happened: shape and walking ask for a reviewer, while this checkout installs only merger, its former name
@@ -92,28 +54,3 @@ entries:
     happened: depop was installed during the upgrade, then removed once no approval was found
     expected: the user approval is checked before installing a skill
     created: 2026-12-28T23:16:10Z
-  - id: IL-ad35f2
-    subject: unbounded command output
-    happened: reviewer printed many whole files per call, nine calls past the 10k output limit
-    expected: bounded excerpts per call
-    created: 2026-12-29T00:29:12Z
-  - id: IL-977690
-    subject: unbounded command output
-    happened: gatherer printed help, log and search outputs of 12k to 28k characters
-    expected: output bounded to the relevant excerpts
-    created: 2026-12-29T12:46:07Z
-  - id: IL-9469e5
-    subject: unquoted equals-led shell word
-    happened: gatherer echoed == unquoted; hook refused the command
-    expected: every literal argument single-quoted
-    created: 2026-12-29T12:46:13Z
-  - id: IL-9e3cff
-    subject: unbounded tool output into context
-    happened: Transcript dumps of 23k, 16k and 14k characters printed whole
-    expected: Output bounded to the needed excerpts
-    created: 2026-12-29T12:50:06Z
-  - id: IL-54b793
-    subject: deleting through a path held in a variable
-    happened: rm on paths built from a variable was refused by Claude Code twice in one session, by a main session and a worker, cancelling the rest of the call, a record included
-    expected: each deletion alone in its call, its targets literal absolute paths
-    created: 2026-12-29T16:48:22Z

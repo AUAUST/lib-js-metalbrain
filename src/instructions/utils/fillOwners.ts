@@ -8,5 +8,5 @@ export function fillOwners(owners: readonly string[]): string {
     ? "the current repository's owner"
     : new Intl.ListFormat("en", { type: "disjunction" }).format(owners);
 
-  return `- Write to GitHub only in repositories ${named} owns, reaching issues only through the \`pnpm metalbrain planning issue\` commands.`;
+  return `- Write to GitHub only in repositories ${named} owns, reaching issues only through the \`pnpm metalbrain planning issue\` commands, \`read <ref>\` to read one, never \`gh\`.`;
 }

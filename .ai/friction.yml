@@ -45,6 +45,8 @@ taps:
   - {id: FR-22d304, at: 2026-12-29T00:46:15Z, note: "word lists for wc and a node loop, one passed as one name, one refused by the hook"}
   - {id: FR-9c1dde, at: 2026-12-29T01:39:15Z, note: package registry lookup}
   - {id: FR-564140, at: 2026-12-29T13:28:40Z, note: unquoted --include glob in zsh}
+  - {id: FR-0cab5c, at: 2026-12-29T17:23:02Z, note: "met again by the command instructions writer, 2026-12-29"}
+  - {id: FR-0bf253, at: 2026-12-29T17:24:13Z, note: web-fetch dispatch refused without a Thoroughness line}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -586,3 +588,8 @@ entries:
     tried: linked node_modules to check the source guards
     stopped: hooks ran the installed release from node_modules/.bin; linked all but .bin
     created: 2026-12-29T17:13:10Z
+  - id: FR-c06baa
+    subject: agents hints fails in the installed release on this checkout
+    tried: pnpm metalbrain agents hints after editing instructions
+    stopped: Expected one supporting file of skill debugging; ran the command from source, which passed
+    created: 2026-12-29T17:23:05Z

@@ -11,15 +11,3 @@ entries:
     why: the rules reach those repositories only at their upgrade
     owner: .changeset/transfer-texts.md
     created: 2026-12-29T13:20:17Z
-  - id: PD-d57c39
-    subject: one instruction change on how agents run commands
-    what: "one writer on #95, #62, #63, scratch create --from, git commit alone, and gathered command friction"
-    why: 'Waits for the sandbox setting and the gatherer. Consented by the user: "There is also #95 which should be part of the instruction changes, as well as #62 and #63 which relate"'
-    owner: "#62"
-    created: 2026-12-29T16:00:59Z
-  - id: PD-6d971e
-    subject: wording of the command instructions
-    what: "brief the writer: orders, never shell descriptions; general rules per category, explicit forms only for exceptions; sandbox-excluded commands each alone in a call"
-    why: 'Stated by the user: "Explicit examples should be scoped to only what fits no generic rule"; "Proves the instructions must be changed to be very explicit and imperative"'
-    owner: "#62"
-    created: 2026-12-29T16:48:23Z

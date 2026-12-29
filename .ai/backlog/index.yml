@@ -8,7 +8,6 @@ agent-instructions:
     - BL-9797a9
     - BL-d80841
     - BL-6b22ea
-    - BL-9d6bf2
     - BL-d0f942
     - BL-a33d47
     - BL-530fd5
@@ -38,6 +37,7 @@ agent-instructions:
     - BL-f2f08d
     - BL-55ed1d
     - BL-1285bf
+    - BL-532286
 agents:
   purpose: "Agent runtimes: hooks, guards, dispatch, models and run records."
   entries:
@@ -85,6 +85,8 @@ agents:
     - BL-84e091
     - BL-bf60b9
     - BL-f46f11
+    - BL-ecb177
+    - BL-c21037
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:

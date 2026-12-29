@@ -2,13 +2,8 @@ purpose: "The instruction texts metalbrain ships: sections, rules, skills, share
 taps:
   - {id: BL-9f7733, at: 2026-11-30T18:25:38Z, note: denied again deleting consumed 1073 reports and resumed handoff}
   - {id: BL-b0a5bc, at: 2026-12-15T17:42:29Z, note: "second writer pass: issue-drafts Drafts tables trimmed to what check/publish messages lack; walk stops moved to walking/stops.md; curation stages 2-6, main-session passes, issue-tree Deepening/Readiness still open"}
-  - {id: BL-9d6bf2, at: 2026-12-19T20:12:48Z}
-  - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on AUAUST/lib-js-engrenage#1363: two parallel issue reads refused"}
   - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
-  - {id: BL-9d6bf2, at: 2026-12-27T01:27:30Z, note: "echo of a run of = refused again, 2026-12-27"}
-  - {id: BL-9d6bf2, at: 2026-12-27T21:17:19Z, note: Main session wrote echo with six = as separator; the hook refused it (2026-12-27)}
   - {id: BL-c2b0f4, at: 2026-12-28T19:23:33Z, note: "#79 stated ready though the open Planning and Questions of #78 blocked it; both removed from the plan"}
-  - {id: BL-9d6bf2, at: 2026-12-29T00:16:22Z, note: "met again 2026-12-29: two calls of the shape session of plan 78"}
 entries:
   - id: BL-2ca55f
     title: A restarted walk holds completed leaf work instead of integrating it
@@ -43,13 +38,6 @@ entries:
     sites:
       - data/metalbrain/skills/instruction-writing.md
     want: Model facts define when naming a behavior is the rule itself and when it only illustrates one
-    created: 2026-11-22T00:00:00Z
-  - id: BL-9d6bf2
-    title: Agents keep echoing = runs as separators, which the shell-trap hook refuses as zsh =word expansion
-    sites:
-      - data/metalbrain/sections/shell.md:1
-    why: Seven friction lines across walkers, writers and workers
-    want: Agents stop writing separators the hook refuses, through the Shell traps table or a hook message naming the alternative
     created: 2026-11-22T00:00:00Z
   - id: BL-d0f942
     title: Agents reach for git stash in the shared checkout and lose or misapply work
@@ -292,3 +280,10 @@ entries:
     title: A worker report opening with `Blocked:` has no handling in shape, nor in a walk, which handles it only from debuggers
     want: Each dispatcher knows what to do with every opening its agents may send
     created: 2026-12-27T20:05:56Z
+  - id: BL-532286
+    title: engrenage Environment section sends agents to help for forms their context gives
+    sites:
+      - data/metalbrain/sections/shell.md
+    why: Its clause "taking a command arguments from --help, never from memory" competes with Shell, Known, which owns the rule since 2026-12-29 (#62)
+    want: engrenage data/metalbrain/sections/environment.md drops that clause
+    created: 2026-12-29T17:23:06Z

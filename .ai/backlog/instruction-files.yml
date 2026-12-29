@@ -8,6 +8,7 @@ taps:
   - {id: BL-ceea23, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
   - {id: BL-1988c0, at: 2026-12-28T18:09:43Z, note: An instruction naming a document left out as too new is told to update the package publishing it}
   - {id: BL-9cfec8, at: 2026-12-29T13:27:40Z, note: "Reported too for the file of an agent a package contributes and for a shared document: left without its block, sync says nothing (workers on #37 and #48, by reading)"}
+  - {id: BL-c9219e, at: 2026-12-29T17:24:14Z, note: "what #62 still needs once the command instructions are rewritten, 2026-12-29; more record forms are now stated"}
 entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently

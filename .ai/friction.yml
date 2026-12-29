@@ -44,6 +44,7 @@ taps:
   - {id: FR-7996d1, at: 2026-12-29T00:29:07Z, note: reading a GitHub issue}
   - {id: FR-22d304, at: 2026-12-29T00:46:15Z, note: "word lists for wc and a node loop, one passed as one name, one refused by the hook"}
   - {id: FR-9c1dde, at: 2026-12-29T01:39:15Z, note: package registry lookup}
+  - {id: FR-564140, at: 2026-12-29T13:28:40Z, note: unquoted --include glob in zsh}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -540,3 +541,8 @@ entries:
     tried: cut instruction words to fit the caps
     stopped: each measure took a 45 s engrenage sync; seven rounds
     created: 2026-12-29T13:20:14Z
+  - id: FR-87c1b8
+    subject: issue read through gh directly
+    tried: gh issue list and gh api to read issues
+    stopped: hooks refused both, rerunning whole commands; used metalbrain planning issue search and read
+    created: 2026-12-29T13:31:04Z

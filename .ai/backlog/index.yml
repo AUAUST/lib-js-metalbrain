@@ -147,6 +147,8 @@ instruction-files:
     - BL-540a3b
     - BL-1de6cb
     - BL-83ad0a
+    - BL-a0339b
+    - BL-1e9788
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:
@@ -209,6 +211,7 @@ tests:
     - BL-456d16
     - BL-89522e
     - BL-5c4e8a
+    - BL-3b8d62
 toolkit:
   purpose: Helpers metalbrain needs from `@auaust/toolkit`.
   entries:

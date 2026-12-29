@@ -7,6 +7,7 @@ taps:
   - {id: BL-df9230, at: 2026-12-19T17:51:07Z, note: "Same for the structure rule: fixed globs (**/*.ts, **/*.tsx, **/*.js, **/*.py, **/*.liquid) miss other languages; the project map environment paths would select it exactly"}
   - {id: BL-ceea23, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
   - {id: BL-1988c0, at: 2026-12-28T18:09:43Z, note: An instruction naming a document left out as too new is told to update the package publishing it}
+  - {id: BL-9cfec8, at: 2026-12-29T13:27:40Z, note: "Reported too for the file of an agent a package contributes and for a shared document: left without its block, sync says nothing (workers on #37 and #48, by reading)"}
 entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently
@@ -314,3 +315,23 @@ entries:
     why: "waits on #37, which adds that option; engrenage owns the message"
     want: the refusal points to the metalbrain option instructions
     created: 2026-12-28T17:46:04Z
+  - id: BL-a0339b
+    title: The @agent-limits marker drops an agent name it does not know without a word
+    sites:
+      - src/runtimes/adapters/createFragmentRenderer.ts:25-39
+    want: Sync refuses the unknown name, as @word-caps does an unknown kind
+    done: "Refused, or no text uses the marker once #38 lands"
+    facts:
+      - createAgentLimitsFiller filters the agents by each name and skips a name matching none (read at 93efc0b).
+    related:
+      - BL-bacc0a
+    created: 2026-12-29T13:27:37Z
+  - id: BL-1e9788
+    title: A newer host naming a slot or entry unknown to metalbrain under extensions may stop every command
+    sites:
+      - src/workflows/config/operations/readStatedOptions.ts
+    why: "Unknown options beside a host only warn since #68; the choices under extensions are judged later, when contributions are collected"
+    want: Tried once; if it stops, tolerated with a warning as an unknown option is
+    leads:
+      - "Named out of reach of the tolerance by reading at b550b9e, never run (worker on #68, 2026-12-28)."
+    created: 2026-12-29T13:27:39Z

@@ -82,6 +82,7 @@ agents:
     - BL-946611
     - BL-6c4f4f
     - BL-c894a4
+    - BL-29eb83
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -201,6 +202,7 @@ records:
     - BL-9b6979
     - BL-9e754e
     - BL-2bffb9
+    - BL-45c769
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:

@@ -1,13 +1,7 @@
 entries:
   - id: PD-68e8ba
     subject: debugger text on runs
-    what: writer moves it to a file read only in runs; then state waits on entries
+    what: apply .ai/reports/writer-74-debugger-runs.patch once BL-befa1c is fixed; then state waits on entries
     why: "Consented by the user: \"Yes to both\", answering \"Do you agree to limiting only metalbrain's own part, and to moving the debugger's run instructions?\""
     owner: depop skill
     created: 2026-12-26T18:32:51Z
-  - id: PD-ab8eb8
-    subject: "metalbrain upgrade before the writer of #74"
-    what: "dispatch the writer of #74: the upgrade to metalbrain 0.6.2 and engrenage 0.37.0 is applied"
-    why: "the instructions of #74 rely on the scratch command, which 0.2.1 lacks; the upgrade sync rewrites the files the worker follows"
-    owner: "#78"
-    created: 2026-12-28T22:28:09Z

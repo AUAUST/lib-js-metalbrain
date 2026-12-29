@@ -90,3 +90,10 @@ entries:
       - src/tools/records/store/operations/relocateRecordSites.ts
     want: The refusal names each such site as recorded, and says to relocate it first
     created: 2026-12-28T18:38:12Z
+  - id: BL-45c769
+    title: No test shows the scratch removal refusing a copy with a volume mounted inside
+    sites:
+      - src/tools/scratch/operations/previewScratchRemoval.ts
+    why: A test cannot mount a volume simply; every other refusal is tested (#74)
+    done: A test fails when the refusal is removed
+    created: 2026-12-29T01:02:25Z

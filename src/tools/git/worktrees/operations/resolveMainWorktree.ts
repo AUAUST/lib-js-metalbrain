@@ -1,20 +1,21 @@
 import { readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 
-import { isMissingFile } from "#hooks";
+import { isMissingError } from "#foundation/filesystem";
 import { findCheckout } from "#tools/git/worktrees/operations/findCheckout.ts";
-import type { Directory } from "#types";
+import type { Directory, File } from "#types";
 
 // @debt restates `gitDirectory` of `git`, kept out so hooks load one module less
 const gitEntry = ".git";
 
 const gitDirLine = /^gitdir:\s*(?<path>.+?)\s*$/mv;
 
-async function readText(file: string): Promise<string | undefined> {
+// @debt restates `readTextFile` of `foundation/filesystem`, kept out so hooks load one module less
+async function readText(file: File): Promise<string | undefined> {
   try {
     return await readFile(file, "utf-8");
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { filter } from "@auaust/toolkit/array";
 
-import { isMissingError, pathExists } from "#project/files";
+import { isMissingError, pathExists } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { createIgnoreMatcher } from "#tools/git/utils/createIgnoreMatcher.ts";

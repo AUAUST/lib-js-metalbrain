@@ -1,4 +1,4 @@
-import type { SyncResult } from "#types";
+import type { SyncResult } from "#project/changes/types";
 
 /**
  * How a settled change is reported: its status, then its file.

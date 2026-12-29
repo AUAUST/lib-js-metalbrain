@@ -1,6 +1,6 @@
 import { rm } from "node:fs/promises";
 
-import { isWithin } from "#project/files";
+import { isWithin } from "#foundation/filesystem";
 import { runGit } from "#tools/git";
 import { checkScratchCopy } from "#tools/scratch/operations/checkScratchCopy.ts";
 import { listRegisteredWorktrees } from "#tools/scratch/operations/listRegisteredWorktrees.ts";

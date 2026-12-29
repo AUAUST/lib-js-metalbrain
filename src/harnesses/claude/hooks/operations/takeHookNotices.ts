@@ -1,7 +1,7 @@
 import { readFile, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-import { isMissingFile } from "#hooks";
+import { isMissingError } from "#foundation/filesystem";
 import { hookNoticesFile } from "#hooks/constants";
 import type { Directory } from "#types";
 
@@ -18,7 +18,7 @@ export async function takeHookNotices(
     // @debt a notice a subagent's hook is writing at this very moment can miss the read below and be lost, though its call stays recorded
     await rename(join(directory, hookNoticesFile), taken);
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

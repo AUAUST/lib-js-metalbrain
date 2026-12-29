@@ -1,7 +1,7 @@
+import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { packageJsonFile } from "#foundation/data/constants";
-import { resolve } from "#foundation/filesystem";
 import type { Directory } from "#types";
 
 /**

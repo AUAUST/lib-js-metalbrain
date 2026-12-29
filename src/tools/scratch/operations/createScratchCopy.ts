@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, realpath, rmdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import { writeFileAtomically } from "#project/files";
+import { writeFileAtomically } from "#foundation/filesystem";
 import { readScratchIdentity } from "#tools/scratch/operations/readScratchIdentity.ts";
 import { resolveScratchRecord } from "#tools/scratch/utils/resolveScratchRecord.ts";
 import type { ScratchCopy } from "#tools/scratch/types";

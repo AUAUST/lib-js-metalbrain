@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { entries, fromEntries } from "@auaust/toolkit/object";
 
-import { isWithin } from "#project/files";
+import { isWithin } from "#foundation/filesystem";
 import {
   findCheckout,
   resolveCommit,

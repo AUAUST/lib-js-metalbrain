@@ -1,4 +1,4 @@
-import type { SyncResult } from "#types/SyncResult.ts";
+import type { SyncResult } from "#project/changes/types";
 
 /**
  * The files a sync changed, or would change, one result per file.

@@ -2,7 +2,7 @@ import type { Reporter } from "@auaust/extendo/reports";
 
 import { createCheckedSource } from "#workflows/commands/adapters/createCheckedSource.ts";
 import { loadConfig } from "#workflows/config";
-import type { Filesystem } from "#foundation/filesystem";
+import type { StagingFilesystem } from "#project/changes";
 import type { Directory } from "#types";
 import type { ProjectSource } from "#workflows/commands/ports";
 
@@ -22,7 +22,7 @@ export async function loadHostedSource(
     /**
      * Holds the files the host has staged, and the writes of the sync.
      */
-    readonly filesystem: Filesystem;
+    readonly filesystem: StagingFilesystem;
   },
 ): Promise<ProjectSource | undefined> {
   const config = await loadConfig(root);

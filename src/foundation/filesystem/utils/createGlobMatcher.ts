@@ -32,8 +32,8 @@ function readClass(glob: Glob, index: number): string | undefined {
 }
 
 /**
- * The path `glob` names when its only glob syntax is the one-character classes
- * `escapeGlob` writes, otherwise `undefined`.
+ * The path `glob` names when its only glob syntax is one-character classes, each
+ * escaping the glob character it holds, otherwise `undefined`.
  */
 function readLiteral(glob: Glob): File | undefined {
   if (!globSyntax.test(glob)) {

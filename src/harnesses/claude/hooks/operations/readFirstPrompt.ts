@@ -1,9 +1,10 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 
+import { isMissingError } from "#foundation/filesystem";
 import { parseTranscriptLine } from "#harnesses/claude/hooks/utils/parseTranscriptLine.ts";
 import { readPromptText } from "#harnesses/claude/hooks/utils/readPromptText.ts";
-import { isMissingFile, isRecord } from "#hooks";
+import { isRecord } from "#hooks";
 import type { File } from "#types";
 
 // @debt reads Claude's transcript entries, whose format Claude does not document as a contract: a subagent's brief is its first user entry with text not marked meta
@@ -35,7 +36,7 @@ export async function readFirstPrompt(
       }
     }
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

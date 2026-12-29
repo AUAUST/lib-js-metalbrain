@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem";
+import { createStagingFilesystem } from "#project/changes";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -28,7 +28,7 @@ const notes = {
 
 describe("record core", () => {
   test("judges only what a write adds against the disclosure policy", async () => {
-    const filesystem = createFilesystem(createTemporaryProject({}).root);
+    const filesystem = createStagingFilesystem(createTemporaryProject({}).root);
 
     await createRecordGroup(
       filesystem,
@@ -102,7 +102,7 @@ describe("record core", () => {
   test("stores and lists an entry of a kind declaring no storage code", async () => {
     const project = createTemporaryProject({});
 
-    const filesystem = createFilesystem(project.root);
+    const filesystem = createStagingFilesystem(project.root);
 
     await createRecordGroup(
       filesystem,

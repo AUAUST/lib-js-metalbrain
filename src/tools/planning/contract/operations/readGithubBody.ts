@@ -1,6 +1,6 @@
 import { isAbsolute, resolve } from "node:path";
 
-import { readTextFile } from "#project/files";
+import { readTextFile } from "#foundation/filesystem";
 import type { GithubBodySource } from "#tools/planning/contract/types";
 import type { Directory } from "#types";
 

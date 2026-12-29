@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { resolveWithin } from "#project/files";
+import { resolveWithin } from "#foundation/filesystem";
 import { scratchRecordSuffix } from "#tools/scratch/constants";
 import type { Directory, File } from "#types";
 

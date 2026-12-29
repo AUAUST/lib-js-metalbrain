@@ -1,4 +1,4 @@
-import { readTextFile } from "#project/files";
+import { readTextFile } from "#foundation/filesystem";
 import { parseAgentRun } from "#runtimes/utils/parseAgentRun.ts";
 import type { AgentRun } from "#runtimes/types";
 import type { File } from "#types";

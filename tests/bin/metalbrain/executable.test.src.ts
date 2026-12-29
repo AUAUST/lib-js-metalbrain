@@ -19,7 +19,7 @@ const followedAliases = [
 
 const followedLoads = ["#bin/metalbrain/hook"];
 
-const allowedPrefixes = ["node:", "@auaust/extendo"];
+const allowedPrefixes = ["node:", "@auaust/extendo", "#foundation/filesystem"];
 
 const runtimeImport = /^(?:import|export)\s+(?!type\b)[^;]*?\bfrom\s+"(?<specifier>[^"]+)"|\bimport\("(?<loaded>[^"]+)"\)/gmv;
 
@@ -104,7 +104,7 @@ function listOutsideImports(
 }
 
 // @debt asserts which modules load, an implementation detail, instead of behaviour
-test("the hook's module graph loads only its domain, the program tooling and Node builtins", () => {
+test("the hook's module graph loads only its domain, the program tooling, the file helpers and Node builtins", () => {
   const { visited, outside } = listOutsideImports(
     [
       fileURLToPath(
@@ -120,13 +120,13 @@ test("the hook's module graph loads only its domain, the program tooling and Nod
 });
 
 // @debt asserts which modules load, an implementation detail, instead of behaviour
-test("the call-log and budget actions load only the hook cores, the run's reporting and Node builtins", () => {
+test("the call-log and budget actions load only the hook cores, the run's reporting, the file helpers and Node builtins", () => {
   const { outside } = listOutsideImports(
     ["postToolUse", "preToolUse", "thoroughness"].map((action) => {
       return resolveSource(`#bin/metalbrain/hook/claude/actions/${action}.ts`);
     }),
     ["#bin/metalbrain/hook", ...hookCores],
-    ["node:", "@auaust/extendo"],
+    allowedPrefixes,
   );
 
   expect(outside).toEqual([]);

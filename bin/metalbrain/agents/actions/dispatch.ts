@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { getRunContext } from "@auaust/extendo";
 import { assemble } from "@auaust/toolkit/array";
 
-import { readTextFile } from "#project/files";
+import { readTextFile } from "#foundation/filesystem";
 import type { Effort } from "#runtimes";
 import type { CommandHost } from "#workflows/commands";
 

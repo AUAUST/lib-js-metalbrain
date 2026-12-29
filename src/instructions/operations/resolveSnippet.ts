@@ -1,4 +1,4 @@
-import { pathExists } from "#project/files";
+import { pathExists } from "#foundation/filesystem";
 import type { Directory, File } from "#types";
 
 function isRelative(reference: string): boolean {

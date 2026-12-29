@@ -1,4 +1,4 @@
-import { isWithin, pathExists } from "#project/files";
+import { isWithin, pathExists } from "#foundation/filesystem";
 import { listRegisteredWorktrees } from "#tools/scratch/operations/listRegisteredWorktrees.ts";
 import { readCommonDirectory } from "#tools/scratch/operations/readCommonDirectory.ts";
 import type { Directory } from "#types";

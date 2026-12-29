@@ -4,6 +4,7 @@ import { array, optional, string } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
+import { resolveWithin } from "#foundation/filesystem";
 import {
   readJsonValue,
   writeJsonValue,
@@ -19,7 +20,6 @@ import {
 } from "#harnesses/claude/constants";
 import { syncHooks } from "#harnesses/claude/operations/syncHooks.ts";
 import { listClaudeHooks } from "#harnesses/claude/utils/listClaudeHooks.ts";
-import { resolveWithin } from "#project/files";
 import type {
   ClaudePermissions,
   SubagentCacheTtl,

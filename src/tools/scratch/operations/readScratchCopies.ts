@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import { isMissingError, readTextFile } from "#project/files";
+import { isMissingError, readTextFile } from "#foundation/filesystem";
 import { scratchRecordSuffix } from "#tools/scratch/constants";
 import { parseScratchCopy } from "#tools/scratch/utils/parseScratchCopy.ts";
 import type { ScratchCopy } from "#tools/scratch/types";

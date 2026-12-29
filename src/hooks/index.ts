@@ -28,7 +28,6 @@ export { findModelFact } from "#hooks/utils/findModelFact.ts";
 export { findPriceTier } from "#hooks/utils/findPriceTier.ts";
 export { hasAnswer } from "#hooks/utils/hasAnswer.ts";
 export { isFiniteNumber } from "#hooks/utils/isFiniteNumber.ts";
-export { isMissingFile } from "#hooks/utils/isMissingFile.ts";
 export { isRecord } from "#hooks/utils/isRecord.ts";
 export { isText } from "#hooks/utils/isText.ts";
 export { isThoroughnessLevel } from "#hooks/utils/isThoroughnessLevel.ts";

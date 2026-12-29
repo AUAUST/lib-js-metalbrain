@@ -1,8 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { isMissingError } from "#foundation/filesystem";
 import { hooksExtension } from "#hooks/constants";
-import { isMissingFile } from "#hooks/utils/isMissingFile.ts";
 import { parseHookCall } from "#hooks/utils/parseHookCall.ts";
 import type { HookCall } from "#hooks/types";
 import type { Directory } from "#types";
@@ -15,7 +15,7 @@ export async function readHookCalls(
   directory: Directory,
 ): Promise<readonly (HookCall & { readonly agent: string })[]> {
   const files = await readdir(directory).catch((error: unknown) => {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return [];
     }
 

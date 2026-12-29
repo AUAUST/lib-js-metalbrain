@@ -1,8 +1,8 @@
 import { rm } from "node:fs/promises";
 
+import { resolveWithin } from "#foundation/filesystem";
 import { readClaudeAgentMeta } from "#harnesses/claude/operations/readClaudeAgentMeta.ts";
 import { recordClaudeRun } from "#harnesses/claude/operations/recordClaudeRun.ts";
-import { resolveWithin } from "#project/files";
 import {
   formatSkippedFiles,
   readRunningAgents,

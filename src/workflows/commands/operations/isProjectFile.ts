@@ -1,6 +1,6 @@
 import { realpath } from "node:fs/promises";
 
-import { isWithin } from "#project/files";
+import { isWithin } from "#foundation/filesystem";
 import type { Directory, File } from "#types";
 
 const dependencies = /[\\/]node_modules[\\/]/u;

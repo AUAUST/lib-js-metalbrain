@@ -1,6 +1,6 @@
 import { open } from "node:fs/promises";
 
-import { isMissingFile } from "#hooks/utils/isMissingFile.ts";
+import { isMissingError } from "#foundation/filesystem";
 import type { File } from "#types";
 
 /**
@@ -16,7 +16,7 @@ export async function readAppendedLines(
   try {
     handle = await open(file, "r");
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

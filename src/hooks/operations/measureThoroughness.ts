@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { isMissingError } from "#foundation/filesystem";
 import {
   finishRule,
   statsDirectory,
@@ -9,7 +10,6 @@ import {
 } from "#hooks/constants";
 import { readThoroughnessLimits } from "#hooks/operations/readThoroughnessLimits.ts";
 import { findBriefLevel } from "#hooks/utils/findBriefLevel.ts";
-import { isMissingFile } from "#hooks/utils/isMissingFile.ts";
 import { parseThoroughnessState } from "#hooks/utils/parseThoroughnessState.ts";
 import type {
   HookContext,
@@ -23,7 +23,7 @@ async function readState(file: File): Promise<ThoroughnessState | undefined> {
   try {
     return parseThoroughnessState(JSON.parse(await readFile(file, "utf-8")));
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

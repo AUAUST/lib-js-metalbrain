@@ -10,9 +10,9 @@ import {
   type InferOutput,
 } from "valibot";
 
+import { readTextFile } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/validation";
-import { readTextFile } from "#project/files";
 import type { File } from "#types";
 
 const transcriptExtension = ".jsonl";

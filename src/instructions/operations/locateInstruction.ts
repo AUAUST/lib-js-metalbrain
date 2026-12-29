@@ -1,8 +1,8 @@
 import { resolve } from "node:path";
 
+import { isWithin, relativeWithin } from "#foundation/filesystem";
 import { resolveAgentReference } from "#instructions/operations/resolveAgentReference.ts";
 import { readPackageName } from "#instructions/utils/readPackageName.ts";
-import { isWithin, relativeWithin } from "#project/files";
 import type { InstructionOrigin } from "#instructions/types";
 import type { Directory, File } from "#types";
 

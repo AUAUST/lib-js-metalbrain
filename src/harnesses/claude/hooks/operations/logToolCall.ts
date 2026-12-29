@@ -1,13 +1,13 @@
 import { appendFile, mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
+import { isMissingError } from "#foundation/filesystem";
 import { callsExtension } from "#harnesses/claude/hooks/constants";
 import { readIssuingMessage } from "#harnesses/claude/hooks/operations/readIssuingMessage.ts";
 import { resolveStartFile } from "#harnesses/claude/hooks/utils/resolveStartFile.ts";
 import { resolveTranscript } from "#harnesses/claude/hooks/utils/resolveTranscript.ts";
 import {
   isFiniteNumber,
-  isMissingFile,
   isRecord,
   isText,
   priceMessage,
@@ -33,7 +33,7 @@ async function takeStart(file: File): Promise<number | undefined> {
 
     return isFiniteNumber(start) ? start : undefined;
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

@@ -10,7 +10,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 ├─ foundation/  #foundation/…  Primitives without project knowledge.
 │  ├─ blocks  Mark blocks in a text and fill their content.
 │  ├─ data  Find files shipped with the package, and the packages a project has installed.
-│  ├─ filesystem  Read, stage and write project files.
+│  ├─ filesystem  Resolve and compare paths, match them against globs, and read and write single files.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
 │  ├─ modules  Load lazily imported modules and resolve the export they provide.
@@ -21,8 +21,8 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 ├─ harnesses/  #harnesses/…  The agent programs metalbrain runs in, each raising the events of an agent's run and filling the ports of the core, without knowing any tool.
 │  └─ claude{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
 │     ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs, the files each run changed and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
-│     └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
-├─ hooks  The cheap core any harness's hooks share: the events of an agent's run and how answers to them apply and combine, thoroughness limits and warnings, and model facts and prices, loading only Node builtins and the facts it ships so hooks fire cheaply.
+│     └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, the file helpers needing nothing else, metalbrain's hook core and the facts it ships.
+├─ hooks  The cheap core any harness's hooks share: the events of an agent's run and how answers to them apply and combine, thoroughness limits and warnings, and model facts and prices, loading only Node builtins, the file helpers needing nothing else and the facts it ships so hooks fire cheaply.
 ├─ instructions{builtins{agents documents skills} form* slots}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
 │  ├─ builtins{agents documents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
 │  │  ├─ agents  The built-in agent entries, each naming the skill body it shares.
@@ -30,15 +30,16 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
 │  ├─ form*  The form instructions are defined in, with the types of what a package contributes: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
 │  └─ slots  The extension slots packages fill with instructions and rule generators: the version of each contract, the shape its entries are checked against, and where a listed package states them.
-├─ project/  #project/…  files < workspace < profile < texts  The project agents work in, whatever tools it uses.
-│  ├─ files  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
+├─ project/  #project/…  files < changes < workspace < profile < texts  The project agents work in, whatever tools it uses.
+│  ├─ changes  The changes to the project's files, held until they are written, and what became of each.
+│  ├─ files  The port through which metalbrain reads and writes the project's files.
 │  ├─ profile  The project's profile, what it tells the instructions rendered for it: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ texts  What bounds the texts agents write: the findings on their word caps, the paths they may cite and the repositories they may name.
 │  └─ workspace  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ├─ runtimes  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 ├─ tools/  #tools/…  git < github < *  [isolated]  What agents work with, each tool usable without the others but Git, and answering the events of an agent's run.
 │  ├─ git{worktrees}  What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts; its worktrees part, apart from the rest, locates checkouts.
-│  │  └─ worktrees  Where a checkout and its main worktree are, read from Git's files without running it, loading only Node builtins and the cheap hook core, as every hook asks it.
+│  │  └─ worktrees  Where a checkout and its main worktree are, read from Git's files without running it, loading only Node builtins and the file helpers needing nothing else, as every hook asks it.
 │  ├─ github  The GitHub repositories a project works with, whether or not work is planned in them: the options stating them, their owners and labels, access to GitHub's API, the committed snapshot and the label sync.
 │  ├─ planning/  options < host < contract < reads < writes < drafts < agents  Work planned as GitHub issues: the options stating it, the issues read, checked, written and drafted, and what planning gives the agents working on them.
 │  │  ├─ agents  What planning gives agents: its instruction entries, the planning sheet, and its answers to the events of a run, refusing issue writes that break the contract and briefs whose issues or drafts are not ready.

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { readTextFile } from "#project/files";
+import { readTextFile } from "#foundation/filesystem";
 import { checkScratchCopy } from "#tools/scratch/operations/checkScratchCopy.ts";
 import { findUnsavedWork } from "#tools/scratch/operations/findUnsavedWork.ts";
 import { listDependentWorktrees } from "#tools/scratch/operations/listDependentWorktrees.ts";

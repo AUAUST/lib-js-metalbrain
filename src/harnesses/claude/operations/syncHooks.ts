@@ -1,13 +1,13 @@
 import { object } from "@auaust/toolkit";
 import { defined } from "@auaust/toolkit/object";
 
+import { resolveWithin } from "#foundation/filesystem";
 import { writeJsonValue, type JsonIndentation } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
 import { createHookCommand } from "#harnesses/claude/utils/createHookCommand.ts";
 import { hasHook } from "#harnesses/claude/utils/hasHook.ts";
 import { matchesHookEntry } from "#harnesses/claude/utils/matchesHookEntry.ts";
 import { readHookGroups } from "#harnesses/claude/utils/readHookGroups.ts";
-import { resolveWithin } from "#project/files";
 import type { HookDefinition } from "#harnesses/claude/types";
 import type { Workspace } from "#project/workspace";
 import type { HookRoots } from "#runtimes";

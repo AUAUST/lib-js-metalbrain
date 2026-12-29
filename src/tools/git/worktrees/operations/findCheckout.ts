@@ -1,7 +1,7 @@
 import { stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
-import { isMissingFile } from "#hooks";
+import { isMissingError } from "#foundation/filesystem";
 import type { Directory } from "#types";
 
 // @debt restates `gitDirectory` of `git`, kept out so hooks load one module less
@@ -20,7 +20,7 @@ export async function findCheckout(
 
       return { root: current, linked: entry.isFile() };
     } catch (error) {
-      if (!isMissingFile(error)) {
+      if (!isMissingError(error)) {
         throw error;
       }
     }

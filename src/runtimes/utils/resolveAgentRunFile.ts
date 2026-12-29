@@ -1,4 +1,4 @@
-import { resolveWithin } from "#project/files";
+import { resolveWithin } from "#foundation/filesystem";
 import { agentRunExtensions } from "#runtimes/constants";
 import type { AgentRunState } from "#runtimes/types";
 import type { Directory, File } from "#types";

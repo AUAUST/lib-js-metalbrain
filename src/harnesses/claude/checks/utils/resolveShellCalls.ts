@@ -1,5 +1,5 @@
+import { resolveWithin } from "#foundation/filesystem";
 import { mainAgent, statsDirectory } from "#hooks/constants";
-import { resolveWithin } from "#project/files";
 import type { Directory } from "#types";
 
 /**

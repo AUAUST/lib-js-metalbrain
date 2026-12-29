@@ -1,7 +1,7 @@
 import { lstat } from "node:fs/promises";
 import { join } from "node:path";
 
-import { isMissingError } from "#project/files";
+import { isMissingError } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory, File } from "#types";
 

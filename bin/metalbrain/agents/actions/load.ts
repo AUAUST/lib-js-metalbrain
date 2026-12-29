@@ -4,8 +4,8 @@ import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 import { fromEntries } from "@auaust/toolkit/object";
 
+import { relativeWithin } from "#foundation/filesystem";
 import { formatLoads, type LoadPlan } from "#instructions";
-import { relativeWithin } from "#project/files";
 import type { File } from "#types";
 import type { CommandHost } from "#workflows/commands";
 

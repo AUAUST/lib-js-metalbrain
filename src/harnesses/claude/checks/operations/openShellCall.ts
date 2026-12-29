@@ -1,10 +1,10 @@
 import { join } from "node:path";
 
+import { writeFileAtomically } from "#foundation/filesystem";
 import { listCallChanges } from "#harnesses/claude/checks/operations/listCallChanges.ts";
 import { readShellCalls } from "#harnesses/claude/checks/operations/readShellCalls.ts";
 import { resolveShellCalls } from "#harnesses/claude/checks/utils/resolveShellCalls.ts";
 import { resolveHookDirectory } from "#hooks";
-import { writeFileAtomically } from "#project/files";
 import type { ShellCall } from "#harnesses/claude/checks/types";
 import type { ClaudeHost } from "#harnesses/claude/ports";
 import type { ToolPayload } from "#harnesses/claude/types";

@@ -2,17 +2,17 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
+import { createStagingFilesystem } from "#project/changes";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
-describe("createFilesystem", () => {
+describe("createStagingFilesystem", () => {
   test("serves reads and globs from memory and writes everything on flush", async () => {
     const project = createTemporaryProject({
       "existing.txt": "old\n",
       "unchanged.txt": "same\n",
     });
 
-    const filesystem = createFilesystem(project.root);
+    const filesystem = createStagingFilesystem(project.root);
 
     await filesystem.write("existing.txt", "new\n");
 
@@ -25,11 +25,6 @@ describe("createFilesystem", () => {
     expect(await filesystem.glob("**/*.txt")).toEqual([
       "existing.txt",
       "nested/created.txt",
-      "unchanged.txt",
-    ]);
-
-    expect(await filesystem.glob("**/*.txt", { exclude: ["nested"] })).toEqual([
-      "existing.txt",
       "unchanged.txt",
     ]);
 
@@ -57,7 +52,7 @@ describe("createFilesystem", () => {
       "blocker": "a file, not a directory\n",
     });
 
-    const filesystem = createFilesystem(project.root);
+    const filesystem = createStagingFilesystem(project.root);
 
     await filesystem.write("existing.txt", "new\n");
 
@@ -82,7 +77,7 @@ test("stages deletions, hides them from globs and restores them if flush fails",
     "blocker": "not a directory",
   });
 
-  const filesystem = createFilesystem(project.root);
+  const filesystem = createStagingFilesystem(project.root);
 
   await filesystem.remove("existing.txt");
 
@@ -120,37 +115,35 @@ test("stages deletions, hides them from globs and restores them if flush fails",
   expect(existsSync(project.resolve("existing.txt"))).toBe(false);
 });
 
-test("lists neither the files nor the directories `skip` matches, on disk or staged", async () => {
+test("lists the files on disk and staged, at any depth, without those staged for removal", async () => {
   const project = createTemporaryProject({
     "dir/kept.ts": "",
-    "dir/run.log": "",
-    "dir/cache/out.ts": "",
-    "dir/nested/run.log": "",
+    "dir/removed.ts": "",
+    "dir/nested/deep.ts": "",
+    "outside.ts": "",
   });
 
-  const filesystem = createFilesystem(project.root);
+  const filesystem = createStagingFilesystem(project.root);
 
-  await filesystem.write("dir/staged.log", "");
+  await filesystem.write("dir/nested/staged.ts", "");
 
-  await filesystem.write("dir/staged.ts", "");
+  await filesystem.remove("dir/removed.ts");
 
-  expect(
-    await filesystem.list("dir", { skip: ["**/*.log", "dir/cache"] }),
-  ).toEqual(["dir/kept.ts", "dir/staged.ts"]);
+  expect(await filesystem.list("dir")).toEqual([
+    "dir/kept.ts",
+    "dir/nested/deep.ts",
+    "dir/nested/staged.ts",
+  ]);
 });
 
-test("excludes the files a literal pattern names", async () => {
-  const project = createTemporaryProject({
-    "dir/kept.ts": "",
-    "dir/local.ts": "",
-    "local.ts": "",
-  });
+test("globs the directories a pattern matches along with the files", async () => {
+  const project = createTemporaryProject({ "dir/nested/deep.ts": "" });
 
-  const filesystem = createFilesystem(project.root);
+  const filesystem = createStagingFilesystem(project.root);
 
-  expect(
-    await filesystem.glob(["local.ts", "dir/kept.ts", "dir/local.ts"], {
-      exclude: ["local.ts", "dir/local.ts"],
-    }),
-  ).toEqual(["dir/kept.ts"]);
+  expect(await filesystem.glob("dir/**")).toEqual([
+    "dir",
+    "dir/nested",
+    "dir/nested/deep.ts",
+  ]);
 });

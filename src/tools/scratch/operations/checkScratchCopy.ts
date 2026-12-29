@@ -1,6 +1,6 @@
 import { realpath } from "node:fs/promises";
 
-import { isMissingError } from "#project/files";
+import { isMissingError } from "#foundation/filesystem";
 import { readScratchIdentity } from "#tools/scratch/operations/readScratchIdentity.ts";
 import type { ScratchCopy, ScratchState } from "#tools/scratch/types";
 

@@ -4,10 +4,14 @@ import { looseObject, optional, parse, string } from "valibot";
 
 import { isString } from "@auaust/toolkit";
 
+import {
+  isMissingError,
+  readTextFile,
+  resolveWithin,
+} from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { callsExtension } from "#harnesses/claude/hooks/constants";
 import { statsDirectory } from "#hooks";
-import { isMissingError, readTextFile, resolveWithin } from "#project/files";
 import type { Directory, File } from "#types";
 
 const shellTool = "Bash";

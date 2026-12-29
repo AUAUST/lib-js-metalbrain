@@ -1,8 +1,8 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
+import { isMissingError, readTextFile } from "#foundation/filesystem";
 import { parseShellCall } from "#harnesses/claude/checks/utils/parseShellCall.ts";
-import { isMissingError, readTextFile } from "#project/files";
 import type { ShellCall } from "#harnesses/claude/checks/types";
 import type { Directory, File, Files } from "#types";
 

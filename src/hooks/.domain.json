@@ -1,3 +1,3 @@
 {
-  "purpose": "The cheap core any harness's hooks share: the events of an agent's run and how answers to them apply and combine, thoroughness limits and warnings, and model facts and prices, loading only Node builtins and the facts it ships so hooks fire cheaply."
+  "purpose": "The cheap core any harness's hooks share: the events of an agent's run and how answers to them apply and combine, thoroughness limits and warnings, and model facts and prices, loading only Node builtins, the file helpers needing nothing else and the facts it ships so hooks fire cheaply."
 }

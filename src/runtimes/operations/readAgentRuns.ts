@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import { isMissingError, readTextFile } from "#project/files";
+import { isMissingError, readTextFile } from "#foundation/filesystem";
 import { formatSkippedFiles } from "#runtimes/utils/formatSkippedFiles.ts";
 import { parseAgentRun } from "#runtimes/utils/parseAgentRun.ts";
 import { parseAgentRunFile } from "#runtimes/utils/parseAgentRunFile.ts";

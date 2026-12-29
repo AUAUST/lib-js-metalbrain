@@ -1,9 +1,13 @@
+import {
+  isMissingError,
+  readTextFile,
+  resolveWithin,
+} from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { describeThrown } from "#foundation/thrown";
 import { readClaudeTranscript } from "#harnesses/claude/operations/readClaudeTranscript.ts";
 import { parseThoroughnessState } from "#hooks";
 import { thoroughnessExtension } from "#hooks/constants";
-import { isMissingError, readTextFile, resolveWithin } from "#project/files";
 import {
   summarizeAgentCalls,
   summarizeAgentTask,

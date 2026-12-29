@@ -1,6 +1,6 @@
 import { getDotPath, type BaseIssue } from "valibot";
 
-// @debt the unknown-key message and the dot-path issue lines repeat what `validate` in `foundation/options` and `checkDrafts` in `tools/github` each build their own way; one valibot issue formatter would serve all three
+// @debt the unknown-key message and the dot-path issue lines repeat what `validate` in `foundation/validation` and `checkDrafts` in `tools/planning/drafts` each build their own way; one valibot issue formatter would serve all three
 /**
  * One line per issue, `<subject>: <path>: <message>`, the path dropped when
  * the issue has none.

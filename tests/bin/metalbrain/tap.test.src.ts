@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
 import { defineLogGroup } from "#bin/metalbrain/logs";
-import { createFilesystem } from "#foundation/filesystem";
+import { createStagingFilesystem } from "#project/changes";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { discloseAnything } from "#tests/doubles/discloseAnything.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -210,11 +210,15 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     ).toEqual(["git add", "main branch", "other branch"]);
 
     expect(
-      await findRecordViolations(createFilesystem(project.root), friction, {
-        wordCap: 200,
-        citations: citeAnything,
-        disclosure: discloseAnything,
-      }),
+      await findRecordViolations(
+        createStagingFilesystem(project.root),
+        friction,
+        {
+          wordCap: 200,
+          citations: citeAnything,
+          disclosure: discloseAnything,
+        },
+      ),
     ).toEqual([]);
   });
 });

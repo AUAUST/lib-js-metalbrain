@@ -477,3 +477,18 @@ entries:
     tried: moving tests one folder up
     stopped: three tests of `instructions` read `../../../../`; shortened by hand
     created: 2026-12-28T23:30:20Z
+  - id: FR-5a0481
+    subject: unquoted --include glob in zsh
+    tried: grep -r with --include=*.ts unquoted
+    stopped: zsh aborts on no match; quoted the pattern
+    created: 2026-12-29T00:13:13Z
+  - id: FR-b075b1
+    subject: engrenage vitest on a .test.dist.ts file
+    tried: pnpm engrenage vitest on hookCeilings
+    stopped: finds no test file without naming vitest:dist, which runs it
+    created: 2026-12-29T00:13:18Z
+  - id: FR-20d2b7
+    subject: counting modules a hook loads
+    tried: reading the counts behind hookCeilings
+    stopped: the test prints only a failure; copied it with a console.log
+    created: 2026-12-29T00:13:22Z

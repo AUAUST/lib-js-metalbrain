@@ -6,7 +6,6 @@ import type { InstructionKind } from "#instructions/types";
 import type { WordCapKind } from "#project/profile";
 import type { Directory, File, Globs } from "#types";
 
-// @debt repeats the marker form `toBlockSyntax` derives from a comment syntax, which this layer below `project` cannot reach
 /**
  * Syntax of the HTML comments marking blocks in Markdown instruction files.
  */

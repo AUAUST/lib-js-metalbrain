@@ -14,23 +14,17 @@ import { flat, sort } from "@auaust/toolkit/array";
 import { concat, map, unique } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
-import { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
-import { createEntryLocator } from "#foundation/filesystem/utils/createEntryLocator.ts";
-import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
-import { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
-import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
-import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
-import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
-import type { Filesystem } from "#foundation/filesystem/apis";
-import type {
-  Directory,
-  File,
-  Files,
-  Glob,
-  Globs,
-  SyncResult,
-  SyncResults,
-} from "#types";
+import {
+  createEntryLocator,
+  isMissingError,
+  joinLocated,
+  readTextFile,
+  relativeWithin,
+  resolveWithin,
+} from "#foundation/filesystem";
+import type { StagingFilesystem } from "#project/changes/apis";
+import type { SyncResult, SyncResults } from "#project/changes/types";
+import type { Directory, File, Files, Glob, Globs } from "#types";
 
 interface Backup {
   path: File;
@@ -45,16 +39,6 @@ async function restore({ path, original }: Backup) {
   } else {
     await writeFile(path, original);
   }
-}
-
-type PathMatcher = (path: File) => boolean;
-
-function isExcluded(file: File, excluded: PathMatcher): boolean {
-  const segments = file.split("/");
-
-  return segments.some((_, index) => {
-    return excluded(segments.slice(0, index + 1).join("/"));
-  });
 }
 
 async function removeEmptyParents(root: Directory, file: File) {
@@ -103,7 +87,7 @@ function isBelow(directory: File, file: File): boolean {
  * Starts with nothing staged; each file is read from disk once, then served from
  * memory, so edits made outside it go unseen.
  */
-export function createFilesystem(root: Directory): Filesystem {
+export function createStagingFilesystem(root: Directory): StagingFilesystem {
   const contents = new Map<File, string | undefined>();
   const originals = new Map<File, string | undefined>();
 
@@ -185,104 +169,46 @@ export function createFilesystem(root: Directory): Filesystem {
     return !contents.has(file) || contents.get(file) !== undefined;
   }
 
-  // @debt `globFiles` also yields the directories `patterns` match, so `glob` returns them as files
-  async function glob(
-    patterns: Glob | Globs,
-    options?: { exclude?: Globs },
-  ): Promise<Files> {
+  async function glob(patterns: Glob | Globs): Promise<Files> {
     const globs = toArray(patterns);
-
-    const excluded = createGlobMatcher(options?.exclude ?? []);
-
-    const locateEntry = createEntryLocator(root);
 
     const found = map(
       await Array.fromAsync(
         globFiles(globs, {
           cwd: root,
           withFileTypes: true,
-          // @debt `globFiles` skips this callback for the files a literal pattern names, so the results are matched against `exclude` a second time
-          exclude: (entry) => excluded(locateEntry(entry)),
         }),
       ),
-      locateEntry,
+      createEntryLocator(root),
     );
 
     const created = originals.keys().filter((file) => {
       return globs.some((pattern) => matchesGlob(file, pattern));
     });
 
-    return sort(toArray(unique(concat(found, created)))).filter((file) => {
-      return isPresent(file) && !isExcluded(file, excluded);
-    });
+    return sort(toArray(unique(concat(found, created)))).filter(isPresent);
   }
 
-  async function listOnDisk(
-    directory: File,
-    { skipped, recursive }: { skipped: PathMatcher; recursive: boolean },
-  ): Promise<Files> {
+  async function listOnDisk(directory: File): Promise<Files> {
     const entries = await readEntries(resolveWithin(root, directory));
 
     const listed = await Promise.all(
       entries.map(async (entry): Promise<Files> => {
         const path = joinLocated(directory, entry.name);
 
-        if (skipped(path)) {
-          return [];
-        }
-
-        if (!entry.isDirectory()) {
-          return [path];
-        }
-
-        return recursive ? listOnDisk(path, { skipped, recursive }) : [];
+        return entry.isDirectory() ? listOnDisk(path) : [path];
       }),
     );
 
     return flat(listed);
   }
 
-  function isListed(
-    directory: File,
-    file: File,
-    { skipped, recursive }: { skipped: PathMatcher; recursive: boolean },
-  ): boolean {
-    if (!isBelow(directory, file)) {
-      return false;
-    }
-
-    const nested = file
-      .slice(directory === "" ? 0 : directory.length + 1)
-      .split("/")
-      .slice(0, -1);
-
-    if (!recursive) {
-      return nested.length === 0;
-    }
-
-    return nested.every((_, index) => {
-      return !skipped(
-        joinLocated(directory, nested.slice(0, index + 1).join("/")),
-      );
-    });
-  }
-
-  async function list(
-    directory: Directory,
-    options?: { skip?: Globs; recursive?: boolean },
-  ): Promise<Files> {
+  async function list(directory: Directory): Promise<Files> {
     const located = locate(directory);
 
-    const listing = {
-      skipped: createGlobMatcher(options?.skip ?? []),
-      recursive: options?.recursive ?? true,
-    };
+    const found = await listOnDisk(located);
 
-    const found = await listOnDisk(located, listing);
-
-    const staged = contents.keys().filter((file) => {
-      return isListed(located, file, listing) && !listing.skipped(file);
-    });
+    const staged = contents.keys().filter((file) => isBelow(located, file));
 
     return sort(toArray(unique(concat(found, staged)))).filter(isPresent);
   }

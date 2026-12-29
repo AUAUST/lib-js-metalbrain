@@ -1,6 +1,6 @@
 import { open } from "node:fs/promises";
 
-import { isMissingFile } from "#hooks";
+import { isMissingError } from "#foundation/filesystem";
 import type { File } from "#types";
 
 const tailSizes = [64 * 1024, 1024 * 1024, 4 * 1024 * 1024] as const;
@@ -22,7 +22,7 @@ export async function scanTranscriptTail<Result>(
   try {
     handle = await open(transcript, "r");
   } catch (error) {
-    if (isMissingFile(error)) {
+    if (isMissingError(error)) {
       return;
     }
 

@@ -1,6 +1,4 @@
 purpose: The backlog, agent logs and debt markers, their IDs and commands.
-taps:
-  - {id: BL-e6f656, at: 2026-12-28T18:27:17Z, note: "More markers name code this repository lacks: formatWordCapFinding.ts:3 and throwViolations.ts:1 in records/utils, instructions/constants.ts:55 (analyser, 2026-12-28, at 51a8165)"}
 entries:
   - id: BL-511109
     title: A tap whose entry another branch closed fails the record check after a union merge, and no command removes it
@@ -86,13 +84,6 @@ entries:
     leads:
       - A third short query on the title or subject alone may find most of them, untried on 2026-12-26.
     created: 2026-12-26T18:15:00Z
-  - id: BL-e6f656
-    title: A debt marker on schema issue lines names code that no longer exists
-    sites:
-      - src/tools/records/store/utils/formatSchemaIssues.ts:3
-    why: It cites `foundation/options`, now `foundation/validation`, and `tools/github`, which this repository never had
-    want: The marker names the current twins, or the shared formatter replaces it
-    created: 2026-12-27T14:32:33Z
   - id: BL-2bffb9
     title: Relocating a moved directory names the missing target, not the site whose file moved elsewhere
     sites:

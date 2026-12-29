@@ -1,4 +1,4 @@
-import { createFilesystem } from "#foundation/filesystem";
+import { createStagingFilesystem } from "#project/changes";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { loadHostedSource } from "#workflows/commands";
 import type { Directory } from "#types";
@@ -11,7 +11,7 @@ export async function loadOwnSource(
   root: Directory,
   reporter = createTestReporter(),
 ) {
-  const filesystem = createFilesystem(root);
+  const filesystem = createStagingFilesystem(root);
 
   const source = await loadHostedSource(root, { reporter, filesystem });
 

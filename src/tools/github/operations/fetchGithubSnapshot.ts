@@ -14,8 +14,8 @@ import { map, sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 import type { Reporter } from "@auaust/extendo/reports";
 
+import { resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/validation";
-import { resolveWithin } from "#project/files";
 import { scopesHeader } from "#tools/github/constants";
 import { fetchSnapshotLabels } from "#tools/github/operations/fetchSnapshotLabels.ts";
 import { checkTokenScopes } from "#tools/github/utils/checkTokenScopes.ts";

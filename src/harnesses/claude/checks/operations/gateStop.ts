@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { looseObject, optional, string } from "valibot";
 
+import { isWithin, relativeWithin } from "#foundation/filesystem";
 import { listRunFiles } from "#harnesses/claude/checks/operations/listRunFiles.ts";
 import { raiseClaudeEvent } from "#harnesses/claude/checks/operations/raiseClaudeEvent.ts";
 import { readRunEdits } from "#harnesses/claude/checks/operations/readRunEdits.ts";
@@ -13,7 +14,6 @@ import {
   type HookContext,
   type HookReply,
 } from "#hooks";
-import { isWithin, relativeWithin } from "#project/files";
 import { getAgentDefinitions, validateHookPayload } from "#runtimes";
 import type { ClaudeHost, ClaudeProject } from "#harnesses/claude/ports";
 

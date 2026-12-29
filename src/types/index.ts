@@ -6,6 +6,3 @@ export type * from "#types/Files.ts";
 export type * from "#types/Glob.ts";
 export type * from "#types/Globs.ts";
 export type * from "#types/PackageName.ts";
-export type * from "#types/SyncResult.ts";
-export type * from "#types/SyncResults.ts";
-export type * from "#types/SyncStatus.ts";

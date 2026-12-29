@@ -1,7 +1,7 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { createConfigSource } from "#workflows/commands/adapters/createConfigSource.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { StagingFilesystem } from "#project/changes";
 import type { ProjectSource } from "#workflows/commands/ports";
 import type { MetalbrainConfig } from "#workflows/config";
 
@@ -12,7 +12,10 @@ import type { MetalbrainConfig } from "#workflows/config";
  */
 export async function createCheckedSource(
   config: MetalbrainConfig,
-  options: { readonly reporter: Reporter; readonly filesystem?: Filesystem },
+  options: {
+    readonly reporter: Reporter;
+    readonly filesystem?: StagingFilesystem;
+  },
 ): Promise<ProjectSource> {
   await config.validate();
 

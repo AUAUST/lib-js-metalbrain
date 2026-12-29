@@ -1,6 +1,9 @@
-import { createGlobMatcher } from "#foundation/filesystem";
+import {
+  createGlobMatcher,
+  isWithin,
+  relativeWithin,
+} from "#foundation/filesystem";
 import { handoffsDirectory, reportsDirectory } from "#instructions/constants";
-import { isWithin, relativeWithin } from "#project/files";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
 import { recordFiles } from "#tools/records/kinds/constants";
 import type { HookEvents } from "#hooks";

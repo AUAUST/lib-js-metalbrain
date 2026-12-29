@@ -1,4 +1,4 @@
-import type { Filesystem } from "#foundation/filesystem";
+import type { StagingFilesystem } from "#project/changes";
 import type { HostFilesystem } from "#workflows/hosting/ports";
 
 function refuseSettling(): never {
@@ -9,7 +9,9 @@ function refuseSettling(): never {
  * `filesystem` as metalbrain reads and stages files, calling only what
  * `HostFilesystem` declares and never settling the staged files.
  */
-export function createHostedFilesystem(filesystem: HostFilesystem): Filesystem {
+export function createHostedFilesystem(
+  filesystem: HostFilesystem,
+): StagingFilesystem {
   return {
     read: (file) => filesystem.read(file),
     exists: (file) => filesystem.exists(file),

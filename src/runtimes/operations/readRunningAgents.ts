@@ -2,9 +2,13 @@ import { readdir } from "node:fs/promises";
 
 import { object, string } from "valibot";
 
+import {
+  isMissingError,
+  readTextFile,
+  resolveWithin,
+} from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/validation";
-import { isMissingError, readTextFile, resolveWithin } from "#project/files";
 import { parseAgentRunFile } from "#runtimes/utils/parseAgentRunFile.ts";
 import type { Directory, File } from "#types";
 

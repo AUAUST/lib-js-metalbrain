@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { resolveWithin } from "#project/files";
+import { resolveWithin } from "#foundation/filesystem";
 
 test("resolves paths inside the base and refuses those escaping it", () => {
   expect(resolveWithin("/stats", "session", "..run")).toBe(

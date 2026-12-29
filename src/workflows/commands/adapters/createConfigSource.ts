@@ -5,11 +5,6 @@ import { map } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
-import {
-  createFilesystem,
-  formatSyncResult,
-  type Filesystem,
-} from "#foundation/filesystem";
 import { claudeAgentRuntime } from "#harnesses/claude";
 import {
   collectContributors,
@@ -22,6 +17,11 @@ import {
   refuseProjectMistakes,
   resolveFacts,
 } from "#instructions";
+import {
+  createStagingFilesystem,
+  formatSyncResult,
+  type StagingFilesystem,
+} from "#project/changes";
 import { selectPreferredAgents, type AgentRuntime } from "#runtimes";
 import { repositoryReader } from "#tools/github";
 import {
@@ -51,11 +51,11 @@ export async function createConfigSource(
   {
     host: given,
     reporter,
-    filesystem = createFilesystem(config.root),
+    filesystem = createStagingFilesystem(config.root),
   }: {
     readonly host: HostFunctions;
     readonly reporter: Reporter;
-    readonly filesystem?: Filesystem;
+    readonly filesystem?: StagingFilesystem;
   },
 ): Promise<ProjectSource> {
   const {

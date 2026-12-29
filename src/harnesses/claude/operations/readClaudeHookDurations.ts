@@ -1,12 +1,10 @@
-import { readFile } from "node:fs/promises";
-
+import { readTextFile } from "#foundation/filesystem";
 import {
   parseTranscriptLine,
   resolveTranscript,
 } from "#harnesses/claude/hooks";
 import {
   isFiniteNumber,
-  isMissingFile,
   isRecord,
   isText,
   mainAgent,
@@ -24,13 +22,7 @@ interface HookDuration {
 async function readDurations(
   transcript: File,
 ): Promise<readonly HookDuration[]> {
-  const text = await readFile(transcript, "utf-8").catch((error: unknown) => {
-    if (isMissingFile(error)) {
-      return "";
-    }
-
-    throw error;
-  });
+  const text = (await readTextFile(transcript)) ?? "";
 
   return text.split("\n").flatMap((line) => {
     if (!line.includes('"durationMs"')) {

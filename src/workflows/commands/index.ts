@@ -22,6 +22,7 @@ export { checkAgentFiles } from "#workflows/commands/operations/checkAgentFiles.
 export { checkGateBypass } from "#workflows/commands/operations/checkGateBypass.ts";
 export { checkGatedStop } from "#workflows/commands/operations/checkGatedStop.ts";
 export { checkProjectAgents } from "#workflows/commands/operations/checkProjectAgents.ts";
+export { createOwnContributors } from "#workflows/commands/operations/createOwnContributors.ts";
 export { createReferenceContext } from "#workflows/commands/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#workflows/commands/operations/dispatchAgent.ts";
 export { hintInstructions } from "#workflows/commands/operations/hintInstructions.ts";

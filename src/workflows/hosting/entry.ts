@@ -6,6 +6,7 @@ export {
   getContributionSlots,
   installSetup,
   listAgents,
+  listContributors,
   listFiles,
   listGeneratedRules,
   listMissingSetup,
@@ -23,5 +24,6 @@ export type {
   HostReporter,
   MetalbrainFile,
   MissingSetup,
+  OwnContributor,
   SetupChoice,
 } from "#workflows/hosting";

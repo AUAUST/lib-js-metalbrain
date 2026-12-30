@@ -413,6 +413,7 @@ export const siteContribution: StandardSchemaV1<
   unknown,
   SiteContribution
 > = object({
+  package: string(),
   name: string(),
   hosts: pipe(array(sitePatternSchema), minLength(1)),
 } satisfies EntryFields<SiteContribution>);
@@ -422,6 +423,8 @@ export const siteContribution: StandardSchemaV1<
  * package holding that extension stated in its `package`.
  */
 export const siteSlot = freeze({
+  // @debt nexus scopes names by a field of the entry alone, never by its contributor, so each entry restates its package
+  nameScope: "package",
   packages: sitesPackageSource,
   version: siteVersion,
   entry: siteContribution,

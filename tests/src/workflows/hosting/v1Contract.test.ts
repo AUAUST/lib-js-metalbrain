@@ -191,6 +191,19 @@ interface LintedEndingsFunctions {
   listLintedEndings(): Answer<readonly string[]>;
 }
 
+/**
+ * The function of `hosting/v1` added after 0.6.6.
+ */
+interface ContributorsEntry {
+  listContributors(): Promise<
+    readonly {
+      readonly name: string;
+      readonly package: { readonly name: string; readonly version: string };
+      readonly contributes: object;
+    }[]
+  >;
+}
+
 type FirstHostInput = {
   readonly [Name in keyof FirstHostFunctions]?:
     FirstHostFunctions[Name] | false;
@@ -208,7 +221,7 @@ type Strict<Contract> = {
   readonly [Name in keyof Contract]: StrictFunction<Contract[Name]>;
 };
 
-const first: Strict<FirstEntry<HostedProject>> = entry;
+const first: Strict<FirstEntry<HostedProject> & ContributorsEntry> = entry;
 
 describe("a host of the first release of `hosting/v1`", () => {
   test("reads the answers it did", () => {

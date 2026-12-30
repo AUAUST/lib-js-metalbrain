@@ -11,6 +11,7 @@ import {
   getContributionSlots,
   installSetup,
   listAgents,
+  listContributors,
   listFiles,
   listGeneratedRules,
   listMissingSetup,
@@ -20,6 +21,12 @@ import {
   reportProject,
   syncProject,
 } from "@auaust/metalbrain/hosting/v1";
+import {
+  collectExtensions,
+  type ExtensionChoice,
+  type ExtensionShape,
+} from "@auaust/nexus/extensions";
+import type { SiteContribution } from "@auaust/metalbrain/instructions";
 
 import { workflowTimeout } from "#tests/constants.ts";
 import { createHostFilesystem } from "#tests/doubles/createHostFilesystem.ts";
@@ -398,4 +405,59 @@ test("what needs no project is given as plain data", async () => {
   });
 
   expect((await loadLintPlugin()).rules).toBeTypeOf("object");
+});
+
+test("a host's own choices decline a contributor of metalbrain's, or one of its entries", async () => {
+  const contributors = await listContributors();
+
+  const opened = await getContributionSlots();
+
+  function listSites(choice: ExtensionChoice) {
+    const registry = collectExtensions<ExtensionShape>(
+      [
+        {
+          name: "host",
+          owns: { slots: opened },
+        },
+        ...contributors.map(({ contributes, ...contributor }) => {
+          return {
+            ...contributor,
+            contributes: Object.fromEntries(
+              Object.entries(contributes).filter(([slot]) => slot in opened),
+            ),
+          };
+        }),
+      ],
+      {
+        choices: new Map([
+          ["@auaust/metalbrain/github", { statement: "extensions", choice }],
+        ]),
+        isActive: () => true,
+      },
+    );
+
+    return registry
+      .registered("agents.sites" as never)
+      .map(({ entry }) => (entry as SiteContribution).name);
+  }
+
+  expect(contributors.map(({ name }) => name)).toEqual([
+    "@auaust/metalbrain/planning",
+    "@auaust/metalbrain/github",
+  ]);
+
+  expect(listSites({})).toEqual(["github"]);
+  expect(listSites(false)).toEqual([]);
+
+  expect(
+    listSites({
+      "agents.sites": { github: false },
+    }),
+  ).toEqual([]);
+
+  expect(() => {
+    return listSites({
+      "agents.sites": { gitlab: false },
+    });
+  }).toThrow("gitlab");
 });

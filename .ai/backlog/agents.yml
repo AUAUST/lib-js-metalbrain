@@ -402,21 +402,17 @@ entries:
       - Without it Chrome stops on its ProcessSingleton socket, headless Chromium on `bootstrap_check_in` of `MachPortRendezvousServer`, both refused, 2026-12-30
       - "Untried: `sandbox.network.allowMachLookup` and `allowUnixSockets` for full Chrome and multi-process Playwright, settings reference read 2026-12-30"
     created: 2026-12-30T13:09:58Z
-  - id: BL-72685e
-    title: Sandboxed commands cannot reach the npm registry or the docs of the tools engrenage supports
-    why: Agents rerun installs, API reads and doc fetches with a host exception or outside the sandbox
-    want: engrenage opens the `agents.sites` slot, and contributes `registry.npmjs.org` and, from its Shopify extension, the Shopify docs
-    facts:
-      - Claude Code merges `allowedDomains` across user and project settings, unless managed settings restrict them, its sandbox-admin-config docs, read 2026-12-30
-    leads:
-      - "Blocked hosts from 2026-12-29T17Z to 2026-12-30, transcripts: registry.npmjs.org 7, api.github.com 4, github.com 2, cdn.shopify.com 1"
-    wait:
-      on: upstream
-      why: engrenage must open the slot and contribute the sites
-    created: 2026-12-30T13:16:10Z
   - id: BL-816f3d
     title: A commit slowing the shell hook past its ceiling passes the commit gate
     sites:
       - tests/bin/metalbrain/hook/claude/hookCeilings.test.dist.ts
     why: The ceiling tests run on the built package, so only `pnpm build` runs them; 65712b9 broke one unseen
     created: 2026-12-30T13:33:06Z
+  - id: BL-faa006
+    title: pnpm cannot lock its automatic install in the sandbox
+    why: "It warns and installs without the lock, unsafe only beside a concurrent install; projects with `verifyDepsBeforeRun: error` never reach it"
+    facts:
+      - pnpm 12.31.0 in the sandbox warned "Could not lock the dependency install" on `pnpm exec` with missing dependencies, exit 0 (run 2026-12-30)
+    leads:
+      - "`/private/tmp/pnpm-dir-locks-501` refuses sandboxed writes and likely holds that lock, seen 2026-12-30"
+    created: 2026-12-30T14:42:36Z

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { checkClaudeSettings } from "#harnesses/claude";
 import { claudeSandbox } from "#harnesses/claude/constants";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -264,7 +266,16 @@ describe("Claude Code's settings", () => {
         renderInstructionPackage(
           docs,
           {
-            sites: { version, entries: [{ name: "docs", hosts }] },
+            sites: {
+              version,
+              entries: [
+                {
+                  package: docs,
+                  name: "docs",
+                  hosts,
+                },
+              ],
+            },
           },
           {},
         ),
@@ -301,6 +312,54 @@ describe("Claude Code's settings", () => {
           `extensions: { "${docs}": {}, "@auaust/metalbrain/github": { "agents.sites": false } }`,
         ),
       ).toEqual([...kept, "docs.example", "*.docs.example:8443"]);
+    });
+
+    test("from two packages naming an entry alike, each declined alone", async () => {
+      const guides = "@fixtures/guides";
+
+      async function readBoth(extensions: string) {
+        const packages = map([docs, guides], (name) => {
+          return renderInstructionPackage(
+            name,
+            {
+              sites: {
+                version: "1.0",
+                entries: [
+                  {
+                    package: name,
+                    name: "docs",
+                    hosts: [`${name.slice("@fixtures/".length)}.example`],
+                  },
+                ],
+              },
+            },
+            {},
+          );
+        });
+
+        const sandbox = await readSynced(
+          "sandbox",
+          `extensions: ${extensions}`,
+          own,
+          Object.assign({}, ...packages) as Record<string, string>,
+        );
+
+        return (sandbox as typeof own).network.allowedDomains;
+      }
+
+      const all = [...kept, "api.github.com"];
+
+      expect(await readBoth(`["${docs}", "${guides}"]`)).toEqual([
+        ...all,
+        "docs.example",
+        "guides.example",
+      ]);
+
+      expect(
+        await readBoth(
+          `{ "${docs}": {}, "${guides}": { "agents.sites": { docs: false } } }`,
+        ),
+      ).toEqual([...all, "docs.example"]);
     });
 
     test("but those of a version not read", async () => {

@@ -7,6 +7,10 @@ import type { EntryShape } from "@auaust/nexus/extensions";
  */
 export interface SiteContribution extends EntryShape {
   /**
+   * Name of the package stating the entry, within which `name` is unique.
+   */
+  readonly package: string;
+  /**
    * What the sites are for, which a project chooses them by.
    */
   readonly name: string;

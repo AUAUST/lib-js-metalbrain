@@ -89,8 +89,8 @@ agents:
     - BL-c21037
     - BL-df0e74
     - BL-f18f02
-    - BL-72685e
     - BL-816f3d
+    - BL-faa006
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -161,6 +161,7 @@ instruction-files:
     - BL-83ad0a
     - BL-a0339b
     - BL-1e9788
+    - BL-47cb36
 issues:
   purpose: "GitHub issues: contract, drafts, reads, writes, walk checks and the GitHub snapshot."
   entries:

@@ -163,6 +163,7 @@ test(
       "getContributionSlots",
       "installSetup",
       "listAgents",
+      "listContributors",
       "listFiles",
       "listGeneratedRules",
       "listMissingSetup",
@@ -188,6 +189,7 @@ if (refusal) throw new Error(refusal.message);
 functions.listAgents();
 functions.listFiles();
 await functions.getContributionSlots();
+await functions.listContributors();
 console.log(JSON.stringify(Object.keys(await import("${manifest.name}/hosting/v1"))));
 `,
       ],

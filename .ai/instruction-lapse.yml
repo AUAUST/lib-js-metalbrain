@@ -89,3 +89,13 @@ entries:
     happened: Implementing BL-e9d5c9, four calls concatenated files, printing 13k to 30k characters
     expected: Search and line ranges, only what the next edit needs
     created: 2026-12-30T13:53:48Z
+  - id: IL-c5b516
+    subject: commit chained to another command
+    happened: git add && git commit ran in the sandbox, failing to sign after the whole gate
+    expected: git commit alone in its call
+    created: 2026-12-30T14:19:35Z
+  - id: IL-520729
+    subject: cd outside a subshell
+    happened: a cd into an installed package carried over, so the next pnpm call installed there
+    expected: every cd inside a subshell
+    created: 2026-12-30T14:42:26Z

@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 
 import { addAgentRules, getSharedFiles } from "#instructions";
 import { addAgentSkills } from "#runtimes";
+import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
@@ -587,45 +588,52 @@ describe("what a package installed", () => {
     };
   }
 
-  test("stays as it is while unread, and updates once read again", async () => {
-    const { found: before, failures } = await sync({
-      instructions: entries,
-      install: true,
-    });
+  test(
+    "stays as it is while unread, and updates once read again",
+    { timeout: workflowTimeout },
+    async () => {
+      const { found: before, failures } = await sync({
+        instructions: entries,
+        install: true,
+      });
 
-    expect(failures).toEqual([]);
-    expect(Object.keys(before)).toEqual(installed);
+      expect(failures).toEqual([]);
+      expect(Object.keys(before)).toEqual(installed);
 
-    const text = body.replace("Know the subject.", "Master the subject.");
+      const text = body.replace("Know the subject.", "Master the subject.");
 
-    const unread = await sync({
-      instructions: { version: "3.0", entries },
-      rules: "9.0",
-      text,
-      files: before,
-    });
+      const unread = await sync({
+        instructions: { version: "3.0", entries },
+        rules: "9.0",
+        text,
+        files: before,
+      });
 
-    expect(unread.found).toEqual(before);
-    expect(unread.failures).toEqual([]);
+      expect(unread.found).toEqual(before);
+      expect(unread.failures).toEqual([]);
 
-    expect(unread.findings.map(({ source }) => source).toSorted()).toEqual([
-      generators,
-      name,
-    ]);
+      expect(unread.findings.map(({ source }) => source).toSorted()).toEqual([
+        generators,
+        name,
+      ]);
 
-    const { found: after } = await sync({
-      instructions: entries,
-      text,
-      files: unread.found,
-    });
+      const { found: after } = await sync({
+        instructions: entries,
+        text,
+        files: unread.found,
+      });
 
-    expect(Object.keys(after)).toEqual(installed);
-    expect(after[".claude/rules/subject.md"]).toContain("Master the subject.");
+      expect(Object.keys(after)).toEqual(installed);
 
-    expect(after[".claude/skills/guide/SKILL.md"]).toContain(
-      "Master the subject.",
-    );
-  });
+      expect(after[".claude/rules/subject.md"]).toContain(
+        "Master the subject.",
+      );
+
+      expect(after[".claude/skills/guide/SKILL.md"]).toContain(
+        "Master the subject.",
+      );
+    },
+  );
 
   test.each([
     [

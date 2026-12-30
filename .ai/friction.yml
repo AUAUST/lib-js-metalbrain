@@ -27,6 +27,7 @@ taps:
   - {id: FR-9a2b07, at: 2026-12-29T17:51:17Z, note: "again on ^0.6.5, 2026-12-29"}
   - {id: FR-749c7f, at: 2026-12-29T18:08:07Z, note: "configExtensions.test.src.ts too, at load 73, 2026-12-29"}
   - {id: FR-3a17f1, at: 2026-12-30T12:44:59Z, note: changelog and settings read whole in one call}
+  - {id: FR-749c7f, at: 2026-12-30T14:50:51Z, note: 'configExtensions "stays as it is while unread" too: 5.06 s in the worktree gate, 2.7 s alone; given workflowTimeout'}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -533,3 +534,8 @@ entries:
     tried: script to open the extendo navigator
     stopped: "openpty: Operation not permitted; ran outside the sandbox"
     created: 2026-12-30T14:18:29Z
+  - id: FR-3081e9
+    subject: Node commands bypass the sandbox proxy
+    tried: reading a GitHub issue with api.github.com allowed
+    stopped: getaddrinfo ENOTFOUND; NODE_USE_ENV_PROXY=1 in front of pnpm metalbrain made it work
+    created: 2026-12-30T14:42:31Z

@@ -30,10 +30,9 @@ import {
   ownLocalFiles,
   planningFeature,
 } from "#workflows/commands/constants";
+import { createOwnContributors } from "#workflows/commands/operations/createOwnContributors.ts";
 import { isProjectFile } from "#workflows/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#workflows/commands/operations/readTextPackage.ts";
-import { createGithubContributor } from "#workflows/commands/utils/createGithubContributor.ts";
-import { createPlanningContributor } from "#workflows/commands/utils/createPlanningContributor.ts";
 import { listVisibilities } from "#workflows/commands/utils/listVisibilities.ts";
 import { registerRepositories } from "#workflows/commands/utils/registerRepositories.ts";
 import type { ProjectSource } from "#workflows/commands/ports";
@@ -98,10 +97,7 @@ export async function createConfigSource(
     ]);
 
     const registry = await collectContributors(
-      [
-        createPlanningContributor(textPackage, planning),
-        createGithubContributor(),
-      ],
+      createOwnContributors(textPackage, { planning }),
       {
         root,
         source: configFile,

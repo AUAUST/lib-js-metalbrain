@@ -14,6 +14,7 @@ export { findRelatedRecords } from "#workflows/hosting/operations/findRelatedRec
 export { getContributionSlots } from "#workflows/hosting/operations/getContributionSlots.ts";
 export { installSetup } from "#workflows/hosting/operations/installSetup.ts";
 export { listAgents } from "#workflows/hosting/operations/listAgents.ts";
+export { listContributors } from "#workflows/hosting/operations/listContributors.ts";
 export { listFiles } from "#workflows/hosting/operations/listFiles.ts";
 export { listGeneratedRules } from "#workflows/hosting/operations/listGeneratedRules.ts";
 export { listMissingSetup } from "#workflows/hosting/operations/listMissingSetup.ts";

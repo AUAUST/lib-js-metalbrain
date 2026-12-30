@@ -5,4 +5,5 @@ export type * from "#workflows/hosting/types/HostedAgent.ts";
 export type * from "#workflows/hosting/types/HostedProject.ts";
 export type * from "#workflows/hosting/types/MetalbrainFile.ts";
 export type * from "#workflows/hosting/types/MissingSetup.ts";
+export type * from "#workflows/hosting/types/OwnContributor.ts";
 export type * from "#workflows/hosting/types/SetupChoice.ts";

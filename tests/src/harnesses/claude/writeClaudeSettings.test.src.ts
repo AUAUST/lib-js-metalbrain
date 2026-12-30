@@ -325,6 +325,35 @@ describe("Claude Code's settings", () => {
     });
   });
 
+  test("open pnpm's package store to the sandbox where pnpm installs, unless declined", async () => {
+    const own = {
+      filesystem: { allowWrite: ["~/.cache/own"] },
+    };
+
+    async function readWritable(options: string, isPnpm = true) {
+      const sandbox = await readSynced(
+        "sandbox",
+        options,
+        own,
+        isPnpm ? { "pnpm-lock.yaml": "" } : {},
+      );
+
+      return (sandbox as typeof own).filesystem.allowWrite;
+    }
+
+    const kept = own.filesystem.allowWrite;
+
+    expect(await readWritable("")).toEqual([
+      ...kept,
+      "~/Library/pnpm/store",
+      "/private/tmp/pnpm-store-operation-locks-501",
+    ]);
+
+    expect(await readWritable("", false)).toEqual(kept);
+    expect(await readWritable("claudePackageStore: false")).toEqual(kept);
+    expect(await readWritable("claudeSandbox: false")).toEqual(kept);
+  });
+
   test("run commands in Bash, keeping what the project sets in env", async () => {
     function readEnvironment(options: string, own?: object) {
       return readSynced("env", options, own);

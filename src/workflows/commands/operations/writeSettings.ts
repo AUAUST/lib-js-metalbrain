@@ -5,7 +5,11 @@ import {
   claudeSettingsFile,
   settingsIndentation,
 } from "#harnesses/claude/constants";
-import { hookRoots } from "#workflows/commands/constants";
+import {
+  hookRoots,
+  pnpmLockFile,
+  pnpmStorePaths,
+} from "#workflows/commands/constants";
 import { loadHookConditions } from "#workflows/commands/operations/loadHookConditions.ts";
 import { loadWorkspace } from "#workflows/commands/operations/loadWorkspace.ts";
 import type { ProjectSource } from "#workflows/commands/ports";
@@ -34,6 +38,7 @@ export async function writeSettings(
     claudeSandbox,
     claudeLocalPorts,
     claudeSites,
+    claudePackageStore,
     claudeBash,
     attribution,
     subagentCacheTtl,
@@ -62,6 +67,11 @@ export async function writeSettings(
         : []),
       ...claudeSites.hosts,
     ]),
+    writablePaths: (
+      claudePackageStore && (await source.filesystem.exists(pnpmLockFile))
+    )
+      ? pnpmStorePaths
+      : [],
     bash: claudeBash,
     roots: hookRoots,
     conditions: await loadHookConditions(source),

@@ -75,6 +75,14 @@ export function declareClaudeOptions({
         optional: true,
       },
     ),
+    claudePackageStore: declare(boolean(), {
+      description: [
+        "Whether, in a project with a `pnpm-lock.yaml`, that sandbox lets agents' commands write pnpm's package store and its locks, which installs need, adding their macOS paths to those `sandbox.filesystem.allowWrite` of Claude Code's settings holds.",
+        "Every project on the machine installs from that store: a sandboxed command can alter the packages others install.",
+        "`false` adds neither, removing none already in the settings.",
+      ],
+      optional: { value: true },
+    }),
     claudeBash: declare(boolean(), {
       description: [
         "Whether Claude Code's settings make it run agents' shell commands in the first `bash` on `PATH` instead of the user's shell, keeping a `CLAUDE_CODE_SHELL` the project sets under `env` itself.",

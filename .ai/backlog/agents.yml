@@ -378,18 +378,6 @@ entries:
       - Unpiped `git -C <checkout> commit --dry-run` stays sandboxed too, worker trial on Claude Code 2.1.358, 2026-12-30
       - Candidate exclusion `git -C * commit *`, match untried, would also let out other `git -C` calls holding a later word `commit`, 2026-12-30
     created: 2026-12-29T17:23:07Z
-  - id: BL-e9d5c9
-    title: pnpm installs fail in the sandbox, which cannot write the package store
-    why: Agents rerun installs outside the sandbox; an engine store kept closed is safe, as opening it lets a sandboxed command replace the pnpm run outside
-    want: Sync lets sandboxed commands write the package store alone, `~/Library/pnpm/store` on macOS, through `sandbox.filesystem.allowWrite`
-    done: "`pnpm install --offline` passes in a sandboxed session of a synced project"
-    facts:
-      - A sandboxed process could not write the pnpm store with the global store-dir set, protomatic FR-0e834d reproduced 2026-12-30
-    leads:
-      - Opening the package store lets a sandboxed command alter packages other projects install, weighed 2026-12-30
-      - Installs refused on the package store in the sandbox, also `pnpm install --offline` in fresh worktrees, protomatic FR-0e834d, 2026-12-30
-      - A pinned pnpm differing from the installed one still locks `~/Library/pnpm/package-manager-store`, toolkit FR-8f0b5d, 2026-12-29
-    created: 2026-12-30T12:50:30Z
   - id: BL-df0e74
     title: The sandbox settings sync writes block work agents need
     sites:
@@ -415,13 +403,16 @@ entries:
       - "Untried: `sandbox.network.allowMachLookup` and `allowUnixSockets` for full Chrome and multi-process Playwright, settings reference read 2026-12-30"
     created: 2026-12-30T13:09:58Z
   - id: BL-72685e
-    title: Sandboxed commands cannot reach the sites a project legitimately needs
+    title: Sandboxed commands cannot reach the npm registry or the docs of the tools engrenage supports
     why: Agents rerun installs, API reads and doc fetches with a host exception or outside the sandbox
-    want: Extensions contribute allowed sites as an entry point, metalbrain tools included, and sync writes them to `sandbox.network.allowedDomains`
+    want: engrenage opens the `agents.sites` slot, and contributes `registry.npmjs.org` and, from its Shopify extension, the Shopify docs
     facts:
       - Claude Code merges `allowedDomains` across user and project settings, unless managed settings restrict them, its sandbox-admin-config docs, read 2026-12-30
     leads:
       - "Blocked hosts from 2026-12-29T17Z to 2026-12-30, transcripts: registry.npmjs.org 7, api.github.com 4, github.com 2, cdn.shopify.com 1"
+    wait:
+      on: upstream
+      why: engrenage must open the slot and contribute the sites
     created: 2026-12-30T13:16:10Z
   - id: BL-816f3d
     title: A commit slowing the shell hook past its ceiling passes the commit gate

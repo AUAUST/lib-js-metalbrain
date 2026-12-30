@@ -74,3 +74,18 @@ entries:
     happened: dispatched analysers to four checkouts on main without asking for the branch
     expected: branch asked before the first dispatch there
     created: 2026-12-30T12:50:42Z
+  - id: IL-39f99d
+    subject: cd outside a subshell
+    happened: a trial command changed directory in the main shell
+    expected: directory changes only inside a subshell
+    created: 2026-12-30T13:45:30Z
+  - id: IL-b33a71
+    subject: web-fetch dispatch without a thoroughness line
+    happened: the dispatch hook refused the brief, sent again with the line
+    expected: each brief opens with its Thoroughness line
+    created: 2026-12-30T13:45:31Z
+  - id: IL-bb3d50
+    subject: printed whole files past the output limit
+    happened: Implementing BL-e9d5c9, four calls concatenated files, printing 13k to 30k characters
+    expected: Search and line ranges, only what the next edit needs
+    created: 2026-12-30T13:53:48Z

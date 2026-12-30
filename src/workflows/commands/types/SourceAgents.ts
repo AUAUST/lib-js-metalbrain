@@ -32,6 +32,11 @@ export interface SourceAgents extends ResolvedAgents {
     readonly hosts: readonly string[];
   };
   /**
+   * Whether that sandbox lets agents' commands write pnpm's package store, in
+   * a project using pnpm.
+   */
+  readonly claudePackageStore: boolean;
+  /**
    * Whether the Claude Code settings make Bash the shell of agents' commands.
    */
   readonly claudeBash: boolean;

@@ -120,10 +120,12 @@ async function syncSandbox(
   {
     localPorts,
     sites,
+    writablePaths,
     indentation,
   }: {
     readonly localPorts: boolean;
     readonly sites: readonly string[];
+    readonly writablePaths: readonly string[];
     readonly indentation: JsonIndentation;
   },
 ) {
@@ -150,6 +152,15 @@ async function syncSandbox(
     );
   }
 
+  if (writablePaths.length > 0) {
+    await addListEntries(
+      workspace,
+      ["sandbox", "filesystem", "allowWrite"],
+      writablePaths,
+      indentation,
+    );
+  }
+
   if (localPorts) {
     await addMissingSetting(
       workspace,
@@ -172,6 +183,7 @@ export async function writeClaudeSettings(
     sandbox,
     localPorts,
     sites,
+    writablePaths,
     bash,
     roots,
     conditions,
@@ -198,6 +210,11 @@ export async function writeClaudeSettings(
      * own, removing none.
      */
     sites: readonly string[];
+    /**
+     * Paths outside the project that sandbox lets commands write, in the syntax
+     * of Claude Code's settings, added to the settings' own, removing none.
+     */
+    writablePaths: readonly string[];
     /**
      * Whether Claude Code is set to run agents' commands in Bash, unless the
      * project's settings name a shell; `false` leaves them as found.
@@ -239,6 +256,7 @@ export async function writeClaudeSettings(
     await syncSandbox(workspace, {
       localPorts,
       sites,
+      writablePaths,
       indentation,
     });
   }

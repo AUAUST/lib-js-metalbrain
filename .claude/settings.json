@@ -119,6 +119,12 @@
     ],
     "network": {
       "allowedDomains": ["github.com", "api.github.com"]
+    },
+    "filesystem": {
+      "allowWrite": [
+        "~/Library/pnpm/store",
+        "/private/tmp/pnpm-store-operation-locks-501"
+      ]
     }
   }
 }

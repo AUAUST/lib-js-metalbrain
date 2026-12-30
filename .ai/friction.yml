@@ -503,3 +503,18 @@ entries:
     tried: Gate log at a common file name in TMPDIR
     stopped: The log held another project gate output; reran with a log in the scratchpad
     created: 2026-12-30T13:28:48Z
+  - id: FR-a62e74
+    subject: pnpm store lock outside the package store
+    tried: installing in the sandbox with --store-dir set to a writable directory
+    stopped: pnpm locks stores in /private/tmp, which the sandbox refuses; set XDG_RUNTIME_DIR to a private directory for the trial
+    created: 2026-12-30T13:45:29Z
+  - id: FR-358054
+    subject: object literal as default parameter refused by lint
+    tried: A test helper in writeClaudeSettings.test.src.ts defaulting `files` to an object
+    stopped: unicorn/no-object-as-default-parameter failed the gate; took a boolean parameter
+    created: 2026-12-30T13:53:47Z
+  - id: FR-037dea
+    subject: Claude Code allowWrite pattern ignored on macOS
+    tried: opening /private/tmp/pnpm-store-operation-locks-* to sandboxed commands
+    stopped: writes stayed refused while a plain path worked; named the exact directory
+    created: 2026-12-30T13:57:21Z

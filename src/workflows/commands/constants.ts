@@ -24,6 +24,22 @@ export const hookRoots: HookRoots = freeze({
 });
 
 /**
+ * The file pnpm writes at the root of each project it installs.
+ */
+export const pnpmLockFile = "pnpm-lock.yaml";
+
+/**
+ * What an install writes outside the project on macOS: pnpm's package store and
+ * its lock directory, named by the user ID of a Mac's first account, as Claude
+ * Code ignores a pattern there. The store of pnpm's own versions stays out:
+ * writing it replaces the pnpm run outside a sandbox.
+ */
+export const pnpmStorePaths = freeze([
+  "~/Library/pnpm/store",
+  "/private/tmp/pnpm-store-operation-locks-501",
+] as const);
+
+/**
  * Name `@extension` blocks know metalbrain by.
  */
 export const metalbrainFeature = "@auaust/metalbrain";

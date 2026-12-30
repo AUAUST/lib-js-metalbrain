@@ -57,3 +57,8 @@ entries:
     need: Replace eight check-then-add pairs on sets
     reason: "Any src use splits the helper into its own chunk: 401 modules where the dispatch hook may load 400"
     created: 2026-12-30T14:08:14Z
+  - id: DS-b31d2e
+    subject: launching Claude hooks without extendo default extensions
+    need: hooks load the navigator extension they never use, past their ceilings
+    reason: the launcher would guess at arguments and hook --help would lose help
+    created: 2026-12-30T14:17:03Z

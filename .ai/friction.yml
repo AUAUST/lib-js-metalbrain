@@ -528,3 +528,8 @@ entries:
     tried: pnpm view for the latest toolkit version
     stopped: registry.npmjs.org refused, command hung past two minutes; reran with the host allowed
     created: 2026-12-30T14:09:32Z
+  - id: FR-6d6a87
+    subject: sandbox refuses pseudo-terminals
+    tried: script to open the extendo navigator
+    stopped: "openpty: Operation not permitted; ran outside the sandbox"
+    created: 2026-12-30T14:18:29Z

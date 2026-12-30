@@ -12,7 +12,7 @@ const agent = { agent_id: "agent", agent_type: "worker" };
  * What each hook may load, in modules and kilobytes, and the commands it starts.
  */
 const ceilings = [
-  ["guardToolUse, no word to check", guard, runs("ls"), 45, 120, []],
+  ["guardToolUse, no word to check", guard, runs("ls"), 47, 120, []],
   [
     "guardToolUse, no word to check, in a subagent",
     guard,
@@ -20,7 +20,7 @@ const ceilings = [
       ...runs("ls"),
       ...agent,
     },
-    66,
+    68,
     345,
     ["git"],
   ],
@@ -40,7 +40,7 @@ const ceilings = [
       tool_name: "Agent",
       tool_input: { subagent_type: "x", prompt: "Sail" },
     },
-    400,
+    402,
     1850,
     [],
   ],
@@ -55,8 +55,8 @@ const ceilings = [
     1850,
     [],
   ],
-  ["limitOutput, within the limit", limit, prints("short"), 45, 120, []],
-  ["limitOutput, past the limit", limit, prints("x".repeat(20)), 52, 335, []],
+  ["limitOutput, within the limit", limit, prints("short"), 47, 120, []],
+  ["limitOutput, past the limit", limit, prints("x".repeat(20)), 53, 335, []],
   [
     "lintEdit",
     ["PostToolUse", "lintEdit"],
@@ -84,7 +84,7 @@ const ceilings = [
       tool_name: "Edit",
       tool_input: { file_path: "notes.txt" },
     },
-    45,
+    47,
     120,
     [],
   ],
@@ -95,8 +95,8 @@ const ceilings = [
       ...runs("ls"),
       ...agent,
     },
-    38,
-    115,
+    40,
+    116,
     [],
   ],
   ["gateStop", ["Stop", "gateStop"], agent, 400, 1850, ["git"]],

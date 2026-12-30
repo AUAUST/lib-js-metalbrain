@@ -3,7 +3,6 @@ import {
   hasAnswer,
   measureHookAnswer,
   raiseHookEvent,
-  refuseFor,
   type AnswerConditions,
   type AnswerFailure,
   type HookEvents,
@@ -52,11 +51,11 @@ export async function raiseClaudeEvent<Event extends keyof HookEvents>(
     record,
   }: {
     /**
-     * A check only Claude Code needs, giving the reason it refuses for.
+     * A check only Claude Code needs, giving its refusal.
      */
     readonly guard?: {
       readonly name: string;
-      check(): Promise<string | undefined>;
+      check(): Promise<HookVerdict | undefined>;
     };
     readonly record?: (() => Promise<void>) | undefined;
   } = {},
@@ -74,8 +73,8 @@ export async function raiseClaudeEvent<Event extends keyof HookEvents>(
 
     const source = { name: guard.name, owner: "core" };
 
-    return measureHookAnswer(source, async () => {
-      return refuseFor(await guard.check());
+    return measureHookAnswer(source, () => {
+      return guard.check();
     }).catch((error: unknown) => {
       failed.push({ ...source, error });
     });

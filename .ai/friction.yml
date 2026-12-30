@@ -493,3 +493,13 @@ entries:
     tried: commit of one staged settings file in Interscript, 41 s
     stopped: gate failed on files changed while it verified them
     created: 2026-12-30T13:02:16Z
+  - id: FR-f5886b
+    subject: engrenage sync aliases loads the source needing the missing alias
+    tried: "Import a new constants module by its # alias, then sync aliases"
+    stopped: Sync fails to load src before writing the alias; added it to package.json by hand
+    created: 2026-12-30T13:21:31Z
+  - id: FR-3c1484
+    subject: TMPDIR shared by concurrent sessions
+    tried: Gate log at a common file name in TMPDIR
+    stopped: The log held another project gate output; reran with a log in the scratchpad
+    created: 2026-12-30T13:28:48Z

@@ -3,8 +3,8 @@ import { readSandboxSettings } from "#harnesses/claude/checks/operations/readSan
 import { findSandboxHold } from "#harnesses/claude/checks/utils/findSandboxHold.ts";
 import { isExcludedCommand } from "#harnesses/claude/checks/utils/isExcludedCommand.ts";
 import { listSigningCommits } from "#harnesses/claude/checks/utils/listSigningCommits.ts";
+import { refuseFor, type HookMoment, type HookVerdict } from "#hooks";
 import type { ClaudeHost } from "#harnesses/claude/ports";
-import type { HookMoment } from "#hooks";
 
 const signingForm = "git commit -m <message>";
 
@@ -21,9 +21,9 @@ function parseReadable(command: string) {
 }
 
 /**
- * Why the commit `command` holds cannot sign: Claude Code's sandbox, on and
- * excluding a plain `git commit`, keeps this form of it from the signing key.
- * `undefined` when it may sign, or its checkout signs nothing.
+ * Refuses the commit `command` holds when it cannot sign: Claude Code's sandbox,
+ * on and excluding a plain `git commit`, keeps this form of it from the signing
+ * key. `undefined` when it may sign, or its checkout signs nothing.
  *
  * @throws {Error} A settings file is not valid.
  */
@@ -31,7 +31,7 @@ export async function checkHeldCommit(
   host: ClaudeHost,
   command: string,
   { directory, root }: Pick<HookMoment, "directory" | "root">,
-): Promise<string | undefined> {
+): Promise<HookVerdict | undefined> {
   if (/gpgsign/i.test(command)) {
     return;
   }
@@ -65,7 +65,9 @@ export async function checkHeldCommit(
       (commit.directory !== undefined &&
         (await host.signsCommits(commit.directory)))
     ) {
-      return `Claude Code's sandbox would keep this commit from its signing key, after its whole gate ran, because of ${hold}. In the checkout the call runs in, a plain \`git commit\`, alone in its call, signs`;
+      return refuseFor(
+        `Claude Code's sandbox would keep this commit from its signing key, after its whole gate ran, because of ${hold}. In the checkout the call runs in, a plain \`git commit\`, alone in its call, signs`,
+      );
     }
   }
 }

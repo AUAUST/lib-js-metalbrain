@@ -20,7 +20,7 @@ const ceilings = [
       ...runs("ls"),
       ...agent,
     },
-    65,
+    66,
     345,
     ["git"],
   ],

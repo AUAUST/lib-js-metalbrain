@@ -90,6 +90,8 @@ agents:
     - BL-e9d5c9
     - BL-df0e74
     - BL-f18f02
+    - BL-72685e
+    - BL-816f3d
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:

@@ -518,3 +518,13 @@ entries:
     tried: opening /private/tmp/pnpm-store-operation-locks-* to sandboxed commands
     stopped: writes stayed refused while a plain path worked; named the exact directory
     created: 2026-12-30T13:57:21Z
+  - id: FR-615fbe
+    subject: issue commands inside a shell loop
+    tried: several planning issue searches in one for loop
+    stopped: the sandbox exclusion matches only plain commands, so GitHub was unreachable; ran each search alone
+    created: 2026-12-30T14:02:17Z
+  - id: FR-8fde03
+    subject: sandbox blocks the npm registry
+    tried: pnpm view for the latest toolkit version
+    stopped: registry.npmjs.org refused, command hung past two minutes; reran with the host allowed
+    created: 2026-12-30T14:09:32Z

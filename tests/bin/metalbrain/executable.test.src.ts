@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { object, parse, string } from "valibot";
 import { expect, test } from "vitest";
 
+import { addIfAbsent } from "@auaust/toolkit/setlike";
+
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
@@ -81,11 +83,9 @@ function listOutsideImports(
   const pending = [...entries];
 
   for (let file = pending.pop(); file !== undefined; file = pending.pop()) {
-    if (visited.has(file)) {
+    if (!addIfAbsent(visited, file)) {
       continue;
     }
-
-    visited.add(file);
 
     for (const specifier of listRuntimeImports(file)) {
       if (followed.some((alias) => isWithin(specifier, alias))) {

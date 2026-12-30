@@ -47,3 +47,13 @@ entries:
       - Claude Code reads `autoMode` from user and managed settings or `--settings`, never project files; auto-mode-config documentation, read 2026-12-29
       - "`claude auto-mode defaults` of 2.1.358 lists Irreversible Local Destruction and Interfere With Workloads in soft_deny"
     created: 2026-12-29T15:58:43Z
+  - id: DS-7b934e
+    subject: toolkit hasErrorCode in isMissingError
+    need: Replace the hand-written ENOENT and ENOTDIR check
+    reason: "Every Claude hook loads isMissingError: four more modules each, past the hook ceilings"
+    created: 2026-12-30T14:06:42Z
+  - id: DS-40d00c
+    subject: toolkit addIfAbsent in src
+    need: Replace eight check-then-add pairs on sets
+    reason: "Any src use splits the helper into its own chunk: 401 modules where the dispatch hook may load 400"
+    created: 2026-12-30T14:08:14Z

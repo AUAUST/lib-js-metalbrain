@@ -1,7 +1,6 @@
 import { findPackageJSON } from "node:module";
 
-import { isError } from "@auaust/toolkit/error";
-import { get } from "@auaust/toolkit/object";
+import { hasErrorCode } from "@auaust/toolkit/error";
 
 import { createResolutionBase } from "#foundation/data/utils/createResolutionBase.ts";
 import type { Directory, File, PackageName } from "#types";
@@ -19,7 +18,7 @@ export function findInstalledManifest(
   try {
     return findPackageJSON(name, createResolutionBase(root, selfReference));
   } catch (error) {
-    if (isError(error) && get(error, "code") === "ERR_MODULE_NOT_FOUND") {
+    if (hasErrorCode(error, "ERR_MODULE_NOT_FOUND")) {
       return;
     }
 

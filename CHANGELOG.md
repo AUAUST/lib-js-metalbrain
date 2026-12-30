@@ -1,5 +1,18 @@
 # @auaust/metalbrain
 
+## 0.6.7
+
+### Patch Changes
+
+- Change a command group run without a command, by a person at a terminal, to open a navigator that lists and searches its commands, fills in the chosen one's arguments and options, then runs it or prints its command line; agents, CI and pipes still get help and a failure (8cae676c0)
+- Fix commits failing to sign after their whole gate ran in Claude Code's Bash sandbox: the shell guard refuses beforehand each `git commit` the sandbox would keep from the signing key, as one piped, chained, redirected to a file or run through `git -C`, and tells what to change (65712b997)
+- Add `listContributors` to `hosting/v1`: a host tool registers the contributors metalbrain states itself, such as `@auaust/metalbrain/github`, so that a project can decline one, or one of its entries, in the host's own `extensions` (6722104d7)
+- Change `metalbrain sync` to add `~/Library/pnpm/store` and `/private/tmp/pnpm-store-operation-locks-501` to `sandbox.filesystem.allowWrite` in `.claude/settings.json` where the project has a `pnpm-lock.yaml`, removing none, so that sandboxed installs can write pnpm's package store on macOS; an account whose user ID is not 501 adds its own lock directory (d0d5ba3ff)
+- Add `claudePackageStore`, on by default, whose `false` declines those entries: a sandboxed command can alter the packages other projects install from that store (d0d5ba3ff)
+- Add the `agents.sites` slot: a listed package states under `sites`, in its `./agents` export, the sites commands in Claude Code's Bash sandbox may reach, typed by `SiteContribution`, each entry with its `package` and a `name` unique within it, and a host tool opens it from `getContributionSlots` (02b3db1dd)
+- Change `metalbrain sync` to add those sites, with `github.com` and `api.github.com`, to `sandbox.network.allowedDomains` in `.claude/settings.json`, removing none (02b3db1dd)
+- Add `claudeSites`, whose `hosts` states the project's own sites and whose `contributed: false` declines the contributed ones: sandboxed commands can send what they read to each allowed site (02b3db1dd)
+
 ## 0.6.6
 
 ### Patch Changes

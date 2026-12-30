@@ -371,6 +371,48 @@ entries:
       - src/harnesses/claude/constants.ts
     why: The sandbox excludes `git commit *`, while agents commit in foreign checkouts as `git -C <checkout> commit`
     want: A walk or dispatch commits in a foreign checkout with the sandbox on
+    facts:
+      - "`git -C <checkout> commit … 2>&1 | tail -40` failed to sign inside the sandbox in an Interscript session, 2026-12-30, its transcript"
     leads:
-      - "Claude Code docs, sandbox-troubleshooting: git -C or cd can keep a command sandboxed; read 2026-12-29, not run"
+      - "Claude Code docs, sandbox-troubleshooting: git -C or cd can keep a command sandboxed; read 2026-12-29, unpiped form not run"
     created: 2026-12-29T17:23:07Z
+  - id: BL-c038aa
+    title: Commits written with a pipe, redirection or chain run the whole gate, then fail to sign
+    sites:
+      - src/runtimes/operations/findShellTrap.ts
+      - src/harnesses/claude/constants.ts:178-188
+    why: Agents pipe commits to bound the gate output, which keeps them in the sandbox, without the signing key
+    want:
+      - With the sandbox on, the shell guard refuses such a commit before its gate runs, naming the form that signs
+      - A commit prints little enough that no agent bounds it
+    facts:
+      - From 2026-12-29T18:30Z to 2026-12-30 in six checkouts, no plain `git commit` failed to sign and 8 others did, session transcripts
+    leads:
+      - About 100 commits then ran with `dangerouslyDisableSandbox`, 23 of them plain and so needing no bypass, session transcripts read 2026-12-30
+      - The Shell instructions ask for bounded output and for unpiped commits, which pull apart on a commit, read 2026-12-30
+    related:
+      - BL-c21037
+    created: 2026-12-30T12:50:23Z
+  - id: BL-e9d5c9
+    title: pnpm fails in the sandbox whenever its version differs from the pinned one, store-dir set or not
+    why: The remedy the 0.6.5 changelog gives did not suffice in metalbrain, extendo and toolkit; aligned pins only hide it until the next pnpm upgrade
+    want: pnpm runs in the sandbox after a machine upgrades it
+    facts:
+      - A sandboxed process could not write the pnpm store with the global store-dir set, protomatic FR-0e834d reproduced 2026-12-30
+    leads:
+      - pnpm locks `~/Library/pnpm/package-manager-store`, outside the writable folders, toolkit FR-8f0b5d, 2026-12-29
+      - The same block fails `pnpm install --offline` in each fresh worktree, protomatic FR-0e834d, 6 taps
+    created: 2026-12-30T12:50:30Z
+  - id: BL-df0e74
+    title: The sandbox settings sync writes block work agents need
+    sites:
+      - src/harnesses/claude/constants.ts:178-188
+    why: Agents then rerun whole commands outside the sandbox
+    want: Each blocked operation has a setting, an exclusion or a stated way outside
+    leads:
+      - "Interscript, 2026-12-30: `.env.example` unreadable, failing the gate and `engrenage sync`, FR-bac1e7; `planning walk` not excluded, FR-72e5d0"
+      - "Protomatic, 2026-12-30: recursive `fs.watch` gives EMFILE, Chrome and Playwright cannot start, FR-580a34 and FR-843c65"
+      - "Extendo, 2026-12-30: no pseudo-terminal, so prompts cannot be tried, FR-868c24"
+    related:
+      - BL-f46f11
+    created: 2026-12-30T12:50:34Z

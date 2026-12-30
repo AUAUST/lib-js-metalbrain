@@ -64,3 +64,13 @@ entries:
     happened: writer printed a whole commit diff and several files, 30k and 13k characters in two calls, under the 7ce2ea5 text
     expected: only the excerpts needed
     created: 2026-12-29T17:33:26Z
+  - id: IL-af830a
+    subject: signing failures of commits left unlogged
+    happened: 8 sandboxed commits failed to sign across four checkouts, none logged as friction
+    expected: each retry logged as friction when met
+    created: 2026-12-30T12:50:38Z
+  - id: IL-2d911b
+    subject: foreign checkout branch unasked before dispatch
+    happened: dispatched analysers to four checkouts on main without asking for the branch
+    expected: branch asked before the first dispatch there
+    created: 2026-12-30T12:50:42Z

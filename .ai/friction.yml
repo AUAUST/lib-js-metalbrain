@@ -2,54 +2,31 @@ taps:
   - {id: FR-c8468f, at: 2026-12-25T20:08:13Z, note: pnpm refuses scripts after sync writes bin}
   - {id: FR-f43e5b, at: 2026-12-26T17:26:04Z, note: "a cd into the skill directory left later calls there; files not found, read again from the root"}
   - {id: FR-f43e5b, at: 2026-12-26T18:31:30Z}
-  - {id: FR-a8ffe1, at: 2026-12-27T01:28:34Z, note: "echo of an unquoted run of = refused in an analyser, 2026-12-27"}
-  - {id: FR-a8ffe1, at: 2026-12-27T10:04:50Z, note: separator of five = signs in a chain}
-  - {id: FR-564140, at: 2026-12-27T10:04:52Z, note: same unquoted --include glob}
-  - {id: FR-564140, at: 2026-12-27T19:36:26Z, note: unquoted --include glob in zsh}
-  - {id: FR-a8ffe1, at: 2026-12-27T20:42:00Z, note: zsh-only words in Bash commands}
-  - {id: FR-a8ffe1, at: 2026-12-27T20:45:34Z, note: echo of a bare =====word expanded by zsh}
-  - {id: FR-9e5569, at: 2026-12-27T21:06:28Z, note: zsh expands an echoed separator}
-  - {id: FR-1d7226, at: 2026-12-27T22:07:50Z, note: separator lines in shell loops}
   - {id: FR-7996d1, at: 2026-12-27T01:27:26Z, note: "gh issue view and gh issue list both refused in a shape session, 2026-12-27"}
   - {id: FR-7996d1, at: 2026-12-27T19:13:50Z, note: gh issue view refused by the hook}
   - {id: FR-7996d1, at: 2026-12-27T20:45:31Z, note: gh issue view refused again in shape}
   - {id: FR-7996d1, at: 2026-12-27T22:12:31Z, note: "gh issue list and view on nexus, 2026-12-27"}
   - {id: FR-7996d1, at: 2026-12-27T22:19:22Z, note: reading a GitHub issue with gh}
   - {id: FR-01bdcd, at: 2026-12-27T22:53:50Z}
-  - {id: FR-1d7226, at: 2026-12-27T23:09:21Z}
   - {id: FR-7996d1, at: 2026-12-27T23:09:21Z}
   - {id: FR-7996d1, at: 2026-12-27T23:21:10Z}
-  - {id: FR-0aab11, at: 2026-12-27T23:21:10Z}
   - {id: FR-7996d1, at: 2026-12-28T00:58:49Z, note: reading a GitHub issue}
   - {id: FR-7996d1, at: 2026-12-28T01:25:35Z, note: three issues read in one loop}
-  - {id: FR-564140, at: 2026-12-28T01:45:33Z, note: unquoted glob in a zsh command}
   - {id: FR-d18ae6, at: 2026-12-28T14:09:13Z, note: "whole module printed at once, again, for reading options"}
-  - {id: FR-9e5569, at: 2026-12-28T14:19:20Z, note: zsh expands echo argument starting with =}
   - {id: FR-7996d1, at: 2026-12-28T14:19:22Z, note: gh issue view refused by hook}
   - {id: FR-bae01a, at: 2026-12-28T15:26:11Z, note: pack repacked with macOS tar}
-  - {id: FR-9e5569, at: 2026-12-28T17:42:06Z, note: zsh expanding = separators}
-  - {id: FR-564140, at: 2026-12-28T18:26:36Z, note: unquoted glob in a grep option under zsh}
   - {id: FR-63f223, at: 2026-12-28T18:28:06Z, note: nexus refusal of an entry names its position}
-  - {id: FR-564140, at: 2026-12-28T20:31:28Z, note: zsh unmatched glob}
-  - {id: FR-1d7226, at: 2026-12-28T20:37:55Z}
-  - {id: FR-564140, at: 2026-12-28T20:37:57Z}
   - {id: FR-ad7220, at: 2026-12-28T20:41:39Z, note: gate verification of agent records}
-  - {id: FR-564140, at: 2026-12-28T20:41:42Z, note: unquoted glob in zsh}
   - {id: FR-f43e5b, at: 2026-12-28T22:04:45Z, note: cd in one call moved the next calls directory too}
-  - {id: FR-564140, at: 2026-12-28T22:35:06Z, note: unquoted glob in a zsh grep option}
   - {id: FR-7996d1, at: 2026-12-28T23:17:25Z, note: reading an issue through gh issue view}
-  - {id: FR-1d7226, at: 2026-12-28T23:30:28Z, note: zsh `=` word expansion}
-  - {id: FR-0aab11, at: 2026-12-28T23:49:21Z, note: zsh expansion of unquoted separators and globs}
   - {id: FR-3a17f1, at: 2026-12-28T23:49:24Z, note: output past the 10k limit}
   - {id: FR-7996d1, at: 2026-12-29T00:29:07Z, note: reading a GitHub issue}
-  - {id: FR-22d304, at: 2026-12-29T00:46:15Z, note: "word lists for wc and a node loop, one passed as one name, one refused by the hook"}
   - {id: FR-9c1dde, at: 2026-12-29T01:39:15Z, note: package registry lookup}
-  - {id: FR-564140, at: 2026-12-29T13:28:40Z, note: unquoted --include glob in zsh}
   - {id: FR-0cab5c, at: 2026-12-29T17:23:02Z, note: "met again by the command instructions writer, 2026-12-29"}
   - {id: FR-0bf253, at: 2026-12-29T17:24:13Z, note: web-fetch dispatch refused without a Thoroughness line}
-  - {id: FR-c06baa, at: 2026-12-29T17:32:49Z, note: "met again reducing the command instructions, 2026-12-29"}
   - {id: FR-9a2b07, at: 2026-12-29T17:51:17Z, note: "again on ^0.6.5, 2026-12-29"}
   - {id: FR-749c7f, at: 2026-12-29T18:08:07Z, note: "configExtensions.test.src.ts too, at load 73, 2026-12-29"}
+  - {id: FR-3a17f1, at: 2026-12-30T12:44:59Z, note: changelog and settings read whole in one call}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -61,11 +38,6 @@ entries:
     tried: pnpm engrenage sync after adding bin/
     stopped: sync adds bin and a self link; verifyDepsBeforeRun fails every pnpm script; restored package.json
     created: 2026-12-25T19:17:03Z
-  - id: FR-9e5569
-    subject: zsh expands == in echo
-    tried: echo with a word starting with =
-    stopped: hook refused the command; reworded it
-    created: 2026-12-25T19:17:04Z
   - id: FR-70413c
     subject: await-thenable lint crash on unresolved types
     tried: stop gate on copied code without its dependencies
@@ -101,11 +73,6 @@ entries:
     tried: reading many issues in one shell loop
     stopped: ran the reads from a Node script instead
     created: 2026-12-25T21:55:19Z
-  - id: FR-a8ffe1
-    subject: zsh = word expansion
-    tried: echo with a bare == separator
-    stopped: refused by the shell hook; quoted the separator
-    created: 2026-12-25T22:01:40Z
   - id: FR-b23ec5
     subject: planning issue check on several drafts
     tried: writing 13 drafts from the section contract
@@ -121,11 +88,6 @@ entries:
     tried: gh issue view, gh search issues and a GraphQL read of an issue edit history
     stopped: refused; planning issue read and search used instead, edit history left unread
     created: 2026-12-25T22:32:55Z
-  - id: FR-502507
-    subject: shell guard on zsh parameter flags
-    tried: a for loop splitting a variable with ${=d}
-    stopped: the PreToolUse guard failed to parse it and ran no check, the command running unguarded
-    created: 2026-12-25T23:27:39Z
   - id: FR-7a2937
     subject: changeset version on a self-dependency
     tried: a plain ^0.1.0 range on the package itself
@@ -156,11 +118,6 @@ entries:
     tried: debugging/run.md declared in the working-tree registry
     stopped: installed release's registry refuses it at sync; text put inline in debugging.md
     created: 2026-12-26T18:42:59Z
-  - id: FR-564140
-    subject: grep --include glob in zsh
-    tried: grep -rn … --include=*.ts unquoted
-    stopped: zsh "no matches found"; reran with rg -g quoted
-    created: 2026-12-26T19:05:34Z
   - id: FR-9c1dde
     subject: npm view refused by hook
     tried: npm view for published versions
@@ -171,11 +128,6 @@ entries:
     tried: pnpm update @auaust/metalbrain@^0.2.1
     stopped: rewrote npm:@auaust/metalbrain@ to a plain range; restored by hand
     created: 2026-12-26T19:41:06Z
-  - id: FR-22d304
-    subject: zsh word splitting
-    tried: passing two test paths through one unquoted variable
-    stopped: zsh kept them one argument, so vitest found no file; passed the paths literally
-    created: 2026-12-27T01:33:41Z
   - id: FR-39e473
     subject: command substitution emptied by a missing tool
     tried: wc over files listed by fd, which is not installed
@@ -211,16 +163,6 @@ entries:
     tried: pnpm metalbrain in a clone with symlinked node_modules
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; called node_modules/.bin/metalbrain directly
     created: 2026-12-27T18:41:28Z
-  - id: FR-92d6bf
-    subject: zsh alias clashing with a shell function name
-    tried: defining p() in a Bash call
-    stopped: user alias p broke the parse; moved the script to a bash file
-    created: 2026-12-27T18:41:31Z
-  - id: FR-1d7226
-    subject: zsh = expansion of separator words
-    tried: echo ===== between outputs in one command
-    stopped: the shell-trap hook refused it; quoted dashes instead
-    created: 2026-12-27T19:13:39Z
   - id: FR-1b78c4
     subject: pnpm commands refused while another agent edits package.json
     tried: pnpm metalbrain friction add in a checkout shared with a worker
@@ -241,11 +183,6 @@ entries:
     tried: running the worktree gate while Homebrew upgraded packages
     stopped: simdjson was replaced before node@24, so Node failed to load for some minutes; waited for the upgrade to finish
     created: 2026-12-27T20:58:28Z
-  - id: FR-abb005
-    subject: nexus refused contribution
-    tried: reading an unread slot version, expecting a warning as readContribution returns
-    stopped: collectExtensions throws on any refusal; collected again without the package
-    created: 2026-12-27T21:22:56Z
   - id: FR-b98414
     subject: config module cached between loads in a test
     tried: rewriting .config/metalbrain.mjs in a test project, then loading its source again
@@ -281,11 +218,6 @@ entries:
     tried: replacing text in claimed drafts as `issue read` prints it
     stopped: drafts hold `#{engrenage.1429}` where read prints the full name; matched the draft text instead
     created: 2026-12-27T22:36:58Z
-  - id: FR-0aab11
-    subject: zsh traps in search commands
-    tried: unquoted --include globs and an echo of equal signs
-    stopped: zsh refused each; rerun quoted
-    created: 2026-12-27T22:41:00Z
   - id: FR-0606eb
     subject: commit subject length
     tried: committing with an 80-character subject
@@ -306,26 +238,11 @@ entries:
     tried: versioned slot whose packages source has no key
     stopped: nexus refuses it at collection; metalbrain loads the module and gives the versioned slot its content
     created: 2026-12-28T01:34:47Z
-  - id: FR-0c4772
-    subject: nexus 0.0.1 installed lacks surfaces
-    tried: testing hosting/v1 through createSurfaceOpener
-    stopped: the lockfile holds 0.0.1; ran the opener from the nexus checkout dist
-    created: 2026-12-28T01:55:40Z
-  - id: FR-c0f93a
-    subject: zsh glob without match
-    tried: listing files with unmatched globs in one compound command
-    stopped: zsh aborted the rest of the command; reran with paths found first
-    created: 2026-12-28T02:04:59Z
   - id: FR-749c7f
     subject: hosting setup test timing out under gate load
     tried: the worktree gate
     stopped: v1.test.ts setup loop passed 5 s once; a second gate run passed
     created: 2026-12-28T02:19:05Z
-  - id: FR-146a8e
-    subject: zsh = expansion of a separator
-    tried: echo a row of equals signs between two commands
-    stopped: a hook refused the call; ran the commands apart
-    created: 2026-12-28T02:26:22Z
   - id: FR-533e18
     subject: installed metalbrain older than the config its hooks read
     tried: working in engrenage from a metalbrain session
@@ -351,11 +268,6 @@ entries:
     tried: print lines of its built options module
     stopped: one line holds the whole module; cut columns, or read its source checkout
     created: 2026-12-28T13:57:06Z
-  - id: FR-cee612
-    subject: issue check fails on one GitHub connect timeout
-    tried: planning issue check on four issues, then dispatching a worker on them
-    stopped: a 10s connect timeout on any one request fails the whole check, and the dispatch hook with it, while curl answered; passed after caching the plan tree and retrying
-    created: 2026-12-28T14:02:59Z
   - id: FR-6cd968
     subject: worker briefed with several issues lands one per run
     tried: "briefing #67 to #72 together, three workers in a row"
@@ -391,21 +303,6 @@ entries:
     tried: adding a valibot schema to instructions/constants.ts, then form/constants.ts, then form/config/schemas
     stopped: max-lines, readonly-constants, then private import and evaluation ceiling each refused it; left on readonly-constants
     created: 2026-12-28T18:09:33Z
-  - id: FR-04cc8b
-    subject: command prefix held in a shell variable under zsh
-    tried: P="pnpm exec engrenage"; $P typecheck
-    stopped: zsh does not split words, exit 127; used a function
-    created: 2026-12-28T18:25:47Z
-  - id: FR-85d6cd
-    subject: zsh-only syntax in Bash commands
-    tried: word splitting with a zsh expansion flag, and an unquoted grep glob option
-    stopped: the hook refused the first and zsh found no match for the second; rewrote both as POSIX sh
-    created: 2026-12-28T18:38:10Z
-  - id: FR-dfc2d8
-    subject: zsh modifier after an unbraced variable
-    tried: git show $R:src/… to read a file at a commit
-    stopped: zsh read :s as a substitution modifier and mangled the path; braced ${R} in the next command
-    created: 2026-12-28T18:39:05Z
   - id: FR-e04061
     subject: hook settings of this repository differ from the sources
     tried: took .claude/settings.json as how the sources declare each hook
@@ -486,11 +383,6 @@ entries:
     tried: moving tests one folder up
     stopped: three tests of `instructions` read `../../../../`; shortened by hand
     created: 2026-12-28T23:30:20Z
-  - id: FR-5a0481
-    subject: unquoted --include glob in zsh
-    tried: grep -r with --include=*.ts unquoted
-    stopped: zsh aborts on no match; quoted the pattern
-    created: 2026-12-29T00:13:13Z
   - id: FR-b075b1
     subject: engrenage vitest on a .test.dist.ts file
     tried: pnpm engrenage vitest on hookCeilings
@@ -536,11 +428,6 @@ entries:
     tried: gh issue view for one issue state
     stopped: the hook refuses it; planning issue read prints the state
     created: 2026-12-29T02:46:17Z
-  - id: FR-da44e0
-    subject: agents hints run by an older installed metalbrain
-    tried: pnpm metalbrain agents hints after editing instruction sources
-    stopped: installed 0.6.2 cannot read a newer supporting-file marker; ran node dist/bin/metalbrain.mjs after a build
-    created: 2026-12-29T13:20:11Z
   - id: FR-1c938e
     subject: word caps known only after a full sync
     tried: cut instruction words to fit the caps
@@ -591,21 +478,11 @@ entries:
     tried: linked node_modules to check the source guards
     stopped: hooks ran the installed release from node_modules/.bin; linked all but .bin
     created: 2026-12-29T17:13:10Z
-  - id: FR-c06baa
-    subject: agents hints fails in the installed release on this checkout
-    tried: pnpm metalbrain agents hints after editing instructions
-    stopped: Expected one supporting file of skill debugging; ran the command from source, which passed
-    created: 2026-12-29T17:23:05Z
   - id: FR-ab29d6
     subject: pnpm version switch inside the Claude Code sandbox
     tried: every pnpm command with global pnpm 12.31.0 and 12.30.1 locked, store-dir set
     stopped: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK; pnpm engrenage pnpm upgrade outside the sandbox pinned 12.31.0
     created: 2026-12-29T17:51:23Z
-  - id: FR-eff9f8
-    subject: test commits signed with the user GPG key
-    tried: gate --worktree in the sandbox
-    stopped: 70 tests failed to sign; runGit now disables signing
-    created: 2026-12-29T17:51:28Z
   - id: FR-6bafe5
     subject: engrenage refuses new suppressions from agents
     tried: suppressing the errors of rules added by engrenage 0.39.0, as the user allowed

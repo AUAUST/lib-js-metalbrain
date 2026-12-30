@@ -30,6 +30,11 @@ export interface ClaudeHost {
    */
   stampChanges(checkout: Directory): Promise<Readonly<Record<File, string>>>;
   /**
+   * Whether Git signs the commits made in `directory`, `false` where
+   * there is none.
+   */
+  signsCommits(directory: Directory): Promise<boolean>;
+  /**
    * The context issue references resolve in at `root`.
    */
   loadReferences(root: Directory): Promise<ReferenceContext>;

@@ -488,3 +488,8 @@ entries:
     tried: suppressing the errors of rules added by engrenage 0.39.0, as the user allowed
     stopped: the gate accepts none, even on an upgrade; left the commit to the user
     created: 2026-12-29T18:01:31Z
+  - id: FR-ebbf26
+    subject: commit gate refuses when another session edits the checkout
+    tried: commit of one staged settings file in Interscript, 41 s
+    stopped: gate failed on files changed while it verified them
+    created: 2026-12-30T13:02:16Z

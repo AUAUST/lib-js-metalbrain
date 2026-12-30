@@ -46,6 +46,7 @@ export { measureHostGuards } from "#workflows/commands/operations/measureHostGua
 export { readTextPackage } from "#workflows/commands/operations/readTextPackage.ts";
 export { reportAgentFiles } from "#workflows/commands/operations/reportAgentFiles.ts";
 export { resolveRecordWriteOptions } from "#workflows/commands/operations/resolveRecordWriteOptions.ts";
+export { signsCommits } from "#workflows/commands/operations/signsCommits.ts";
 export { stampChanges } from "#workflows/commands/operations/stampChanges.ts";
 export { writeAgentFiles } from "#workflows/commands/operations/writeAgentFiles.ts";
 export { writeInstructionFiles } from "#workflows/commands/operations/writeInstructionFiles.ts";

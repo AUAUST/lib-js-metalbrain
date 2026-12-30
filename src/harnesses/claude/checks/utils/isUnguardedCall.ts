@@ -1,3 +1,4 @@
+import { mayCommit } from "#harnesses/claude/checks/utils/mayCommit.ts";
 import { toHookMoment } from "#harnesses/claude/checks/utils/toHookMoment.ts";
 import { hasAnswer, isRecord, isText } from "#hooks";
 import type { HookConditions } from "#runtimes";
@@ -5,7 +6,7 @@ import type { Directory } from "#types";
 
 /**
  * Whether a PreToolUse payload is surely a main session's shell command that, by
- * the conditions of `answers`, none applies to.
+ * the conditions of `answers`, none applies to, and that commits nothing.
  */
 export function isUnguardedCall(
   payload: unknown,
@@ -28,6 +29,7 @@ export function isUnguardedCall(
 
   return (
     isText(command) &&
+    !mayCommit(command) &&
     !hasAnswer(
       "command",
       { ...toHookMoment({ cwd: payload.cwd }, root), command },

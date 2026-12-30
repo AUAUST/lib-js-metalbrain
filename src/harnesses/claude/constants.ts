@@ -38,6 +38,11 @@ export const claudeFile = "CLAUDE.md" satisfies File;
 export const claudeSettingsFile = ".claude/settings.json" satisfies File;
 
 /**
+ * Settings a user keeps for one project, over the project's own.
+ */
+export const claudeLocalSettingsFile = ".claude/settings.local.json" satisfies File;
+
+/**
  * Command running Claude Code headless for dispatched agents.
  */
 export const claudeBinary = "claude";

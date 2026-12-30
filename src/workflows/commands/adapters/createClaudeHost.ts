@@ -26,6 +26,13 @@ export function createClaudeHost(
 
       return stampChanges(checkout);
     },
+    async signsCommits(directory) {
+      const {
+        signsCommits,
+      } = await import("#workflows/commands/operations/signsCommits.ts");
+
+      return signsCommits(directory);
+    },
     async loadReferences(root) {
       const [{ createReferenceContext }, provider] = await Promise.all([
         import("#workflows/commands/operations/createReferenceContext.ts"),

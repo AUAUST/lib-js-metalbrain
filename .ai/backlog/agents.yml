@@ -373,26 +373,11 @@ entries:
     want: A walk or dispatch commits in a foreign checkout with the sandbox on
     facts:
       - "`git -C <checkout> commit … 2>&1 | tail -40` failed to sign inside the sandbox in an Interscript session, 2026-12-30, its transcript"
+      - Unpiped `git -C <checkout> commit --dry-run` also ran sandboxed under `git commit *`, Claude Code 2.1.358, `SANDBOX_RUNTIME` probe, 2026-12-30
     leads:
-      - "Claude Code docs, sandbox-troubleshooting: git -C or cd can keep a command sandboxed; read 2026-12-29, unpiped form not run"
+      - Unpiped `git -C <checkout> commit --dry-run` stays sandboxed too, worker trial on Claude Code 2.1.358, 2026-12-30
+      - Candidate exclusion `git -C * commit *`, match untried, would also let out other `git -C` calls holding a later word `commit`, 2026-12-30
     created: 2026-12-29T17:23:07Z
-  - id: BL-c038aa
-    title: Commits written with a pipe, redirection or chain run the whole gate, then fail to sign
-    sites:
-      - src/runtimes/operations/findShellTrap.ts
-      - src/harnesses/claude/constants.ts:178-188
-    why: Agents pipe commits to bound the gate output, which keeps them in the sandbox, without the signing key
-    want:
-      - With the sandbox on, the shell guard refuses such a commit before its gate runs, naming the form that signs
-      - A commit prints little enough that no agent bounds it
-    facts:
-      - From 2026-12-29T18:30Z to 2026-12-30 in six checkouts, no plain `git commit` failed to sign and 8 others did, session transcripts
-    leads:
-      - About 100 commits then ran with `dangerouslyDisableSandbox`, 23 of them plain and so needing no bypass, session transcripts read 2026-12-30
-      - The Shell instructions ask for bounded output and for unpiped commits, which pull apart on a commit, read 2026-12-30
-    related:
-      - BL-c21037
-    created: 2026-12-30T12:50:23Z
   - id: BL-e9d5c9
     title: pnpm fails in the sandbox whenever its version differs from the pinned one, store-dir set or not
     why: The remedy the 0.6.5 changelog gives did not suffice in metalbrain, extendo and toolkit; aligned pins only hide it until the next pnpm upgrade
@@ -410,9 +395,20 @@ entries:
     why: Agents then rerun whole commands outside the sandbox
     want: Each blocked operation has a setting, an exclusion or a stated way outside
     leads:
-      - "Interscript, 2026-12-30: `.env.example` unreadable, failing the gate and `engrenage sync`, FR-bac1e7; `planning walk` not excluded, FR-72e5d0"
+      - "Interscript, 2026-12-30: `planning walk` not excluded, FR-72e5d0"
+      - "Interscript, 2026-12-30: `.env.example` unreadable, FR-bac1e7, under its own `Read(**/.env.[^e]*)` rules in `.claude/settings.json:4-6`, which sync does not write"
       - "Protomatic, 2026-12-30: recursive `fs.watch` gives EMFILE, Chrome and Playwright cannot start, FR-580a34 and FR-843c65"
       - "Extendo, 2026-12-30: no pseudo-terminal, so prompts cannot be tried, FR-868c24"
     related:
       - BL-f46f11
     created: 2026-12-30T12:50:34Z
+  - id: BL-f18f02
+    title: Chrome and Playwright cannot start in the Claude Code sandbox
+    why: Agents rerun prints, screenshots and browser suites outside the sandbox
+    want: Prints, screenshots and browser suites run with the sandbox on
+    facts:
+      - "`headless_shell --single-process` 1169 took a screenshot inside the sandbox, 2026-12-30, trial in this repository"
+    leads:
+      - Without it Chrome stops on its ProcessSingleton socket, headless Chromium on `bootstrap_check_in` of `MachPortRendezvousServer`, both refused, 2026-12-30
+      - "Untried: `sandbox.network.allowMachLookup` and `allowUnixSockets` for full Chrome and multi-process Playwright, settings reference read 2026-12-30"
+    created: 2026-12-30T13:09:58Z

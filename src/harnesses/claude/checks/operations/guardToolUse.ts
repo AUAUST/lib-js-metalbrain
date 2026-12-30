@@ -1,7 +1,8 @@
-import { looseObject, optional, parse, string } from "valibot";
+import { boolean, looseObject, optional, parse, string } from "valibot";
 
 import { findCommandShell } from "#harnesses/claude/checks/operations/findCommandShell.ts";
 import { raiseClaudeEvent } from "#harnesses/claude/checks/operations/raiseClaudeEvent.ts";
+import { mayCommit } from "#harnesses/claude/checks/utils/mayCommit.ts";
 import { toHookMoment } from "#harnesses/claude/checks/utils/toHookMoment.ts";
 import { measureHookAnswer, type HookContext, type HookVerdict } from "#hooks";
 import type { ClaudeHost } from "#harnesses/claude/ports";
@@ -15,6 +16,7 @@ const payloadSchema = looseObject({
   agent_type: optional(string()),
   tool_input: looseObject({
     command: optional(string(), ""),
+    dangerouslyDisableSandbox: optional(boolean(), false),
     subagent_type: optional(string(), ""),
     prompt: optional(string(), ""),
     isolation: optional(string()),
@@ -58,6 +60,17 @@ export async function guardToolUse(
     await openShellCall(host, root, parseToolPayload(payload), cwd);
   }
 
+  const heldCommit = {
+    name: "heldCommit",
+    async check() {
+      const {
+        checkHeldCommit,
+      } = await import("#harnesses/claude/checks/operations/checkHeldCommit.ts");
+
+      return checkHeldCommit(host, input.command, moment);
+    },
+  };
+
   switch (tool) {
     case "Bash": {
       return raiseClaudeEvent(
@@ -69,7 +82,14 @@ export async function guardToolUse(
           shell: findCommandShell(process.env),
         },
         answers,
-        agent === undefined && role === undefined ? undefined : openCall,
+        {
+          ...(input.dangerouslyDisableSandbox || !mayCommit(input.command)
+            ? {}
+            : { guard: heldCommit }),
+          record: agent === undefined && role === undefined
+            ? undefined
+            : openCall,
+        },
       );
     }
 

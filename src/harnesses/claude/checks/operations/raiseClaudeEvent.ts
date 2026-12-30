@@ -1,7 +1,9 @@
 import { explainHookFailure } from "#harnesses/claude/hooks";
 import {
   hasAnswer,
+  measureHookAnswer,
   raiseHookEvent,
+  refuseFor,
   type AnswerConditions,
   type AnswerFailure,
   type HookEvents,
@@ -35,8 +37,8 @@ function addFailure(verdict: HookVerdict, failure: string): HookVerdict {
 
 /**
  * Asks the answers of `host` to this `moment` of `event`, loaded only when one
- * may apply by `conditions`, then runs `record` unless one refuses. What fails
- * is told beside their verdict.
+ * may apply by `conditions`, then `guard`, then runs `record`, each unless one
+ * before refuses. What fails is told beside their verdict.
  *
  * @throws {Error} What failed, once nothing else answered.
  */
@@ -45,13 +47,41 @@ export async function raiseClaudeEvent<Event extends keyof HookEvents>(
   event: Event,
   moment: HookEvents[Event]["moment"],
   conditions?: AnswerConditions,
-  record?: () => Promise<void>,
+  {
+    guard,
+    record,
+  }: {
+    /**
+     * A check only Claude Code needs, giving the reason it refuses for.
+     */
+    readonly guard?: {
+      readonly name: string;
+      check(): Promise<string | undefined>;
+    };
+    readonly record?: (() => Promise<void>) | undefined;
+  } = {},
 ): Promise<HookVerdict | undefined> {
-  const { verdict, failures } = hasAnswer(event, moment, conditions)
+  const { verdict: answered, failures } = hasAnswer(event, moment, conditions)
     ? await raiseHookEvent(event, moment, await host.loadAnswers(), conditions)
     : { verdict: undefined, failures: [] };
 
   const failed = [...failures];
+
+  async function askGuard() {
+    if (guard === undefined || answered?.decision === "deny") {
+      return;
+    }
+
+    const source = { name: guard.name, owner: "core" };
+
+    return measureHookAnswer(source, async () => {
+      return refuseFor(await guard.check());
+    }).catch((error: unknown) => {
+      failed.push({ ...source, error });
+    });
+  }
+
+  const verdict = (await askGuard()) ?? answered;
 
   if (verdict?.decision !== "deny") {
     await record?.().catch((error: unknown) => {

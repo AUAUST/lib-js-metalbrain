@@ -1,6 +1,11 @@
 import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
-import { instructionSlot, type InstructionContribution } from "#instructions";
+import {
+  instructionSlot,
+  siteSlot,
+  type InstructionContribution,
+  type SiteContribution,
+} from "#instructions";
 import { readOwnPackage } from "#workflows/config";
 
 /**
@@ -10,11 +15,18 @@ import { readOwnPackage } from "#workflows/config";
  */
 export async function getContributionSlots(): Promise<{
   readonly "agents.instructions": SlotDeclaration<InstructionContribution>;
+  readonly "agents.sites": SlotDeclaration<SiteContribution>;
 }> {
+  const owner = await readOwnPackage();
+
   return {
     "agents.instructions": {
       ...instructionSlot,
-      package: await readOwnPackage(),
+      package: owner,
+    },
+    "agents.sites": {
+      ...siteSlot,
+      package: owner,
     },
   };
 }

@@ -8,6 +8,8 @@ export {
   instructionSlot,
   instructionVersion,
   ruleVersion,
+  siteSlot,
+  siteVersion,
 } from "#instructions/slots/constants";
 export type {
   DocumentCondition,

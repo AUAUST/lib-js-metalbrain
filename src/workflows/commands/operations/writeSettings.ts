@@ -1,3 +1,5 @@
+import { deduplicate } from "@auaust/toolkit/array";
+
 import { writeClaudeSettings } from "#harnesses/claude";
 import {
   claudeSettingsFile,
@@ -31,6 +33,7 @@ export async function writeSettings(
     claudePermissions,
     claudeSandbox,
     claudeLocalPorts,
+    claudeSites,
     claudeBash,
     attribution,
     subagentCacheTtl,
@@ -53,6 +56,12 @@ export async function writeSettings(
     permissions: claudePermissions,
     sandbox: claudeSandbox,
     localPorts: claudeLocalPorts,
+    sites: deduplicate([
+      ...(claudeSandbox && claudeSites.contributed
+        ? await source.loadSites()
+        : []),
+      ...claudeSites.hosts,
+    ]),
     bash: claudeBash,
     roots: hookRoots,
     conditions: await loadHookConditions(source),

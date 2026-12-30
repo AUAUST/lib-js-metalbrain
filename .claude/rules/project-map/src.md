@@ -17,7 +17,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  ├─ references  Parse and render references to GitHub repositories, issues and local issue drafts, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
-│  └─ validation  Validate data against a schema, naming each issue, and the schemas of paths and globs.
+│  └─ validation  Validate data against a schema, naming each issue, and the schemas of paths, globs and sites.
 ├─ harnesses/  #harnesses/…  The agent programs metalbrain runs in, each raising the events of an agent's run and filling the ports of the core, without knowing any tool.
 │  └─ claude{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
 │     ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs, the files each run changed and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
@@ -29,7 +29,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  ├─ documents  The documents metalbrain publishes by name to the definitions of every package.
 │  │  └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
 │  ├─ form*  The form instructions are defined in, with the types of what a package contributes: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
-│  └─ slots  The extension slots packages fill with instructions and rule generators: the version of each contract, the shape its entries are checked against, and where a listed package states them.
+│  └─ slots  The extension slots packages fill with instructions, rule generators and the sites sandboxed commands may reach: the version of each contract, the shape its entries are checked against, and where a listed package states them.
 ├─ project/  #project/…  files < changes < workspace < profile < texts  The project agents work in, whatever tools it uses.
 │  ├─ changes  The changes to the project's files, held until they are written, and what became of each.
 │  ├─ files  The port through which metalbrain reads and writes the project's files.

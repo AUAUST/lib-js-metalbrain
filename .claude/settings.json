@@ -116,6 +116,9 @@
       "pnpm metalbrain github *",
       "pnpm metalbrain planning issue *",
       "pnpm metalbrain agents dispatch *"
-    ]
+    ],
+    "network": {
+      "allowedDomains": ["github.com", "api.github.com"]
+    }
   }
 }

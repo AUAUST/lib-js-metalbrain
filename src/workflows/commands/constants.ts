@@ -39,6 +39,11 @@ export const claudeFeature = "@auaust/metalbrain/claude";
 export const planningFeature = "@auaust/metalbrain/planning";
 
 /**
+ * Name `extensions` choose the sites of metalbrain's GitHub tooling by.
+ */
+export const githubFeature = "@auaust/metalbrain/github";
+
+/**
  * The agents metalbrain has a runtime for, each with its name and the variables
  * its client sets, for a host to read before any project's config.
  */

@@ -5,6 +5,8 @@ import { claudeSandbox } from "#harnesses/claude/constants";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hookCalls } from "#tests/helpers/hookCalls.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
+import { githubSites } from "#tools/github/constants";
 import { writeAgentFiles } from "#workflows/commands";
 import { hookRoots } from "#workflows/commands/constants";
 import { loadHookConditions } from "#workflows/commands/operations/loadHookConditions.ts";
@@ -26,8 +28,14 @@ async function sync(root: string, settings = false) {
   return source.filesystem.flush();
 }
 
-async function readSynced(key: string, options: string, own?: object) {
+async function readSynced(
+  key: string,
+  options: string,
+  own?: object,
+  files: Record<string, string> = {},
+) {
   const project = createProject(options, {
+    ...files,
     [settingsFile]: JSON.stringify({ [key]: own }),
   });
 
@@ -184,7 +192,12 @@ describe("Claude Code's settings", () => {
       return readSynced("sandbox", options, own);
     }
 
-    expect(await readSandbox("")).toEqual(claudeSandbox);
+    const allowedDomains = [...githubSites];
+
+    expect(await readSandbox("")).toEqual({
+      ...claudeSandbox,
+      network: { allowedDomains },
+    });
 
     const own = {
       enabled: false,
@@ -198,6 +211,7 @@ describe("Claude Code's settings", () => {
         ...own.excludedCommands,
         ...claudeSandbox.excludedCommands.filter((entry) => entry !== "gh *"),
       ],
+      network: { ...own.network, allowedDomains },
     });
 
     expect(await readSandbox("claudeSandbox: false", own)).toEqual(own);
@@ -205,7 +219,8 @@ describe("Claude Code's settings", () => {
   });
 
   test("open local ports to the sandbox only on request, keeping what the project sets", async () => {
-    const network = { allowLocalBinding: true };
+    const allowedDomains = [...githubSites];
+    const network = { allowLocalBinding: true, allowedDomains };
 
     const closed = {
       network: { allowLocalBinding: false },
@@ -218,7 +233,10 @@ describe("Claude Code's settings", () => {
 
     expect(
       await readSynced("sandbox", "claudeLocalPorts: true", closed),
-    ).toEqual({ ...claudeSandbox, ...closed });
+    ).toEqual({
+      ...claudeSandbox,
+      network: { ...closed.network, allowedDomains },
+    });
 
     expect(
       await readSynced(
@@ -226,6 +244,85 @@ describe("Claude Code's settings", () => {
         "claudeSandbox: false, claudeLocalPorts: true",
       ),
     ).toBeUndefined();
+  });
+
+  describe("open the sandbox to sites", () => {
+    const docs = "@fixtures/docs";
+
+    const own = {
+      network: { allowedDomains: ["own.example", "github.com"] },
+    };
+
+    async function readSites(
+      options: string,
+      { hosts = ["docs.example", "*.docs.example:8443"], version = "1.0" } = {},
+    ) {
+      const sandbox = await readSynced(
+        "sandbox",
+        options,
+        own,
+        renderInstructionPackage(
+          docs,
+          {
+            sites: { version, entries: [{ name: "docs", hosts }] },
+          },
+          {},
+        ),
+      );
+
+      return (sandbox as typeof own).network.allowedDomains;
+    }
+
+    const kept = own.network.allowedDomains;
+
+    test("from metalbrain, listed packages and the project, keeping those set", async () => {
+      expect(
+        await readSites(
+          `extensions: ["${docs}"], claudeSites: { hosts: ["api.example", "docs.example"] }`,
+        ),
+      ).toEqual([
+        ...kept,
+        "api.github.com",
+        "docs.example",
+        "*.docs.example:8443",
+        "api.example",
+      ]);
+    });
+
+    test("but those declined, all or by contributor", async () => {
+      expect(
+        await readSites(
+          `extensions: ["${docs}"], claudeSites: { contributed: false, hosts: ["api.example"] }`,
+        ),
+      ).toEqual([...kept, "api.example"]);
+
+      expect(
+        await readSites(
+          `extensions: { "${docs}": {}, "@auaust/metalbrain/github": { "agents.sites": false } }`,
+        ),
+      ).toEqual([...kept, "docs.example", "*.docs.example:8443"]);
+    });
+
+    test("but those of a version not read", async () => {
+      expect(
+        await readSites(`extensions: ["${docs}"]`, { version: "9.0" }),
+      ).toEqual([...kept, "api.github.com"]);
+    });
+
+    test.each([
+      "https://docs.example",
+      "docs.*.example",
+      "*",
+      "docs.example/path",
+    ])("refusing %j, which would match nothing", async (host) => {
+      await expect(
+        readSites(`extensions: ["${docs}"]`, { hosts: [host] }),
+      ).rejects.toThrow("Expected a host such as");
+
+      await expect(
+        readSites(`claudeSites: { hosts: ["${host}"] }`),
+      ).rejects.toThrow("Expected a host such as");
+    });
   });
 
   test("run commands in Bash, keeping what the project sets in env", async () => {

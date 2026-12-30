@@ -134,6 +134,11 @@ export interface ProjectSource {
     }[]
   >;
   /**
+   * The sites packages and metalbrain's own tools let sandboxed commands
+   * reach, each once.
+   */
+  loadSites(): Promise<readonly string[]>;
+  /**
    * What the project's options and extensions state that metalbrain accepts
    * though its user may have to act on it, each once.
    */

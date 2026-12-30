@@ -8,6 +8,6 @@ import type { PackageName } from "#types";
  */
 export type PackageChoices = { readonly name?: never } & {
   readonly [Name in PackageName | "*"]?: ExtensionChoice<
-    "agents.instructions" | "agents.rules"
+    "agents.instructions" | "agents.rules" | "agents.sites"
   >;
 };

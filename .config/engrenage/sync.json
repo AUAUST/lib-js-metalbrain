@@ -39,6 +39,7 @@
     "#foundation/shell/types",
     "#foundation/thrown",
     "#foundation/validation",
+    "#foundation/validation/constants",
     "#harnesses/*",
     "#harnesses/claude",
     "#harnesses/claude/checks",

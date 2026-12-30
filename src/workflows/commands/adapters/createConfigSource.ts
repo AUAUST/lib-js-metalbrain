@@ -1,7 +1,7 @@
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { map } from "@auaust/toolkit/array";
+import { deduplicate, map } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
@@ -25,12 +25,14 @@ import {
 import { selectPreferredAgents, type AgentRuntime } from "#runtimes";
 import { repositoryReader } from "#tools/github";
 import {
+  githubFeature,
   ownAgents,
   ownLocalFiles,
   planningFeature,
 } from "#workflows/commands/constants";
 import { isProjectFile } from "#workflows/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#workflows/commands/operations/readTextPackage.ts";
+import { createGithubContributor } from "#workflows/commands/utils/createGithubContributor.ts";
 import { createPlanningContributor } from "#workflows/commands/utils/createPlanningContributor.ts";
 import { listVisibilities } from "#workflows/commands/utils/listVisibilities.ts";
 import { registerRepositories } from "#workflows/commands/utils/registerRepositories.ts";
@@ -96,7 +98,10 @@ export async function createConfigSource(
     ]);
 
     const registry = await collectContributors(
-      [createPlanningContributor(textPackage, planning)],
+      [
+        createPlanningContributor(textPackage, planning),
+        createGithubContributor(),
+      ],
       {
         root,
         source: configFile,
@@ -142,7 +147,9 @@ export async function createConfigSource(
   async function listPackages() {
     const { extensions } = await loadContributors();
 
-    return extensions.filter(({ name }) => name !== planningFeature);
+    return extensions.filter(({ name }) => {
+      return name !== planningFeature && name !== githubFeature;
+    });
   }
 
   async function loadRuleGenerators() {
@@ -167,6 +174,17 @@ export async function createConfigSource(
         };
       }),
     );
+  }
+
+  async function loadSites() {
+    const registry = await loadContributors();
+
+    const contributions = await registry.contributions(
+      "agents.sites",
+      undefined,
+    );
+
+    return deduplicate(contributions.flatMap(({ entry }) => entry.hosts));
   }
 
   function describeOption(name: SourceOption): string {
@@ -282,6 +300,7 @@ export async function createConfigSource(
       return [...new Set(traps.flatMap(({ words }) => words))].toSorted();
     },
     loadRuleGenerators,
+    loadSites,
     host,
   };
 }

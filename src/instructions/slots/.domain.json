@@ -1,3 +1,3 @@
 {
-  "purpose": "The extension slots packages fill with instructions and rule generators: the version of each contract, the shape its entries are checked against, and where a listed package states them."
+  "purpose": "The extension slots packages fill with instructions, rule generators and the sites sandboxed commands may reach: the version of each contract, the shape its entries are checked against, and where a listed package states them."
 }

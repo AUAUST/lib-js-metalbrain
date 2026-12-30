@@ -10,4 +10,5 @@ export type * from "#instructions/ports/InstructionFormatter.ts";
 export type * from "#instructions/ports/InstructionMetadata.ts";
 export type * from "#instructions/ports/RuleEntry.ts";
 export type * from "#instructions/ports/SectionEntry.ts";
+export type * from "#instructions/ports/SiteContribution.ts";
 export type * from "#instructions/ports/SkillEntry.ts";

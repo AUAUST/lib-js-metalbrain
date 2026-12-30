@@ -72,6 +72,7 @@
     "#foundation/shell/types": "./src/foundation/shell/types/index.ts",
     "#foundation/thrown": "./src/foundation/thrown/index.ts",
     "#foundation/validation": "./src/foundation/validation/index.ts",
+    "#foundation/validation/constants": "./src/foundation/validation/constants.ts",
     "#harnesses/*": "./src/harnesses/*",
     "#harnesses/claude": "./src/harnesses/claude/index.ts",
     "#harnesses/claude/checks": "./src/harnesses/claude/checks/index.ts",

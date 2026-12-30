@@ -117,8 +117,15 @@ async function addMissingSetting(
 
 async function syncSandbox(
   workspace: Workspace,
-  localPorts: boolean,
-  indentation: JsonIndentation,
+  {
+    localPorts,
+    sites,
+    indentation,
+  }: {
+    readonly localPorts: boolean;
+    readonly sites: readonly string[];
+    readonly indentation: JsonIndentation;
+  },
 ) {
   await addMissingSetting(
     workspace,
@@ -133,6 +140,15 @@ async function syncSandbox(
     claudeSandbox.excludedCommands,
     indentation,
   );
+
+  if (sites.length > 0) {
+    await addListEntries(
+      workspace,
+      ["sandbox", "network", "allowedDomains"],
+      sites,
+      indentation,
+    );
+  }
 
   if (localPorts) {
     await addMissingSetting(
@@ -155,6 +171,7 @@ export async function writeClaudeSettings(
     permissions,
     sandbox,
     localPorts,
+    sites,
     bash,
     roots,
     conditions,
@@ -176,6 +193,11 @@ export async function writeClaudeSettings(
      * settings state otherwise.
      */
     localPorts: boolean;
+    /**
+     * Sites that sandbox lets commands reach, each once, added to the settings'
+     * own, removing none.
+     */
+    sites: readonly string[];
     /**
      * Whether Claude Code is set to run agents' commands in Bash, unless the
      * project's settings name a shell; `false` leaves them as found.
@@ -214,7 +236,11 @@ export async function writeClaudeSettings(
   await syncPermissions(workspace, permissions, indentation);
 
   if (sandbox) {
-    await syncSandbox(workspace, localPorts, indentation);
+    await syncSandbox(workspace, {
+      localPorts,
+      sites,
+      indentation,
+    });
   }
 
   if (bash) {

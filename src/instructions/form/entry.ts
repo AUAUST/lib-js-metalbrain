@@ -24,5 +24,6 @@ export type {
   InstructionEntry,
   RuleEntry,
   SectionEntry,
+  SiteContribution,
   SkillEntry,
 } from "#instructions/form";

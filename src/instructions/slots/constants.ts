@@ -27,6 +27,7 @@ import type {
   StandardSchemaV1,
 } from "@auaust/nexus/extensions";
 
+import { sitePatternSchema } from "#foundation/validation/constants";
 import { readNeeds } from "#instructions/constants";
 import type {
   DocumentDefinition,
@@ -44,6 +45,7 @@ import type {
   InstructionMetadata,
   RuleEntry,
   SectionEntry,
+  SiteContribution,
   SkillEntry,
 } from "#instructions/ports";
 import type {
@@ -392,9 +394,44 @@ export const ruleSlot = freeze({
 } as const) satisfies SlotDeclaration<AgentRuleGenerator>;
 
 /**
+ * Version of the contract sites are contributed in.
+ */
+export const siteVersion = "1.0";
+
+/**
+ * Where a listed package states the sites it contributes.
+ */
+export const sitesPackageSource = freeze({
+  path: agentsPackageSource.path,
+  key: "sites",
+} as const) satisfies PackageSource;
+
+/**
+ * Shape of each entry of the `agents.sites` slot.
+ */
+export const siteContribution: StandardSchemaV1<
+  unknown,
+  SiteContribution
+> = object({
+  name: string(),
+  hosts: pipe(array(sitePatternSchema), minLength(1)),
+} satisfies EntryFields<SiteContribution>);
+
+/**
+ * The `agents.sites` slot, for any extension opening it to state as is, the
+ * package holding that extension stated in its `package`.
+ */
+export const siteSlot = freeze({
+  packages: sitesPackageSource,
+  version: siteVersion,
+  entry: siteContribution,
+} as const) satisfies SlotDeclaration<SiteContribution>;
+
+/**
  * The slots a config's `extensions` choose among.
  */
 export const contributionSlots = freeze({
   "agents.instructions": instructionSlot,
   "agents.rules": ruleSlot,
+  "agents.sites": siteSlot,
 } as const);

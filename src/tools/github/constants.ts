@@ -14,3 +14,9 @@ export const requiredScopes = freeze({
   "repo": freeze(["repo"] as const),
   "read:org": freeze(["read:org", "write:org", "admin:org"] as const),
 } as const);
+
+/**
+ * The hosts sandboxed commands reach GitHub by: `github.com`, where `git` fetches
+ * and pushes, and the API metalbrain's own commands call.
+ */
+export const githubSites = freeze(["github.com", "api.github.com"] as const);

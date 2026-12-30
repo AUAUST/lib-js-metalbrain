@@ -7,6 +7,7 @@ export type {
   InstructionEntry,
   RuleEntry,
   SectionEntry,
+  SiteContribution,
   SkillEntry,
 } from "#instructions/ports";
 export type { InstructionContribution } from "#instructions/types";

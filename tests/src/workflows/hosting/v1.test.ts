@@ -392,5 +392,10 @@ test("what needs no project is given as plain data", async () => {
     package: { name: "@auaust/metalbrain" },
   });
 
+  expect(slots["agents.sites"]).toMatchObject({
+    version: "1.0",
+    package: { name: "@auaust/metalbrain" },
+  });
+
   expect((await loadLintPlugin()).rules).toBeTypeOf("object");
 });

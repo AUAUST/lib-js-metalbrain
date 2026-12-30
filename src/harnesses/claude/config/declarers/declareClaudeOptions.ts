@@ -2,6 +2,7 @@ import { array, boolean, picklist, string } from "valibot";
 
 import { declare, declareObject, unset } from "@auaust/nexus/options";
 
+import { sitePatternSchema } from "#foundation/validation/constants";
 import {
   defaultSubagentCacheTtl,
   subagentCacheTtls,
@@ -55,6 +56,25 @@ export function declareClaudeOptions({
       ],
       optional: { value: false },
     }),
+    claudeSites: declareObject(
+      {
+        contributed: declare(boolean(), {
+          description: [
+            "Whether the sites metalbrain's own tools and the packages `extensions` lists contribute are allowed.",
+            "Any sandboxed command can send what it reads to an allowed site: `false` declines them all, `extensions` some of them, neither removing one already in the settings.",
+          ],
+          optional: { value: true },
+        }),
+        hosts: declare(array(sitePatternSchema), {
+          description: "The project's own sites: hosts, or `*.example.com` for every host below a domain, each with an optional port.",
+          optional: { value: [] },
+        }),
+      },
+      {
+        description: "The sites that sandbox lets agents' commands reach, added to those `sandbox.network.allowedDomains` of Claude Code's settings holds.",
+        optional: true,
+      },
+    ),
     claudeBash: declare(boolean(), {
       description: [
         "Whether Claude Code's settings make it run agents' shell commands in the first `bash` on `PATH` instead of the user's shell, keeping a `CLAUDE_CODE_SHELL` the project sets under `env` itself.",

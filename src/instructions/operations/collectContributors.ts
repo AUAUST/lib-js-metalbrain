@@ -65,9 +65,14 @@ async function loadRules({
 }
 
 /**
- * A built-in contributor opening the rules slot to the module packages state.
+ * A built-in contributor, the rules slot opened to the module packages state
+ * when it owns that slot.
  */
 function openRules(builtin: Contributor) {
+  if (builtin.owns === undefined) {
+    return builtin;
+  }
+
   return {
     ...builtin,
     owns: {

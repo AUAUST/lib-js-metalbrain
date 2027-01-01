@@ -27,13 +27,12 @@ entries:
     want: one Markdown-aware marker reader.
     created: 2026-11-22T00:00:00Z
   - id: BL-a13caf
-    title: AGENTS.md cannot name a shared file's path for every runtime
+    title: AGENTS.md cannot name the analysis method or dispatching.md for every runtime
     sites:
-      - data/metalbrain/sections/analysis.md:21
-      - data/metalbrain/sections/analysis.md:38
-      - data/metalbrain/sections/analysis.md:44
-    why: "`@shared-file` renders only in a skill, so section pointers name one skill's copy in `@file` blocks: the analysis method's Claude-only, `dispatching.md`'s lost without the shape skill."
-    want: "the three pointers read shared documents through the form once #38 moves the sections"
+      - data/metalbrain/sections/analysis.md:14
+      - data/metalbrain/sections/analysis.md:27
+    why: "Both pointers name one skill's Claude copy, in a region on that file: lost without the skill."
+    want: both read through the form, as request-analysis already is
     facts:
       - a section defined in the form reads a shared document at one path for every runtime (test, 611eba6)
     created: 2026-11-22T00:00:00Z
@@ -109,17 +108,9 @@ entries:
     created: 2026-11-22T00:00:00Z
   - id: BL-93956a
     title: An indented `@shared-file` marker is silently left unrendered
-    why: block markers match at column 0 only, so an indented one in an agent fragment renders nothing and sync passes.
+    why: Block markers match at column 0 only, so an indented one renders nothing and sync passes; metalbrain's own texts hold none, other packages' former entries may.
     want: sync rejecting marker-like indented lines in agent fragments.
     created: 2026-11-22T00:00:00Z
-  - id: BL-274397
-    title: A shared file installed beside a skill cannot use @shared-file or @skill-file
-    sites:
-      - src/runtimes/operations/getSkillDefinitions.ts:104
-    want: a shared copy renders skill-scoped directives against the skill it sits beside, or the error names that limit
-    leads:
-      - "The installed copy rendered without skill context, so those directives failed as unknown directives (getSkillDefinitions.ts:104, seen while testing AUAUST/lib-js-engrenage#1096)"
-    created: 2026-11-30T11:24:20Z
   - id: BL-883782
     title: Instruction hints name only the generated line, not the source line it renders from
     sites:
@@ -179,7 +170,8 @@ entries:
   - id: BL-bacc0a
     title: An @extension directive naming an unregistered extension drops its block silently
     sites:
-      - data/metalbrain/rules/git.md
+      - src/instructions/utils/filterConditionalBlocks.ts
+    why: "Only other packages' entries written with markers still meet it: a definition naming an unknown extension is refused."
     want: Sync fails, naming the directive and the registered extensions
     leads:
       - "After renaming the planning extension, sync removed 73 instruction lines and lowered word caps without an error (worker on AUAUST/lib-js-engrenage#1350, 2026-12-23)."
@@ -316,17 +308,6 @@ entries:
     why: "waits on #37, which adds that option; engrenage owns the message"
     want: the refusal points to the metalbrain option instructions
     created: 2026-12-28T17:46:04Z
-  - id: BL-a0339b
-    title: The @agent-limits marker drops an agent name it does not know without a word
-    sites:
-      - src/runtimes/adapters/createFragmentRenderer.ts:25-39
-    want: Sync refuses the unknown name, as @word-caps does an unknown kind
-    done: "Refused, or no text uses the marker once #38 lands"
-    facts:
-      - createAgentLimitsFiller filters the agents by each name and skips a name matching none (read at 93efc0b).
-    related:
-      - BL-bacc0a
-    created: 2026-12-29T13:27:37Z
   - id: BL-1e9788
     title: A newer host naming a slot or entry unknown to metalbrain under extensions may stop every command
     sites:

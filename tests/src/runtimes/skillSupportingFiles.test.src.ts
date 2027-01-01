@@ -260,6 +260,42 @@ describe("shared skill files", () => {
     );
   });
 
+  test("renders metalbrain's shared documents a skill written with markers names, installing what they read", async () => {
+    const project = createSharedProject({
+      guide: "<!-- @shared-body design.md -->\n<!-- @end -->\n\n<!-- @shared-file steps.md -->\n<!-- @end -->",
+      steps: "# Steps\n\n<!-- @shared-file request-analysis.md -->\n<!-- @end -->\n",
+    });
+
+    const filesystem = await install(project);
+
+    await sync(project);
+
+    const skill = ".claude/skills/guide";
+
+    expect(await filesystem.glob(`${skill}/*.md`)).toEqual(
+      ["SKILL.md", "compatibility.md", "request-analysis.md", "steps.md"].map(
+        (file) => `${skill}/${file}`,
+      ),
+    );
+
+    for (const file of ["skills/guide/SKILL.md", "agents/guider.md"]) {
+      const installed = project.read(`.claude/${file}`);
+
+      expect(installed).toContain("## Design criteria");
+      expect(installed).toContain(`\n\`${skill}/compatibility.md\`\n`);
+      expect(installed).not.toContain("{{");
+    }
+
+    expect(project.read(`${skill}/steps.md`)).toContain(
+      `\`${skill}/request-analysis.md\``,
+    );
+
+    const requestAnalysis = project.read(`${skill}/request-analysis.md`);
+
+    expect(requestAnalysis).toContain("# Request analysis");
+    expect(requestAnalysis).not.toContain("foreign-checkouts");
+  });
+
   test("fails on a shared file inlining itself, naming the chain", async () => {
     const project = createSharedProject({
       guide: "<!-- @shared-body steps.md -->\n<!-- @end -->",

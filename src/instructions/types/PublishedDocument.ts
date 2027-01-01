@@ -17,8 +17,4 @@ export interface PublishedDocument {
    */
   readonly names: readonly string[];
   readonly document: InstructionDocument;
-  /**
-   * Whether its text is written with markers, `false` without it.
-   */
-  readonly hasMarkers?: boolean;
 }

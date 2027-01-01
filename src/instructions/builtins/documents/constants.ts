@@ -1,11 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { metalbrainPackage } from "#instructions/constants";
+import { metalbrainPackage, planningCondition } from "#instructions/constants";
 import type { DocumentDefinition } from "#instructions/form";
 
 /**
- * The shared texts metalbrain publishes, each stating what its markers read; one
- * renamed keeps its former names in `formerNames`.
+ * The shared texts metalbrain publishes; one renamed keeps its former names
+ * in `formerNames`.
  */
 export const builtInDocuments: readonly (DocumentDefinition & {
   readonly formerNames?: readonly string[];
@@ -29,6 +29,7 @@ export const builtInDocuments: readonly (DocumentDefinition & {
     kind: "document",
     name: "delivery",
     text: "shared/delivery",
+    slots: { planning: planningCondition },
   },
   {
     kind: "document",
@@ -66,6 +67,15 @@ export const builtInDocuments: readonly (DocumentDefinition & {
     kind: "document",
     name: "request-analysis",
     text: "shared/request-analysis",
+    slots: {
+      "foreign-checkouts": {
+        kind: "condition",
+        test: {
+          kind: "file",
+          file: ".claude/skills/shape/foreign-checkouts.md",
+        },
+      },
+    },
   },
   {
     kind: "document",

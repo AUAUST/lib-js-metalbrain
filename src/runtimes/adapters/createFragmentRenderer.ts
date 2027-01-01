@@ -38,11 +38,30 @@ function createAgentLimitsFiller(
   };
 }
 
+function findSharedFile(
+  files: Awaited<ReturnType<typeof getSharedFiles>>,
+  [name, ...others]: readonly string[],
+) {
+  const file = files.find((candidate) => candidate.name === name);
+
+  if (file === undefined || others.length > 0) {
+    throw new Error(
+      `Expected one shared file: ${
+        files.length === 0
+          ? "none"
+          : files.map((candidate) => candidate.name).join(", ")
+      }`,
+    );
+  }
+
+  return file;
+}
+
 /**
  * Creates the instruction fragment renderer, filtering `@extension` and `@file`
  * blocks and adding `@word-caps`, `@agent-limits`, `@owners`, `@skill-file`,
  * `@shared-file` and `@shared-body` fillers; `@shared-body` inlines a shared
- * file's body, rendered in its includer's context.
+ * file's text, rendered in its includer's context.
  */
 export function createFragmentRenderer({
   profile,
@@ -80,27 +99,15 @@ export function createFragmentRenderer({
     skill: SkillRendering | undefined,
   ): BlockFillers[string] {
     return async (...args) => {
-      shared ??= getSharedFiles(profile.fragments);
+      shared ??= getSharedFiles({
+        fragments: profile.fragments,
+        instructions,
+      });
 
       const files = await shared;
 
-      const [name, ...others] = args;
-
-      const file = files.find((candidate) => candidate.name === name);
-
-      if (name === undefined || others.length > 0 || file === undefined) {
-        throw new Error(
-          `Expected one shared file: ${
-            files.length === 0
-              ? "none"
-              : files
-                  .map((candidate) => {
-                    return candidate.name;
-                  })
-                  .join(", ")
-          }`,
-        );
-      }
+      const file = findSharedFile(files, args);
+      const { name } = file;
 
       if (inlined.includes(name)) {
         throw new Error(
@@ -108,7 +115,11 @@ export function createFragmentRenderer({
         );
       }
 
-      return renderInlining(file.body, file.source, [...inlined, name], skill);
+      for (const read of file.reads) {
+        skill?.onSharedFile?.(read);
+      }
+
+      return renderInlined(file.text, [...inlined, name], skill);
     };
   }
 
@@ -148,17 +159,11 @@ export function createFragmentRenderer({
     return renderInlining(body, source, [], skill);
   }
 
-  async function renderMarkers(source: File, added: BlockFillers) {
-    const { body } = parseInstruction(await readFile(source, "utf-8"), source);
-
-    return renderFragment(body, source, conditions, {
-      ...fillers,
-      "shared-body": createSharedBodyFiller([], undefined),
-      ...added,
-    });
-  }
-
-  async function renderText(text: InstructionText, skill?: SkillRendering) {
+  async function renderInlined(
+    text: InstructionText,
+    inlined: readonly string[],
+    skill: SkillRendering | undefined,
+  ) {
     if ("document" in text) {
       return renderDefinedText(
         text,
@@ -173,7 +178,6 @@ export function createFragmentRenderer({
             })
           ),
           renderAgentLimits,
-          renderMarkers,
         },
         skill,
       );
@@ -183,7 +187,11 @@ export function createFragmentRenderer({
       body,
     } = parseInstruction(await readFile(text.source, "utf-8"), text.source);
 
-    return render(body, text.source, skill);
+    return renderInlining(body, text.source, inlined, skill);
+  }
+
+  async function renderText(text: InstructionText, skill?: SkillRendering) {
+    return renderInlined(text, [], skill);
   }
 
   return { render, renderText };

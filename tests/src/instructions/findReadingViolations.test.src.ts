@@ -77,6 +77,21 @@ describe("findReadingViolations", () => {
     );
   });
 
+  test("counts what a shared document an entry holds reads by its slots", async () => {
+    const body = "<!-- @shared-body design.md -->\n<!-- @end -->";
+
+    await expect(check(owned, { body })).rejects.toThrow(
+      /skills\/guide\.md: shared\/compatibility: linked/u,
+    );
+
+    await expect(
+      check(owned, {
+        body,
+        readings: { "shared/compatibility": "condition" },
+      }),
+    ).resolves.toBeUndefined();
+  });
+
   test("passes the same entry while its package is unlisted", async () => {
     await expect(
       check(owned, { body: link, active: false }),

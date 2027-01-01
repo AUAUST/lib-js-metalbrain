@@ -25,7 +25,7 @@ export async function getSkillDefinitions(config: {
 
   const shared = render === undefined
     ? []
-    : await getSharedFiles(render.fragments);
+    : await getSharedFiles({ fragments: render.fragments, instructions });
 
   return Promise.all(
     templates.map(async ({ invocation = "implicit", ...template }) => {
@@ -48,14 +48,16 @@ export async function getSkillDefinitions(config: {
 
       const files = template.supporting.map(({ name }) => name);
 
-      const referenced = new Set<string>();
+      const referenced: string[] = [];
 
       const skill = {
         directory: skillsDirectory,
         skill: template.name,
         files,
         shared: shared.map(({ name }) => name),
-        onSharedFile: (file: string) => referenced.add(file),
+        onSharedFile: (file: string) => {
+          referenced.push(file);
+        },
       };
 
       const supporting = await Promise.all(
@@ -69,30 +71,49 @@ export async function getSkillDefinitions(config: {
 
       const body = await renderer.renderText(template.text, skill);
 
-      const installed = shared.filter(({ name }) => referenced.has(name));
+      const sharedCopies = new Map<
+        string,
+        (typeof shared)[number] & { readonly body: string }
+      >();
 
-      for (const { name, source } of installed) {
+      for (
+        let file = referenced.shift();
+        file !== undefined;
+        file = referenced.shift()
+      ) {
+        if (sharedCopies.has(file)) {
+          continue;
+        }
+
+        const copied = shared.find(({ name }) => name === file);
+
+        if (copied === undefined) {
+          throw new Error(
+            `No origin ships the shared file ${file} the skill "${template.name}" reads`,
+          );
+        }
+
+        const { name, source, text, reads } = copied;
+
         if (name === skillFileName || files.includes(name)) {
           throw new Error(
             `Shared file ${name} collides with a file of skill "${template.name}": ${source}`,
           );
         }
-      }
 
-      const sharedCopies = await Promise.all(
-        installed.map(async (file) => {
-          return {
-            ...file,
-            body: await renderer.render(file.body, file.source),
-          };
-        }),
-      );
+        referenced.push(...reads);
+
+        sharedCopies.set(file, {
+          ...copied,
+          body: await renderer.renderText(text, skill),
+        });
+      }
 
       return {
         ...template,
         invocation,
         body,
-        supporting: [...supporting, ...sharedCopies],
+        supporting: [...supporting, ...sharedCopies.values()],
       };
     }),
   );

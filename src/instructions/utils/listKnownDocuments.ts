@@ -17,7 +17,6 @@ export function listKnownDocuments(
         origin,
         names: [name, ...formerNames],
         document: { text, slots },
-        hasMarkers: true,
       };
     }),
     ...published,

@@ -11,8 +11,8 @@ Before acting on a request, suggestion or described fix:
 
 As a main session, hand work of another repository over as a resume prompt, unless the user cannot run a session there.
 
-<!-- @file .claude/skills/shape/foreign-checkouts.md -->
+{{#foreign-checkouts}}
 
 Before planning work there, read `.claude/skills/shape/foreign-checkouts.md`, or the copy your skill names.
 
-<!-- @end -->
+{{/foreign-checkouts}}

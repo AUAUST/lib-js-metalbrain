@@ -3,12 +3,15 @@ import { posix } from "node:path";
 
 import { filterMap } from "@auaust/toolkit/array";
 
-import { mainSharedDirectory, mainSharedFiles } from "#instructions/constants";
+import {
+  mainSharedDirectory,
+  mainSharedFiles,
+  metalbrainPackage,
+} from "#instructions/constants";
 import { findFact, readFact, type DocumentHost } from "#instructions/form";
 import { getTextFile } from "#instructions/operations/getTextFile.ts";
 import { findPublishedDocument } from "#instructions/utils/findPublishedDocument.ts";
 import { readPackageName } from "#instructions/utils/readPackageName.ts";
-import type { BlockFillers } from "#foundation/blocks";
 import type { AgentEntry } from "#instructions/ports";
 import type {
   InstructionRegistry,
@@ -17,7 +20,6 @@ import type {
 } from "#instructions/types";
 import type { Filesystem } from "#project/files";
 import type { MetalbrainProfile } from "#project/profile";
-import type { File } from "#types";
 
 function getFileName(text: string): string {
   return `${posix.basename(text)}.md`;
@@ -34,7 +36,6 @@ export function createDocumentHost(
     filesystem,
     listInstalled,
     renderAgentLimits,
-    renderMarkers,
   }: {
     readonly profile: MetalbrainProfile;
     readonly instructions: InstructionRegistry;
@@ -44,10 +45,6 @@ export function createDocumentHost(
      */
     listInstalled?: (() => Promise<ReadonlySet<string>>) | undefined;
     renderAgentLimits(agents: readonly AgentEntry[]): string;
-    /**
-     * Renders a text written with markers, `fillers` added to the project's.
-     */
-    renderMarkers(source: File, fillers: BlockFillers): Promise<string>;
   },
   {
     published,
@@ -69,14 +66,6 @@ export function createDocumentHost(
     return `${directory}/${getFileName(text)}`;
   }
 
-  function isWrittenWithMarkers(text: string, owner: string) {
-    return published.some(({ package: publisher, document, hasMarkers }) => {
-      return (
-        hasMarkers === true && publisher === owner && document.text === text
-      );
-    });
-  }
-
   return {
     async readText(text, owner) {
       const shipping = (
@@ -90,15 +79,7 @@ export function createDocumentHost(
         throw new Error(`${owner} contributes no instruction nor document`);
       }
 
-      const file = await getTextFile(shipping.origin, text);
-
-      return isWrittenWithMarkers(text, owner)
-        ? renderMarkers(file, {
-            "shared-file": (name = "") => {
-              return `\`${locate(posix.basename(name, ".md"))}\``;
-            },
-          })
-        : readFile(file, "utf-8");
+      return readFile(await getTextFile(shipping.origin, text), "utf-8");
     },
     findDocument(reference) {
       return findPublishedDocument(published, reference);
@@ -110,10 +91,8 @@ export function createDocumentHost(
         return false;
       }
 
-      const hasMarkers = isWrittenWithMarkers(document.text, reference.package);
-
       if (
-        hasMarkers &&
+        reference.package === metalbrainPackage &&
         mainSharedFiles.some((name) => name === getFileName(document.text))
       ) {
         return true;

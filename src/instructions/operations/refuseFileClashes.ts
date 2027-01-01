@@ -1,10 +1,13 @@
+import { posix } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
+import { filterMap } from "@auaust/toolkit/array";
+
+import { builtInDocuments } from "#instructions/builtins";
 import {
   mainSharedDirectory,
   mainSharedFiles,
   metalbrainPackage,
-  sharedFilesKind,
 } from "#instructions/constants";
 import { readsBesideSkill } from "#instructions/utils/readsBesideSkill.ts";
 import type { DocumentReading } from "#instructions/form";
@@ -24,16 +27,18 @@ export async function refuseFileClashes(
     string,
     Pick<DocumentReading, "document" | "package">
   >(
-    mainSharedFiles.map((name) => {
-      const text = `${sharedFilesKind}/${name.slice(0, -".md".length)}`;
+    filterMap(builtInDocuments, ({ text, slots }) => {
+      const name = `${posix.basename(text)}.md`;
 
-      return [
-        `${mainSharedDirectory}/${name}`,
-        {
-          package: metalbrainPackage,
-          document: { text },
-        },
-      ];
+      return mainSharedFiles.some((file) => file === name)
+        ? [
+            `${mainSharedDirectory}/${name}`,
+            {
+              package: metalbrainPackage,
+              document: { text, slots },
+            },
+          ]
+        : undefined;
     }),
   );
 

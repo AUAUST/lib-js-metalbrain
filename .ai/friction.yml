@@ -566,3 +566,13 @@ entries:
     tried: deleting a util, then pnpm engrenage sync
     stopped: the config loads the package through the stale barrel; edited the barrel by hand
     created: 2027-01-01T18:22:49Z
+  - id: FR-3c7b9f
+    subject: planning issue publish --quiet hides why it refuses
+    tried: publish a draft set with --quiet
+    stopped: exit 1 with no output; a second run without it printed the finding
+    created: 2027-01-01T18:35:43Z
+  - id: FR-cdb15e
+    subject: planning issue read fails on intermittent GitHub network errors
+    tried: "planning issue check and read on #102, sandboxed session"
+    stopped: getaddrinfo ENOTFOUND and a connect timeout, shown as HTTP 500; a plain rerun passed
+    created: 2027-01-01T18:36:43Z

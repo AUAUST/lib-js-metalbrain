@@ -46,7 +46,7 @@ async function indexSkills({
     supporting: true,
   });
 
-  const sharedFiles = await getSharedFiles(fragments);
+  const sharedFiles = await getSharedFiles({ fragments, instructions });
 
   const shared = sharedFiles.map(({ name }) => name);
 
@@ -97,6 +97,21 @@ async function indexDefined(
 }
 
 /**
+ * The documents published among the shared files, by reference.
+ */
+async function indexShared(
+  sources: Parameters<typeof getSharedFiles>[0],
+): Promise<ReadonlyMap<string, InstructionText>> {
+  const files = await getSharedFiles(sources);
+
+  return new Map(
+    files
+      .filter(({ text }) => "document" in text)
+      .map(({ reference, text }) => [reference, text]),
+  );
+}
+
+/**
  * Creates the filler of the `<!-- @reference <reference> -->` blocks of a
  * workspace: the rendered body of the instruction fragment the reference
  * resolves to, or why none resolves. A skill's fragments, or the snippets
@@ -121,6 +136,7 @@ export function createReferenceFiller({
   runtimes: readonly AgentRuntime[];
 }) {
   let texts: ReturnType<typeof indexDefined> | undefined;
+  let shared: ReturnType<typeof indexShared> | undefined;
   let indexed: ReturnType<typeof indexSkills> | undefined;
 
   function findRuntimeSkills(file: File): Directory | undefined {
@@ -212,7 +228,11 @@ export function createReferenceFiller({
 
     const definitions = await texts;
 
-    const defined = definitions.get(reference);
+    shared ??= indexShared({ fragments, instructions });
+
+    const sharedTexts = await shared;
+
+    const defined = definitions.get(reference) ?? sharedTexts.get(reference);
 
     const isWithdrawn = isWithdrawnReference(reference, instructions);
 

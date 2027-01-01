@@ -133,7 +133,6 @@ instruction-files:
     - BL-dc36ed
     - BL-8511c0
     - BL-93956a
-    - BL-274397
     - BL-883782
     - BL-da6745
     - BL-ceea23
@@ -159,7 +158,6 @@ instruction-files:
     - BL-540a3b
     - BL-1de6cb
     - BL-83ad0a
-    - BL-a0339b
     - BL-1e9788
     - BL-47cb36
 issues:

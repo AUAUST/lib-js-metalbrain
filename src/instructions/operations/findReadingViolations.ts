@@ -27,6 +27,10 @@ const extension = ".md";
 interface SourceText {
   readonly body: string;
   /**
+   * The documents its slots read.
+   */
+  readonly reads?: readonly string[] | undefined;
+  /**
    * The skill whose supporting file the text is.
    */
   readonly skill?: string | undefined;
@@ -65,8 +69,14 @@ export async function findReadingViolations({
 
   const reading = new Set<string>();
 
-  for (const { name, body } of await getSharedFiles(fragments)) {
-    documents.set(toPath(sharedFilesKind, name), { body });
+  for (const { name, source, reads } of await getSharedFiles({
+    fragments,
+    instructions,
+  })) {
+    documents.set(toPath(sharedFilesKind, name), {
+      body: await readFile(source, "utf-8"),
+      reads: reads.map((read) => toPath(sharedFilesKind, read)),
+    });
   }
 
   for (const { entry, origin } of instructions) {
@@ -118,11 +128,14 @@ export async function findReadingViolations({
   }
 
   function collectLinks(text: SourceText, linked: Set<string>) {
-    const { body, skill } = text;
+    const { body, reads = [], skill } = text;
 
-    const named = listMentionedFiles(body).flatMap((file) => {
-      return findNamed(file) ?? [];
-    });
+    const named = [
+      ...reads,
+      ...listMentionedFiles(body).flatMap((file) => {
+        return findNamed(file) ?? [];
+      }),
+    ];
 
     for (const { directive, args } of listInstructionMarkers(body)) {
       const [file = ""] = args;

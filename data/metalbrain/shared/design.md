@@ -18,8 +18,7 @@ Refines Decision protocol › Weighing a choice: a change's cost of reversal gro
 
 Before removing or replacing a part of a package's public contract, or making it meaningless, and before adding, keeping or removing code serving only a former release, read this file, which decides it:
 
-<!-- @shared-file compatibility.md -->
-<!-- @end -->
+{{compatibility}}
 
 ### New structure
 

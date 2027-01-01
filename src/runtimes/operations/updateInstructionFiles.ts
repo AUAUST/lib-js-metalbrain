@@ -168,13 +168,14 @@ async function listReadDocuments(
 async function installSharedFiles(config: {
   filesystem: Filesystem;
   fragments: FragmentSources;
+  instructions: InstructionRegistry;
   renderer: FragmentRenderer;
   documents: readonly SupportingText[];
   unread?: readonly UnreadContribution[];
 }) {
   const { filesystem, renderer, unread = [] } = config;
 
-  const shared = await getSharedFiles(config.fragments);
+  const shared = await getSharedFiles(config);
 
   const wanted = new Map(
     config.documents.map(({ name, reference, text }) => {
@@ -194,7 +195,7 @@ async function installSharedFiles(config: {
 
     wanted.set(name, {
       reference: found.reference,
-      render: () => renderer.render(found.body, found.source),
+      render: () => renderer.renderText(found.text),
     });
   }
 

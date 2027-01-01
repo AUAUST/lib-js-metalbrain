@@ -112,6 +112,7 @@ export { listMentionedFiles } from "#instructions/utils/listMentionedFiles.ts";
 export { listReaderPaths } from "#instructions/utils/listReaderPaths.ts";
 export { listReferenceBlocks } from "#instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#instructions/utils/listReferences.ts";
+export { listRegistryDocuments } from "#instructions/utils/listRegistryDocuments.ts";
 export { listRuleGlobs } from "#instructions/utils/listRuleGlobs.ts";
 export { listTextSections } from "#instructions/utils/listTextSections.ts";
 export { listUnknownNames } from "#instructions/utils/listUnknownNames.ts";

@@ -462,11 +462,9 @@ describe("a listed package shipping a text it does not register", () => {
 
     expect(active).not.toContain("rule/unregistered");
 
-    const {
-      fragments,
-    } = await loadInstructionInputs(await loadSource(project));
+    const inputs = await loadInstructionInputs(await loadSource(project));
 
-    const shared = await getSharedFiles(fragments);
+    const shared = await getSharedFiles(inputs);
 
     expect(shared.map(({ reference }) => reference)).not.toContain(
       `${name}/metalbrain/shared/handoffs.md`,

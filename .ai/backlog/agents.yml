@@ -423,3 +423,14 @@ entries:
     why: The worktree gate fails after the hints step the instruction-writing skill sets, until another sync.
     want: Hints render without writing the installed files.
     created: 2027-01-01T18:54:37Z
+  - id: BL-173c54
+    title: A guide naming a file the project lacks passes the agent file checks
+    sites:
+      - src/instructions/operations/findMissingFragmentFiles.ts
+      - src/instructions/operations/findCitationViolations.ts
+      - src/workflows/commands/operations/listGuides.ts
+      - AUAUST/lib-js-metalbrain#39
+    why: These checks read installed files only, and nothing installs a guide.
+    want: The fragment-files check covers each guide reaching the project as rendered, the citations check those the project states.
+    done: A check fails on a guide naming a missing file.
+    created: 2027-01-01T20:45:30Z

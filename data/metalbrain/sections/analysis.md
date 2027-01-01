@@ -17,10 +17,10 @@ To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or 
 
 ### Thoroughness levels
 
-A `Thoroughness:` line sets how far a dispatched agent's work reaches:
+Each brief dispatching an agent the project defines bounds its work by a `Thoroughness:` line:
 
-- **`scoped`**: the material the brief names, and what answering or applying it needs; the default for gatherers and analysers.
-- **`standard`**: also the sources sharing the task's subject, and the leads they open within it; the default for other dispatched agents.
+- **`scoped`**: the material the brief names, and what answering or applying it needs; usual for gatherers and analysers.
+- **`standard`**: also the sources sharing the task's subject, and the leads they open within it; usual for other dispatched agents.
 
 {{#shape-skill}}
 

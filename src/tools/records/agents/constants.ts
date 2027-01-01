@@ -72,7 +72,15 @@ export const recordInstructions = freeze([
     description: "Record friction, instruction lapses, discarded solutions, missing capabilities and debt so recurring ones surface.",
     category: "workflow",
     default: true,
-    body: { text: "rules/agent-records" },
+    body: {
+      text: "rules/agent-records",
+      slots: {
+        debt: {
+          kind: "condition",
+          test: { kind: "file", file: ".claude/rules/debt.md" },
+        },
+      },
+    },
   },
   {
     kind: "rule",

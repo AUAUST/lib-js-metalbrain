@@ -1,4 +1,4 @@
-import { rmSync, writeFileSync } from "node:fs";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 
 import { expect, test, vi } from "vitest";
@@ -298,6 +298,40 @@ test("a sync leaves out the parts the host writes itself, those not known includ
   expect(files.read("AGENTS.md")).not.toContain("## Shell");
   expect(files.read(".claude/settings.json")).toContain("hook claude");
 });
+
+test.each([
+  { state: "upgraded", rules: ["agent-records", "debt"] },
+  { state: "new", rules: [] },
+])(
+  "$state, a project without code has no rule on debt markers, nor a text citing it",
+  async ({ rules }) => {
+    const { project, files } = await openHostedProject(
+      { preferred: ["claude"], codeFiles: [] },
+      Object.fromEntries(
+        rules.map((rule) => {
+          return [
+            `.claude/rules/${rule}.md`,
+            `<!-- @reference @auaust/metalbrain/rules/${rule}.md -->\n<!-- @end -->\n`,
+          ];
+        }),
+      ),
+    );
+
+    for (const { part } of await listMissingSetup(project)) {
+      await installSetup(project, { part });
+    }
+
+    await syncProject(project);
+
+    expect(await checkProject(project)).toEqual([]);
+
+    const records = files.read(".claude/rules/agent-records.md");
+
+    expect(records).toContain("a backlog entry");
+    expect(records).not.toContain("debt.md");
+    expect(existsSync(files.resolve(".claude/rules/debt.md"))).toBe(false);
+  },
+);
 
 test("a project preferring no agent has no agent files", async () => {
   const { project } = await openHostedProject();

@@ -20,4 +20,4 @@ In doubt on a lapse or `missing`, record it.
 Debt, a known flaw, doubt or tradeoff in code, is accepted when its root fix costs more than it is worth now and it is marked where it lives: a choice later work can weigh, failing no check; unmarked, a defect. Its limit: the code delivers its outcome, adding or deepening no architectural violation (Implementation).
 
 - Mark debt wherever you notice it or wonder, whatever the code's age or your task's scope: a vague marker beats a dropped concern. Never open code only to look for it.
-- At the code, a `@debt` comment, reading `.claude/rules/debt.md` first unless loaded; with no site in code, a backlog entry.
+- At the code, a `@debt` comment{{#debt}}, reading `.claude/rules/debt.md` first unless loaded{{/debt}}; with no site in code, a backlog entry.

@@ -16,6 +16,7 @@ export async function openHostedProject(
     ...stated
   }: {
     readonly preferred?: readonly string[];
+    readonly codeFiles?: readonly string[];
     readonly github?: object;
     readonly extensions?: readonly string[];
   } = {},

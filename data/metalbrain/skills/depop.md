@@ -10,6 +10,8 @@ Before the first dispatch and after each compaction, read these files, the main 
 
 {{worktree-dispatch}}
 
+Brief each `debugger` and `reviewer` with `Run: <record path>` and `Commit: closing`.
+
 Hold work on the hold branch `<agent>/depop-<group>`; at the start, report each such branch as held work.
 
 ## Record
@@ -44,7 +46,7 @@ Sort again only once no group is left to pick while entries are unsorted or due,
    4. single improvements;
    5. unread groups.
 2. **Review** first, when picking it makes one due (§Review).
-3. **Dispatch** one `debugger` on that group alone, `dispatching.md` › Funnelling's work at hand, adding `Run: <record path>` and `Commit: closing`, and stating what the code should gain.
+3. **Dispatch** one `debugger` on that group alone, `dispatching.md` › Funnelling's work at hand, stating what the code should gain.
 4. **Update** the record from its report. The work it left unfinished and each defect it recorded join the table.
 
 ## Review
@@ -56,7 +58,7 @@ A review is due at the first of:
 - other work will build on an unreviewed change;
 - the run ends with anything unreviewed.
 
-Dispatch a `reviewer` with `Run: <record path>` on the range since the last reviewed commit, briefed with the record's points and refused actions and the previous review's report. Commit its work by `worktree-dispatch.md` › Committing work, as the last reviewed commit, write each finding it leaves you as an entry, and have what it left unread reviewed next. Nothing is pushed before the run's last review.
+Dispatch a `reviewer` on the range since the last reviewed commit, briefed with the record's points, refused actions and the previous review's report. Commit its work by `worktree-dispatch.md` › Committing work, `HEAD` then being the last reviewed commit, write each finding it leaves you as an entry, and have what it left unread reviewed next. Push nothing before the run's last review.
 
 {{#planning}}
 

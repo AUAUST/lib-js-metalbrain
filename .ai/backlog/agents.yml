@@ -9,6 +9,7 @@ taps:
   - {id: BL-9b08f9, at: 2026-12-28T20:40:02Z, note: "Fourteen warnings came with one subagent hand-back while the session ran three short commands, 2026-12-28: they follow the subagent's calls"}
   - {id: BL-f067b2, at: 2027-01-01T19:05:57Z, note: "the caller's agents also decide which briefs need a thoroughness level, so one only the target defines goes unchecked"}
   - {id: BL-7913e9, at: 2027-01-01T19:54:44Z}
+  - {id: BL-7913e9, at: 2027-01-01T21:44:41Z}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing

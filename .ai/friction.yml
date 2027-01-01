@@ -34,6 +34,7 @@ taps:
   - {id: FR-02088e, at: 2027-01-01T19:05:02Z, note: engrenage sync fails after moving an exported module}
   - {id: FR-4b56c5, at: 2027-01-01T20:32:10Z, note: "also a new operation exported by the hosting entry before its barrel line existed: added the line by hand"}
   - {id: FR-3081e9, at: 2027-01-01T20:34:25Z, note: metalbrain issue commands in the sandbox}
+  - {id: FR-18eabc, at: 2027-01-01T21:44:42Z}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

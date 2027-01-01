@@ -287,3 +287,12 @@ entries:
     why: Its clause "taking a command arguments from --help, never from memory" competes with Shell, Known, which owns the rule since 2026-12-29 (#62)
     want: engrenage data/metalbrain/sections/environment.md drops that clause
     created: 2026-12-29T17:23:06Z
+  - id: BL-469441
+    title: A walk runs the gate twice on work its session commits for agents
+    sites:
+      - data/metalbrain/skills/walking.md
+      - data/metalbrain/skills/walking/autonomous.md
+    why: Only autonomous walks have workers and debuggers commit; no walk has its boundary reviewer do so, though shape and depop now do.
+    want: Settle whether walk agents commit their own work, given that the boundary commit closes the plan or segment.
+    done: The choice is applied, or refused with its reason.
+    created: 2027-01-01T21:45:00Z

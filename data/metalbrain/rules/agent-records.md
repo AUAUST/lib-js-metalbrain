@@ -1,8 +1,3 @@
----
-title: Agent records
-description: Record friction, instruction lapses, discarded solutions, missing capabilities and debt so recurring ones surface.
----
-
 # Agent records
 
 Each record but debt goes to its log through `pnpm metalbrain <log> add --subject '<text>'` and the options named:

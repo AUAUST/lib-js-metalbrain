@@ -1,17 +1,12 @@
----
-title: Issues
-description: Decide what to apply and what to record, and in what shape findings reach their reader.
----
-
 # Issues
 
 Every issue draft in `.ai/issues/` follows this rule, under any skill or none; otherwise Applying binds only under a skill naming it, Recording only under a skill sending you here.
 
-<!-- @file .claude/rules/issue-drafts.md -->
+{{#issue-drafts}}
 
 Read `.claude/rules/issue-drafts.md` before writing any issue.
 
-<!-- @end -->
+{{/issue-drafts}}
 
 ## Applying
 

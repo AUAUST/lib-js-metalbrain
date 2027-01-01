@@ -550,3 +550,8 @@ entries:
     tried: engrenage sync after adding tools/git/agents
     stopped: hand-added the package.json imports line, then sync
     created: 2027-01-01T17:51:03Z
+  - id: FR-b7b50b
+    subject: extension condition name needs its full contributor name
+    tried: a region testing extension "planning" of @auaust/metalbrain
+    stopped: sync exited 0 with the git rule empty; the name is @auaust/metalbrain/planning
+    created: 2027-01-01T18:01:31Z

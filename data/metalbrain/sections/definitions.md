@@ -1,8 +1,3 @@
----
-title: Definitions
-description: The one meaning of each term the instructions give a special meaning.
----
-
 ## Definitions
 
 - **Compass**: what a project, plan or piece of work does and seeks; what it leaves unstated is out of its scope.

@@ -1,8 +1,3 @@
----
-title: Issue drafts
-description: Type, write and file GitHub issues through local drafts, within their sections' word caps.
----
-
 # Issue drafts
 
 ## Filing
@@ -70,17 +65,16 @@ Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entrie
 | **Planning**               | Design not finished yet; in a write-up of several ordered changes (issues rule › Applying), the breakdown left to design                        |
 | **Questions**              | What investigation could not settle: the findings and the candidate answers                                                                     |
 
-<!-- @word-caps compass context doneWhen -->
-<!-- @end -->
+{{word-caps}}
 
 - Other sections: as complete as the item's agent needs.
 - An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the end state, **Decisions** each point already decided, **Context** the rest; no **Tests** case. Its code and checks take theirs as any item; without any, its title names agent instructions.
 
-<!-- @file .ai/backlog/index.yml -->
+{{#backlog}}
 
 - An issue you create or edit taking up a backlog entry's work: update the entry in the same run, under Backlog.
 
-<!-- @end -->
+{{/backlog}}
 
 ## Owners
 

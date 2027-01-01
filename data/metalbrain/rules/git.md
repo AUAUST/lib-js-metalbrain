@@ -1,8 +1,3 @@
----
-title: Git and GitHub
-description: Commit, write commit messages and write to GitHub.
----
-
 # Git and GitHub
 
 ## Commits
@@ -14,11 +9,11 @@ Records: uncommitted changes to the agent log files (agent-records rule), and fi
 - **A question on the work pending**: leave it uncommitted, its suggested commit message in your report, unless Writing › Stop records applies.
 - Stage by path only your changes and the records, whoever wrote them, never naming the records in a commit message or report; a task whose work is the records commits like any other.
 
-<!-- @file .ai/backlog/index.yml -->
+{{#backlog}}
 
 - Backlog entries the commit gate lists as related: as a subagent, name their IDs in your report unless the commit is a checkpoint; in the main session, close or reduce each by what the commit settles.
 
-<!-- @end -->
+{{/backlog}}
 
 A message is `<type>: <summary>`, then `Closes #<n>` per issue resolved and `Towards #<n>` per issue advanced. The summary is the label a reader would recall the main change by: lowercase start, no trailing period, no verb the type carries, no parts, reasons or mechanics; for several changes, what they share, never a list joined by "and".
 
@@ -26,14 +21,13 @@ Types, by main purpose: `feat` new feature; `fix` bug fix; `imp` improvement to 
 
 ## GitHub
 
-<!-- @owners -->
-<!-- @end -->
+- Write to GitHub only in repositories {{#owners}}{{owners}}{{/owners}}{{^owners}}the current repository's owner{{/owners}} owns, reaching issues only through `pnpm metalbrain planning issue`, as in `read <ref>`, never `gh`.
 
 - Pass `--repo <owner>/<repo>` to `gh` only for another repository than the current one.
 - A commit's `Closes` line closes its issue on reaching the default branch on GitHub. Only the session dispatching an issue's work closes it by hand, when no commit resolves it or, judged per issue, when leaving it open until then would block other work.
 
-<!-- @extension @auaust/metalbrain/planning -->
+{{#planning}}
 
 - Other issue writes: a draft (`.claude/rules/issue-drafts.md` › Drafts).
 
-<!-- @end -->
+{{/planning}}

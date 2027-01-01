@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { InstructionEntry } from "#instructions";
+import type { InstructionDefinition, InstructionEntry } from "#instructions";
 
 /**
  * The instruction entries of the backlog, the agent logs and debt markers.
@@ -9,29 +9,38 @@ export const recordInstructions = freeze([
   {
     kind: "section",
     name: "backlog",
+    title: "Backlog",
+    description: "Record work deferred beyond the current task.",
     category: "workflow",
+    body: { text: "sections/backlog" },
   },
   {
     kind: "rule",
     name: "word-caps",
+    title: "Word caps",
+    description: "Keep backlog entries and capped issue sections within their word caps.",
     category: "workflow",
     default: true,
     paths: [".ai/issues/**", ".ai/backlog/**"],
+    body: { text: "rules/word-caps" },
   },
   {
     kind: "rule",
     name: "backlog",
+    title: "Backlog",
+    description: "Maintain the shared backlog.",
     category: "workflow",
     paths: [".ai/backlog/*.yml"],
+    body: { text: "rules/backlog" },
   },
   {
     kind: "rule",
     name: "agent-records",
+    title: "Agent records",
+    description: "Record friction, instruction lapses, discarded solutions, missing capabilities and debt so recurring ones surface.",
     category: "workflow",
     default: true,
-    readings: {
-      "rules/debt": "condition",
-    },
+    body: { text: "rules/agent-records" },
   },
   {
     kind: "rule",
@@ -39,6 +48,7 @@ export const recordInstructions = freeze([
     category: "workflow",
     default: true,
     paths: ({ codeFiles }) => codeFiles,
+    readers: { "rules/agent-records": "condition" },
   },
   {
     kind: "skill",
@@ -61,4 +71,4 @@ export const recordInstructions = freeze([
       "rules/issue-drafts": "condition",
     },
   },
-] as const satisfies readonly InstructionEntry[]);
+] as const satisfies readonly (InstructionDefinition | InstructionEntry)[]);

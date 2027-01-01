@@ -1,8 +1,3 @@
----
-title: Implementation
-description: Implement changes with clear ownership and boundaries.
----
-
 ## Implementation
 
 - **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context, any other agent only where your skill, these instructions or the user asks.

@@ -1,24 +1,28 @@
-import type {
-  DocumentDefinition,
-  InstructionContribution,
-  InstructionEntry,
+import {
+  isInstructionDefinition,
+  type DocumentDefinition,
+  type InstructionContribution,
+  type InstructionDefinition,
+  type InstructionEntry,
 } from "#instructions";
 
 /**
- * What the `agents.instructions` slot takes of `instructions` whose texts are
- * written with markers, and of `documents`.
+ * What the `agents.instructions` slot takes of `instructions`, those written
+ * with markers in their former form, and of `documents`.
  */
 export function listInstructionEntries(
-  instructions: readonly InstructionEntry[],
+  instructions: readonly (InstructionDefinition | InstructionEntry)[],
   documents: readonly DocumentDefinition[] = [],
 ): readonly InstructionContribution[] {
   return [
     ...instructions.map((entry) => {
-      return {
-        kind: entry.kind,
-        name: entry.name,
-        former: entry,
-      };
+      return isInstructionDefinition(entry)
+        ? entry
+        : {
+            kind: entry.kind,
+            name: entry.name,
+            former: entry,
+          };
     }),
     ...documents,
   ];

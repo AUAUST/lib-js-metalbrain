@@ -1,6 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { DocumentDefinition, InstructionEntry } from "#instructions";
+import { metalbrainPackage } from "#instructions/constants";
+import type {
+  DocumentDefinition,
+  InstructionDefinition,
+  InstructionEntry,
+} from "#instructions";
 
 /**
  * Name of the generated planning sheet rule and of the filler rendering it.
@@ -30,15 +35,39 @@ export const planningInstructions = freeze([
   {
     kind: "rule",
     name: "github",
+    title: "GitHub repositories",
+    description: "Resolve the GitHub repository a `gh` command targets.",
     category: "workflow",
     default: true,
+    body: { text: "rules/github" },
   },
   {
     kind: "rule",
     name: "issue-drafts",
+    title: "Issue drafts",
+    description: "Type, write and file GitHub issues through local drafts, within their sections' word caps.",
     category: "workflow",
     default: true,
     paths: [".ai/issues/**"],
+    readers: {
+      "rules/git": "condition",
+      "rules/issues": "condition",
+    },
+    body: {
+      text: "rules/issue-drafts",
+      slots: {
+        "word-caps": {
+          kind: "fact",
+          package: metalbrainPackage,
+          name: "word-caps",
+          args: ["compass", "context", "doneWhen"],
+        },
+        "backlog": {
+          kind: "condition",
+          test: { kind: "file", file: ".ai/backlog/index.yml" },
+        },
+      },
+    },
   },
   {
     kind: "skill",
@@ -115,7 +144,7 @@ export const planningInstructions = freeze([
       },
     },
   },
-] as const satisfies readonly InstructionEntry[]);
+] as const satisfies readonly (InstructionDefinition | InstructionEntry)[]);
 
 /**
  * The shared texts planning publishes.

@@ -1,8 +1,3 @@
----
-title: Shell
-description: Write commands that work, and are accepted, the first time.
----
-
 ## Shell
 
 Write POSIX sh for macOS's BSD tools: single-quote every literal argument, double-quote every expansion, pass text to an interpreter (`sed`, `perl`, `awk`) as an argument or file, never inside its program.

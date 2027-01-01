@@ -19,8 +19,10 @@ import { listTextFiles } from "#instructions/operations/listTextFiles.ts";
 import { readDefinedText } from "#instructions/operations/readDefinedText.ts";
 import { readMarkdownText } from "#instructions/operations/readMarkdownText.ts";
 import { refuseFileClashes } from "#instructions/operations/refuseFileClashes.ts";
+import { createDefinedEntry } from "#instructions/utils/createDefinedEntry.ts";
 import { createPathResolver } from "#instructions/utils/createPathResolver.ts";
 import { getInstructionPath } from "#instructions/utils/getInstructionPath.ts";
+import { isInstructionDefinition } from "#instructions/utils/isInstructionDefinition.ts";
 import { leaveOutUnresolvedInstructions } from "#instructions/utils/leaveOutUnresolvedInstructions.ts";
 import { listKnownDocuments } from "#instructions/utils/listKnownDocuments.ts";
 import type { InstructionEntry } from "#instructions/ports";
@@ -197,9 +199,14 @@ export async function createInstructionRegistry({
     readonly contributed: boolean;
     readonly applied: boolean;
   }[] = [
-    ...builtInInstructions.map((entry) => {
+    ...builtInInstructions.map((instruction) => {
       return {
-        entry,
+        ...(isInstructionDefinition(instruction)
+          ? {
+              entry: createDefinedEntry(instruction),
+              definition: instruction,
+            }
+          : { entry: instruction }),
         origin: root,
         contributed: false,
         applied: true,

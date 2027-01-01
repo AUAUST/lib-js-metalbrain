@@ -1,8 +1,3 @@
----
-title: Instruction maintenance
-description: Change agent instructions only toward behavior the user consented to, in one writer pass per body of work.
----
-
 ## Instruction maintenance
 
 Agent instructions: `AGENTS.md`, rules, skills, agent files and their sources. Change them only toward an end state of agents' behavior the user consented to: that consent covers all it needs, cleanup included. Regenerating them needs no consent.

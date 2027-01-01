@@ -1,8 +1,3 @@
----
-title: Analysis
-description: Thoroughness levels, prior art, formats, dependency choices and the main session's analysis method.
----
-
 ## Analysis
 
 Take the smallest step toward the ideal that meets the current need and that no later step must undo, sized by the work it takes, never by the structure it adds.
@@ -12,13 +7,13 @@ Take the smallest step toward the ideal that meets the current need and that no 
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** State your reading and the one you suspect to whoever receives your work, with any verification; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing its premise.** Settle it before work starts, asking whoever knows it in the main session, before dispatching as a dispatcher. Dispatched, infer it and mark it inferred, unless it would shift your whole work: then stop and report it.
 
-In the main session, before acting on any request, follow `.claude/shared/request-analysis.md`, or the copy your skill names.
+In the main session, before acting on any request, follow {{request-analysis}}, or the copy your skill names.
 
-<!-- @file .claude/skills/analysis/analysis.md -->
+{{#analysis-skill}}
 
 To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or the copy your skill names or holds.
 
-<!-- @end -->
+{{/analysis-skill}}
 
 ### Thoroughness levels
 
@@ -27,11 +22,11 @@ A `Thoroughness:` line sets how far a dispatched agent's work reaches:
 - **`scoped`**: the material the brief names, and what answering or applying it needs; the default for gatherers and analysers.
 - **`standard`**: also the sources sharing the task's subject, and the leads they open within it; the default for other dispatched agents.
 
-<!-- @file .claude/skills/shape/dispatching.md -->
+{{#shape-skill}}
 
 Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`, or the copy your skill names.
 
-<!-- @end -->
+{{/shape-skill}}
 
 ### Prior art and formats
 

@@ -1,8 +1,3 @@
----
-title: Precedence and conflicts
-description: Weigh what binds by its basis, and resolve conflicting instructions.
----
-
 ## Precedence and conflicts
 
 Weigh each statement by its basis, never by who made it: every view, the user's and yours, is a hypothesis that analysis decides.

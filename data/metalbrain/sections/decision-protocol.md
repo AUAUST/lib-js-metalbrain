@@ -1,8 +1,3 @@
----
-title: Decision protocol
-description: Settle the choices your picture lets you weigh, and raise the rest.
----
-
 ## Decision protocol
 
 Settle each choice your picture lets you weigh soundly; raise one reaching past it, with your findings, to whoever holds the wider picture. Leave to the user only what only they know or control: facts outside the repository you cannot check, money and irreversible actions outside it, genuine doubt on the global direction, each consequence of their words, unnamed by them, for what the product does, whom it serves or where it sells, and the wide-reaching choices a main session discusses with them before settling.

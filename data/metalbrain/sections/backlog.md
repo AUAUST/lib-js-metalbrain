@@ -1,8 +1,3 @@
----
-title: Backlog
-description: Record work deferred beyond the current task.
----
-
 ## Backlog
 
 Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog add '<category>' '<title>'`, naming it in your report.

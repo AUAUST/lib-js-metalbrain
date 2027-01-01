@@ -42,6 +42,14 @@ interface ShippedFile {
   readonly specifier: string;
 }
 
+interface DeclaredInstruction {
+  readonly entry: InstructionEntry;
+  readonly definition?: InstructionDefinition | undefined;
+  readonly origin: URL;
+  readonly contributed: boolean;
+  readonly applied: boolean;
+}
+
 function locate(origin: URL, body: string): string {
   return `${origin.href} ${body}`;
 }
@@ -75,13 +83,13 @@ function shareBody(
   entry: InstructionEntry,
   definition: InstructionDefinition | undefined,
   origin: URL,
-  contributions: readonly ContributedInstruction[],
+  candidates: readonly DeclaredInstruction[],
 ): InstructionEntry {
   if (definition === undefined || entry.kind !== "agent") {
     return entry;
   }
 
-  const skill = contributions.find((candidate) => {
+  const skill = candidates.find((candidate) => {
     return (
       candidate.entry.kind === "skill" &&
       candidate.origin.href === origin.href &&
@@ -192,13 +200,7 @@ export async function createInstructionRegistry({
     published: documents,
   });
 
-  const registered: readonly {
-    readonly entry: InstructionEntry;
-    readonly definition?: InstructionDefinition | undefined;
-    readonly origin: URL;
-    readonly contributed: boolean;
-    readonly applied: boolean;
-  }[] = [
+  const declared: readonly DeclaredInstruction[] = [
     ...builtInInstructions.map((instruction) => {
       return {
         ...(isInstructionDefinition(instruction)
@@ -215,7 +217,7 @@ export async function createInstructionRegistry({
     ...contributions.map(
       ({ entry, definition, origin, active = true, standing = false }) => {
         return {
-          entry: shareBody(entry, definition, origin, contributions),
+          entry,
           definition,
           origin,
           contributed: !standing,
@@ -224,6 +226,15 @@ export async function createInstructionRegistry({
       },
     ),
   ];
+
+  const registered = declared.map((instruction) => {
+    const { entry, definition, origin } = instruction;
+
+    return {
+      ...instruction,
+      entry: shareBody(entry, definition, origin, declared),
+    };
+  });
 
   const resolvePath = createPathResolver(
     registered.map(({ entry, applied }) => {

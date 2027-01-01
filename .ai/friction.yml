@@ -29,6 +29,7 @@ taps:
   - {id: FR-3a17f1, at: 2026-12-30T12:44:59Z, note: changelog and settings read whole in one call}
   - {id: FR-749c7f, at: 2026-12-30T14:50:51Z, note: 'configExtensions "stays as it is while unread" too: 5.06 s in the worktree gate, 2.7 s alone; given workflowTimeout'}
   - {id: FR-615fbe, at: 2027-01-01T17:41:50Z, note: "issue check chained after git commands in one call, same failure"}
+  - {id: FR-3081e9, at: 2027-01-01T18:13:02Z, note: planning issue read failing in the Claude Code sandbox}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -555,3 +556,8 @@ entries:
     tried: a region testing extension "planning" of @auaust/metalbrain
     stopped: sync exited 0 with the git rule empty; the name is @auaust/metalbrain/planning
     created: 2027-01-01T18:01:31Z
+  - id: FR-d1066e
+    subject: changeset line opening with a verb the changelog refuses
+    tried: Load the rule...
+    stopped: the gate refused it, listing Add, Change, Deprecate, Remove, Fix, Secure
+    created: 2027-01-01T18:12:14Z

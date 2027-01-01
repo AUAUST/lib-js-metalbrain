@@ -51,10 +51,8 @@ export async function readDefinedText(
 
   const isBeside = readsBesideSkill(entry);
 
-  const directory = isBeside ? getInstructionPath(entry) : sharedFilesKind;
-
   function getPath(text: string) {
-    return `${directory}/${basename(text)}`;
+    return isBeside ? text : `${sharedFilesKind}/${basename(text)}`;
   }
 
   return {
@@ -86,7 +84,7 @@ export async function readDefinedText(
             name: `${basename(read.text)}.md`,
             source,
             reference: formatTextReference(
-              isBeside ? owner : read.package,
+              read.package,
               `${getPath(read.text)}.md`,
             ),
             text: {

@@ -6,6 +6,7 @@ import { isError } from "@auaust/toolkit/error";
 import {
   getRegisteredTemplates,
   getSharedFiles,
+  isSupportingReference,
   isUnreadReference,
   isWithdrawnReference,
   parseInstruction,
@@ -30,6 +31,9 @@ interface ShippedSkill {
   readonly shared: readonly string[];
 }
 
+/**
+ * The skills shipped, by the references only they install.
+ */
 async function indexSkills({
   fragments,
   instructions,
@@ -57,7 +61,9 @@ async function indexSkills({
 
     for (const shipped of [
       reference,
-      ...supporting.map((supported) => supported.reference),
+      ...supporting
+        .map((supported) => supported.reference)
+        .filter((supported) => isSupportingReference(supported, reference)),
     ]) {
       skills.set(shipped, skill);
     }
@@ -125,6 +131,21 @@ export function createReferenceFiller({
     })?.skills;
   }
 
+  function findShippedSkill(
+    skills: ReadonlyMap<string, ShippedSkill>,
+    directory: Directory,
+    reference: string,
+    file: File,
+  ): ShippedSkill | undefined {
+    const place = posix.dirname(file);
+
+    return posix.dirname(place) === directory
+      ? ([...skills.values()].find(({ skill }) => {
+          return skill === posix.basename(place);
+        }) ?? skills.get(reference))
+      : skills.get(reference);
+  }
+
   async function isKept(reference: string, file: File): Promise<boolean> {
     if (unread.length === 0 || isUnreadReference(reference, unread)) {
       return unread.length > 0;
@@ -179,7 +200,9 @@ export function createReferenceFiller({
 
     const skills = await indexed;
 
-    const shipped = skills?.get(reference);
+    const shipped = directory === undefined || skills === undefined
+      ? undefined
+      : findShippedSkill(skills, directory, reference, file);
 
     const skill = directory === undefined || shipped === undefined
       ? undefined

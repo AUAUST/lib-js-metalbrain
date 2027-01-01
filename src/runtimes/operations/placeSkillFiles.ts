@@ -48,6 +48,25 @@ function removeSkillBlocks(
   });
 }
 
+async function removeOrphanedSkills(
+  filesystem: Filesystem,
+  directory: Directory,
+  kept: ReadonlySet<Directory>,
+  isOrphaned: (reference: string) => boolean,
+) {
+  for (const file of await filesystem.glob(`${directory}/*/${skillFileName}`)) {
+    const place = posix.dirname(file);
+
+    const orphaned = kept.has(place)
+      ? undefined
+      : listReferences((await filesystem.read(file)) ?? "").find(isOrphaned);
+
+    if (orphaned !== undefined) {
+      await removeSkillBlocks(filesystem, place, orphaned);
+    }
+  }
+}
+
 async function moveSkillDirectory(
   filesystem: Filesystem,
   {
@@ -133,6 +152,8 @@ export async function placeSkillFiles(config: {
     }
 
     const kept = await findUnreadSkills(filesystem, directory, unread);
+
+    await removeOrphanedSkills(filesystem, directory, kept, isOrphaned);
 
     for (const file of await filesystem.glob(`${directory}/*/*.md`)) {
       if (!kept.has(posix.dirname(file))) {

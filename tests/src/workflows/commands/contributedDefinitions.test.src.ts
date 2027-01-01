@@ -793,21 +793,27 @@ test("an agent with a body of its own reads a document in the shared folder", as
   expect(project.read(`${shared}/method.md`)).toContain("Method: in steps.");
 });
 
-test("a skill reads and places metalbrain's documents beside it", async () => {
+test("skills read and place metalbrain's documents beside each, under their own references", async () => {
+  const reader = createReader({
+    design: {
+      kind: "read",
+      need: "always",
+      documents: [reference("design", metalbrain)],
+    },
+    placed: {
+      kind: "place",
+      document: reference("review", metalbrain),
+    },
+  });
+
+  const skills = ["reader", "student"];
+
   const project = createProject({
     choices: {},
     entries: [
       ...definitions,
-      createReader({
-        design: {
-          kind: "read",
-          need: "always",
-          documents: [reference("design", metalbrain)],
-        },
-        placed: {
-          kind: "place",
-          document: reference("review", metalbrain),
-        },
+      ...skills.map((skill) => {
+        return { ...reader, name: skill };
       }),
     ],
     texts: { "skills/reader.md": "Read {{design}}.\n\n{{placed}}\n" },
@@ -815,23 +821,29 @@ test("a skill reads and places metalbrain's documents beside it", async () => {
 
   const { source, inputs } = await sync(project);
 
-  await addAgentSkills(inputs, ["reader"]);
-
-  const directory = ".claude/skills/reader";
+  await addAgentSkills(inputs, skills);
 
   await writeInstructionFiles(source, agentFileParts);
 
   await source.settleWrites();
 
-  expect(project.read(`${directory}/SKILL.md`)).toMatch(
-    /Read `\.claude\/skills\/reader\/design\.md`\.\n\n[^{}]{200}/u,
-  );
+  for (const skill of skills) {
+    const directory = `.claude/skills/${skill}`;
 
-  expect(project.read(`${directory}/design.md`)).toContain(
-    `\`${directory}/compatibility.md\``,
-  );
+    expect(project.read(`${directory}/SKILL.md`)).toContain(
+      `Read \`${directory}/design.md\`.\n\n`,
+    );
 
-  expect(project.read(`${directory}/compatibility.md`)).toContain("# ");
+    expect(project.read(`${directory}/design.md`)).toContain(
+      `\`${directory}/compatibility.md\``,
+    );
+
+    expect(project.read(`${directory}/compatibility.md`)).toContain("# ");
+
+    expect(project.read(`${directory}/design.md`)).toContain(
+      `<!-- @reference ${metalbrain}/shared/design.md -->`,
+    );
+  }
 });
 
 test.for([

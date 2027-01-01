@@ -561,3 +561,8 @@ entries:
     tried: Load the rule...
     stopped: the gate refused it, listing Add, Change, Deprecate, Remove, Fix, Secure
     created: 2027-01-01T18:12:14Z
+  - id: FR-02088e
+    subject: engrenage sync cannot regenerate a barrel naming a deleted module
+    tried: deleting a util, then pnpm engrenage sync
+    stopped: the config loads the package through the stale barrel; edited the barrel by hand
+    created: 2027-01-01T18:22:49Z

@@ -1,25 +1,16 @@
----
-title: Analysis
-description: Examine any material for contradictions, gaps, costs and dependencies, to understand a problem, weigh options or settle a design, and deliver the outcome the request needs. Use only when a skill you follow or the user asks for an analyser; never for implementing a decided change, for reviewing a diff or pull request for bugs, or for reviewing planned issues.
----
-
 # Analysis
 
 Examine the material your request or brief names by the analysis method in these files and by §Design criteria:
 
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+{{analysis}}
 
-<!-- @shared-file request-analysis.md -->
-<!-- @end -->
+{{request-analysis}}
 
 Before your first dispatch, read this file:
 
-<!-- @shared-file dispatching.md -->
-<!-- @end -->
+{{dispatching}}
 
-<!-- @shared-body design.md -->
-<!-- @end -->
+{{design}}
 
 ## Outcome
 
@@ -29,5 +20,4 @@ Deliver the outcome your request implies or requires, in the shape it needs; whe
 
 Unless your brief lists the findings wanted back, report, leaving out empty parts: the concern and its cause, with any reading you doubt beside yours; for a change, the ideal, how far what exists supports it, and its reach; what to adopt now with its premise, and each alternative discarded with the premise it was set aside on; the findings; your questions, by the decision protocol. Name each issue, backlog entry and record you wrote, with what it now holds.
 
-<!-- @shared-body dispatched.md -->
-<!-- @end -->
+{{dispatched}}

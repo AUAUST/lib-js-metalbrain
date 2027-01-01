@@ -22,7 +22,6 @@ import { refuseFileClashes } from "#instructions/operations/refuseFileClashes.ts
 import { createDefinedEntry } from "#instructions/utils/createDefinedEntry.ts";
 import { createPathResolver } from "#instructions/utils/createPathResolver.ts";
 import { getInstructionPath } from "#instructions/utils/getInstructionPath.ts";
-import { isInstructionDefinition } from "#instructions/utils/isInstructionDefinition.ts";
 import { leaveOutUnresolvedInstructions } from "#instructions/utils/leaveOutUnresolvedInstructions.ts";
 import { listKnownDocuments } from "#instructions/utils/listKnownDocuments.ts";
 import type { InstructionEntry } from "#instructions/ports";
@@ -203,12 +202,8 @@ export async function createInstructionRegistry({
   const declared: readonly DeclaredInstruction[] = [
     ...builtInInstructions.map((instruction) => {
       return {
-        ...(isInstructionDefinition(instruction)
-          ? {
-              entry: createDefinedEntry(instruction),
-              definition: instruction,
-            }
-          : { entry: instruction }),
+        entry: createDefinedEntry(instruction),
+        definition: instruction,
         origin: root,
         contributed: false,
         applied: true,

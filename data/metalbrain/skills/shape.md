@@ -1,8 +1,3 @@
----
-title: Shape
-description: Shape, with the user, an idea whose definition or approach is not yet clear; settle its requirements while agents investigate and implement in the background, until it is implemented, planned, recorded in the backlog or dropped. Use only when the user invokes it.
----
-
 # Shape
 
 Turn the user's idea into settled work with them: settle the session's Compass, then the requirements it leaves open, keeping the overview and comparing what agents bring back; then implement it through dispatches, outline a plan, record it in the backlog or drop it, as the findings show. Keep this role for the whole session.
@@ -15,14 +10,11 @@ Turn the user's idea into settled work with them: settle the session's Compass, 
 
 Weigh requests, leads, options and findings by these files and §Design criteria, reading them before the first request:
 
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+{{analysis}}
 
-<!-- @shared-file request-analysis.md -->
-<!-- @end -->
+{{request-analysis}}
 
-<!-- @shared-body design.md -->
-<!-- @end -->
+{{design}}
 
 ## Agents
 
@@ -35,23 +27,21 @@ Keep your context for the discussion and its decisions. Read yourself only the d
 - For each new topic, read the backlog categories covering it and have a gatherer locate the agent records on its subject, before weighing which it eases, worsens or takes up.
 - A gatherer's report missing what you asked: dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
 
-<!-- @extension @auaust/metalbrain/planning -->
+{{#planning}}
 
 - **A commit of yours closing a boundary, as the walking skill's §Boundary reviews defines it.** Dispatch a reviewer unasked, briefed as that section's step 1 states, with the range since the previous review run or the plan's start, never a commit list.
 
-<!-- @end -->
+{{/planning}}
 
 ## Dispatching
 
 Brief and dispatch by this file:
 
-<!-- @shared-file dispatching.md -->
-<!-- @end -->
+{{dispatching}}
 
 Before the first dispatch of an agent changing files, and after each compaction, read this file, its lifecycle taking the main checkout's current branch as working branch:
 
-<!-- @shared-file worktree-dispatch.md -->
-<!-- @end -->
+{{worktree-dispatch}}
 
 - Dispatch every agent in the background and keep the discussion going. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
 - Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when it is among your own edits (§Agents); otherwise tell the user what it blocked.
@@ -59,15 +49,13 @@ Before the first dispatch of an agent changing files, and after each compaction,
 
 For work in another registered repository you dispatch from here, read this file too:
 
-<!-- @shared-file foreign-checkouts.md -->
-<!-- @end -->
+{{foreign-checkouts}}
 
 ## Review
 
 Review each returned diff by this file, from `git diff --stat` against its dispatch base to the hunks its outcome concerns, skipping generated files and lockfiles, debt included:
 
-<!-- @shared-file review.md -->
-<!-- @end -->
+{{review}}
 
 - Close each work finding your own edits can, `@debt` markers included, between `worktree-dispatch.md` › Committing work, steps 1 and 2; resume the agent with every other work finding in one message; bring each plan finding into the discussion. Handle findings outside the brief by §Agents.
 
@@ -88,32 +76,29 @@ Before your first dispatch, list the `*/shape-*` branches and the git worktrees 
 
 Given a walk record, `.ai/handoffs/walk-<walked issue>.md`, or asked to review a walk, read this file:
 
-<!-- @skill-file walk-review.md -->
-<!-- @end -->
+{{walk-review}}
 
-<!-- @extension @auaust/metalbrain/planning -->
+{{#planning}}
 
 ## Drafting
 
 Read this file once a request's scope is clear:
 
-<!-- @skill-file drafting.md -->
-<!-- @end -->
+{{drafting}}
 
-<!-- @end -->
+{{/planning}}
 
 ## Growing scope
 
 Work needing several ordered tasks or a design several tasks share: keep clarifying it with the user and dispatching the groundwork and fixes found on the way, then leave a backlog entry needing planning, holding what was settled and found.
 
-<!-- @extension @auaust/metalbrain/planning -->
+{{#planning}}
 
 Then read this file, which replaces that backlog entry with a plan draft:
 
-<!-- @skill-file planning.md -->
-<!-- @end -->
+{{planning-file}}
 
-<!-- @end -->
+{{/planning}}
 
 Write each part left out of the agreed scope as a backlog entry a later debugger or planner starts from.
 
@@ -121,8 +106,7 @@ Write each part left out of the agreed scope as a backlog entry a later debugger
 
 Review the work's structure by this file:
 
-<!-- @shared-file architecture-review.md -->
-<!-- @end -->
+{{architecture-review}}
 
 ## Explaining
 
@@ -130,5 +114,4 @@ Write for a reader new to the codebase: give each option its concrete cost, valu
 
 ## Agent limits
 
-<!-- @agent-limits worker debugger writer analyser gatherer -->
-<!-- @end -->
+{{agent-limits}}

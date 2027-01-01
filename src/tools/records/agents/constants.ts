@@ -1,7 +1,44 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { metalbrainPackage } from "#instructions/constants";
-import type { InstructionDefinition, InstructionEntry } from "#instructions";
+import { metalbrainPackage, planningCondition } from "#instructions/constants";
+import type { InstructionDefinition, InstructionDocument } from "#instructions";
+
+const curationBody = freeze({
+  text: "skills/curation",
+  slots: {
+    planning: planningCondition,
+    dispatching: {
+      kind: "read",
+      need: "always",
+      documents: [{ package: metalbrainPackage, document: "dispatching" }],
+    },
+  },
+} as const satisfies InstructionDocument);
+
+const depopBody = freeze({
+  text: "skills/depop",
+  slots: {
+    "planning": planningCondition,
+    "dispatching": {
+      kind: "read",
+      need: "always",
+      documents: [{ package: metalbrainPackage, document: "dispatching" }],
+    },
+    "worktree-dispatch": {
+      kind: "read",
+      need: "always",
+      documents: [
+        { package: metalbrainPackage, document: "worktree-dispatch" },
+      ],
+    },
+    "agent-limits": {
+      kind: "fact",
+      package: metalbrainPackage,
+      name: "agent-limits",
+      args: ["analyser", "debugger", "reviewer"],
+    },
+  },
+} as const satisfies InstructionDocument);
 
 /**
  * The instruction entries of the backlog, the agent logs and debt markers.
@@ -23,7 +60,12 @@ export const recordInstructions = freeze([
     category: "workflow",
     default: true,
     paths: [".ai/issues/**", ".ai/backlog/**"],
-    body: { text: "rules/word-caps" },
+    readers: {
+      "skills/planning": "always",
+    },
+    body: {
+      text: "rules/word-caps",
+    },
   },
   {
     kind: "rule",
@@ -59,6 +101,9 @@ export const recordInstructions = freeze([
     ],
     readers: {
       "rules/agent-records": "condition",
+      "skills/debugging": "always",
+      "skills/implement": "always",
+      "skills/reviewing": "always",
     },
     body: {
       text: "rules/debt",
@@ -67,22 +112,18 @@ export const recordInstructions = freeze([
   {
     kind: "skill",
     name: "curation",
+    title: "Curation",
+    description: "Turn the scratchpad, `@debt` markers, code clones and agent logs into backlog entries, filing the ready ones as issues where GitHub planning is on. Use when the user asks to triage the scratchpad, harvest debt markers or agent logs, or update, settle or file backlog entries.",
     category: "workflow",
-    readings: {
-      "rules/issues": "always",
-      "shared/dispatching": "always",
-      "rules/issue-drafts": "condition",
-    },
+    body: curationBody,
   },
   {
     kind: "skill",
     name: "depop",
+    title: "Depop",
+    description: "Work through a project's backlog for hours, without known steps, sorting it, then dispatching one group of entries after another to be fixed and reviewed, and report what the project gained and what waits on the user. Use only when the user invokes it.",
     category: "workflow",
     invocation: "explicit",
-    readings: {
-      "shared/dispatching": "always",
-      "shared/worktree-dispatch": "always",
-      "rules/issue-drafts": "condition",
-    },
+    body: depopBody,
   },
-] as const satisfies readonly (InstructionDefinition | InstructionEntry)[]);
+] as const satisfies readonly InstructionDefinition[]);

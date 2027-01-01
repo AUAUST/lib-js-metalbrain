@@ -11,7 +11,6 @@ import {
 } from "#tools/planning/agents/constants";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
 import { planningFeature } from "#workflows/commands/constants";
-import { listInstructionEntries } from "#workflows/commands/utils/listInstructionEntries.ts";
 import type { MetalbrainPackage } from "#project/profile";
 
 /**
@@ -42,10 +41,7 @@ export function createPlanningContributor(
     contributes: {
       "agents.instructions": {
         version: instructionVersion,
-        entries: listInstructionEntries(
-          planningInstructions,
-          planningDocuments,
-        ),
+        entries: [...planningInstructions, ...planningDocuments],
       },
       "agents.rules": {
         version: ruleVersion,

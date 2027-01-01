@@ -12,8 +12,7 @@
 
 Lay the groundwork in breadth, the plan, the tree and each item's **Context**, enough for a planner or the walk's consultant to deepen each item alone. Keep your context for the design and the user: send the wide reading and record sweeps of steps 2 and 3 to gatherers and an analyser, unasked, by this file:
 
-<!-- @shared-file dispatching.md -->
-<!-- @end -->
+{{dispatching}}
 
 1. **Compass.** Settle the plan's **Compass** with the user (`request-analysis.md` › Compass) and state what done means for the whole plan; create the plan issue once the user confirms it.
 2. **Load.** The open-issue index (issue-drafts rule › Filing), the structure the Compass needs (issue-drafts rule › Owners), and the backlog categories and agent records it touches.

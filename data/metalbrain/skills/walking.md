@@ -1,8 +1,3 @@
----
-title: Walking
-description: Walk a planned tree of GitHub issues in order, dispatching each leaf to a worker or debugger, then reviewing and committing it. Use only when the user asks to walk an issue tree.
----
-
 # Walking
 
 Walk an issue tree in the main session as its walker: route each issue, have new agents deliver the leaves, items (`task` and `problem`) for a worker, debugger or writer, commit each and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
@@ -15,8 +10,7 @@ The walk request sets them:
 - **Plan depth.** 1 by default or with `depth 0` or `depth 1`, nested plans set aside; `depth <n>`, 2 with `and direct children` or `and child plans`; `all` with `deep`, `deeply` or `traverse`.
 - **`autonomous`.** Read this file before the first `walk check` and after each compaction:
 
-<!-- @skill-file autonomous.md -->
-<!-- @end -->
+{{autonomous}}
 
 ## Handling table
 
@@ -24,8 +18,7 @@ Run `pnpm metalbrain planning walk check <issue> --depth <plan depth>` at the st
 
 On a leaf of another registered repository, a foreign leaf, or a report opening with `Linked defect:`, first read this file, which replaces each step here it covers:
 
-<!-- @skill-file cross-repository.md -->
-<!-- @end -->
+{{cross-repository}}
 
 Handle each issue by the first matching case; every issue ordered after a set-aside one waits:
 
@@ -41,11 +34,9 @@ Handle each issue by the first matching case; every issue ordered after a set-as
 
 Before the first `walk check` and after each compaction, read these files, the walked branch being the working branch:
 
-<!-- @shared-file worktree-dispatch.md -->
-<!-- @end -->
+{{worktree-dispatch}}
 
-<!-- @shared-file dispatching.md -->
-<!-- @end -->
+{{dispatching}}
 
 - Brief a new agent each time, never with issue or plan content but titles, adding `Walk: <walked issue>`, and `Concurrent: <leaf>` per leaf in flight sharing a `walk check` `Model:` section.
 - Commit a completion unreviewed: the boundary reviewer reviews it.
@@ -69,8 +60,7 @@ Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, opening, in pr
 
 Apply an issue's **Housekeeping** in the walked checkout by this file, its commit by §Commit; on a failing step or refused commit, set it aside and send the consultant the step and output:
 
-<!-- @shared-file housekeeping.md -->
-<!-- @end -->
+{{housekeeping}}
 
 ## After a debugger
 
@@ -100,15 +90,13 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 
 ## Agent limits
 
-<!-- @agent-limits worker debugger writer reviewer consultant -->
-<!-- @end -->
+{{agent-limits}}
 
 ## Holds, stops and restarts
 
 Before a walk's first dispatch, holding a leaf's work, and stopping with leaves uncommitted, read this file:
 
-<!-- @skill-file stops.md -->
-<!-- @end -->
+{{stops}}
 
 ## Context
 

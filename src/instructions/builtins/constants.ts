@@ -143,6 +143,14 @@ export const builtInInstructions = freeze([
     category: "workflow",
     default: true,
     paths: [".ai/issues/**"],
+    readers: {
+      "skills/analysis": "condition",
+      "skills/consultant": "condition",
+      "skills/curation": "always",
+      "skills/debugging": "always",
+      "skills/planning": "always",
+      "skills/shape": "condition",
+    },
     body: {
       text: "rules/issues",
       slots: {
@@ -166,7 +174,7 @@ export const builtInInstructions = freeze([
   },
   ...builtInSkills,
   ...builtInAgents,
-] as const satisfies readonly (InstructionDefinition | InstructionEntry)[]);
+] as const satisfies readonly InstructionDefinition[]);
 
 /**
  * The built-in instructions a release offered and later ones removed on purpose,

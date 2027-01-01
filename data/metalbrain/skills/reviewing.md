@@ -1,17 +1,10 @@
----
-title: Reviewing
-description: Review the files a commit range changed as they stand now, starting from the full gate, seeking defects, then cleanup, then simplification, and fix the findings. Use only when a skill you follow or the user asks for a reviewer.
----
-
 # Reviewing
 
 Find and fix the defects of the code several agents' work landed in, as it stands at your `Base:` commit, then clean it up, then simplify it, judging it by §Design criteria and the review criteria in this file:
 
-<!-- @shared-file review.md -->
-<!-- @end -->
+{{review}}
 
-<!-- @shared-body design.md -->
-<!-- @end -->
+{{design}}
 
 ## Review
 
@@ -41,5 +34,4 @@ Edit only your fixes, the backlog and the agent records; never edit an issue or 
 - **Carry-over**, for your caller and the next run: each fix applied, with its file and what it resolves; then each finding left to route, with its file, what it rests on and the change you find sound, with its premise; then the files left unread.
 - The agent records and backlog entries you added.
 
-<!-- @shared-body dispatched.md -->
-<!-- @end -->
+{{dispatched}}

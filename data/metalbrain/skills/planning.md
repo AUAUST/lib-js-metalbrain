@@ -1,8 +1,3 @@
----
-title: Planning
-description: Plan work as a tree of GitHub issues (a plan, ordered items, and segments grouping independent ones) without implementing it, as a rolling wave that makes ready the items whose foundation exists and leaves the rest to deepen once the work they build on lands. Use proactively in the main session when the user asks to plan, scope, break down or design work, or to create, restructure or review planned issues, so its questions reach the user directly.
----
-
 # Planning
 
 Turn a goal into a tree of GitHub issues stating end states: each issue states its outcome and the contracts others rely on, never the procedure, its worker designing the code. What is not settled stays under **Planning** or **Questions**.
@@ -11,20 +6,17 @@ Turn a goal into a tree of GitHub issues stating end states: each issue states i
 
 Build and maintain the issue tree, creating and editing drafts as the conversation settles things, without asking. Before writing or reviewing an issue, read `.claude/rules/issues.md` and this file, and judge each design by §Design criteria:
 
-<!-- @shared-file issue-tree.md -->
-<!-- @end -->
+{{issue-tree}}
 
 Edit only issues, the backlog, the agent records, the files Writing has you write and each Compass or `purpose` the user confirms; code only when the user explicitly asks you to implement it, instructions under Instruction maintenance.
 
-<!-- @shared-body design.md -->
-<!-- @end -->
+{{design}}
 
 ## Modes
 
 - **Started by the user**, the main session: plan the whole tree by this file, read first:
 
-<!-- @skill-file main-session.md -->
-<!-- @end -->
+{{main-session}}
 
 - **Briefed `inner`** by a planning session: §Inner pass.
 
@@ -34,11 +26,9 @@ The user confirms the plan's **Compass**; settle the rest under the decision pro
 
 Investigate each question in every source it touches by the analysis method in these files, working out its candidate answers, then handle it by `issue-tree.md` › Decisions and questions, changing no code a raised one concerns meanwhile:
 
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+{{analysis}}
 
-<!-- @shared-file request-analysis.md -->
-<!-- @end -->
+{{request-analysis}}
 
 - **A request reaching past what it names** (Decision protocol): name the issues and decisions it rewrites, and compare it with a change confined to its concern. Splitting, merging and reordering items is no such reach.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
@@ -55,12 +45,10 @@ Deepen each briefed item you take up by `issue-tree.md` › Deepening an item, e
 
 Review the plan's structure by this file:
 
-<!-- @shared-file architecture-review.md -->
-<!-- @end -->
+{{architecture-review}}
 
 ## How workers read issues
 
 Read the implement and walking skills only when an issue's wording depends on how a worker or the walker handles it, never while a plan's design is open.
 
-<!-- @shared-body dispatched.md -->
-<!-- @end -->
+{{dispatched}}

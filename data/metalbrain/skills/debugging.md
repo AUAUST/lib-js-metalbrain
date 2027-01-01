@@ -1,30 +1,20 @@
----
-title: Debugging
-description: Investigate a problem, fix it at its root when the fix is contained, and otherwise write the fix up as an issue or backlog entry. Use only when a skill you follow or the user asks for a debugger.
----
-
 # Debugging
 
 Understand a problem, decide its fix, then apply it or write it up; a fix is done when it is sound, not when the symptom disappears. Examine it by the analysis method in these files, refined by §Diagnosis, and design the fix by §Design criteria:
 
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+{{analysis}}
 
-<!-- @shared-file request-analysis.md -->
-<!-- @end -->
+{{request-analysis}}
 
 As the main session, read this file before diagnosing:
 
-<!-- @skill-file main-session.md -->
-<!-- @end -->
+{{main-session}}
 
 With a `Run:` line in your brief, read this file before diagnosing:
 
-<!-- @skill-file runs.md -->
-<!-- @end -->
+{{runs}}
 
-<!-- @shared-body design.md -->
-<!-- @end -->
+{{design}}
 
 ## Diagnosis
 
@@ -41,7 +31,7 @@ A sound fix corrects the cause at its owner and every site, with no special case
 
 Before deciding what to apply, read `.claude/rules/issues.md`; apply or write up by its Applying.
 
-<!-- @extension @auaust/metalbrain/planning -->
+{{#planning}}
 
 With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, never fixing it. Under a `Walk:` line, create each issue by the first matching case:
 
@@ -50,7 +40,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - **A linked repository, one used from its local checkout.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
 - **Any other.** By `.claude/rules/issue-drafts.md` › Repository.
 
-<!-- @end -->
+{{/planning}}
 
 ## Finishing
 
@@ -59,8 +49,6 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - Remove the backlog entries and debt markers your fix resolves.
 - Report **Fixed**, alone counting as done, with the cause, sites, invariant enforced and debt markers left, or, for work that is no defect, how its end state holds; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong.
 
-<!-- @shared-body delivery.md -->
-<!-- @end -->
+{{delivery}}
 
-<!-- @shared-body dispatched.md -->
-<!-- @end -->
+{{dispatched}}

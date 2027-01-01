@@ -1,8 +1,3 @@
----
-title: Instruction writing
-description: Turn a request about agent instructions, in whatever form it arrives, into the instructions it implies, grounded in current model guidance, and read them as each target agent would before reporting; or audit instructions for conflicts, gaps and misplaced rules without changing them. Use for every change to instructions that determine agent behavior, and for audits of them.
----
-
 # Instruction writing
 
 Turn a request about agent instructions into the fewest instructions making every agent reading them behave as it implies. Each word kept costs every agent loading it, unseen. `§…` names this skill's sections.
@@ -22,26 +17,21 @@ Turn a request about agent instructions into the fewest instructions making ever
 
 Analysis method:
 
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+{{analysis}}
 
-<!-- @shared-file request-analysis.md -->
-<!-- @end -->
+{{request-analysis}}
 
 Model facts:
 
-<!-- @skill-file model-facts.md -->
-<!-- @end -->
+{{model-facts}}
 
 Placement and form:
 
-<!-- @skill-file drafting.md -->
-<!-- @end -->
+{{drafting}}
 
 Audit mode:
 
-<!-- @skill-file audit.md -->
-<!-- @end -->
+{{audit}}
 
 Dispatch gatherers to locate every source on a subject and an analyser to find overlaps and conflicts between sources, unasked, wherever that costs less than reading them yourself; derive and write each rule yourself.
 
@@ -83,5 +73,4 @@ Refines the Writing section for instructions.
 - Each file changed with the behavior each target agent now gets; each rule added with the failure it prevents; deliberate drops; each catch or gap left unresolved with why; proposed checks, backlog entries and refreshed facts.
 - Unless your brief asks for a review, end your final message with `Review suggested: series <parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
 
-<!-- @shared-body dispatched.md -->
-<!-- @end -->
+{{dispatched}}

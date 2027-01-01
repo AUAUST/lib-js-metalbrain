@@ -4,8 +4,7 @@ Applies on top of the walking skill to foreign leaves and linked defects; `walki
 
 A foreign leaf runs, is reviewed and is committed in its foreign checkout (walking §Handling table), by this file; read it with this one:
 
-<!-- @shared-file foreign-checkouts.md -->
-<!-- @end -->
+{{foreign-checkouts}}
 
 ## Walk start
 

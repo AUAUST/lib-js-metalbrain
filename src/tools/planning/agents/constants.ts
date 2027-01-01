@@ -1,10 +1,14 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { metalbrainPackage } from "#instructions/constants";
+import {
+  analysisSlots,
+  metalbrainPackage,
+  placedDocuments,
+} from "#instructions/constants";
 import type {
   DocumentDefinition,
   InstructionDefinition,
-  InstructionEntry,
+  InstructionDocument,
 } from "#instructions";
 
 /**
@@ -21,11 +25,122 @@ const agentTools = freeze([
   "ToolSearch",
 ] as const);
 
-const analysisMethod = freeze({
-  "shared/analysis": "always",
-  "shared/request-analysis": "always",
-  "shared/foreign-checkouts": "condition",
-} as const);
+const planningBody = freeze({
+  text: "skills/planning",
+  slots: {
+    "issue-tree": {
+      kind: "read",
+      need: "always",
+      documents: [{ package: metalbrainPackage, document: "issue-tree" }],
+    },
+    ...analysisSlots,
+    "design": placedDocuments.design,
+    "main-session": {
+      kind: "read",
+      need: "sessions",
+      documents: [
+        {
+          text: "skills/planning/main-session",
+          slots: {
+            dispatching: {
+              kind: "read",
+              need: "sessions",
+              documents: [
+                { package: metalbrainPackage, document: "dispatching" },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    "architecture-review": {
+      kind: "read",
+      need: "condition",
+      documents: [
+        { package: metalbrainPackage, document: "architecture-review" },
+      ],
+    },
+    "dispatched": placedDocuments.dispatched,
+  },
+} as const satisfies InstructionDocument);
+
+const walkingBody = freeze({
+  text: "skills/walking",
+  slots: {
+    "dispatching": {
+      kind: "read",
+      need: "always",
+      documents: [{ package: metalbrainPackage, document: "dispatching" }],
+    },
+    "worktree-dispatch": {
+      kind: "read",
+      need: "always",
+      documents: [
+        { package: metalbrainPackage, document: "worktree-dispatch" },
+      ],
+    },
+    "stops": {
+      kind: "read",
+      need: "always",
+      documents: [{ text: "skills/walking/stops" }],
+    },
+    "autonomous": {
+      kind: "read",
+      need: "condition",
+      documents: [{ text: "skills/walking/autonomous" }],
+    },
+    "cross-repository": {
+      kind: "read",
+      need: "condition",
+      documents: [
+        {
+          text: "skills/walking/cross-repository",
+          slots: {
+            "foreign-checkouts": {
+              kind: "read",
+              need: "condition",
+              documents: [
+                { package: metalbrainPackage, document: "foreign-checkouts" },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    "housekeeping": {
+      kind: "read",
+      need: "condition",
+      documents: [{ package: metalbrainPackage, document: "housekeeping" }],
+    },
+    "agent-limits": {
+      kind: "fact",
+      package: metalbrainPackage,
+      name: "agent-limits",
+      args: ["worker", "debugger", "writer", "reviewer", "consultant"],
+    },
+  },
+} as const satisfies InstructionDocument);
+
+const consultantBody = freeze({
+  text: "skills/consultant",
+  slots: {
+    "issue-tree": {
+      kind: "read",
+      need: "condition",
+      documents: [{ package: metalbrainPackage, document: "issue-tree" }],
+    },
+    ...analysisSlots,
+    "design": placedDocuments.design,
+    "architecture-review": {
+      kind: "read",
+      need: "condition",
+      documents: [
+        { package: metalbrainPackage, document: "architecture-review" },
+      ],
+    },
+    "dispatched": placedDocuments.dispatched,
+  },
+} as const satisfies InstructionDocument);
 
 /**
  * The instruction entries of planning, which its host contributes to the
@@ -52,6 +167,10 @@ export const planningInstructions = freeze([
     readers: {
       "rules/git": "condition",
       "rules/issues": "condition",
+      "skills/curation": "condition",
+      "skills/debugging": "condition",
+      "skills/depop": "condition",
+      "skills/planning": "always",
     },
     body: {
       text: "rules/issue-drafts",
@@ -72,52 +191,34 @@ export const planningInstructions = freeze([
   {
     kind: "skill",
     name: "planning",
+    title: "Planning",
+    description: "Plan work as a tree of GitHub issues (a plan, ordered items, and segments grouping independent ones) without implementing it, as a rolling wave that makes ready the items whose foundation exists and leaves the rest to deepen once the work they build on lands. Use proactively in the main session when the user asks to plan, scope, break down or design work, or to create, restructure or review planned issues, so its questions reach the user directly.",
     category: "workflow",
-    readings: {
-      ...analysisMethod,
-      "shared/compatibility": "condition",
-      "rules/issues": "always",
-      "rules/issue-drafts": "always",
-      "rules/word-caps": "always",
-      "shared/issue-tree": "always",
-      "skills/planning/main-session": "sessions",
-      "shared/dispatching": "sessions",
-      "shared/architecture-review": "condition",
-    },
+    body: planningBody,
   },
   {
     kind: "skill",
     name: "walking",
+    title: "Walking",
+    description: "Walk a planned tree of GitHub issues in order, dispatching each leaf to a worker or debugger, then reviewing and committing it. Use only when the user asks to walk an issue tree.",
     category: "workflow",
     invocation: "explicit",
-    readings: {
-      "shared/dispatching": "always",
-      "shared/worktree-dispatch": "always",
-      "skills/walking/stops": "always",
-      "skills/walking/autonomous": "condition",
-      "skills/walking/cross-repository": "condition",
-      "shared/foreign-checkouts": "condition",
-      "shared/housekeeping": "condition",
-    },
+    body: walkingBody,
   },
   {
     kind: "skill",
     name: "consultant",
+    title: "Consultant",
+    description: "Settle, against a walked plan and its issues, the stops, deviations, plan findings and set-aside issues the walker sends, and edit the issues they change. Use only when the walker dispatches a consultant.",
     category: "workflow",
     invocation: "explicit",
-    readings: {
-      ...analysisMethod,
-      "shared/compatibility": "condition",
-      "rules/issues": "condition",
-      "shared/issue-tree": "condition",
-      "shared/architecture-review": "condition",
-    },
+    body: consultantBody,
   },
   {
     kind: "agent",
     name: "planner",
     category: "workflow",
-    body: "skills/planning",
+    body: planningBody,
     description: "Planner subagent, never for direct requests. A planning session starts one to deepen the items tied to Model-section contracts.",
     effort: "medium",
     thoroughness: "standard",
@@ -132,7 +233,7 @@ export const planningInstructions = freeze([
     kind: "agent",
     name: "consultant",
     category: "workflow",
-    body: "skills/consultant",
+    body: consultantBody,
     description: "Consultant subagent, never for direct requests. The walker starts it on first need and resumes it to settle what the walk raises against the plan and edit the issues it changes.",
     effort: "medium",
     thoroughness: "standard",
@@ -144,7 +245,7 @@ export const planningInstructions = freeze([
       },
     },
   },
-] as const satisfies readonly (InstructionDefinition | InstructionEntry)[]);
+] as const satisfies readonly InstructionDefinition[]);
 
 /**
  * The shared texts planning publishes.

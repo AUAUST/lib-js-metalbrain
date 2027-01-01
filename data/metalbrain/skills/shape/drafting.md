@@ -9,5 +9,4 @@ Read `.claude/rules/issues.md` before your first draft.
 
 An issue holding **Housekeeping** is dispatched through its open sub-issues only. Once their work is committed, apply it yourself by this file, as your own edit (the shape skill's §Agents), committed as step 4 states; on a failing step or gate refusal, tell the user the step and output that stopped you, and handle its fix as any finding:
 
-<!-- @shared-file housekeeping.md -->
-<!-- @end -->
+{{housekeeping}}

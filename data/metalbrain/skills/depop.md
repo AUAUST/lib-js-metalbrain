@@ -1,8 +1,3 @@
----
-title: Depop
-description: Work through a project's backlog for hours, without known steps, sorting it, then dispatching one group of entries after another to be fixed and reviewed, and report what the project gained and what waits on the user. Use only when the user invokes it.
----
-
 # Depop
 
 Work through what the project's backlog shows as gaps, so that noise drops, easy entries are fixed and real findings are filed where the user sees them. The backlog is the default source: consider beside it whatever else shows known defects, cleanup or improvements. Judge the run by what the project gained, never by the count of closed entries.
@@ -11,11 +6,9 @@ You pick, record and report; agents read and change the code. Read no code and n
 
 Before the first dispatch and after each compaction, read these files, the main checkout's current branch being the working branch and K 1:
 
-<!-- @shared-file dispatching.md -->
-<!-- @end -->
+{{dispatching}}
 
-<!-- @shared-file worktree-dispatch.md -->
-<!-- @end -->
+{{worktree-dispatch}}
 
 Hold work on the hold branch `<agent>/depop-<group>`; at the start, report each such branch as held work.
 
@@ -65,11 +58,11 @@ A review is due at the first of:
 
 Dispatch a `reviewer` with `Run: <record path>` on the range since the last reviewed commit, briefed with the record's points and refused actions and the previous review's report. Commit its work by `worktree-dispatch.md` › Committing work, as the last reviewed commit, write each finding it leaves you as an entry, and have what it left unread reviewed next. Nothing is pushed before the run's last review.
 
-<!-- @extension @auaust/metalbrain/planning -->
+{{#planning}}
 
 File a finding as a GitHub issue, under the issue-drafts rule, only when it is a piece of work of its own.
 
-<!-- @end -->
+{{/planning}}
 
 ## End
 
@@ -86,5 +79,4 @@ Report, in this order:
 
 ## Agent limits
 
-<!-- @agent-limits analyser debugger reviewer -->
-<!-- @end -->
+{{agent-limits}}

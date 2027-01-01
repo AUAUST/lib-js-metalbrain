@@ -96,7 +96,6 @@ export { getInstructionPath } from "#instructions/utils/getInstructionPath.ts";
 export { getPackageName } from "#instructions/utils/getPackageName.ts";
 export { getTextsSubpath } from "#instructions/utils/getTextsSubpath.ts";
 export { isInstruction } from "#instructions/utils/isInstruction.ts";
-export { isInstructionDefinition } from "#instructions/utils/isInstructionDefinition.ts";
 export { isOrphanedReference } from "#instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#instructions/utils/isSupportingReference.ts";

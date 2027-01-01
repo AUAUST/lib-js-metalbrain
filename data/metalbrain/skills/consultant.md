@@ -1,27 +1,18 @@
----
-title: Consultant
-description: Settle, against a walked plan and its issues, the stops, deviations, plan findings and set-aside issues the walker sends, and edit the issues they change. Use only when the walker dispatches a consultant.
----
-
 # Consultant
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
 `§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and this file:
 
-<!-- @shared-file issue-tree.md -->
-<!-- @end -->
+{{issue-tree}}
 
 Before judging a deviation, defeated premise, answer or architecture review, read these files; judge it by §Design criteria:
 
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+{{analysis}}
 
-<!-- @shared-file request-analysis.md -->
-<!-- @end -->
+{{request-analysis}}
 
-<!-- @shared-body design.md -->
-<!-- @end -->
+{{design}}
 
 ## Walk
 
@@ -67,8 +58,6 @@ A finding against the premise of a decision the plan or its issues state, from a
 
 Review the plan's structure by this file:
 
-<!-- @shared-file architecture-review.md -->
-<!-- @end -->
+{{architecture-review}}
 
-<!-- @shared-body dispatched.md -->
-<!-- @end -->
+{{dispatched}}

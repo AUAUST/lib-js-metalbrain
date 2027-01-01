@@ -204,6 +204,20 @@ interface ContributorsEntry {
   >;
 }
 
+/**
+ * What `hosting/v1` offers on records since after 0.6.7.
+ */
+interface RecordsEntry<Project> {
+  checkRecords(project: Project): Promise<readonly FirstCheckFailure[]>;
+  needsRecordsCheck(
+    project: Project,
+    change: { readonly files: readonly string[] },
+  ): Promise<boolean>;
+  listFiles(): Promise<
+    readonly (FirstFile & { readonly recordsCheckOnly: boolean })[]
+  >;
+}
+
 type FirstHostInput = {
   readonly [Name in keyof FirstHostFunctions]?:
     FirstHostFunctions[Name] | false;
@@ -221,7 +235,9 @@ type Strict<Contract> = {
   readonly [Name in keyof Contract]: StrictFunction<Contract[Name]>;
 };
 
-const first: Strict<FirstEntry<HostedProject> & ContributorsEntry> = entry;
+const first: Strict<
+  FirstEntry<HostedProject> & ContributorsEntry & RecordsEntry<HostedProject>
+> = entry;
 
 describe("a host of the first release of `hosting/v1`", () => {
   test("reads the answers it did", () => {

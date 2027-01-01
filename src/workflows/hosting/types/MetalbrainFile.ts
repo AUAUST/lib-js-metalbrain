@@ -11,4 +11,9 @@ export interface MetalbrainFile {
    * Whether it stays local to a checkout though Git may show it.
    */
   readonly local: boolean;
+  /**
+   * Whether no check but `checkRecords` reads its content, the lint plugin
+   * included; `false` for a local file, left unchecked.
+   */
+  readonly recordsCheckOnly: boolean;
 }

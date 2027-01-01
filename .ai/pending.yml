@@ -19,9 +19,9 @@ entries:
     created: 2027-01-01T18:34:30Z
   - id: PD-87e677
     subject: depop reviewer commits its own fixes
-    what: "brief depop's reviewer with Commit: closing, as shape does, once the user consents"
+    what: "depop's reviewer is briefed to commit its own fixes, as shape's is. Consented by the user: \"Yes for PD-87e677\""
     why: "#15 covers shape only; the gate still runs twice there"
-    owner: "plan #35's end"
+    owner: writer, with PD-572cd9
     created: 2027-01-01T19:00:39Z
   - id: PD-b610aa
     subject: this repository own guide on adding a command
@@ -35,3 +35,9 @@ entries:
     why: the pointer line to guides adds 30 words to every capped role, failing sync
     owner: "#39"
     created: 2027-01-01T20:08:09Z
+  - id: PD-572cd9
+    subject: guides count as agent instructions
+    what: 'changing a guide needs the consent and writer any agent instruction needs. Consented by the user: "Yes, add guides", answering "Should changing a guide also require your consent?"'
+    why: Instruction maintenance omits guides
+    owner: writer, once the build fix is committed
+    created: 2027-01-01T20:18:59Z

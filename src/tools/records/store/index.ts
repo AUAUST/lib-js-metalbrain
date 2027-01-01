@@ -2,6 +2,7 @@ export { isRecordId, parseRecordId } from "#tools/records/store/ids";
 
 // @barrel operations
 export { addRecord } from "#tools/records/store/operations/addRecord.ts";
+export { citesPaths } from "#tools/records/store/operations/citesPaths.ts";
 export { closeRecord } from "#tools/records/store/operations/closeRecord.ts";
 export { closeRecords } from "#tools/records/store/operations/closeRecords.ts";
 export { countRecords } from "#tools/records/store/operations/countRecords.ts";

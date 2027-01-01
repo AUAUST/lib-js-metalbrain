@@ -37,10 +37,18 @@ import type {
   InstructionInputs,
 } from "#workflows/commands/types";
 
-type CheckRun = (
-  source: ProjectSource,
-  inputs: InstructionInputs,
-) => Promise<void>;
+type CheckRun = (source: ProjectSource) => Promise<void>;
+
+/**
+ * The run of a check reading the project's instructions, loaded as it starts.
+ */
+function readingInstructions(
+  check: (source: ProjectSource, inputs: InstructionInputs) => Promise<void>,
+): CheckRun {
+  return async function run(source) {
+    await check(source, await loadInstructionInputs(source));
+  };
+}
 
 const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
   async "records"(source) {
@@ -61,7 +69,7 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
       violations,
     );
   },
-  async "table-cells"({ filesystem }, { agents }) {
+  "table-cells": readingInstructions(async ({ filesystem }, { agents }) => {
     throwViolations(
       `Instruction table cells exceed ${tableCellWords} words:`,
       await findTableCellViolations({
@@ -69,8 +77,8 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
         instructionFiles: agents.instructionFiles,
       }),
     );
-  },
-  async "fragment-files"(source, inputs) {
+  }),
+  "fragment-files": readingInstructions(async (source, inputs) => {
     throwViolations(
       "Instruction fragments reference project files that do not exist; create each file or remove its fragment:",
       await findMissingFragmentFiles({
@@ -80,8 +88,8 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
         citations: createCitationPolicy(source),
       }),
     );
-  },
-  async "citations"(source, { agents, runtimes }) {
+  }),
+  "citations": readingInstructions(async (source, { agents, runtimes }) => {
     const generated = await listGeneratedRules(source);
 
     throwViolations(
@@ -98,34 +106,38 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
         },
       }),
     );
-  },
-  async "readings"({ root }, { fragments, instructions, runtimes }) {
-    throwViolations(
-      "Instruction entries misstate what their readers read; value each document and rule in the entry's readings, each reader of a rule in its readers:",
-      await findReadingViolations({
-        instructions,
-        fragments,
-        skillDirectories: runtimes.flatMap(({ skills }) => {
-          return skills ?? [];
+  }),
+  "readings": readingInstructions(
+    async ({ root }, { fragments, instructions, runtimes }) => {
+      throwViolations(
+        "Instruction entries misstate what their readers read; value each document and rule in the entry's readings, each reader of a rule in its readers:",
+        await findReadingViolations({
+          instructions,
+          fragments,
+          skillDirectories: runtimes.flatMap(({ skills }) => {
+            return skills ?? [];
+          }),
+          async isOwned(file) {
+            return isProjectFile(root, file);
+          },
         }),
-        async isOwned(file) {
-          return isProjectFile(root, file);
-        },
-      }),
-    );
-  },
-  async "word-caps"(source, { workspace, instructions }) {
-    const plans = await loadLoadPlans(source);
+      );
+    },
+  ),
+  "word-caps": readingInstructions(
+    async (source, { workspace, instructions }) => {
+      const plans = await loadLoadPlans(source);
 
-    if (plans.size === 0) {
-      return;
-    }
+      if (plans.size === 0) {
+        return;
+      }
 
-    throwViolations(
-      `Roles and rules over their word caps in ${metalbrainStateDirectory}/${wordCapsFileName}:`,
-      await settleWordCaps(workspace, [...plans.values()], instructions),
-    );
-  },
+      throwViolations(
+        `Roles and rules over their word caps in ${metalbrainStateDirectory}/${wordCapsFileName}:`,
+        await settleWordCaps(workspace, [...plans.values()], instructions),
+      );
+    },
+  ),
 };
 
 /**
@@ -155,7 +167,7 @@ export async function checkAgentFiles(
 
   for (const check of hasPreferredAgents(agents) ? checks : []) {
     try {
-      await runs[check](source, await loadInstructionInputs(source));
+      await runs[check](source);
     } catch (error) {
       failures.push({ check, error });
     }

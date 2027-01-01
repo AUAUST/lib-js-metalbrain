@@ -69,3 +69,10 @@ entries:
     facts:
       - "Trial at f525218, 2027-01-01: a syntax error in source made the PreToolUse guard answer nothing, exit 0"
     created: 2027-01-01T20:06:21Z
+  - id: DS-dbca23
+    subject: pnpm build before each push
+    need: catch a broken build or an exceeded hook ceiling before it reaches main
+    reason: the publish workflow builds main before publishing, and a push must stay possible with uncommitted changes in the checkout, which the build would include
+    facts:
+      - publish.yml runs ci:build on each push to main before publishing (.github/workflows/publish.yml at a39dbae)
+    created: 2027-01-01T20:34:12Z

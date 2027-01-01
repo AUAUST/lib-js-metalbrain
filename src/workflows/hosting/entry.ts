@@ -1,5 +1,6 @@
 export {
   checkProject,
+  checkRecords,
   fillReference,
   findDisclosure,
   findRelatedRecords,
@@ -12,6 +13,7 @@ export {
   listMissingSetup,
   listReferenceFiles,
   loadLintPlugin,
+  needsRecordsCheck,
   openProject,
   reportProject,
   syncProject,

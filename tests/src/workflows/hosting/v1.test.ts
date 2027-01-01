@@ -5,6 +5,7 @@ import { expect, test, vi } from "vitest";
 
 import {
   checkProject,
+  checkRecords,
   fillReference,
   findDisclosure,
   findRelatedRecords,
@@ -17,6 +18,7 @@ import {
   listMissingSetup,
   listReferenceFiles,
   loadLintPlugin,
+  needsRecordsCheck,
   openProject,
   reportProject,
   syncProject,
@@ -207,6 +209,68 @@ test("a failing check is answered by its name", async () => {
   );
 });
 
+function writeBacklog(entry: string): string {
+  return `purpose: Checks.\nentries:\n  - id: ${entry}\n    created: 2026-12-03T17:34:56Z\n`;
+}
+
+const citingBacklog = {
+  ".ai/backlog/checks.yml": writeBacklog(
+    "BL-000001\n    title: A flaw\n    sites:\n      - lib/cited.ts:2\n      - lib/held\n    related:\n      - BL-000002",
+  ),
+  ".ai/backlog/other.yml": writeBacklog("BL-000002\n    title: Another flaw"),
+  "lib/cited.ts": "first\nsecond\n",
+  "lib/held/inner.ts": "",
+};
+
+test("the records are checked alone, as the whole check does", async () => {
+  const {
+    project,
+    files,
+  } = await openHostedProject({ preferred: ["claude"] }, citingBacklog);
+
+  expect(await checkRecords(project)).toEqual([]);
+
+  rmSync(files.resolve(".ai/backlog/other.yml"));
+  rmSync(files.resolve("lib/cited.ts"));
+
+  const failures = await checkRecords(project);
+
+  expect(failures).toEqual([{ check: "records", error: expect.any(Error) }]);
+
+  const [failure] = failures;
+
+  expect(String(failure?.error)).toContain("related to no entry BL-000002");
+  expect(String(failure?.error)).toContain("`lib/cited.ts` names no file");
+
+  const all = await checkProject(project);
+
+  expect(all.filter(({ check }) => check === "records")).toEqual(failures);
+});
+
+test("a host learns which changes call for checking the records", async () => {
+  const {
+    project,
+    files,
+  } = await openHostedProject({ preferred: ["claude"] }, citingBacklog);
+
+  function needs(...changed: readonly string[]) {
+    return needsRecordsCheck(project, { files: changed });
+  }
+
+  rmSync(files.resolve("lib/cited.ts"));
+
+  expect(await needs("lib/cited.ts")).toBe(true);
+  expect(await needs("lib/held/inner.ts")).toBe(true);
+  expect(await needs(".config/metalbrain.mjs")).toBe(true);
+  expect(await needs(".ai/backlog/removed.yml")).toBe(true);
+
+  expect(await needs()).toBe(false);
+
+  expect(await needs("lib/cited.tsx", "lib/held.ts", ".ai/scratchpad.md")).toBe(
+    false,
+  );
+});
+
 test("an unknown part to sync is refused", async () => {
   const { project } = await openHostedProject({ preferred: ["claude"] });
 
@@ -391,6 +455,12 @@ test("what needs no project is given as plain data", async () => {
     ".ai/handoffs/",
     ".ai/reports/",
   ]);
+
+  expect(
+    files
+      .filter(({ recordsCheckOnly }) => recordsCheckOnly)
+      .map(({ name }) => name),
+  ).toEqual(["records", "scratchpad"]);
 
   const slots = await getContributionSlots();
 

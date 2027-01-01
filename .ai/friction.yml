@@ -32,6 +32,8 @@ taps:
   - {id: FR-3081e9, at: 2027-01-01T18:13:02Z, note: planning issue read failing in the Claude Code sandbox}
   - {id: FR-1c938e, at: 2027-01-01T18:52:17Z, note: three more sync rounds to fit caps}
   - {id: FR-02088e, at: 2027-01-01T19:05:02Z, note: engrenage sync fails after moving an exported module}
+  - {id: FR-4b56c5, at: 2027-01-01T20:32:10Z, note: "also a new operation exported by the hosting entry before its barrel line existed: added the line by hand"}
+  - {id: FR-3081e9, at: 2027-01-01T20:34:25Z, note: metalbrain issue commands in the sandbox}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -608,3 +610,8 @@ entries:
     tried: git -c core.hooksPath=/dev/null status, needlessly
     stopped: the guard refused the whole call; reran it without the override
     created: 2027-01-01T20:06:55Z
+  - id: FR-08756f
+    subject: log written by another session during the commit gate
+    tried: committing while the coordinator added to .ai/pending.yml
+    stopped: the gate refused files changed while it ran; a second run passed, 1 minute lost
+    created: 2027-01-01T20:22:31Z

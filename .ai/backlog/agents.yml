@@ -423,10 +423,3 @@ entries:
     why: The worktree gate fails after the hints step the instruction-writing skill sets, until another sync.
     want: Hints render without writing the installed files.
     created: 2027-01-01T18:54:37Z
-  - id: BL-c2dd8c
-    title: "`scratch list` and the `scratch remove` preview say `1 entries` for a copy holding one file"
-    sites:
-      - bin/metalbrain/scratch/actions/list.ts:28
-      - bin/metalbrain/scratch/actions/remove.ts:87
-    done: Both say `1 entry`, through one shared function
-    created: 2027-01-01T19:19:42Z

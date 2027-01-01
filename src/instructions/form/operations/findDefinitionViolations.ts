@@ -124,13 +124,21 @@ function listNodeProblems(
   {
     fact,
     isStated,
+    isGuide,
   }: {
     readonly fact: FactDeclaration | undefined;
     readonly isStated: boolean;
+    readonly isGuide: boolean;
   },
 ): readonly string[] {
   if (part === undefined) {
     return [`nothing fills {{${name}}}`];
+  }
+
+  if (isGuide && part.kind === "read") {
+    return [
+      `{{${name}}} reads a document, which no guide installs: place its text`,
+    ];
   }
 
   return kind === "region"
@@ -207,12 +215,11 @@ export async function findDefinitionViolations(
 
         used.add(name);
 
-        const problems = listNodeProblems(node, part, {
+        for (const problem of listNodeProblems(node, part, {
           isStated: stated.has(name),
+          isGuide: definition.kind === "guide",
           fact: part?.kind === "fact" ? host.findFact(part) : undefined,
-        });
-
-        for (const problem of problems) {
+        })) {
           describe(problem);
         }
 

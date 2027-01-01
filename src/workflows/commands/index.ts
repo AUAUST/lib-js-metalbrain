@@ -11,6 +11,7 @@ export { createConfigProvider } from "#workflows/commands/adapters/createConfigP
 export { createConfigSource } from "#workflows/commands/adapters/createConfigSource.ts";
 export { createDisclosurePolicy } from "#workflows/commands/adapters/createDisclosurePolicy.ts";
 export { createDraftSettler } from "#workflows/commands/adapters/createDraftSettler.ts";
+export { createGuideReader } from "#workflows/commands/adapters/createGuideReader.ts";
 export { createHookAnswers } from "#workflows/commands/adapters/createHookAnswers.ts";
 export { createHostAnswers } from "#workflows/commands/adapters/createHostAnswers.ts";
 export { createProjectRepositoryReader } from "#workflows/commands/adapters/createProjectRepositoryReader.ts";
@@ -25,10 +26,12 @@ export { checkProjectAgents } from "#workflows/commands/operations/checkProjectA
 export { createOwnContributors } from "#workflows/commands/operations/createOwnContributors.ts";
 export { createReferenceContext } from "#workflows/commands/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#workflows/commands/operations/dispatchAgent.ts";
+export { findGuide } from "#workflows/commands/operations/findGuide.ts";
 export { hintInstructions } from "#workflows/commands/operations/hintInstructions.ts";
 export { isProjectFile } from "#workflows/commands/operations/isProjectFile.ts";
 export { listFeatures } from "#workflows/commands/operations/listFeatures.ts";
 export { listGeneratedRules } from "#workflows/commands/operations/listGeneratedRules.ts";
+export { listGuides } from "#workflows/commands/operations/listGuides.ts";
 export { listRuleOwners } from "#workflows/commands/operations/listRuleOwners.ts";
 export { listUnresolvedFindings } from "#workflows/commands/operations/listUnresolvedFindings.ts";
 export { loadFragmentRenderer } from "#workflows/commands/operations/loadFragmentRenderer.ts";

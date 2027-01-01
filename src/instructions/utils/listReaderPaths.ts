@@ -13,8 +13,8 @@ interface NamedEntry {
 }
 
 /**
- * The path of each entry a rule may name as its reader, under every name it had;
- * an agent sharing a skill's body has no readings of its own.
+ * The path of each entry a rule may name as its reader, under every name it had:
+ * no guide, nor an agent sharing a skill's body, has readings of its own.
  */
 export function listReaderPaths(
   entries: readonly NamedEntry[],
@@ -31,7 +31,9 @@ export function listReaderPaths(
   }
 
   return entries
-    .filter((entry) => !sharesBody(entry))
+    .filter((entry) => {
+      return entry.kind !== "guide" && !sharesBody(entry);
+    })
     .flatMap(({ kind, name, formerNames = [] }) => {
       return [name, ...formerNames].map((known) => {
         return `${instructionDirectories[kind]}/${known}`;

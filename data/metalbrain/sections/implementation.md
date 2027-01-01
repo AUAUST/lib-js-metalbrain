@@ -1,5 +1,8 @@
 ## Implementation
 
+{{#guides}}
+- **Before designing a change.** `pnpm metalbrain guide` lists the project's guides, advice on its recurring kinds of work, each with when it helps; `pnpm metalbrain guide <name>` prints one.
+{{/guides}}
 - **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context, any other agent only where your skill, these instructions or the user asks.
 - Write only these comments, simplifying code that needs any other, or docs, to be understood: tool directives, within their rules; `@debt` markers, on what stays unclear included; `@provisional` and `@experimental` doc tags where the project declares them; JSDoc the lint asks for; comments the user requests.
 - **Work adding, building on or deepening an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass. Correct any violation in code you rewrite.

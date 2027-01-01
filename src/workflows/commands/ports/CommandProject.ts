@@ -18,6 +18,7 @@ import type { RecordKind, RecordWriteOptions } from "#tools/records/store";
 import type { Directory } from "#types";
 import type {
   AgentFileFailure,
+  Guide,
   InstructionInputs,
   SourceOption,
 } from "#workflows/commands/types";
@@ -113,6 +114,16 @@ export interface CommandProject extends BriefHost {
   hintInstructions(options: {
     readonly base?: string;
   }): Promise<readonly InstructionHint[]>;
+  /**
+   * The guides reaching the project, by name.
+   */
+  listGuides(): Promise<readonly Guide[]>;
+  /**
+   * The guide `name` reaching the project.
+   *
+   * @throws {Error} None has that name, naming those that exist.
+   */
+  findGuide(name: string): Promise<Guide>;
   /**
    * What each preferred runtime stating its loads loads, by its name.
    */

@@ -8,6 +8,7 @@ import {
 import { createAgents } from "#bin/metalbrain/agents";
 import { createBacklog } from "#bin/metalbrain/backlog";
 import { createGithub } from "#bin/metalbrain/github";
+import { createGuide } from "#bin/metalbrain/guide";
 import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { createPlanning } from "#bin/metalbrain/planning";
 import { createScratch } from "#bin/metalbrain/scratch";
@@ -48,6 +49,7 @@ export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
     createPlanning(host),
     createGithub(host),
     createBacklog(host),
+    createGuide(host),
     createScratch(host),
     ...logKinds.map((kind) => {
       return defineLogGroup(host, kind);

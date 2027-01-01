@@ -68,7 +68,7 @@ function configure(options: string) {
 
 function state(stated: readonly object[]) {
   return configure(
-    `instructions: { texts: "agents-texts", version: "2.1", entries: ${JSON.stringify(stated)} }`,
+    `instructions: { texts: "agents-texts", version: "2.2", entries: ${JSON.stringify(stated)} }`,
   );
 }
 
@@ -253,7 +253,7 @@ describe("the instructions a project states", () => {
         },
       }),
       "agents.js": `export default ${JSON.stringify({
-        instructions: { version: "2.1", entries: [define("agent", "painter")] },
+        instructions: { version: "2.2", entries: [define("agent", "painter")] },
       })};`,
       "metalbrain/agents/painter.md": "Paint.\n",
     });

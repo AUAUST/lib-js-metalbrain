@@ -133,7 +133,16 @@ export const builtInInstructions = freeze([
     description: "Implement changes with clear ownership and boundaries.",
     category: "workflow",
     default: true,
-    body: { text: "sections/implementation" },
+    body: {
+      text: "sections/implementation",
+      slots: {
+        guides: {
+          kind: "fact",
+          package: metalbrainPackage,
+          name: "guides",
+        },
+      },
+    },
   },
   {
     kind: "rule",

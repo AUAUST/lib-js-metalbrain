@@ -66,6 +66,10 @@ export const metalbrainFacts = freeze({
     holds: "texts",
     isOptional: true,
   },
+  "guides": {
+    holds: "texts",
+    isOptional: true,
+  },
   "word-caps": {
     holds: "text",
     args: wordCapKinds,

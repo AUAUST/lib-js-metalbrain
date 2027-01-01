@@ -4,6 +4,7 @@ export type * from "#workflows/commands/types/AgentFileCheck.ts";
 export type * from "#workflows/commands/types/AgentFileFailure.ts";
 export type * from "#workflows/commands/types/AgentFilePart.ts";
 export type * from "#workflows/commands/types/AgentFileReport.ts";
+export type * from "#workflows/commands/types/Guide.ts";
 export type * from "#workflows/commands/types/InstructionInputs.ts";
 export type * from "#workflows/commands/types/ProjectFinding.ts";
 export type * from "#workflows/commands/types/RegisteredRepositories.ts";

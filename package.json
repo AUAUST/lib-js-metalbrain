@@ -42,6 +42,7 @@
     "#bin/metalbrain/executable": "./bin/metalbrain/executable.ts",
     "#bin/metalbrain/github": "./bin/metalbrain/github/index.ts",
     "#bin/metalbrain/github/labels": "./bin/metalbrain/github/labels/index.ts",
+    "#bin/metalbrain/guide": "./bin/metalbrain/guide/index.ts",
     "#bin/metalbrain/hook": "./bin/metalbrain/hook/index.ts",
     "#bin/metalbrain/hook/claude": "./bin/metalbrain/hook/claude/index.ts",
     "#bin/metalbrain/logs": "./bin/metalbrain/logs/index.ts",

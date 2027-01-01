@@ -59,6 +59,10 @@ export function createDocumentHost(
     return entry.kind === "agent" ? { entry, active } : undefined;
   });
 
+  const guides = filterMap(instructions, ({ entry, active }) => {
+    return active && entry.kind === "guide" ? entry.name : undefined;
+  });
+
   function locate(text: string) {
     const directory = skill === undefined
       ? mainSharedDirectory
@@ -144,6 +148,7 @@ export function createDocumentHost(
       return readFact(fact, {
         profile,
         agents,
+        guides,
         renderAgentLimits,
       });
     },

@@ -7,13 +7,14 @@ paths:
 
 ```
 bin/  The `metalbrain` CLI: a Node program published with the package and run in the user's project, each command thin over `src` domains.  (global roles: tsconfig.json tsconfig.*.json executable.ts *.ts)
-└─ metalbrain{agents{rules skills} backlog github{labels} hook{claude} logs planning{issue walk} scratch}  Metalbrain agent commands: agent integration, dispatch and runs, issue planning, GitHub metadata, the shared backlog, the agent logs, ranked search across record kinds, debt markers, scratch copies, and the hooks the runtimes run directly from their settings.
+└─ metalbrain{agents{rules skills} backlog github{labels} guide hook{claude} logs planning{issue walk} scratch}  Metalbrain agent commands: agent integration, dispatch and runs, issue planning, GitHub metadata, the shared backlog, the agent logs, ranked search across record kinds, debt markers, scratch copies, and the hooks the runtimes run directly from their settings.
    ├─ agents{rules skills}  Agent lifecycle and instruction commands.
    │  ├─ rules  Install shared agent rules.
    │  └─ skills  Install shared agent skills.
    ├─ backlog  Create, find, update, tap, merge, move and close backlog categories and entries and relocate their sites through the backlog file schema.
    ├─ github{labels}  Snapshot GitHub metadata and sync the current repository's labels.
    │  └─ labels  Sync the current repository's labels with the config.
+   ├─ guide  List the guides reaching a project and print one.
    ├─ hook{claude}  Agent runtime hook commands of metalbrain.
    │  └─ claude  Claude hook events of metalbrain.
    ├─ logs  Add, find, update, tap, merge, close and count the entries of one log record kind; registered once per kind, under the kind's name.

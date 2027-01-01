@@ -228,6 +228,7 @@ export const instructionDirectories = freeze({
   rule: "rules",
   skill: "skills",
   agent: "agents",
+  guide: "guides",
 } as const satisfies Record<InstructionKind, string>);
 
 /**

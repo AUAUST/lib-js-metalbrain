@@ -1,6 +1,7 @@
 import type {
   AgentEntry,
   FragmentRenderer,
+  GuideEntry,
   InstructionEntry,
 } from "#instructions/ports";
 import type {
@@ -9,7 +10,7 @@ import type {
   RegisteredInstruction,
 } from "#instructions/types";
 
-type TemplateEntry = Exclude<InstructionEntry, AgentEntry>;
+type TemplateEntry = Exclude<InstructionEntry, AgentEntry | GuideEntry>;
 
 function isKind<Kind extends TemplateEntry["kind"]>(kind: Kind) {
   return (
@@ -22,10 +23,10 @@ function isKind<Kind extends TemplateEntry["kind"]>(kind: Kind) {
 }
 
 /**
- * The active registry entries of a kind but agents, in registry order, each with
- * its title, description and text, and its body once a renderer is given, empty
- * without one. `conditional` marks an entry a host contributed or the condition
- * of one written with markers gates.
+ * The active registry entries of an installed kind but agents, in registry order,
+ * each with its title, description and text, and its body once a renderer is
+ * given, empty without one. `conditional` marks an entry a host contributed or
+ * the condition of one written with markers gates.
  *
  * @throws {Error} A body's frontmatter holds more than its title and description.
  */

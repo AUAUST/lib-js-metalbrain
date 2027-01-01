@@ -84,7 +84,10 @@ export async function findReadingViolations({
 
     registered.add(path);
 
-    if (entry.kind !== "agent" || entry.body === undefined) {
+    if (
+      entry.kind !== "guide" &&
+      (entry.kind !== "agent" || entry.body === undefined)
+    ) {
       reading.add(path);
     }
 

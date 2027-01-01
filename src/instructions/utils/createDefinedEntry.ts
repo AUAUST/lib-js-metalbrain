@@ -39,6 +39,7 @@ export function createDefinedEntry(
         : (readFact(path, {
             profile,
             agents: [],
+            guides: [],
             renderAgentLimits: refuseTable,
           }) ?? []);
     });

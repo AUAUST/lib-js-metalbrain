@@ -2,6 +2,7 @@ import { join } from "node:path";
 
 import { statsDirectory } from "#hooks/constants";
 import { createBriefHost } from "#workflows/commands/adapters/createBriefHost.ts";
+import { createGuideReader } from "#workflows/commands/adapters/createGuideReader.ts";
 import { agentFileParts } from "#workflows/commands/constants";
 import type { CommandProject, ProjectSource } from "#workflows/commands/ports";
 
@@ -19,6 +20,7 @@ export function createCommandProject(source: ProjectSource): CommandProject {
 
   return {
     ...createBriefHost(source, root),
+    ...createGuideReader(source),
     root,
     filesystem,
     async settle() {

@@ -71,6 +71,7 @@ function createHost(
             active: name === "worker",
           };
         }),
+        guides: [],
         renderAgentLimits: (agents) => agents.map(({ name }) => name).join(),
       });
     },

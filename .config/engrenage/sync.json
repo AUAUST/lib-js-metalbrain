@@ -9,6 +9,7 @@
     "#bin/metalbrain/executable",
     "#bin/metalbrain/github",
     "#bin/metalbrain/github/labels",
+    "#bin/metalbrain/guide",
     "#bin/metalbrain/hook",
     "#bin/metalbrain/hook/claude",
     "#bin/metalbrain/logs",

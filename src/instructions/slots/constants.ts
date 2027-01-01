@@ -219,12 +219,13 @@ const documentPart: GenericSchema<unknown, DocumentPart> = variant("kind", [
   }),
 ]);
 
-const definition = {
-  ...described,
+const texts = {
   title: string(),
   description: string(),
   body: instructionDocument,
 };
+
+const definition = { ...described, ...texts };
 
 const instructionDefinition: GenericSchema<
   unknown,
@@ -257,6 +258,11 @@ const instructionDefinition: GenericSchema<
     kind: literal("agent"),
     body: instructionDocument,
   } satisfies EntryFields<DefinitionOf<"agent">>),
+  object({
+    ...texts,
+    name: string(),
+    kind: literal("guide"),
+  } satisfies EntryFields<DefinitionOf<"guide">>),
 ]);
 
 const documentDefinition: GenericSchema<unknown, DocumentDefinition> = object({
@@ -329,7 +335,7 @@ export const instructionContribution: StandardSchemaV1<
 /**
  * Version of the instruction contract that definitions are written in.
  */
-export const instructionVersion = "2.1";
+export const instructionVersion = "2.2";
 
 /**
  * The `agents.instructions` slot, for any extension opening it to state as is,

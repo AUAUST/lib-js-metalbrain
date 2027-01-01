@@ -395,7 +395,7 @@ test("what needs no project is given as plain data", async () => {
   const slots = await getContributionSlots();
 
   expect(slots["agents.instructions"]).toMatchObject({
-    version: "2.1",
+    version: "2.2",
     package: { name: "@auaust/metalbrain" },
   });
 

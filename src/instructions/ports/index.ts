@@ -5,6 +5,7 @@ export type * from "#instructions/ports/AgentRuleGenerator.ts";
 export type * from "#instructions/ports/DirectoryDescription.ts";
 export type * from "#instructions/ports/FragmentRenderer.ts";
 export type * from "#instructions/ports/GeneratedRule.ts";
+export type * from "#instructions/ports/GuideEntry.ts";
 export type * from "#instructions/ports/InstructionEntry.ts";
 export type * from "#instructions/ports/InstructionFormatter.ts";
 export type * from "#instructions/ports/InstructionMetadata.ts";

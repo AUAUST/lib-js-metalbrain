@@ -583,3 +583,8 @@ entries:
     tried: allowed_domains api.github.com
     stopped: Node resolves DNS itself, ENOTFOUND; worked outside the sandbox
     created: 2027-01-01T18:44:46Z
+  - id: FR-6fed85
+    subject: installed metalbrain release refuses a new instruction kind in this repository's own config
+    tried: stating the repository's guide in .config/metalbrain.ts at version 2.2
+    stopped: sync, gate and pnpm metalbrain read the config through 0.6.5, which refuses the project's entry rather than leaving it out
+    created: 2027-01-01T19:32:23Z

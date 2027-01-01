@@ -1,7 +1,7 @@
 import { findInstalledManifest, type ExportLocator } from "#foundation/data";
 import { collectContributors, findContributorViolations } from "#instructions";
+import { createOwnContributors } from "#workflows/commands/operations/createOwnContributors.ts";
 import { readTextPackage } from "#workflows/commands/operations/readTextPackage.ts";
-import { createPlanningContributor } from "#workflows/commands/utils/createPlanningContributor.ts";
 import type { Directory, PackageName } from "#types";
 
 /**
@@ -35,7 +35,7 @@ export async function findContributionViolations({
   });
 
   const registry = await collectContributors(
-    [createPlanningContributor(textPackage, true)],
+    createOwnContributors(textPackage, { planning: true }),
     {
       root,
       source: `the check of ${name}`,

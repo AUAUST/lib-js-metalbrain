@@ -87,6 +87,8 @@ test("renders with metalbrain's own names and directives alone without a host's"
   expect([...fragments.extensions]).toEqual([
     "@auaust/metalbrain",
     "@auaust/metalbrain/claude",
+    "@auaust/metalbrain/records",
+    "@auaust/metalbrain/git",
   ]);
 
   expect((await loadLoadPlans(source)).has("claude")).toBe(true);

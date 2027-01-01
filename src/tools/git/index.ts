@@ -1,3 +1,4 @@
+export { gitDocuments, gitInstructions } from "#tools/git/agents";
 export { findCheckout, resolveMainWorktree } from "#tools/git/worktrees";
 
 // @barrel operations

@@ -28,6 +28,7 @@ taps:
   - {id: FR-749c7f, at: 2026-12-29T18:08:07Z, note: "configExtensions.test.src.ts too, at load 73, 2026-12-29"}
   - {id: FR-3a17f1, at: 2026-12-30T12:44:59Z, note: changelog and settings read whole in one call}
   - {id: FR-749c7f, at: 2026-12-30T14:50:51Z, note: 'configExtensions "stays as it is while unread" too: 5.06 s in the worktree gate, 2.7 s alone; given workflowTimeout'}
+  - {id: FR-615fbe, at: 2027-01-01T17:41:50Z, note: "issue check chained after git commands in one call, same failure"}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls
@@ -539,3 +540,13 @@ entries:
     tried: reading a GitHub issue with api.github.com allowed
     stopped: getaddrinfo ENOTFOUND; NODE_USE_ENV_PROXY=1 in front of pnpm metalbrain made it work
     created: 2026-12-30T14:42:31Z
+  - id: FR-630e6f
+    subject: planning issue read offline in the sandbox
+    tried: "reading #40 once its cached copy had expired"
+    stopped: getaddrinfo ENOTFOUND api.github.com; left the issue unread
+    created: 2027-01-01T17:39:22Z
+  - id: FR-4b56c5
+    subject: sync cannot add the import path of a new subpath its own hosting entry loads
+    tried: engrenage sync after adding tools/git/agents
+    stopped: hand-added the package.json imports line, then sync
+    created: 2027-01-01T17:51:03Z

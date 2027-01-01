@@ -70,27 +70,6 @@ export const builtInInstructions = freeze([
     default: true,
   },
   {
-    kind: "section",
-    name: "backlog",
-    category: "workflow",
-  },
-  {
-    kind: "rule",
-    name: "git",
-    category: "workflow",
-    default: true,
-    readings: {
-      "rules/issue-drafts": "condition",
-    },
-  },
-  {
-    kind: "rule",
-    name: "word-caps",
-    category: "workflow",
-    default: true,
-    paths: [".ai/issues/**", ".ai/backlog/**"],
-  },
-  {
     kind: "rule",
     name: "issues",
     category: "workflow",
@@ -99,38 +78,6 @@ export const builtInInstructions = freeze([
     readings: {
       "rules/issue-drafts": "condition",
     },
-  },
-  {
-    kind: "rule",
-    name: "backlog",
-    category: "workflow",
-    paths: [".ai/backlog/*.yml"],
-  },
-  {
-    kind: "rule",
-    name: "agent-records",
-    category: "workflow",
-    default: true,
-    readings: {
-      "rules/debt": "condition",
-    },
-  },
-  {
-    kind: "rule",
-    name: "debt",
-    category: "workflow",
-    default: true,
-    paths: ({ codeFiles }) => codeFiles,
-  },
-  {
-    kind: "rule",
-    name: "attribution",
-    category: "workflow",
-  },
-  {
-    kind: "rule",
-    name: "no-attribution",
-    category: "workflow",
   },
   {
     kind: "rule",

@@ -54,11 +54,6 @@ export const builtInDocuments: readonly (DocumentDefinition & {
   },
   {
     kind: "document",
-    name: "foreign-checkouts",
-    text: "shared/foreign-checkouts",
-  },
-  {
-    kind: "document",
     name: "handoffs",
     text: "shared/handoffs",
   },
@@ -69,11 +64,6 @@ export const builtInDocuments: readonly (DocumentDefinition & {
   },
   {
     kind: "document",
-    name: "issue-tree",
-    text: "shared/issue-tree",
-  },
-  {
-    kind: "document",
     name: "request-analysis",
     text: "shared/request-analysis",
   },
@@ -81,10 +71,5 @@ export const builtInDocuments: readonly (DocumentDefinition & {
     kind: "document",
     name: "review",
     text: "shared/review",
-  },
-  {
-    kind: "document",
-    name: "worktree-dispatch",
-    text: "shared/worktree-dispatch",
   },
 ]);

@@ -1,5 +1,3 @@
-import { map } from "@auaust/toolkit/array";
-
 import {
   contributionSlots,
   instructionVersion,
@@ -7,11 +5,13 @@ import {
   type Contributor,
 } from "#instructions";
 import {
+  planningDocuments,
   planningInstructions,
   planningSheetRule,
 } from "#tools/planning/agents/constants";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
 import { planningFeature } from "#workflows/commands/constants";
+import { listInstructionEntries } from "#workflows/commands/utils/listInstructionEntries.ts";
 import type { MetalbrainPackage } from "#project/profile";
 
 /**
@@ -42,13 +42,10 @@ export function createPlanningContributor(
     contributes: {
       "agents.instructions": {
         version: instructionVersion,
-        entries: map(planningInstructions, (entry) => {
-          return {
-            kind: entry.kind,
-            name: entry.name,
-            former: entry,
-          };
-        }),
+        entries: listInstructionEntries(
+          planningInstructions,
+          planningDocuments,
+        ),
       },
       "agents.rules": {
         version: ruleVersion,

@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { InstructionEntry } from "#instructions";
+import type { DocumentDefinition, InstructionEntry } from "#instructions";
 
 /**
  * Name of the generated planning sheet rule and of the filler rendering it.
@@ -116,3 +116,14 @@ export const planningInstructions = freeze([
     },
   },
 ] as const satisfies readonly InstructionEntry[]);
+
+/**
+ * The shared texts planning publishes.
+ */
+export const planningDocuments: readonly DocumentDefinition[] = freeze([
+  {
+    kind: "document",
+    name: "issue-tree",
+    text: "shared/issue-tree",
+  },
+]);

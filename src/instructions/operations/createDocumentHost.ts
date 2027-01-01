@@ -132,7 +132,11 @@ export function createDocumentHost(
           continue;
         }
 
-        if (hasMarkers && "source" in read && document.text in readings) {
+        if (
+          "source" in read &&
+          readPackageName(reader) === reference.package &&
+          document.text in readings
+        ) {
           return true;
         }
 

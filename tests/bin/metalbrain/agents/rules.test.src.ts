@@ -96,16 +96,13 @@ describe("agents rules", () => {
 
     expect(multiselect).toHaveBeenCalledWith(
       expect.objectContaining({
-        initialValues: ["git", "word-caps", "issues", "agent-records", "debt"],
+        initialValues: ["issues", "word-caps", "agent-records", "debt", "git"],
         options: [
           expect.objectContaining({
-            value: "git",
+            value: "issues",
           }),
           expect.objectContaining({
             value: "word-caps",
-          }),
-          expect.objectContaining({
-            value: "issues",
           }),
           expect.objectContaining({
             value: "backlog",
@@ -115,6 +112,9 @@ describe("agents rules", () => {
           }),
           expect.objectContaining({
             value: "debt",
+          }),
+          expect.objectContaining({
+            value: "git",
           }),
         ],
       }),

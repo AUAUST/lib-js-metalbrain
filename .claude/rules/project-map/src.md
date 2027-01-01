@@ -38,7 +38,8 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  └─ workspace  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ├─ runtimes  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 ├─ tools/  #tools/…  git < github < *  [isolated]  What agents work with, each tool usable without the others but Git, and answering the events of an agent's run.
-│  ├─ git{worktrees}  What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts; its worktrees part, apart from the rest, locates checkouts.
+│  ├─ git{agents worktrees}  What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts; its worktrees part, apart from the rest, locates checkouts.
+│  │  ├─ agents  What Git gives agents: the instruction entries on commits and attribution, and the texts on working across checkouts and worktrees.
 │  │  └─ worktrees  Where a checkout and its main worktree are, read from Git's files without running it, loading only Node builtins and the file helpers needing nothing else, as every hook asks it.
 │  ├─ github  The GitHub repositories a project works with, whether or not work is planned in them: the options stating them, their owners and labels, access to GitHub's API, the committed snapshot and the label sync.
 │  ├─ planning/  options < host < contract < reads < writes < drafts < agents  Work planned as GitHub issues: the options stating it, the issues read, checked, written and drafted, and what planning gives the agents working on them.
@@ -50,6 +51,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
 │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  ├─ records/  store < * < kinds  What agents record in the project: its backlog, their logs and the debt marked in code.
+│  │  ├─ agents  What records give agents: the instruction entries on the backlog, the agent logs and debt markers.
 │  │  ├─ backlog  The backlog record kind: its declaration, its categories and how its entries list.
 │  │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.

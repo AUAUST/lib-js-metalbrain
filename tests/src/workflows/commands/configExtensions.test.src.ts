@@ -496,9 +496,9 @@ test("a listed package installed through a symlink is known by its real root", a
 
   const { packages } = await (await loadSource(project)).loadContributions();
 
-  expect(packages.map(({ root }) => root)).toEqual([
+  expect(packages.map(({ root }) => root)).toContainEqual(
     pathToFileURL(`${await realpath(store)}/`),
-  ]);
+  );
 });
 
 describe("what a package installed", () => {

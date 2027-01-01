@@ -1,0 +1,5 @@
+---
+"@auaust/metalbrain": patch
+---
+
+- Add the contributors `@auaust/metalbrain/records` and `@auaust/metalbrain/git`, holding the instructions on records and on Git, which `listContributors` of `hosting/v1` now lists, so that a host tool can offer or decline them

@@ -442,6 +442,8 @@ test("a host's own choices decline a contributor of metalbrain's, or one of its 
   }
 
   expect(contributors.map(({ name }) => name)).toEqual([
+    "@auaust/metalbrain/records",
+    "@auaust/metalbrain/git",
     "@auaust/metalbrain/planning",
     "@auaust/metalbrain/github",
   ]);

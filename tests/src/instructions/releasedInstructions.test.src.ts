@@ -10,7 +10,12 @@ import {
 } from "#instructions/builtins";
 import { readInstructionNames } from "#tests/helpers/readInstructionNames.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { planningInstructions } from "#tools/planning/agents/constants";
+import { gitDocuments, gitInstructions } from "#tools/git/agents/constants";
+import {
+  planningDocuments,
+  planningInstructions,
+} from "#tools/planning/agents/constants";
+import { recordInstructions } from "#tools/records/agents/constants";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 
@@ -22,7 +27,11 @@ interface NamedInstruction {
 
 const instructions: readonly NamedInstruction[] = [
   ...builtInInstructions,
+  ...recordInstructions,
+  ...gitInstructions,
+  ...gitDocuments,
   ...planningInstructions,
+  ...planningDocuments,
   ...builtInDocuments,
 ];
 

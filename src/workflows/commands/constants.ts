@@ -55,6 +55,16 @@ export const claudeFeature = "@auaust/metalbrain/claude";
 export const planningFeature = "@auaust/metalbrain/planning";
 
 /**
+ * Name of what metalbrain's records contribute.
+ */
+export const recordsFeature = "@auaust/metalbrain/records";
+
+/**
+ * Name of what metalbrain's Git tooling contributes.
+ */
+export const gitFeature = "@auaust/metalbrain/git";
+
+/**
  * Name `extensions` choose the sites of metalbrain's GitHub tooling by.
  */
 export const githubFeature = "@auaust/metalbrain/github";

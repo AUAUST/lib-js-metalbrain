@@ -1,5 +1,34 @@
 # @auaust/metalbrain
 
+## 0.7.0
+
+### Minor Changes
+
+- Change! the package check and a project's sync to refuse its own instructions whose title holds over 8 words, or whose description holds over 100 for a skill or an agent, 30 for any other (eb4255c77)
+  - Migrate: shorten each title and description the check names
+
+### Patch Changes
+
+- Change the shape skill to have workers, debuggers and reviewers commit their own finished work once the worktree gate passes, closing its issues; the session reviews it committed, and nothing is pushed until its findings are settled (8d9cdc80e)
+- Change the depop skill to have reviewers commit their own fixes too (8d9cdc80e)
+- Change the `missing` log to take each means the work needs that an agent scripts for one use, works out or around as none exists, or reaches only outside the sandbox; what it takes no longer goes to `friction` too (8d9cdc80e)
+- Change the shared instructions to state that each brief dispatching an agent the project defines names its thoroughness level, which the dispatch hook already requires (8d9cdc80e)
+- Add guides, entries of kind `guide` in version `2.2` of `agents.instructions`, by which a package or a project explains a recurring operation; sync installs none (f52521845)
+- Add `metalbrain guide`, listing the guides reaching the project, each with when it helps, or printing the one named (f52521845)
+- Add a line to the Implementation section pointing to that command, only in projects some guide reaches (f52521845)
+- Change the instruction-writing skill to say when advice goes in a guide and what a guide holds (f52521845)
+- Change the Instruction maintenance section to hold guides to the user's consent and the writer, as any agent instruction (f52521845)
+- Add `checkRecords` to `hosting/v1`, checking a project's agent records alone without loading its instructions (4ca18eb30)
+- Add `recordsCheckOnly` to each file `listFiles` answers, telling whether that check alone covers a change to it, and list the scratchpad (4ca18eb30)
+- Change `checkProject` to report a backlog index that is unparsable or no longer matches its categories, as `checkRecords` does (4ca18eb30)
+- Fix `scratch list` and the `scratch remove` preview counting `1 entries` (799305dae)
+- Fix sync failing on a shared file installed beside a skill whose text holds `@shared-file` or `@skill-file` (b6751e8e2)
+- Add the contributors `@auaust/metalbrain/records` and `@auaust/metalbrain/git`, holding the instructions on records and on Git, which `listContributors` of `hosting/v1` now lists, so that a host tool can offer or decline them (fbd93a229)
+- Change the rule `debt` to load once a file is read, rather than at start, in projects stating no `codeFiles` (fbd93a229)
+- Remove the rule `debt` from projects whose `codeFiles` is an empty list: a sync deletes it, and the rule `agent-records` cites it only where it is installed (fbd93a229)
+- Change the documents installed beside a defined skill to keep the reference of their own package and path, instead of one named after the skill (fbd93a229)
+- Fix the dispatch hook refusing a brief without a `Thoroughness:` line to an agent the project does not define, such as one built into Claude Code (82739302b)
+
 ## 0.6.7
 
 ### Patch Changes

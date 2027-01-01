@@ -38,9 +38,23 @@ const ceilings = [
     guard,
     {
       tool_name: "Agent",
-      tool_input: { subagent_type: "x", prompt: "Sail" },
+      tool_input: {
+        subagent_type: "x",
+        prompt: "Sail\n\nThoroughness: scoped",
+      },
     },
     402,
+    1850,
+    [],
+  ],
+  [
+    "guardToolUse, dispatching with no thoroughness level",
+    guard,
+    {
+      tool_name: "Agent",
+      tool_input: { subagent_type: "x", prompt: "Sail" },
+    },
+    408,
     1850,
     [],
   ],

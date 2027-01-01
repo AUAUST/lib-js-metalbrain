@@ -1,5 +1,4 @@
 import { findBriefLevel, thoroughnessLevels } from "#hooks";
-import { getAgentDefinitions } from "#runtimes/operations/getAgentDefinitions.ts";
 import type { InstructionRegistry } from "#instructions";
 
 /**
@@ -15,7 +14,12 @@ export async function checkBriefLevel(
     return;
   }
 
-  const definitions = getAgentDefinitions(await loadInstructions());
+  const [{ getAgentDefinitions }, instructions] = await Promise.all([
+    import("#runtimes/operations/getAgentDefinitions.ts"),
+    loadInstructions(),
+  ]);
+
+  const definitions = getAgentDefinitions(instructions);
 
   return definitions.some(({ entry }) => entry.name === role)
     ? `add a \`Thoroughness: <level>\` line to the brief, after its other \`<Name>:\` lines, naming one of: ${thoroughnessLevels.join(", ")}`

@@ -67,7 +67,7 @@ function install(
   const project = createTemporaryProject({
     "CLAUDE.md": "@AGENTS.md\n",
     "AGENTS.md": `# Agents\n\n${sections.join("\n")}`,
-    ".config/metalbrain.mjs": `export default { preferred: ["claude"], compass: "Test.", github: { planning: ${planning}, repository: "acme/site" } };`,
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], compass: "Test.", codeFiles: ["src/**/*.ts"], github: { planning: ${planning}, repository: "acme/site" } };`,
     ...record(
       listBlocks(root, "rules").map(({ name, block }) => {
         return [`.claude/rules/${name}`, block];

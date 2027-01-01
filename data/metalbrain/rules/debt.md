@@ -1,8 +1,3 @@
----
-title: Debt markers
-description: Tell debt from bugs and provisional choices in code, and mark it.
----
-
 # Debt markers
 
 Refines the agent-records rule › Debt. Code is debt, whoever dictated it, when it breaks an instruction on what code must be, however sound its pattern; falls short of what complete knowledge without limits of time, scope or instructions would write; holds only while something outside it stays true; or makes a tool accept code instead of making it right.

@@ -1,5 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import { metalbrainPackage } from "#instructions/constants";
 import type { InstructionDefinition, InstructionEntry } from "#instructions";
 
 /**
@@ -45,10 +46,23 @@ export const recordInstructions = freeze([
   {
     kind: "rule",
     name: "debt",
+    title: "Debt markers",
+    description: "Tell debt from bugs and provisional choices in code, and mark it.",
     category: "workflow",
     default: true,
-    paths: ({ codeFiles }) => codeFiles,
-    readers: { "rules/agent-records": "condition" },
+    paths: [
+      {
+        kind: "fact",
+        package: metalbrainPackage,
+        name: "code-files",
+      },
+    ],
+    readers: {
+      "rules/agent-records": "condition",
+    },
+    body: {
+      text: "rules/debt",
+    },
   },
   {
     kind: "skill",

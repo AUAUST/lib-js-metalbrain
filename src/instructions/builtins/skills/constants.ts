@@ -2,6 +2,7 @@ import { freeze } from "@auaust/toolkit/object";
 
 import {
   analysisSlots,
+  consultedDocuments,
   metalbrainPackage,
   placedDocuments,
   planningCondition,
@@ -17,25 +18,9 @@ const shapeBody = freeze({
     ...analysisSlots,
     "design": placedDocuments.design,
     "planning": planningCondition,
-    "architecture-review": {
-      kind: "read",
-      need: "condition",
-      documents: [
-        { package: metalbrainPackage, document: "architecture-review" },
-      ],
-    },
-    "dispatching": {
-      kind: "read",
-      need: "condition",
-      documents: [{ package: metalbrainPackage, document: "dispatching" }],
-    },
-    "foreign-checkouts": {
-      kind: "read",
-      need: "condition",
-      documents: [
-        { package: metalbrainPackage, document: "foreign-checkouts" },
-      ],
-    },
+    "architecture-review": consultedDocuments["architecture-review"],
+    "dispatching": consultedDocuments.dispatching,
+    "foreign-checkouts": consultedDocuments["foreign-checkouts"],
     "review": {
       kind: "read",
       need: "condition",
@@ -55,13 +40,7 @@ const shapeBody = freeze({
         {
           text: "skills/shape/drafting",
           slots: {
-            housekeeping: {
-              kind: "read",
-              need: "condition",
-              documents: [
-                { package: metalbrainPackage, document: "housekeeping" },
-              ],
-            },
+            housekeeping: consultedDocuments.housekeeping,
           },
         },
       ],
@@ -97,11 +76,7 @@ export const analysisBody = freeze({
   slots: {
     ...analysisSlots,
     design: placedDocuments.design,
-    dispatching: {
-      kind: "read",
-      need: "condition",
-      documents: [{ package: metalbrainPackage, document: "dispatching" }],
-    },
+    dispatching: consultedDocuments.dispatching,
     dispatched: placedDocuments.dispatched,
   },
 } as const satisfies InstructionDocument);
@@ -119,13 +94,7 @@ export const debuggingBody = freeze({
         {
           text: "skills/debugging/main-session",
           slots: {
-            dispatching: {
-              kind: "read",
-              need: "condition",
-              documents: [
-                { package: metalbrainPackage, document: "dispatching" },
-              ],
-            },
+            dispatching: consultedDocuments.dispatching,
           },
         },
       ],
@@ -144,11 +113,7 @@ export const implementBody = freeze({
   text: "skills/implement",
   slots: {
     "planning": planningCondition,
-    "request-analysis": {
-      kind: "read",
-      need: "always",
-      documents: [{ package: metalbrainPackage, document: "request-analysis" }],
-    },
+    "request-analysis": analysisSlots["request-analysis"],
     "design": placedDocuments.design,
     "delivery": placedDocuments.delivery,
     "dispatched": placedDocuments.dispatched,

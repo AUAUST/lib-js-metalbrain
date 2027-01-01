@@ -576,3 +576,8 @@ entries:
     tried: "planning issue check and read on #102, sandboxed session"
     stopped: getaddrinfo ENOTFOUND and a connect timeout, shown as HTTP 500; a plain rerun passed
     created: 2027-01-01T18:36:43Z
+  - id: FR-1e98b0
+    subject: planning issue read fails under the Claude Code sandbox
+    tried: allowed_domains api.github.com
+    stopped: Node resolves DNS itself, ENOTFOUND; worked outside the sandbox
+    created: 2027-01-01T18:44:46Z

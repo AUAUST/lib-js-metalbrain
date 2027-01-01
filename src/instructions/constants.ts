@@ -57,6 +57,51 @@ export const analysisSlots = freeze({
 } as const satisfies Readonly<Record<string, DocumentPart>>);
 
 /**
+ * The slots reading, on a condition, the documents several skills consult,
+ * by document.
+ */
+export const consultedDocuments = freeze({
+  "architecture-review": {
+    kind: "read",
+    need: "condition",
+    documents: [
+      { package: metalbrainPackage, document: "architecture-review" },
+    ],
+  },
+  "dispatching": {
+    kind: "read",
+    need: "condition",
+    documents: [{ package: metalbrainPackage, document: "dispatching" }],
+  },
+  "foreign-checkouts": {
+    kind: "read",
+    need: "condition",
+    documents: [{ package: metalbrainPackage, document: "foreign-checkouts" }],
+  },
+  "housekeeping": {
+    kind: "read",
+    need: "condition",
+    documents: [{ package: metalbrainPackage, document: "housekeeping" }],
+  },
+} as const satisfies Readonly<Record<string, DocumentPart>>);
+
+/**
+ * The slots of a text whose readers always dispatch agents into worktrees.
+ */
+export const dispatchSlots = freeze({
+  "dispatching": {
+    kind: "read",
+    need: "always",
+    documents: [{ package: metalbrainPackage, document: "dispatching" }],
+  },
+  "worktree-dispatch": {
+    kind: "read",
+    need: "always",
+    documents: [{ package: metalbrainPackage, document: "worktree-dispatch" }],
+  },
+} as const satisfies Readonly<Record<string, DocumentPart>>);
+
+/**
  * The slots taking the text of the documents several skills hold, by document.
  */
 export const placedDocuments = freeze({

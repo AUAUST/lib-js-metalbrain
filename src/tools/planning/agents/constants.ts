@@ -2,6 +2,8 @@ import { freeze } from "@auaust/toolkit/object";
 
 import {
   analysisSlots,
+  consultedDocuments,
+  dispatchSlots,
   metalbrainPackage,
   placedDocuments,
 } from "#instructions/constants";
@@ -53,13 +55,7 @@ const planningBody = freeze({
         },
       ],
     },
-    "architecture-review": {
-      kind: "read",
-      need: "condition",
-      documents: [
-        { package: metalbrainPackage, document: "architecture-review" },
-      ],
-    },
+    "architecture-review": consultedDocuments["architecture-review"],
     "dispatched": placedDocuments.dispatched,
   },
 } as const satisfies InstructionDocument);
@@ -67,18 +63,7 @@ const planningBody = freeze({
 const walkingBody = freeze({
   text: "skills/walking",
   slots: {
-    "dispatching": {
-      kind: "read",
-      need: "always",
-      documents: [{ package: metalbrainPackage, document: "dispatching" }],
-    },
-    "worktree-dispatch": {
-      kind: "read",
-      need: "always",
-      documents: [
-        { package: metalbrainPackage, document: "worktree-dispatch" },
-      ],
-    },
+    ...dispatchSlots,
     "stops": {
       kind: "read",
       need: "always",
@@ -96,22 +81,12 @@ const walkingBody = freeze({
         {
           text: "skills/walking/cross-repository",
           slots: {
-            "foreign-checkouts": {
-              kind: "read",
-              need: "condition",
-              documents: [
-                { package: metalbrainPackage, document: "foreign-checkouts" },
-              ],
-            },
+            "foreign-checkouts": consultedDocuments["foreign-checkouts"],
           },
         },
       ],
     },
-    "housekeeping": {
-      kind: "read",
-      need: "condition",
-      documents: [{ package: metalbrainPackage, document: "housekeeping" }],
-    },
+    "housekeeping": consultedDocuments.housekeeping,
     "agent-limits": {
       kind: "fact",
       package: metalbrainPackage,
@@ -131,13 +106,7 @@ const consultantBody = freeze({
     },
     ...analysisSlots,
     "design": placedDocuments.design,
-    "architecture-review": {
-      kind: "read",
-      need: "condition",
-      documents: [
-        { package: metalbrainPackage, document: "architecture-review" },
-      ],
-    },
+    "architecture-review": consultedDocuments["architecture-review"],
     "dispatched": placedDocuments.dispatched,
   },
 } as const satisfies InstructionDocument);

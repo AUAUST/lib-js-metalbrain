@@ -99,3 +99,8 @@ entries:
     happened: a cd into an installed package carried over, so the next pnpm call installed there
     expected: every cd inside a subshell
     created: 2026-12-30T14:42:26Z
+  - id: IL-8e9d5d
+    subject: Claim about another repository taken from an issue decision
+    happened: told the user engrenage still contributes former entries, false since its 0.37.0, and filed a backlog entry on it
+    expected: its code read before stating or building on it
+    created: 2027-01-01T18:43:38Z

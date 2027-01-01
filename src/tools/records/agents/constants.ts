@@ -1,17 +1,17 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { metalbrainPackage, planningCondition } from "#instructions/constants";
+import {
+  dispatchSlots,
+  metalbrainPackage,
+  planningCondition,
+} from "#instructions/constants";
 import type { InstructionDefinition, InstructionDocument } from "#instructions";
 
 const curationBody = freeze({
   text: "skills/curation",
   slots: {
     planning: planningCondition,
-    dispatching: {
-      kind: "read",
-      need: "always",
-      documents: [{ package: metalbrainPackage, document: "dispatching" }],
-    },
+    dispatching: dispatchSlots.dispatching,
   },
 } as const satisfies InstructionDocument);
 
@@ -19,18 +19,7 @@ const depopBody = freeze({
   text: "skills/depop",
   slots: {
     "planning": planningCondition,
-    "dispatching": {
-      kind: "read",
-      need: "always",
-      documents: [{ package: metalbrainPackage, document: "dispatching" }],
-    },
-    "worktree-dispatch": {
-      kind: "read",
-      need: "always",
-      documents: [
-        { package: metalbrainPackage, document: "worktree-dispatch" },
-      ],
-    },
+    ...dispatchSlots,
     "agent-limits": {
       kind: "fact",
       package: metalbrainPackage,

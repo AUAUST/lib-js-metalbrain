@@ -130,6 +130,7 @@ function createProject({
     Record<
       string,
       {
+        readonly version?: string;
         readonly entries: readonly object[];
         readonly texts: Readonly<Record<string, string>>;
       }
@@ -174,7 +175,10 @@ function createProject({
         return renderInstructionPackage(
           other,
           {
-            instructions: { version: "2.0", entries: contributed.entries },
+            instructions: {
+              version: contributed.version ?? "2.0",
+              entries: contributed.entries,
+            },
           },
           contributed.texts,
         );
@@ -309,6 +313,8 @@ test("a condition holds for documents installed for instructions written with ma
     };
   }
 
+  const former = "@fixtures/former";
+
   const project = createProject({
     entries: [
       ...definitions.filter(({ kind }) => kind !== "section"),
@@ -326,6 +332,22 @@ test("a condition holds for documents installed for instructions written with ma
         },
       },
     ],
+    others: {
+      [former]: {
+        version: "1.0",
+        entries: [
+          {
+            kind: "skill",
+            name: "marked",
+            category: "fixture",
+            readings: { "shared/analysis": "always" },
+          },
+        ],
+        texts: {
+          "skills/marked.md": "---\ntitle: Marked\ndescription: Marked.\n---\n\nRead\n\n<!-- @shared-file analysis.md -->\n<!-- @end -->\n",
+        },
+      },
+    },
     texts: {
       "sections/subject.md": "Has{{#handoffs}} handoffs{{/handoffs}}{{#analysis}} analysis{{/analysis}}{{#delivery}} delivery{{/delivery}}.\n",
     },
@@ -333,7 +355,7 @@ test("a condition holds for documents installed for instructions written with ma
 
   const { source, inputs } = await sync(project);
 
-  await addAgentSkills(inputs, ["analysis"]);
+  await addAgentSkills(inputs, ["marked"]);
 
   await writeInstructionFiles(source, agentFileParts);
 

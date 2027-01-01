@@ -17,3 +17,9 @@ entries:
     why: 'Consented by the user: "anytime an agent has to write a throwaway script, figure out how to fetch some API, but also now that we have it bypass the sandbox on something the project genuinely needs to achieve, it gets into the missing log"'
     owner: next writer batch
     created: 2027-01-01T17:35:33Z
+  - id: PD-f278cb
+    subject: How entries of an issue end
+    what: "agents end facts, leads, assumptions and decisions as #105 sets, and name an awaited decision by its subject, never by a question number"
+    why: numbers cited elsewhere stay true
+    owner: "#105"
+    created: 2027-01-01T18:34:30Z

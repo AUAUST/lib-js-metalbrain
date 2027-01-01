@@ -103,6 +103,38 @@ describe("loadLoadPlans", () => {
     ]);
   });
 
+  test("loads on a condition what documents a skill holds or reads name in turn", async () => {
+    const compatibility = `${engrenage}/shared/compatibility.md`;
+    const dispatching = `${engrenage}/shared/dispatching.md`;
+
+    const directory = ".claude/skills/debugging";
+
+    const loads = await plan({
+      [`${directory}/SKILL.md`]: reference(
+        `${engrenage}/skills/debugging.md`,
+        `Read \`${directory}/compatibility.md\` and \`${installedMainSession}\`.`,
+      ),
+      [installedMainSession]: reference(
+        mainSession,
+        `Read \`${directory}/dispatching.md\`.`,
+      ),
+      [`${directory}/compatibility.md`]: reference(compatibility, "One."),
+      [`${directory}/dispatching.md`]: reference(dispatching, "Two."),
+    });
+
+    expect(
+      loads.filter(({ activation, source }) => {
+        return (
+          activation.kind === "skill" &&
+          [compatibility, dispatching].includes(source)
+        );
+      }),
+    ).toMatchObject([
+      { source: compatibility, need: "condition" },
+      { source: dispatching, need: "condition" },
+    ]);
+  });
+
   test("counts a file the session and a skill always read once in the skill's total", async () => {
     const loads = await plan();
 

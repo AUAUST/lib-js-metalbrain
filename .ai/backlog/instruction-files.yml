@@ -249,12 +249,6 @@ entries:
       - src/instructions/operations/collectContributors.ts
     want: The warning names the package whose update brings the document back
     created: 2026-12-27T22:29:59Z
-  - id: BL-1d16fa
-    title: Reading loads are unverified for instructions defined in code
-    sites:
-      - src/instructions/operations/createLoadPlan.ts
-    why: No test covers a definition reading a shared document in the load plan and word caps
-    created: 2026-12-27T22:30:02Z
   - id: BL-59a226
     title: A file clash between documents stops the sync without saying what to turn off
     sites:

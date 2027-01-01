@@ -4,6 +4,7 @@ export type * from "#tools/scratch/types";
 
 // @barrel utils
 export { formatBytes } from "#tools/scratch/utils/formatBytes.ts";
+export { formatScratchContent } from "#tools/scratch/utils/formatScratchContent.ts";
 export { hasUnsavedWork } from "#tools/scratch/utils/hasUnsavedWork.ts";
 export { parseScratchCopy } from "#tools/scratch/utils/parseScratchCopy.ts";
 export { resolveScratchRecord } from "#tools/scratch/utils/resolveScratchRecord.ts";

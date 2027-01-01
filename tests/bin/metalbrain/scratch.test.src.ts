@@ -131,6 +131,19 @@ describe("metalbrain scratch", { timeout: binaryTimeout }, () => {
     expect(await runScratch("list")).toBe("No scratch copy recorded");
   });
 
+  test("counts a copy's single entry as one", async () => {
+    const { path, id } = await createCopy();
+
+    for (const name of readdirSync(path)) {
+      rmSync(join(path, name), { recursive: true });
+    }
+
+    writeFileSync(join(path, "file.txt"), "trial");
+
+    expect(await runScratch("list")).toContain(", 1 entry");
+    expect(await runScratch("remove", id)).toContain(", 1 entry,");
+  });
+
   test("fills a copy with the files Git tracks or would track, as they are on disk", async () => {
     const source = createCheckout("AUAUST/source", {
       ".gitignore": ".env\nnode_modules\n",

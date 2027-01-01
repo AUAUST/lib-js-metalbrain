@@ -5,7 +5,7 @@ import { findAgentSession } from "#runtimes";
 import { resolveMainWorktree } from "#tools/git/worktrees";
 import {
   checkScratchCopy,
-  formatBytes,
+  formatScratchContent,
   readScratchContent,
   readScratchCopies,
   type ScratchCopy,
@@ -23,9 +23,7 @@ async function describeSize(copy: ScratchCopy): Promise<string> {
     return `not its own: ${check.reason}`;
   }
 
-  const { entries, bytes } = await readScratchContent(copy.path);
-
-  return `${formatBytes(bytes)}, ${entries} entries`;
+  return formatScratchContent(await readScratchContent(copy.path));
 }
 
 export default async function (host: CommandHost): Promise<void> {

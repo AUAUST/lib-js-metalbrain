@@ -4,7 +4,7 @@ import { keys } from "@auaust/toolkit/object";
 import { findAgentSession } from "#runtimes";
 import { resolveMainWorktree } from "#tools/git/worktrees";
 import {
-  formatBytes,
+  formatScratchContent,
   hasUnsavedWork,
   previewScratchRemoval,
   removeScratchCopy,
@@ -84,7 +84,7 @@ export default async function (
 
   reporter.log(
     [
-      `${copy.path}: ${formatBytes(content.bytes)}, ${content.entries} entries, created ${copy.created}`,
+      `${copy.path}: ${formatScratchContent(content)}, created ${copy.created}`,
       ...(isUnsaved
         ? ["", "Unsaved work, lost with it:", ...listUnsaved(unsaved)]
         : []),

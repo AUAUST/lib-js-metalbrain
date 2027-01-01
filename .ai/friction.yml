@@ -615,3 +615,8 @@ entries:
     tried: committing while the coordinator added to .ai/pending.yml
     stopped: the gate refused files changed while it ran; a second run passed, 1 minute lost
     created: 2027-01-01T20:22:31Z
+  - id: FR-1cbc1b
+    subject: signed commits in the sandbox
+    tried: "git commit for #103"
+    stopped: gpg found no secret key, as the sandbox hides ~/.gnupg; the same commit passed outside the sandbox
+    created: 2027-01-01T20:37:22Z

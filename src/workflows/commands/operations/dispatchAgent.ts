@@ -37,7 +37,7 @@ export async function dispatchAgent(
   }
 
   if ("agent" in dispatch.run) {
-    // @debt checks the brief against the caller's issue contract names, while the target checkout's own config may name them differently
+    // @debt checks the brief against the caller's agents and issue contract names, while the target checkout's own config may define other agents and name the contract differently
     const reason = await checkAgentDispatch(
       createBriefHost(source, dispatch.directory),
       dispatch.run.agent,

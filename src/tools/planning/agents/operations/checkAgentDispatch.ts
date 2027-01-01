@@ -166,16 +166,21 @@ async function checkBriefedDraft(
 }
 
 /**
- * Denies a brief naming no thoroughness level, then checks each issue and local
- * draft a worker or debugger brief names on its opening lines, a debugger's among
- * several passing when ready for a worker, and denies one naming either elsewhere.
+ * Denies a brief to an agent the project defines naming no thoroughness level,
+ * then checks each issue and local draft a worker or debugger brief names on its
+ * opening lines, a debugger's among several passing when ready for a worker, and
+ * denies one naming either elsewhere.
  */
 export async function checkAgentDispatch(
   host: BriefHost,
   role: string,
   brief: string,
 ): Promise<string | undefined> {
-  const unleveled = checkBriefLevel(brief);
+  const unleveled = await checkBriefLevel(
+    () => host.loadInstructions(),
+    role,
+    brief,
+  );
 
   if (unleveled !== undefined) {
     return unleveled;

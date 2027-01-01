@@ -11,6 +11,13 @@ export function createBriefHost(
   root: Directory,
 ): BriefHost {
   return {
+    async loadInstructions() {
+      const {
+        loadInstructionRegistry,
+      } = await import("#workflows/commands/operations/loadInstructionRegistry.ts");
+
+      return loadInstructionRegistry(source);
+    },
     async loadReferences() {
       const [
         { createProjectRepositoryReader },

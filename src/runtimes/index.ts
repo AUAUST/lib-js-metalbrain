@@ -6,6 +6,7 @@ export { declareAgentOptions } from "#runtimes/config/declarers/declareAgentOpti
 export { addAgentSkills } from "#runtimes/operations/addAgentSkills.ts";
 export { checkAgentResume } from "#runtimes/operations/checkAgentResume.ts";
 export { checkAgents } from "#runtimes/operations/checkAgents.ts";
+export { checkBriefLevel } from "#runtimes/operations/checkBriefLevel.ts";
 export { checkShellTraps } from "#runtimes/operations/checkShellTraps.ts";
 export { createLoadPlans } from "#runtimes/operations/createLoadPlans.ts";
 export { createReferenceFiller } from "#runtimes/operations/createReferenceFiller.ts";
@@ -35,7 +36,6 @@ export type * from "#runtimes/types";
 
 // @barrel utils
 export { attributeAgentCommits } from "#runtimes/utils/attributeAgentCommits.ts";
-export { checkBriefLevel } from "#runtimes/utils/checkBriefLevel.ts";
 export { checkIsolatedReport } from "#runtimes/utils/checkIsolatedReport.ts";
 export { createDispatchEnvironment } from "#runtimes/utils/createDispatchEnvironment.ts";
 export { createIssueParser } from "#runtimes/utils/createIssueParser.ts";

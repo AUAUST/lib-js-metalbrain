@@ -17,3 +17,9 @@ entries:
     why: numbers cited elsewhere stay true
     owner: "#105"
     created: 2027-01-01T18:34:30Z
+  - id: PD-87e677
+    subject: depop reviewer commits its own fixes
+    what: "brief depop's reviewer with Commit: closing, as shape does, once the user consents"
+    why: "#15 covers shape only; the gate still runs twice there"
+    owner: "plan #35's end"
+    created: 2027-01-01T19:00:39Z

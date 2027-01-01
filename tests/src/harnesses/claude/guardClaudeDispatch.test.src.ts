@@ -90,7 +90,7 @@ test.each([
 );
 
 test.each([
-  ["Explore", "Find the hook."],
+  ["analyser", "Find the hook."],
   [
     "worker",
     "Issue: o/r#1\nThoroughness: deep\nQuote `Thoroughness: <level>`.",
@@ -107,6 +107,12 @@ test.each([
     expect(checkIssue).not.toHaveBeenCalled();
   },
 );
+
+test("accepts a brief naming no thoroughness level to an agent the project does not define", async () => {
+  await expect(
+    guard(checkout, "web-fetch", "Read the page."),
+  ).resolves.toBeUndefined();
+});
 
 test("accepts a first-line CRLF brief and bare requests", async () => {
   for (const [agent, prompt] of [

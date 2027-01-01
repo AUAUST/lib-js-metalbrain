@@ -416,17 +416,6 @@ entries:
     leads:
       - "`/private/tmp/pnpm-dir-locks-501` refuses sandboxed writes and likely holds that lock, seen 2026-12-30"
     created: 2026-12-30T14:42:36Z
-  - id: BL-d98053
-    title: The dispatch hook refuses briefs to agents the project does not define for lacking a Thoroughness line
-    sites:
-      - src/tools/planning/agents/operations/checkAgentDispatch.ts:178
-    why: "Built-in agents such as web-fetch and claude-code-guide neither know the line nor run the thoroughness hook: the refusal only costs a retry."
-    want: Only briefs to agents the project defines are refused without a level.
-    facts:
-      - The thoroughness hook is written into the frontmatter of generated agents only (src/harnesses/claude/adapters/claudeFrontmatter.ts:55).
-    related:
-      - BL-22f523
-    created: 2027-01-01T18:49:10Z
   - id: BL-7913e9
     title: agents hints rewrites the installed instructions with a rendering engrenage sync then finds outdated
     why: The worktree gate fails after the hints step the instruction-writing skill sets, until another sync.

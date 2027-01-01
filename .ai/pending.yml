@@ -29,3 +29,9 @@ entries:
     why: the installed 0.6.5 refuses a config stating a guide
     owner: "#39"
     created: 2027-01-01T19:35:51Z
+  - id: PD-8fccd0
+    subject: word caps for this repository own guide
+    what: with PD-b610aa, cut 30 words from the texts every agent loads, or raise the caps in word-caps.json
+    why: the pointer line to guides adds 30 words to every capped role, failing sync
+    owner: "#39"
+    created: 2027-01-01T20:08:09Z

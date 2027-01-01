@@ -62,3 +62,10 @@ entries:
     need: hooks load the navigator extension they never use, past their ceilings
     reason: the launcher would guess at arguments and hook --help would lose help
     created: 2026-12-30T14:17:03Z
+  - id: DS-27bfb1
+    subject: metalbrain linked to itself
+    need: this repository using its own unreleased features
+    reason: an unfinished edit silently turns off the guards of every session here; a failed build leaves sync and gate unable to start
+    facts:
+      - "Trial at f525218, 2027-01-01: a syntax error in source made the PreToolUse guard answer nothing, exit 0"
+    created: 2027-01-01T20:06:21Z

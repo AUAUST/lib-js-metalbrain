@@ -26,6 +26,7 @@ export type * from "#instructions/types/PublishedDocument.ts";
 export type * from "#instructions/types/ReaderFiles.ts";
 export type * from "#instructions/types/ReadNeed.ts";
 export type * from "#instructions/types/RegisteredInstruction.ts";
+export type * from "#instructions/types/SharedFile.ts";
 export type * from "#instructions/types/SkillRendering.ts";
 export type * from "#instructions/types/SupportingText.ts";
 export type * from "#instructions/types/UnreadContribution.ts";

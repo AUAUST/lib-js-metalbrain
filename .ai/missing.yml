@@ -63,3 +63,8 @@ entries:
     need: regenerating .claude/skills after an instruction change
     instead: "ran pnpm engrenage sync outside the sandbox: EPERM on .claude/skills"
     created: 2027-01-01T18:52:14Z
+  - id: MI-9d74ce
+    subject: scratch copy of a past commit
+    need: build each commit since a release to find which one broke the build
+    instead: scratch create, then git archive and a node_modules symlink per commit
+    created: 2027-01-01T20:16:26Z

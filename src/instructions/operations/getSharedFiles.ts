@@ -9,22 +9,11 @@ import { findPublishedDocument } from "#instructions/utils/findPublishedDocument
 import { listRegistryDocuments } from "#instructions/utils/listRegistryDocuments.ts";
 import type {
   InstructionRegistry,
-  InstructionText,
   PublishedDocument,
+  SharedFile,
 } from "#instructions/types";
 import type { FragmentSources } from "#project/profile";
 import type { File } from "#types";
-
-interface SharedFile {
-  readonly name: string;
-  readonly source: File;
-  readonly reference: string;
-  readonly text: InstructionText;
-  /**
-   * Names of the shared files a document reads, those its markers name aside.
-   */
-  readonly reads: readonly string[];
-}
 
 function readShared(
   source: File,

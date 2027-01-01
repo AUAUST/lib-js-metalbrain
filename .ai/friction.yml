@@ -598,3 +598,13 @@ entries:
     tried: "`pnpm engrenage sync` after a skill source edit, and `pnpm metalbrain agents hints --base`"
     stopped: EPERM opening files under .claude/skills in the command sandbox; both pass outside it
     created: 2027-01-01T19:53:57Z
+  - id: FR-abd054
+    subject: first commit in a scratch copy without Git history
+    tried: git init and a baseline commit in the copy, twice
+    stopped: the gate compared every file to no HEAD, 5 minutes lost; fetching the checkout's main into the copy gave it a base
+    created: 2027-01-01T20:06:25Z
+  - id: FR-28fea3
+    subject: core.hooksPath override refused on a git command that commits nothing
+    tried: git -c core.hooksPath=/dev/null status, needlessly
+    stopped: the guard refused the whole call; reran it without the override
+    created: 2027-01-01T20:06:55Z

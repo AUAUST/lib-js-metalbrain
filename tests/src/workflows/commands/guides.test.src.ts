@@ -118,6 +118,29 @@ test("sync installs no guide, and points to their command only where one exists"
   expect(unguided).not.toMatch(/guide/iu);
 });
 
+test("an overlong title or description stops the sync of the project stating it, never of one using its package", async () => {
+  function lengthen(name: string) {
+    return {
+      ...define(name),
+      title: "word ".repeat(9),
+      description: "word ".repeat(31),
+    };
+  }
+
+  await expect(
+    sync(createProject({ own: [lengthen("color")] })),
+  ).rejects.toThrow(
+    [
+      'guide "color": `title` holds 9 words, over 8; shorten it',
+      'guide "color": `description` holds 31 words, over 30; shorten it',
+    ].join("\n"),
+  );
+
+  await expect(
+    sync(createProject({ shipped: [lengthen("brush")] })),
+  ).resolves.toContain("`pnpm metalbrain guide`");
+});
+
 test("a guide reading a document is refused, as nothing installs it", async () => {
   const reading = define("color", {
     tone: {

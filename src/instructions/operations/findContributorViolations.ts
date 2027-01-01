@@ -1,5 +1,6 @@
-import { findDefinitionViolations } from "#instructions/form";
+import { findDefinitionViolations, listOverruns } from "#instructions/form";
 import { createDefinitionHost } from "#instructions/operations/createDefinitionHost.ts";
+import { isInstruction } from "#instructions/utils/isInstruction.ts";
 import type { collectContributors } from "#instructions/operations/collectContributors.ts";
 
 /**
@@ -23,13 +24,15 @@ export async function findContributorViolations(
   for (const { entry, extension } of registry.registered(
     "agents.instructions",
   )) {
-    if (
-      extension.name === name &&
-      entry.kind !== "fact" &&
-      !("former" in entry)
-    ) {
-      violations.push(...(await findDefinitionViolations(entry, name, host)));
+    if (extension.name !== name || entry.kind === "fact" || "former" in entry) {
+      continue;
     }
+
+    if (isInstruction(entry)) {
+      violations.push(...listOverruns(entry));
+    }
+
+    violations.push(...(await findDefinitionViolations(entry, name, host)));
   }
 
   return [...new Set(violations)];

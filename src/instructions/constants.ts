@@ -220,6 +220,23 @@ export const defaultInstructionFiles = freeze([
 export const tableCellWords = 25;
 
 /**
+ * Most words an instruction's title may hold.
+ */
+export const titleWords = 8;
+
+/**
+ * Most words an instruction's description may hold: a skill's or an agent's also
+ * carries the conditions for invoking it.
+ */
+export const descriptionWords = freeze({
+  section: 30,
+  rule: 30,
+  guide: 30,
+  skill: 100,
+  agent: 100,
+} as const satisfies Record<InstructionKind, number>);
+
+/**
  * Directory, among an origin's texts, holding the sources of each kind
  * of instruction.
  */

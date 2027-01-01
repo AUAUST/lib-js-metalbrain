@@ -5,7 +5,13 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 
 import { countWords, listTableCells } from "#foundation/markdown";
+import { collectContributors, isInstruction } from "#instructions";
+import { builtInInstructions } from "#instructions/builtins";
 import { tableCellWords } from "#instructions/constants";
+import { listOverruns } from "#instructions/form";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createOwnContributors } from "#workflows/commands/operations/createOwnContributors.ts";
+import { readTextPackage } from "#workflows/commands/operations/readTextPackage.ts";
 
 const directory = fileURLToPath(
   new URL("../../../data/metalbrain", import.meta.url),
@@ -50,4 +56,32 @@ test("no table cell of a shipped text exceeds the table cell limit", async () =>
   });
 
   expect(violations).toEqual([]);
+});
+
+test("no title or description metalbrain states exceeds its cap", async () => {
+  const { root } = createTemporaryProject();
+
+  const registry = await collectContributors(
+    createOwnContributors(await readTextPackage(), { planning: true }),
+    {
+      root,
+      source: "the test",
+      listed: [],
+      locateExport: undefined,
+    },
+  );
+
+  const contributed = registry
+    .registered("agents.instructions")
+    .map(({ entry }) => entry);
+
+  expect(contributed).not.toHaveLength(0);
+
+  const overruns = [...builtInInstructions, ...contributed].flatMap((entry) => {
+    return isInstruction(entry) && !("former" in entry)
+      ? listOverruns(entry)
+      : [];
+  });
+
+  expect(overruns).toEqual([]);
 });

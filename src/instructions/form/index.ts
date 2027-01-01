@@ -37,6 +37,7 @@ export { joinItems } from "#instructions/form/utils/joinItems.ts";
 export { joinPieces } from "#instructions/form/utils/joinPieces.ts";
 export { listDefinedTexts } from "#instructions/form/utils/listDefinedTexts.ts";
 export { listNamedDocuments } from "#instructions/form/utils/listNamedDocuments.ts";
+export { listOverruns } from "#instructions/form/utils/listOverruns.ts";
 export { listUnknownArguments } from "#instructions/form/utils/listUnknownArguments.ts";
 export { parseDocument } from "#instructions/form/utils/parseDocument.ts";
 export { readFact } from "#instructions/form/utils/readFact.ts";

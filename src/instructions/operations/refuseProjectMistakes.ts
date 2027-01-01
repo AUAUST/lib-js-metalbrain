@@ -2,7 +2,7 @@ import { isPlainObject, isString } from "@auaust/toolkit";
 import { values } from "@auaust/toolkit/object";
 
 import { projectOwner } from "#instructions/constants";
-import { findDefinitionViolations } from "#instructions/form";
+import { findDefinitionViolations, listOverruns } from "#instructions/form";
 import { createDefinitionHost } from "#instructions/operations/createDefinitionHost.ts";
 import { isInstruction } from "#instructions/utils/isInstruction.ts";
 import type { collectContributors } from "#instructions/operations/collectContributors.ts";
@@ -51,6 +51,8 @@ export async function refuseProjectMistakes(
     ) {
       continue;
     }
+
+    mistakes.push(...listOverruns(entry));
 
     const mayMissUnread = (
       (unread.size > 0 && "readers" in entry) ||

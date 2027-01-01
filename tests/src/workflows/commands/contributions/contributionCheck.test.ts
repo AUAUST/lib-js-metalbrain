@@ -202,3 +202,35 @@ test("a package's check refuses a rule's unknown reader with the closest name, t
     ),
   ]);
 });
+
+test("a package's check refuses an overlong description by its kind", async () => {
+  function describeIn(kind: string, name: string, words: number) {
+    return {
+      kind,
+      name,
+      category: "fixture",
+      ...(kind !== "agent" && { title: "Titled" }),
+      description: "word ".repeat(words),
+      body: {
+        text: "documents/method",
+        slots: {
+          detail: { kind: "value", value: "plain" },
+        },
+      },
+    };
+  }
+
+  const { root } = createPackage({}, [
+    describeIn("rule", "fitting", 30),
+    describeIn("rule", "overlong", 31),
+    describeIn("agent", "capped", 100),
+    describeIn("agent", "wordy", 101),
+  ]);
+
+  await expect(
+    findContributionViolations({ name: own, root }),
+  ).resolves.toEqual([
+    'rule "overlong": `description` holds 31 words, over 30; shorten it',
+    'agent "wordy": `description` holds 101 words, over 100; shorten it',
+  ]);
+});

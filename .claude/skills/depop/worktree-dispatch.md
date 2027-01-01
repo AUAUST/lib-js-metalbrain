@@ -27,7 +27,7 @@ The working branch: the main checkout's branch your skill commits to. An agent's
 
 ## Dropping work
 
-First hold (§Holding work) work continuing another agent's, keeping that agent's part, or committed in the main checkout with a `Closes` line, which acts even once reverted.
+First hold (§Holding work) work committed in the main checkout with a `Closes` line, which acts even once reverted, or continuing another agent's, keeping that agent's part.
 
 1. Run `pnpm metalbrain <log> list` for each agent log and the backlog in the agent's checkout, on its hold branch when held, and keep the output.
 2. Return the main checkout to the working branch as it stood before the agent:

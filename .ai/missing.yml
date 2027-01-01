@@ -1,6 +1,7 @@
 taps:
   - {id: MI-13ceab, at: 2026-12-27T14:31:41Z, note: "review of the same release: also needed assignability both ways and one run of both releases on the same configs, which found a refusal the types do not show"}
   - {id: MI-6cece0, at: 2027-01-01T18:54:16Z, note: "agents hints too: it renders into .claude/skills"}
+  - {id: MI-6cece0, at: 2027-01-01T18:59:28Z}
 entries:
   - id: MI-d974de
     subject: Transferring backlog entries to another repository with their IDs, dates and taps

@@ -2,7 +2,6 @@ export { isRecordId, parseRecordId } from "#tools/records/store/ids";
 
 // @barrel operations
 export { addRecord } from "#tools/records/store/operations/addRecord.ts";
-export { citesPaths } from "#tools/records/store/operations/citesPaths.ts";
 export { closeRecord } from "#tools/records/store/operations/closeRecord.ts";
 export { closeRecords } from "#tools/records/store/operations/closeRecords.ts";
 export { countRecords } from "#tools/records/store/operations/countRecords.ts";
@@ -57,6 +56,7 @@ export { createRelatedSchema } from "#tools/records/store/utils/createRelatedSch
 export { createWaitSchema } from "#tools/records/store/utils/createWaitSchema.ts";
 export { findNamespaceViolations } from "#tools/records/store/utils/findNamespaceViolations.ts";
 export { formatRecordDocument } from "#tools/records/store/utils/formatRecordDocument.ts";
+export { formatRecordIndex } from "#tools/records/store/utils/formatRecordIndex.ts";
 export { formatRecordTime } from "#tools/records/store/utils/formatRecordTime.ts";
 export { formatSchemaIssues } from "#tools/records/store/utils/formatSchemaIssues.ts";
 export { isCreatedIn } from "#tools/records/store/utils/isCreatedIn.ts";
@@ -70,6 +70,7 @@ export { pickRecordValues } from "#tools/records/store/utils/pickRecordValues.ts
 export { removeRecordTaps } from "#tools/records/store/utils/removeRecordTaps.ts";
 export { replaceRelatedId } from "#tools/records/store/utils/replaceRelatedId.ts";
 export { resolveRecordFile } from "#tools/records/store/utils/resolveRecordFile.ts";
+export { resolveRecordIndex } from "#tools/records/store/utils/resolveRecordIndex.ts";
 export { sortRecordEntryNode } from "#tools/records/store/utils/sortRecordEntryNode.ts";
 export { splitRecordLinks } from "#tools/records/store/utils/splitRecordLinks.ts";
 export { throwViolations } from "#tools/records/store/utils/throwViolations.ts";

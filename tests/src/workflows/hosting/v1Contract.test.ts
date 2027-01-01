@@ -209,10 +209,6 @@ interface ContributorsEntry {
  */
 interface RecordsEntry<Project> {
   checkRecords(project: Project): Promise<readonly FirstCheckFailure[]>;
-  needsRecordsCheck(
-    project: Project,
-    change: { readonly files: readonly string[] },
-  ): Promise<boolean>;
   listFiles(): Promise<
     readonly (FirstFile & { readonly recordsCheckOnly: boolean })[]
   >;

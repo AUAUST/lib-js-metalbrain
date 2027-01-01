@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { rmSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 
 import { expect, test, vi } from "vitest";
@@ -18,7 +18,6 @@ import {
   listMissingSetup,
   listReferenceFiles,
   loadLintPlugin,
-  needsRecordsCheck,
   openProject,
   reportProject,
   syncProject,
@@ -247,28 +246,37 @@ test("the records are checked alone, as the whole check does", async () => {
   expect(all.filter(({ check }) => check === "records")).toEqual(failures);
 });
 
-test("a host learns which changes call for checking the records", async () => {
-  const {
-    project,
-    files,
-  } = await openHostedProject({ preferred: ["claude"] }, citingBacklog);
+test("the records check reports a backlog index a sync would regenerate", async () => {
+  const index = ".ai/backlog/index.yml";
 
-  function needs(...changed: readonly string[]) {
-    return needsRecordsCheck(project, { files: changed });
-  }
-
-  rmSync(files.resolve("lib/cited.ts"));
-
-  expect(await needs("lib/cited.ts")).toBe(true);
-  expect(await needs("lib/held/inner.ts")).toBe(true);
-  expect(await needs(".config/metalbrain.mjs")).toBe(true);
-  expect(await needs(".ai/backlog/removed.yml")).toBe(true);
-
-  expect(await needs()).toBe(false);
-
-  expect(await needs("lib/cited.tsx", "lib/held.ts", ".ai/scratchpad.md")).toBe(
-    false,
+  const { project, files } = await openHostedProject(
+    { preferred: ["claude"] },
+    { ...citingBacklog, [index]: "checks: [" },
   );
+
+  const departure = [
+    {
+      check: "records",
+      error: expect.objectContaining({
+        message: expect.stringContaining(`${index}: departs`),
+      }),
+    },
+  ];
+
+  expect(await checkRecords(project)).toEqual(departure);
+
+  await syncProject(project);
+
+  expect(await checkRecords(project)).toEqual([]);
+
+  const category = files.read(".ai/backlog/other.yml");
+
+  writeFileSync(
+    files.resolve(".ai/backlog/other.yml"),
+    category.replace("purpose: Checks.", "purpose: Others."),
+  );
+
+  expect(await checkRecords(project)).toEqual(departure);
 });
 
 test("an unknown part to sync is refused", async () => {

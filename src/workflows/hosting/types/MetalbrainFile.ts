@@ -12,8 +12,8 @@ export interface MetalbrainFile {
    */
   readonly local: boolean;
   /**
-   * Whether no check but `checkRecords` reads its content, the lint plugin
-   * included; `false` for a local file, left unchecked.
+   * Whether `checkRecords` alone checks its content and what a sync generates
+   * from it; `false` for a local file.
    */
   readonly recordsCheckOnly: boolean;
 }

@@ -620,3 +620,8 @@ entries:
     tried: "git commit for #103"
     stopped: gpg found no secret key, as the sandbox hides ~/.gnupg; the same commit passed outside the sandbox
     created: 2027-01-01T20:37:22Z
+  - id: FR-744e56
+    subject: "`gh` and `planning issue read` failing in the Bash sandbox"
+    tried: "`gh run list` and `planning issue read 103` sandboxed; `gh` rerun outside it"
+    stopped: TLS verification fails for `gh`, name resolution for Node
+    created: 2027-01-01T21:37:47Z

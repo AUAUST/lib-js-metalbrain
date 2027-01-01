@@ -1,10 +1,6 @@
-import { stringify } from "yaml";
-
-import {
-  recordFileExtension,
-  recordIndexName,
-} from "#tools/records/store/constants";
 import { readRecordGroups } from "#tools/records/store/operations/readRecordGroups.ts";
+import { formatRecordIndex } from "#tools/records/store/utils/formatRecordIndex.ts";
+import { resolveRecordIndex } from "#tools/records/store/utils/resolveRecordIndex.ts";
 import type { Filesystem } from "#project/files";
 import type { RecordKind } from "#tools/records/store/types";
 import type { File } from "#types";
@@ -20,40 +16,15 @@ export async function writeRecordIndex(
   filesystem: Filesystem,
   kind: RecordKind,
 ): Promise<File | undefined> {
-  const { location } = kind;
+  const file = resolveRecordIndex(kind);
 
-  if (!("directory" in location)) {
+  if (file === undefined) {
     return;
   }
 
-  const file = `${location.directory}/${recordIndexName}${recordFileExtension}` satisfies File;
-
   const groups = await readRecordGroups(filesystem, kind);
 
-  const index = Object.fromEntries(
-    groups.map((group) => {
-      if (group.kind === "invalid") {
-        return [group.name, { entries: [] }];
-      }
-
-      const ids = group.entries.flatMap(({ loose }) => {
-        return loose.id ?? [];
-      });
-
-      return [
-        group.name,
-        {
-          purpose: group.purpose,
-          entries: ids,
-        },
-      ];
-    }),
-  );
-
-  await filesystem.write(
-    file,
-    `# Generated from the ${kind.name} files by every ${kind.name} write. Do not edit.\n${stringify(index, { lineWidth: 0 })}`,
-  );
+  await filesystem.write(file, formatRecordIndex(kind, groups));
 
   return file;
 }

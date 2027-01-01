@@ -223,7 +223,6 @@ export async function createConfigSource(
 
   return {
     root,
-    configFile,
     filesystem,
     reporter,
     syncCommand: "metalbrain sync",

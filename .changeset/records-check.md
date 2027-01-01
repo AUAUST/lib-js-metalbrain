@@ -3,5 +3,5 @@
 ---
 
 - Add `checkRecords` to `hosting/v1`, checking a project's agent records alone without loading its instructions
-- Add `needsRecordsCheck` to `hosting/v1`, telling whether a change to given files calls for that check
-- Add `recordsCheckOnly` to each file `listFiles` answers, telling whether no check but that one reads it, and list the scratchpad
+- Add `recordsCheckOnly` to each file `listFiles` answers, telling whether that check alone covers a change to it, and list the scratchpad
+- Change `checkProject` to report a backlog index that is unparsable or no longer matches its categories, as `checkRecords` does

@@ -13,7 +13,6 @@ export {
   listMissingSetup,
   listReferenceFiles,
   loadLintPlugin,
-  needsRecordsCheck,
   openProject,
   reportProject,
   syncProject,

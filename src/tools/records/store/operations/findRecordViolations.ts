@@ -1,6 +1,8 @@
 import { findRecordEntryViolations } from "#tools/records/store/operations/findRecordEntryViolations.ts";
 import { readRecordGroups } from "#tools/records/store/operations/readRecordGroups.ts";
+import { formatRecordIndex } from "#tools/records/store/utils/formatRecordIndex.ts";
 import { formatSchemaIssues } from "#tools/records/store/utils/formatSchemaIssues.ts";
+import { resolveRecordIndex } from "#tools/records/store/utils/resolveRecordIndex.ts";
 import type { Filesystem } from "#project/files";
 import type {
   RecordGroup,
@@ -38,10 +40,36 @@ function listDanglingRelations(
 }
 
 /**
- * Each departure of the group files of `kind` from its schema: an unparsable
- * file, a group key or value of the wrong form, an ID another entry holds, a tap
- * naming no entry of its group, a relation naming no entry, and each departure
- * `findRecordEntryViolations` finds in an entry.
+ * The departure of the index of `kind` from what `groups` generate, an unparsable
+ * one included; none while it is missing, as a sync leaves it, or a group is
+ * invalid, as its content cannot be told.
+ */
+async function findIndexViolations(
+  filesystem: Filesystem,
+  kind: RecordKind,
+  groups: readonly RecordGroup[],
+): Promise<string[]> {
+  const file = resolveRecordIndex(kind);
+
+  if (file === undefined || groups.some((group) => group.kind === "invalid")) {
+    return [];
+  }
+
+  const content = await filesystem.read(file);
+
+  if (content === undefined || content === formatRecordIndex(kind, groups)) {
+    return [];
+  }
+
+  return [
+    `${file}: departs from the ${kind.name} files it is generated from; every ${kind.name} write and the project sync regenerate it`,
+  ];
+}
+
+/**
+ * Each departure of the group files of `kind` from its schema, those
+ * `findRecordEntryViolations` finds in an entry included: an ID another entry
+ * holds, a tap or relation naming no entry, and an index out of date.
  */
 export async function findRecordViolations(
   filesystem: Filesystem,
@@ -104,5 +132,9 @@ export async function findRecordViolations(
     }
   }
 
-  return [...violations, ...listDanglingRelations(kind, groups, owners)];
+  return [
+    ...violations,
+    ...listDanglingRelations(kind, groups, owners),
+    ...(await findIndexViolations(filesystem, kind, groups)),
+  ];
 }

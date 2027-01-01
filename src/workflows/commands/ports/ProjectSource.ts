@@ -15,7 +15,7 @@ import type {
 import type { AgentRuntime } from "#runtimes";
 import type { DeclaredLabel } from "#tools/github";
 import type { PlanningOptions } from "#tools/planning/host";
-import type { Directory, File, Globs } from "#types";
+import type { Directory, Globs } from "#types";
 import type {
   ProjectFinding,
   SourceAgents,
@@ -32,10 +32,6 @@ export interface ProjectSource {
    * Absolute path the project's relative paths resolve against.
    */
   readonly root: Directory;
-  /**
-   * Absolute path of the config file stating it.
-   */
-  readonly configFile: File;
   /**
    * Reads the project's files, and holds the writes `flushWrites` applies.
    */

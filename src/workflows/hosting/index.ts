@@ -22,7 +22,6 @@ export { listMissingSetup } from "#workflows/hosting/operations/listMissingSetup
 export { listReferenceFiles } from "#workflows/hosting/operations/listReferenceFiles.ts";
 export { listSetupParts } from "#workflows/hosting/operations/listSetupParts.ts";
 export { loadLintPlugin } from "#workflows/hosting/operations/loadLintPlugin.ts";
-export { needsRecordsCheck } from "#workflows/hosting/operations/needsRecordsCheck.ts";
 export { openProject } from "#workflows/hosting/operations/openProject.ts";
 export { reportProject } from "#workflows/hosting/operations/reportProject.ts";
 export { syncProject } from "#workflows/hosting/operations/syncProject.ts";

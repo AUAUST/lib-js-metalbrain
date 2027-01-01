@@ -588,3 +588,13 @@ entries:
     tried: stating the repository's guide in .config/metalbrain.ts at version 2.2
     stopped: sync, gate and pnpm metalbrain read the config through 0.6.5, which refuses the project's entry rather than leaving it out
     created: 2027-01-01T19:32:23Z
+  - id: FR-de3721
+    subject: git -C commit signing in the sandbox
+    tried: git -C <repo> commit, alone in its call
+    stopped: gpg could not write its key directory; plain git commit worked
+    created: 2027-01-01T19:49:11Z
+  - id: FR-18eabc
+    subject: sandbox blocks writes to .claude/skills
+    tried: "`pnpm engrenage sync` after a skill source edit, and `pnpm metalbrain agents hints --base`"
+    stopped: EPERM opening files under .claude/skills in the command sandbox; both pass outside it
+    created: 2027-01-01T19:53:57Z

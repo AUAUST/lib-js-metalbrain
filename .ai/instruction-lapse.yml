@@ -102,3 +102,8 @@ entries:
     happened: told the user engrenage still contributes former entries, false since its 0.37.0, and filed a backlog entry on it
     expected: its code read before stating or building on it
     created: 2027-01-01T18:43:38Z
+  - id: IL-6dcdf3
+    subject: writer briefed to commit its own diff
+    happened: "a writer brief held `Commit: closing`, quoting no user consent to an exception"
+    expected: the dispatcher reviews and commits a writer diff
+    created: 2027-01-01T19:54:50Z

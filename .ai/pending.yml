@@ -23,3 +23,9 @@ entries:
     why: "#15 covers shape only; the gate still runs twice there"
     owner: "plan #35's end"
     created: 2027-01-01T19:00:39Z
+  - id: PD-b610aa
+    subject: this repository own guide on adding a command
+    what: "once a release holding .changeset/guides.md is installed here, apply .ai/reports/instructions-as-code/own-guide/config.patch, move adding-a-command.md beside it to .config/metalbrain/instructions/guides/, sync, commit as Closes #39"
+    why: the installed 0.6.5 refuses a config stating a guide
+    owner: "#39"
+    created: 2027-01-01T19:35:51Z

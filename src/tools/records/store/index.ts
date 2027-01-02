@@ -54,6 +54,7 @@ export { appendRecordTaps } from "#tools/records/store/utils/appendRecordTaps.ts
 export { checkTapNote } from "#tools/records/store/utils/checkTapNote.ts";
 export { createRelatedSchema } from "#tools/records/store/utils/createRelatedSchema.ts";
 export { createWaitSchema } from "#tools/records/store/utils/createWaitSchema.ts";
+export { explainClosingRefusal } from "#tools/records/store/utils/explainClosingRefusal.ts";
 export { findNamespaceViolations } from "#tools/records/store/utils/findNamespaceViolations.ts";
 export { formatRecordDocument } from "#tools/records/store/utils/formatRecordDocument.ts";
 export { formatRecordIndex } from "#tools/records/store/utils/formatRecordIndex.ts";

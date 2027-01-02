@@ -1,10 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import {
-  facts,
-  leads,
   recordFileExtension,
   recordIndexName,
+  workKind,
 } from "#tools/records/store/constants";
 import type { GroupedRecordKind } from "#tools/records/store";
 import type { Directory, File, Globs } from "#types";
@@ -18,59 +17,11 @@ export const backlogDirectory = ".ai/backlog" satisfies Directory;
  * Record kind of backlog entries, grouped by category.
  */
 export const backlog = freeze({
+  ...workKind,
   name: "backlog",
   namespace: "BL",
+  purpose: "Work deferred and findings no issue tracks.",
   location: freeze({ directory: backlogDirectory }),
-  fields: freeze({
-    title: freeze({
-      type: "text",
-      description: "the claim: the problem or need, stated exactly",
-    }),
-    sites: freeze({
-      type: "sites",
-      description: "sites: `<path>`, `<path>:<line>` or `<path>:<start>-<end>` from the project root, `<owner>/<repo>#<n>` issues or `<owner>/<repo>` repositories",
-    }),
-    why: freeze({ type: "detail", description: "context" }),
-    want: freeze({ type: "detail", description: "expected outcome" }),
-    done: freeze({
-      type: "detail",
-      description: "completion or obsolescence condition",
-    }),
-    facts,
-    leads,
-  }),
-  detailLimit: 3,
-  wordCap: "backlogEntry",
-  title: "title",
-  search: freeze({
-    weights: freeze({
-      id: 4,
-      title: 3,
-      category: 3,
-      want: 1.5,
-      why: 1,
-      done: 1,
-      sites: 1,
-      facts: 1,
-      leads: 1,
-    }),
-    group: "category",
-  }),
-  taps: true,
-  related: true,
-  waits: freeze({
-    user: freeze({
-      description: "an answer",
-      asks: true,
-    }),
-    environment: freeze({
-      description: "an unreachable tool",
-    }),
-    upstream: freeze({
-      description: "another repo",
-    }),
-    design: freeze({ description: "an open one" }),
-  }),
 } as const) satisfies GroupedRecordKind;
 
 /**

@@ -329,6 +329,15 @@ export const createLogCommands = cache((host: CommandHost) => {
           separator: ",",
         }),
       ],
+      options: [
+        async (path: CommandPath) => {
+          const {
+            default: listOptions,
+          } = await import("#bin/metalbrain/actions/closeOptions.ts");
+
+          return listOptions(path);
+        },
+      ],
       async action() {
         const {
           default: run,
@@ -336,8 +345,8 @@ export const createLogCommands = cache((host: CommandHost) => {
 
         return run.bind(undefined, host);
       },
-      parse(ids, { path }) {
-        return [ids, path.at(-2) ?? ""];
+      parse(ids, { event }, { path }) {
+        return [ids, path.at(-2) ?? "", isString(event) ? event : undefined];
       },
     }),
     stats: command({
@@ -361,9 +370,11 @@ export function defineLogGroup(
   host: CommandHost,
   {
     name,
+    purpose,
     taps,
   }: {
     name: string;
+    purpose: string;
     taps?: boolean;
   },
 ): CommandDeclaration {
@@ -371,7 +382,7 @@ export function defineLogGroup(
 
   return command({
     name,
-    description: `Manage the ${name} log's entries.`,
+    description: purpose,
     subcommands: assemble(
       [commands.add, commands.list, commands.search, commands.show],
       taps === true && [commands.tap, commands.merge],

@@ -12,6 +12,7 @@ const { commandHost } = createOwnHosts();
 
 const frictionLog = defineLogGroup(commandHost, {
   name: "friction",
+  purpose: "Entries.",
   taps: true,
 });
 

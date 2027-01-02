@@ -23,9 +23,9 @@ import type {
  * removed entry's `title` field on one line. Then regenerates the kind's index.
  *
  * @throws {Error} When the kind takes no taps, `note` is not one line within
- * `noteCap` words, `findRecord` finds either entry not, both name one entry,
- * or the kept entry or the note breaks what `writeRecordDocument` checks,
- * staging nothing.
+ * `noteCap` words, `findRecord` finds either entry not, both name one entry, the
+ * kind keeps its groups apart and they are in two, or the kept entry or the note
+ * breaks what `writeRecordDocument` checks, staging nothing.
  */
 export async function mergeRecord(
   filesystem: Filesystem,
@@ -52,6 +52,12 @@ export async function mergeRecord(
   if (source.id === target.id) {
     throw new Error(
       `The ${kind.name} entry ${source.id} cannot merge into itself`,
+    );
+  }
+
+  if (kind.groupsApart === true && source.group !== target.group) {
+    throw new Error(
+      `The ${kind.name} entries merge only within one group: ${source.id} is in ${source.group}, ${target.id} in ${target.group}`,
     );
   }
 

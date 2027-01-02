@@ -10,6 +10,7 @@ import {
   readAliases,
   updateAliases,
 } from "#bin/metalbrain/logs";
+import { backlog } from "#tools/records/backlog/constants";
 import type { CommandHost } from "#workflows/commands";
 
 /**
@@ -39,7 +40,7 @@ export function createBacklog(host: CommandHost): CommandDeclaration {
 
   return command({
     name: "backlog",
-    description: "Manage the backlog's categories and entries.",
+    description: backlog.purpose,
     annotations: [
       helpNotes({
         consider: "To keep findings and deferred work no issue tracks, for later sessions to take up.",

@@ -35,10 +35,10 @@ function namesFile(
 }
 
 /**
- * At most `similarLimit` entries of `kinds`, but those `exclude` names, each
- * at `threshold` or more, `similarityThreshold` by default, similar to one of
- * `texts` as a text query, or with a site naming one of `files`; ordered by their
- * highest similarity, then newest `created` first.
+ * At most `similarLimit` entries of `kinds`, but those `exclude` names, in
+ * `group` when given, each at `threshold` or more, `similarityThreshold` by
+ * default, similar to one of `texts` as a text query, or with a site naming one
+ * of `files`; ordered by their highest similarity, then newest `created` first.
  *
  * @throws {Error} As `prepareRecordSearch` throws.
  */
@@ -49,11 +49,13 @@ export async function findSimilarRecords(
     texts,
     files = [],
     exclude = [],
+    group,
     threshold = similarityThreshold,
   }: {
     texts: readonly string[];
     files?: Files;
     exclude?: readonly string[];
+    group?: string | undefined;
     threshold?: number;
   },
 ): Promise<SimilarRecord[]> {
@@ -80,6 +82,7 @@ export async function findSimilarRecords(
     const similarity = similarities.get(record) ?? 0;
 
     const kept = (
+      (group === undefined || record.group === group) &&
       !excluded.has(String(record.entry.id)) &&
       (similarity >= threshold || namesFile(record, named))
     );

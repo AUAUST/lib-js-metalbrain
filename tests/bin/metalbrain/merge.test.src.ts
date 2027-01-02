@@ -10,7 +10,11 @@ import { runCommand } from "#tests/helpers/runCommand.ts";
 
 const { commandHost } = createOwnHosts();
 
-const friction = defineLogGroup(commandHost, { name: "friction", taps: true });
+const friction = defineLogGroup(commandHost, {
+  name: "friction",
+  purpose: "Entries.",
+  taps: true,
+});
 
 const created = "2026-11-20T00:00:00Z";
 

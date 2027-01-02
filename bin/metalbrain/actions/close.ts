@@ -35,6 +35,7 @@ export default async function (
   host: CommandHost,
   ids: readonly string[],
   kindName?: string,
+  event?: string,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
@@ -46,7 +47,7 @@ export default async function (
 
   const linked = await listLinked(filesystem, ids, kindOf);
 
-  await closeRecords(filesystem, ids, kindOf);
+  await closeRecords(filesystem, ids, kindOf, event);
 
   await project.settle();
 

@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { facts, leads } from "#tools/records/store/constants";
+import { facts, leads, observationKind } from "#tools/records/store/constants";
 import type { RecordKind } from "#tools/records/store";
 
 const subject = freeze({
@@ -9,8 +9,10 @@ const subject = freeze({
 } as const);
 
 export const friction = freeze({
+  ...observationKind,
   name: "friction",
   namespace: "FR",
+  purpose: "Retries and workarounds tools and the environment cost.",
   location: freeze({ file: ".ai/friction.yml" }),
   fields: freeze({
     subject,
@@ -20,10 +22,6 @@ export const friction = freeze({
       description: "what stopped it and how you got past",
     }),
   }),
-  detailLimit: 0,
-  wordCap: "logEntry",
-  title: "subject",
-  groupBy: "subject",
   search: freeze({
     weights: freeze({
       id: 4,
@@ -32,12 +30,13 @@ export const friction = freeze({
       tried: 1,
     }),
   }),
-  taps: true,
 } as const) satisfies RecordKind;
 
 export const discarded = freeze({
+  ...observationKind,
   name: "discarded",
   namespace: "DS",
+  purpose: "Solutions set aside, with why.",
   location: freeze({ file: ".ai/discarded.yml" }),
   fields: freeze({
     subject,
@@ -46,10 +45,6 @@ export const discarded = freeze({
     facts,
     leads,
   }),
-  detailLimit: 0,
-  wordCap: "logEntry",
-  title: "subject",
-  groupBy: "subject",
   search: freeze({
     weights: freeze({
       id: 4,
@@ -60,12 +55,13 @@ export const discarded = freeze({
       leads: 1,
     }),
   }),
-  taps: true,
 } as const) satisfies RecordKind;
 
 export const pending = freeze({
+  ...observationKind,
   name: "pending",
   namespace: "PD",
+  purpose: "Work left to others or later, with its owner.",
   location: freeze({ file: ".ai/pending.yml" }),
   fields: freeze({
     subject,
@@ -77,10 +73,6 @@ export const pending = freeze({
       requiredOnAdd: true,
     }),
   }),
-  detailLimit: 0,
-  wordCap: "logEntry",
-  title: "subject",
-  groupBy: "subject",
   search: freeze({
     weights: freeze({
       id: 4,
@@ -90,12 +82,13 @@ export const pending = freeze({
       why: 1,
     }),
   }),
-  taps: true,
 } as const) satisfies RecordKind;
 
 export const missing = freeze({
+  ...observationKind,
   name: "missing",
   namespace: "MI",
+  purpose: "Capabilities the work needed and lacked.",
   location: freeze({ file: ".ai/missing.yml" }),
   fields: freeze({
     subject: freeze({
@@ -108,10 +101,6 @@ export const missing = freeze({
       description: "what was built or done instead, with its site",
     }),
   }),
-  detailLimit: 0,
-  wordCap: "logEntry",
-  title: "subject",
-  groupBy: "subject",
   search: freeze({
     weights: freeze({
       id: 4,
@@ -120,12 +109,13 @@ export const missing = freeze({
       instead: 1,
     }),
   }),
-  taps: true,
 } as const) satisfies RecordKind;
 
 export const instructionLapse = freeze({
+  ...observationKind,
   name: "instruction-lapse",
   namespace: "IL",
+  purpose: "Departures from the instructions or the request.",
   location: freeze({ file: ".ai/instruction-lapse.yml" }),
   fields: freeze({
     subject,
@@ -135,10 +125,6 @@ export const instructionLapse = freeze({
       description: "what should have happened",
     }),
   }),
-  detailLimit: 0,
-  wordCap: "logEntry",
-  title: "subject",
-  groupBy: "subject",
   search: freeze({
     weights: freeze({
       id: 4,
@@ -147,7 +133,6 @@ export const instructionLapse = freeze({
       expected: 1.5,
     }),
   }),
-  taps: true,
 } as const) satisfies RecordKind;
 
 export const logKinds = freeze([

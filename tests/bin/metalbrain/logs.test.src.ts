@@ -17,9 +17,17 @@ import { logKinds } from "#tools/records/logs/constants";
 
 const { commandHost } = createOwnHosts();
 
-const friction = defineLogGroup(commandHost, { name: "friction", taps: true });
+const friction = defineLogGroup(commandHost, {
+  name: "friction",
+  purpose: "Entries.",
+  taps: true,
+});
 
-const pending = defineLogGroup(commandHost, { name: "pending", taps: true });
+const pending = defineLogGroup(commandHost, {
+  name: "pending",
+  purpose: "Entries.",
+  taps: true,
+});
 
 const builtins = listBuiltins(commandHost);
 
@@ -415,6 +423,7 @@ describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
 
     const discarded = defineLogGroup(commandHost, {
       name: "discarded",
+      purpose: "Entries.",
       taps: true,
     });
 
@@ -471,7 +480,11 @@ describe("metalbrain missing", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "missing",
-      defineLogGroup(commandHost, { name: "missing", taps: true }),
+      defineLogGroup(commandHost, {
+        name: "missing",
+        purpose: "Entries.",
+        taps: true,
+      }),
       "add",
       "--subject",
       "deep object merge",
@@ -502,6 +515,7 @@ describe("metalbrain missing", { timeout: binaryTimeout }, () => {
 describe("metalbrain instruction-lapse", { timeout: binaryTimeout }, () => {
   const lapses = defineLogGroup(commandHost, {
     name: "instruction-lapse",
+    purpose: "Entries.",
     taps: true,
   });
 

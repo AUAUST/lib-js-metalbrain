@@ -11,6 +11,7 @@ export type * from "#tools/records/store/types/RecordFields.ts";
 export type * from "#tools/records/store/types/RecordFieldType.ts";
 export type * from "#tools/records/store/types/RecordGroup.ts";
 export type * from "#tools/records/store/types/RecordKind.ts";
+export type * from "#tools/records/store/types/RecordKindBase.ts";
 export type * from "#tools/records/store/types/RecordLocation.ts";
 export type * from "#tools/records/store/types/RecordPeriod.ts";
 export type * from "#tools/records/store/types/RecordQuery.ts";

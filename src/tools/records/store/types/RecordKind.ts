@@ -17,6 +17,10 @@ export interface RecordKind<WordCap extends string = string> {
    * The uppercase letters opening each entry ID, unique across kinds.
    */
   readonly namespace: string;
+  /**
+   * What its entries are for, as help states it.
+   */
+  readonly purpose: string;
   readonly location: RecordLocation;
   readonly fields: RecordFields;
   /**
@@ -49,4 +53,14 @@ export interface RecordKind<WordCap extends string = string> {
    * Whether entries may name others to consider together with them.
    */
   readonly related?: boolean;
+  /**
+   * The events closing an entry, each name with its meaning; closing one then
+   * takes naming its event.
+   */
+  readonly closing?: Readonly<Record<string, string>>;
+  /**
+   * Whether an entry weighs only within its group, so that none merges into
+   * an entry of another.
+   */
+  readonly groupsApart?: boolean;
 }

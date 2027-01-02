@@ -21,6 +21,7 @@ import { findRecordViolations } from "#tools/records/store";
 function declareFrictionLog() {
   return defineLogGroup(createOwnHosts().commandHost, {
     name: "friction",
+    purpose: "Entries.",
     taps: true,
   });
 }

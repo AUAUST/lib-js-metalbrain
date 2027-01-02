@@ -43,7 +43,11 @@ async function readIds(promise: ReturnType<typeof runCommand>) {
   });
 }
 
-const friction = defineLogGroup(commandHost, { name: "friction", taps: true });
+const friction = defineLogGroup(commandHost, {
+  name: "friction",
+  purpose: "Entries.",
+  taps: true,
+});
 
 describe("metalbrain --since and --until", { timeout: binaryTimeout }, () => {
   test("backlog list keeps entries created since a duration ago, or until a date", async () => {

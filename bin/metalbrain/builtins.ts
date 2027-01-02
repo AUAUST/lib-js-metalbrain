@@ -3,7 +3,9 @@ import {
   command,
   option,
   type CommandDeclaration,
+  type CommandPath,
 } from "@auaust/extendo";
+import { isString } from "@auaust/toolkit";
 
 import { createAgents } from "#bin/metalbrain/agents";
 import { createBacklog } from "#bin/metalbrain/backlog";
@@ -90,12 +92,24 @@ export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
           separator: ",",
         }),
       ],
+      options: [
+        async (path: CommandPath) => {
+          const {
+            default: listOptions,
+          } = await import("#bin/metalbrain/actions/closeOptions.ts");
+
+          return listOptions(path);
+        },
+      ],
       async action() {
         const {
           default: run,
         } = await import("#bin/metalbrain/actions/close.ts");
 
         return run.bind(undefined, host);
+      },
+      parse(ids, { event }, _invocation) {
+        return [ids, undefined, isString(event) ? event : undefined];
       },
     }),
     command({

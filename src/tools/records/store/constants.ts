@@ -1,5 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import type { RecordKindBase } from "#tools/records/store/types";
+
 /**
  * Most words of one item of a `statements` field: room for a fact or a lead and
  * its source, too few for an argument.
@@ -53,3 +55,91 @@ export const similarityThreshold = 0.2;
  * Most similar entries listed for one query.
  */
 export const similarLimit = 3;
+
+/**
+ * What every record kind of work fixes: entries open until done, taking sites,
+ * waits and relations. A kind is declared by spreading it.
+ */
+export const workKind = freeze({
+  fields: freeze({
+    title: freeze({
+      type: "text",
+      description: "the claim: the problem or need, stated exactly",
+    }),
+    sites: freeze({
+      type: "sites",
+      description: "sites: `<path>`, `<path>:<line>` or `<path>:<start>-<end>` from the project root, `<owner>/<repo>#<n>` issues or `<owner>/<repo>` repositories",
+    }),
+    why: freeze({ type: "detail", description: "context" }),
+    want: freeze({ type: "detail", description: "expected outcome" }),
+    done: freeze({
+      type: "detail",
+      description: "completion or obsolescence condition",
+    }),
+    facts,
+    leads,
+  }),
+  detailLimit: 3,
+  wordCap: "backlogEntry",
+  title: "title",
+  search: freeze({
+    weights: freeze({
+      id: 4,
+      title: 3,
+      category: 3,
+      want: 1.5,
+      why: 1,
+      done: 1,
+      sites: 1,
+      facts: 1,
+      leads: 1,
+    }),
+    group: "category",
+  }),
+  taps: true,
+  related: true,
+  waits: freeze({
+    user: freeze({
+      description: "an answer",
+      asks: true,
+    }),
+    environment: freeze({
+      description: "an unreachable tool",
+    }),
+    upstream: freeze({
+      description: "another repo",
+    }),
+    design: freeze({ description: "an open one" }),
+  }),
+} as const) satisfies RecordKindBase;
+
+/**
+ * What every record kind of observations fixes: entries kept until something
+ * takes them up, counted by subject. Only metalbrain's own kinds replace its
+ * `fields` and `search`.
+ */
+export const observationKind = freeze({
+  fields: freeze({
+    subject: freeze({
+      type: "text",
+      description: "what the entry is about, in a few words",
+    }),
+    observed: freeze({ type: "text", description: "what was observed" }),
+    facts,
+    leads,
+  }),
+  detailLimit: 0,
+  wordCap: "logEntry",
+  title: "subject",
+  groupBy: "subject",
+  search: freeze({
+    weights: freeze({
+      id: 4,
+      subject: 3,
+      observed: 1.5,
+      facts: 1,
+      leads: 1,
+    }),
+  }),
+  taps: true,
+} as const) satisfies RecordKindBase;

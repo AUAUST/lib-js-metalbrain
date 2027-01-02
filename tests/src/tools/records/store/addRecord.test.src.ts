@@ -15,6 +15,7 @@ import { updateRecord } from "#tools/records/store/operations/updateRecord.ts";
 const notes = {
   name: "notes",
   namespace: "NT",
+  purpose: "Tool notes.",
   location: {
     directory: ".ai/notes",
   },

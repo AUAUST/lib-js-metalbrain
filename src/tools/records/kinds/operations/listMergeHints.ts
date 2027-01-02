@@ -23,7 +23,7 @@ export async function listMergeHints(
   id: string,
   { keywords = [] }: { keywords?: readonly string[] } = {},
 ): Promise<string[]> {
-  const { entry } = await findRecord(filesystem, kind, id);
+  const { entry, group } = await findRecord(filesystem, kind, id);
 
   const text = Object.keys(kind.fields)
     .flatMap((key) => {
@@ -40,6 +40,7 @@ export async function listMergeHints(
   const similar = await findSimilarRecords(filesystem, [kind], {
     texts: keywords.length > 0 ? [text, keywords.join("\n")] : [text],
     exclude: [id],
+    group: kind.groupsApart === true ? group : undefined,
   });
 
   if (similar.length === 0) {

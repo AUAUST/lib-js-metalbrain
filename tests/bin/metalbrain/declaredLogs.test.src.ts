@@ -319,6 +319,37 @@ describe("a log a listed package declares", { timeout: binaryTimeout }, () => {
     await expect(run("search", "deposit")).resolves.toContain("CL-");
   });
 
+  test("works from the module the host locates, its package not built", async () => {
+    const directory = "node_modules/@acme/source";
+
+    const project = createProject([], {
+      ".config/metalbrain.mjs": `export default {
+        preferred: ["claude"],
+        extensions: ["@acme/source"],
+        host: {
+          locateExport: (_name, path) => path === "agents"
+            ? new URL("../${directory}/src/agents.js", import.meta.url).pathname
+            : undefined,
+        },
+      };`,
+      [`${directory}/package.json`]: JSON.stringify({
+        name: "@acme/source",
+        version: "1.0.0",
+        type: "module",
+        exports: { "./agents": "./dist/agents.js" },
+      }),
+      [`${directory}/src/agents.js`]: `export default ${JSON.stringify({
+        logs: { version: "1.0", entries: [findings] },
+      })};`,
+    });
+
+    await run("finding", "add", "slow start", "--observed", "it took 3 s");
+
+    expect(project.read(".ai/finding.yml")).toContain("FD-");
+
+    await expect(run("backlog", "list")).resolves.not.toContain("FD-");
+  });
+
   test("has its line in the agent records rule, beside the config's", async () => {
     createListing([claims], [findings]);
 

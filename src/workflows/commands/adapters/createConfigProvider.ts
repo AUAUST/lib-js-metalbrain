@@ -75,8 +75,8 @@ export function createConfigProvider({
   });
 
   /**
-   * The source of a config left unchecked, without its host's answers, whose
-   * reading would check them.
+   * The source of a config left unchecked but for its host's answers, which its
+   * listed packages load through.
    */
   async function loadUnchecked(
     config: MetalbrainConfig,
@@ -86,7 +86,7 @@ export function createConfigProvider({
     } = await import("#workflows/commands/adapters/createConfigSource.ts");
 
     return createConfigSource(config, {
-      host: {},
+      host: await config.loadHost(),
       reporter: getReporter(),
     });
   }

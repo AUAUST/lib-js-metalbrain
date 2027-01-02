@@ -4,6 +4,7 @@ taps:
   - {id: IL-4efc1c, at: 2027-01-01T21:44:43Z, note: "writer on PD-572cd9 and PD-87e677: three calls of 10k to 19k characters"}
   - {id: IL-2e4a70, at: 2027-01-02T02:57:41Z, note: changed directory outside a subshell}
   - {id: IL-2e4a70, at: 2027-01-02T03:38:56Z, note: cd outside a subshell}
+  - {id: IL-2e4a70, at: 2027-01-02T12:25:40Z, note: cd outside a subshell}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from

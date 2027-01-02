@@ -17,9 +17,3 @@ entries:
     why: the move needs the release; the declaration stays provisional until then
     owner: "#107"
     created: 2027-01-02T01:58:31Z
-  - id: PD-9b4f06
-    subject: engrenage passes its project to listFiles
-    what: "after the release carrying #116, have engrenage pass its opened project to listFiles in locateRecords, locateMetalbrainFile and listLocalFilePatterns"
-    why: its commit gate covers declared logs only then
-    owner: AUAUST/lib-js-engrenage
-    created: 2027-01-02T02:45:43Z

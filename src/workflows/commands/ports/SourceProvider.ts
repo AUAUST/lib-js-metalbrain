@@ -12,7 +12,8 @@ export interface SourceProvider {
    * The project holding `directory`, or the one the run is in, loaded
    * once per run.
    *
-   * @throws When its options are invalid, unless `validated` is `false`.
+   * @throws When its options are invalid, or, `validated` being `false`, its
+   * host's answers alone.
    */
   load(
     directory?: Directory,

@@ -2,7 +2,7 @@ import { argument, command, option } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
 import { fieldOptions } from "#bin/metalbrain/backlog/fields.ts";
-import { requireForm } from "#bin/metalbrain/backlog/forms.ts";
+import { requireForm } from "#bin/metalbrain/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**

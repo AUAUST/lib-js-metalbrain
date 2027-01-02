@@ -18,7 +18,7 @@ export function createIssue(host: CommandHost): CommandDeclaration {
     subcommands: [
       command({
         name: "read",
-        aliases: ["view"],
+        aliases: ["show", "view"],
         description: "Print the issue's gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning log names, section names with their line counts, and any local draft; then its body, each `##` section that fits in the agents' output limit with those before it, naming each one left out; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name, a name no `##` section or log has printing the deeper heading of that name, and a name the issue lacks listed after the others, failing only when it lacks them all; with --comments, print after the gist and body or the sections each comment with its id and the path of its cached file; with --tree, print the issue and each open sub-issue at any depth, in tree order, each under its path from the root, with its gist or the named sections it holds, printing each closed sub-issue as one line from its parent's copy, unread with everything below it. Serves the cached copy when younger than 5 minutes, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
         arguments: [
           argument({

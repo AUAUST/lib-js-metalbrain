@@ -9,7 +9,11 @@ import { createAgents } from "#bin/metalbrain/agents";
 import { createBacklog } from "#bin/metalbrain/backlog";
 import { createGithub } from "#bin/metalbrain/github";
 import { createGuide } from "#bin/metalbrain/guide";
-import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
+import {
+  createLogCommands,
+  defineLogGroup,
+  readAliases,
+} from "#bin/metalbrain/logs";
 import { createPlanning } from "#bin/metalbrain/planning";
 import { createScratch } from "#bin/metalbrain/scratch";
 import { logKinds } from "#tools/records/logs/constants";
@@ -57,6 +61,7 @@ export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
     createLogCommands(host).search,
     command({
       name: "show",
+      aliases: readAliases,
       description: "Print entries of any record kind in full.",
       arguments: [
         argument({

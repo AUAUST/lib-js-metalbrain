@@ -55,6 +55,32 @@ function addFriction(subject: string) {
 const recordTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/u;
 
 describe("metalbrain friction", { timeout: binaryTimeout }, () => {
+  test("add takes the subject as an argument, and fails on both forms or neither, naming both", async () => {
+    const project = createProject();
+
+    const fields = ["--tried", "ran it", "--stopped", "reran"];
+
+    await runCommand("friction", friction, "add", "git add", ...fields);
+
+    expect(project.read(".ai/friction.yml")).toContain("subject: git add");
+
+    await expect(
+      runCommand(
+        "friction",
+        friction,
+        "add",
+        "git add",
+        "--subject",
+        "git add",
+        ...fields,
+      ),
+    ).rejects.toThrow("both as an argument, `git add`, and as --subject");
+
+    await expect(
+      runCommand("friction", friction, "add", ...fields),
+    ).rejects.toThrow("give it as an argument or as --subject");
+  });
+
   test("add writes an entry with the kind's fields and prints its ID", async () => {
     const project = createProject();
 

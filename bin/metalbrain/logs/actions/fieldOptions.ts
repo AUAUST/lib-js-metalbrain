@@ -24,9 +24,14 @@ export default function (path: CommandPath): readonly OptionDeclaration[] {
         name: key,
         type: "string",
         placeholder: "text",
-        description,
+        description: adding && key === kind.title
+          ? `${description}; or give it as the argument`
+          : description,
         required: (
-          !collects && adding && (type === "text" || requiredOnAdd === true)
+          !collects &&
+          adding &&
+          key !== kind.title &&
+          (type === "text" || requiredOnAdd === true)
         ),
         ...(collects && { multiple: true }),
       });

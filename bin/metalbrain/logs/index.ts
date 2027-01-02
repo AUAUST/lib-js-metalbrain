@@ -7,11 +7,63 @@ import {
   type CommandPath,
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
+import { isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { cache } from "@auaust/toolkit/function";
 
 import { parsePointInTime } from "#tools/records/store/time";
 import type { CommandHost } from "#workflows/commands";
+
+/**
+ * The value given as an argument or as the option `name`, in either form.
+ *
+ * @throws {CommandUsageError} When both are given.
+ */
+export function pickForm(
+  name: string,
+  positional: string | undefined,
+  flagged: string | undefined,
+) {
+  if (positional !== undefined && flagged !== undefined) {
+    throw new CommandUsageError(
+      `The ${name} is given both as an argument, \`${positional}\`, and as --${name}, \`${flagged}\`: give it once`,
+    );
+  }
+
+  return positional ?? flagged;
+}
+
+/**
+ * The value `pickForm` picks, required.
+ *
+ * @throws {CommandUsageError} When neither form is given, or both are.
+ */
+export function requireForm(
+  name: string,
+  positional: string | undefined,
+  flagged: string | undefined,
+) {
+  const value = pickForm(name, positional, flagged);
+
+  if (value === undefined) {
+    throw new CommandUsageError(
+      `missing the ${name}: give it as an argument or as --${name}`,
+    );
+  }
+
+  return value;
+}
+
+/**
+ * The other names of the command reading an entry, `show`, in every record group.
+ */
+export const readAliases = ["read"] as const;
+
+/**
+ * The other names of the command changing an entry, `update`, in every
+ * record group.
+ */
+export const updateAliases = ["edit"] as const;
 
 export const full = option({
   name: "full",
@@ -149,6 +201,13 @@ export const createLogCommands = cache((host: CommandHost) => {
     add: command({
       name: "add",
       description: "Add an entry and print its ID.",
+      arguments: [
+        argument({
+          name: "subject",
+          description: "what the entry is about, in a few words; or give --subject",
+          optional: true,
+        }),
+      ],
       options: [
         option({
           name: "keywords",
@@ -173,8 +232,14 @@ export const createLogCommands = cache((host: CommandHost) => {
 
         return run.bind(undefined, host);
       },
-      parse(options, { path }) {
-        return [path.at(-2) ?? "", options, options.keywords ?? []];
+      parse(subject, options, { path }) {
+        const given = isString(options.subject) ? options.subject : undefined;
+
+        return [
+          path.at(-2) ?? "",
+          { ...options, subject: requireForm("subject", subject, given) },
+          options.keywords ?? [],
+        ];
       },
     }),
     list: command({
@@ -207,6 +272,7 @@ export const createLogCommands = cache((host: CommandHost) => {
     }),
     show: command({
       name: "show",
+      aliases: readAliases,
       description: "Print entries in full.",
       arguments: [
         argument({
@@ -229,6 +295,7 @@ export const createLogCommands = cache((host: CommandHost) => {
     }),
     update: command({
       name: "update",
+      aliases: updateAliases,
       description: "Replace or remove fields of an entry.",
       annotations: [
         helpNotes({

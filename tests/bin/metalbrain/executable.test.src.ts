@@ -251,7 +251,7 @@ test(
 // @debt asserts which modules load, an implementation detail, instead of behaviour
 test.each([
   { name: "close", modules: ["close", "index"] },
-  { name: "list", modules: ["forms", "index", "list"] },
+  { name: "list", modules: ["index", "list"] },
 ])(
   "help of `backlog $name` loads no other command nor what only actions need",
   ({ name, modules }) => {

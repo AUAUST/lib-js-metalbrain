@@ -41,14 +41,20 @@ async function readHelp(...path: string[]) {
 
 test("states each log's own fields under its add", async () => {
   expect(await readHelp("friction")).toMatch(
-    /^friction add \[options\] {2}Add an entry and print its ID\.\n(?: {2}.*\n)*? {2}--subject <text>/mu,
+    /^friction add \[subject\] \[options\] {2}Add an entry and print its ID\.\n(?: {2}.*\n)*? {2}--subject <text>/mu,
   );
 
   expect(await readHelp("missing")).toMatch(
-    /^missing add \[options\] {2}.*\n(?: {2}.*\n)*? {2}--instead <text>/mu,
+    /^missing add \[subject\] \[options\] {2}.*\n(?: {2}.*\n)*? {2}--instead <text>/mu,
   );
 });
 
 test("leaves the hooks out of the program's help", async () => {
   expect(await readHelp()).not.toMatch(/^hook/mu);
+});
+
+test("reads an issue as `show` too", async () => {
+  expect(await readHelp("planning", "issue", "show")).toMatch(
+    /^planning issue read <ref>/mu,
+  );
 });

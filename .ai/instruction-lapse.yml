@@ -113,3 +113,8 @@ entries:
     happened: A half-done test migration was finished past the limit, to reach a passing commit
     expected: Stop at the first coherent step, sized at the first warning
     created: 2027-01-02T00:30:22Z
+  - id: IL-2e4a70
+    subject: cd outside a subshell
+    happened: Main session ran cd .ai/issues at top level, moving the working directory
+    expected: Paths from the project root, no cd outside a subshell
+    created: 2027-01-02T00:53:15Z

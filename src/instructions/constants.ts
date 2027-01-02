@@ -22,7 +22,8 @@ export const markdownBlocks = freeze({
 export const endMarker = `${markdownBlocks.open}@end${markdownBlocks.close}`;
 
 /**
- * Package of metalbrain, which exports its instruction texts at its root.
+ * Package of metalbrain, whose references name its instruction texts
+ * from its root.
  */
 export const metalbrainPackage = "@auaust/metalbrain";
 

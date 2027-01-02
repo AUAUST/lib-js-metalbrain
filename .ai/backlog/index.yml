@@ -119,6 +119,7 @@ foundations:
     - BL-423fa9
     - BL-cae9c9
     - BL-0413fd
+    - BL-31c40d
 instruction-files:
   purpose: Rendering, installing, syncing and checking instruction files, their hints and word caps.
   entries:

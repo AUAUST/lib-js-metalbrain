@@ -61,7 +61,7 @@ entries:
   - id: BL-df9230
     title: Path-scoped built-in rules miss consumers with other test dirs or suffixes
     sites:
-      - src/instructions/builtins/constants.ts:1
+      - src/instructions/builtins/definitions/rules/tests.ts:13
     want: Rule paths settable in metalbrain's own configuration, and new default rules reaching existing consumers
     facts:
       - The tests rule paths are fixed globs tests/** and **/*.test.* (AUAUST/lib-js-engrenage#1089 writer pass)
@@ -99,7 +99,7 @@ entries:
     title: Sync accepts a skill naming its supporting file by bare name
     sites:
       - src/instructions/utils/createSkillFileFiller.ts:5
-    why: a bare `consultant.md` outside a `<!-- @skill-file -->` block escapes the path sync renders and validates; `data/metalbrain/skills/planning.md` Modes table still does.
+    why: a bare `consultant.md` outside a `<!-- @skill-file -->` block escapes the path sync renders and validates; the Modes table of `src/tools/planning/agents/definitions/skills/planning.md` still does.
     want: sync fails on a supporting file's name outside a `@skill-file` block of its skill.
     created: 2026-11-22T00:00:00Z
   - id: BL-8511c0

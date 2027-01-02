@@ -161,3 +161,8 @@ entries:
     happened: Ran cd in several top-level commands while reading sources; two batches failed on relative paths and were rerun
     expected: Absolute or root-relative paths, or a subshell, in every command
     created: 2027-01-02T12:42:07Z
+  - id: IL-205ba7
+    subject: cd outside a subshell
+    happened: Chained a cd before a read loop in a review, so the next calls searched the wrong folder and were rerun
+    expected: Paths from the repository root, or cd inside a subshell
+    created: 2027-01-02T14:21:16Z

@@ -42,3 +42,9 @@ entries:
       - src/hooks/operations/readHookCalls.ts
     want: One helper in `foundation/filesystem`, within the hook ceilings
     created: 2026-12-29T00:24:08Z
+  - id: BL-31c40d
+    title: Every reader of `tools/git` loads the instruction definitions of Git
+    why: Its index re-exports `tools/git/agents`, whose concern its purpose does not hold, so hooks loading no config load them, and Git definitions can use no helper of `instructions`
+    want: The instructions of Git apart from its reading, as `records` and `planning` have theirs
+    done: The Git rule takes its planning condition from `whenPlanning`
+    created: 2027-01-02T13:38:15Z

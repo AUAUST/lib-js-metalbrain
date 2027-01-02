@@ -11,12 +11,6 @@ entries:
     why: the rules reach those repositories only at their upgrade
     owner: .changeset/transfer-texts.md
     created: 2026-12-29T13:20:17Z
-  - id: PD-f278cb
-    subject: "Agent instruction changes of plan #104"
-    what: 'one writer after the closing review, on four groups: how issue entries end (#105), drafts changed by command, declared logs, closing and moving entries; end states in .ai/reports/generic-logs/. Consented by the user: "Yes to each", answering "Do you consent to these four groups of agent instruction changes?"'
-    why: the closing review holds the checkout
-    owner: "#104"
-    created: 2027-01-01T18:34:30Z
   - id: PD-f8d192
     subject: consumer ledgers moved to a declared log
     what: "after the release carrying #112 and #113: have the consumer declare its ledgers as a work log with closing events and groups apart, move its entries, then judge the trial of #107 Decisions 2"

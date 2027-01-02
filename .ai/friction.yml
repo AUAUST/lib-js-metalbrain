@@ -666,3 +666,8 @@ entries:
     tried: git add, commit and status in one call
     stopped: the hook refuses it, the signing key being out of reach; rerun alone
     created: 2027-01-02T02:45:10Z
+  - id: FR-73ef5a
+    subject: grep on bounded context in accented text
+    tried: grep -oE with .{0,110} around a pattern
+    stopped: the harness ugrep aborts on its complexity limit; reran without bounds
+    created: 2027-01-02T03:37:23Z

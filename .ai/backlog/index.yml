@@ -99,6 +99,7 @@ claude-code:
   entries:
     - BL-4583ea
     - BL-5c5288
+    - BL-78d181
 cli:
   purpose: Command definitions, help and program runs.
   entries:

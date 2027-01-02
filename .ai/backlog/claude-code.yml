@@ -16,3 +16,11 @@ entries:
     leads:
       - A notification landing between the note and /compact may displace the preserved reply; untested on 2026-12-29.
     created: 2026-12-29T13:19:59Z
+  - id: BL-78d181
+    title: A listed package declaring an invalid log makes the stop check throw, so runs stop ungated
+    sites:
+      - src/workflows/commands/operations/checkGatedStop.ts
+    want: The gate still runs, on metalbrain's own logs, and the invalid declaration is reported
+    leads:
+      - "checkGatedStop loads declared logs and a failing hook lets its agent go on: read in the code at 4045d0f, not reproduced"
+    created: 2027-01-02T03:34:21Z

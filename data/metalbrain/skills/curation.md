@@ -35,7 +35,7 @@ Read beyond the stage-0 files only what a report points to, and check each findi
 {{#planning}}
 
 5. **Overlaps.** The triage analyser also finds duplicates, overlaps, misplaced parents and issues the pushed default branch satisfies, grepping the issue file for cited paths and names.
-6. **File**, under the issue-drafts rule where the git rule allows GitHub writes, a draft for each entry needing no further decision, for the target repository's maintainers; report work needing several ordered tasks as needing planning. Stage-5 findings become draft edits: `state: completed` only when **Done when** holds on `origin/<default branch>`, `duplicate` linking the duplicate, parent moves through `subIssues`.
+6. **File**, under the issue-drafts rule where the git rule allows GitHub writes, a draft for each entry needing no further decision, for the target repository's maintainers; report work needing several ordered tasks as needing planning. Stage-5 findings become draft edits: `state: completed` only when **Done when** holds on `origin/<default branch>`, `duplicate` linking the duplicate, parent moves.
 
 {{/planning}}
 

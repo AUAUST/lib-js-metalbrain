@@ -1,5 +1,11 @@
 # @auaust/metalbrain
 
+## 0.8.1
+
+### Patch Changes
+
+- Fix commands on records, and those of the logs a listed package declares, failing where only the host's `locateExport` finds the package's modules, as before its build (e7feabbc4)
+
 ## 0.8.0
 
 ### Minor Changes

@@ -16,6 +16,7 @@ export async function locateInstruction(
     root,
     snippetsDir,
     isOwned,
+    findText,
   }: {
     /**
      * Absolute path the project's paths resolve against.
@@ -26,6 +27,10 @@ export async function locateInstruction(
      * Whether the project holds the file itself, outside its dependencies.
      */
     isOwned(file: File): Promise<boolean>;
+    /**
+     * The file of a text its package ships without exporting it.
+     */
+    findText(reference: string): Promise<File | undefined>;
   },
   reference: string,
   file: File,
@@ -35,7 +40,7 @@ export async function locateInstruction(
     contributor: readPackageName(reference),
   };
 
-  let resolved: File;
+  let resolved: File | undefined;
 
   try {
     resolved = await resolveAgentReference(
@@ -47,10 +52,10 @@ export async function locateInstruction(
       resolve(root, file),
     );
   } catch {
-    return shipped;
+    resolved = await findText(reference);
   }
 
-  if (!(await isOwned(resolved))) {
+  if (resolved === undefined || !(await isOwned(resolved))) {
     return shipped;
   }
 

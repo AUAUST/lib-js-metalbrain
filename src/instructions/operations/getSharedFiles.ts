@@ -37,7 +37,7 @@ export async function getSharedFiles({
   const files = new Map<string, SharedFile>();
 
   for (const { package: owner, origin, document } of shared) {
-    const found = await findTextFile(origin, document.text, owner);
+    const found = await findTextFile([origin], document.text, owner);
 
     if (found === undefined) {
       continue;

@@ -12,12 +12,10 @@ export async function getTextFile(
   text: string,
   owner: string,
 ): Promise<File> {
-  for (const origin of origins) {
-    const found = await findTextFile(origin, text, owner);
+  const found = await findTextFile(origins, text, owner);
 
-    if (found !== undefined) {
-      return found.file;
-    }
+  if (found !== undefined) {
+    return found.file;
   }
 
   throw new Error(

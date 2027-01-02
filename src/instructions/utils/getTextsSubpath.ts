@@ -5,9 +5,9 @@ import {
 } from "#instructions/constants";
 
 /**
- * The subpath under which the package `name` exports its instruction texts: its
- * own root for metalbrain's package and the project's directory of texts, its
- * metalbrain directory for any other.
+ * The subpath under which references name the instruction texts of the package
+ * `name`: its root for metalbrain's package and the project, which export none,
+ * and for any other its metalbrain directory, which exports them.
  */
 export function getTextsSubpath(name: string): "." | `./${typeof metalbrain}` {
   return name === metalbrainPackage || name === projectOwner

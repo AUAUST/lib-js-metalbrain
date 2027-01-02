@@ -36,15 +36,6 @@ export async function locateInstruction(
     };
   }
 
-  const shipped = await findReferencedText(
-    await loadInstructionRegistry(source),
-    reference,
-  );
-
-  if (shipped !== undefined && (await isProjectFile(root, shipped))) {
-    return { source: reference, contributor: undefined };
-  }
-
   const { snippetsDir } = await source.loadAgents();
 
   return locate(
@@ -53,6 +44,12 @@ export async function locateInstruction(
       snippetsDir,
       async isOwned(source) {
         return isProjectFile(root, source);
+      },
+      async findText(reference) {
+        return findReferencedText(
+          await loadInstructionRegistry(source),
+          reference,
+        );
       },
     },
     reference,

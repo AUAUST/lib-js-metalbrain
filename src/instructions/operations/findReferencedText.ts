@@ -27,11 +27,7 @@ export async function findReferencedText(
     published: listRegistryDocuments(instructions),
   });
 
-  for (const origin of origins) {
-    const found = await findTextFile(origin, text, owner);
+  const found = await findTextFile(origins, text, owner);
 
-    if (found !== undefined) {
-      return found.file;
-    }
-  }
+  return found?.file;
 }

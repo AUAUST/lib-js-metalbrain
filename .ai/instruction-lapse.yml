@@ -166,3 +166,8 @@ entries:
     happened: Chained a cd before a read loop in a review, so the next calls searched the wrong folder and were rerun
     expected: Paths from the repository root, or cd inside a subshell
     created: 2027-01-02T14:21:16Z
+  - id: IL-061d0e
+    subject: cd outside a subshell
+    happened: A reviewer opened several read commands with cd into a source directory
+    expected: Paths from the repository root, or cd within a subshell
+    created: 2027-01-02T14:28:36Z

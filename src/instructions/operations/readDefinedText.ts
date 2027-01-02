@@ -40,7 +40,7 @@ export async function readDefinedText(
     readonly published: readonly PublishedDocument[];
   },
 ) {
-  const found = await findTextFile(origin, definition.body.text, shippedBy);
+  const found = await findTextFile([origin], definition.body.text, shippedBy);
 
   if (found === undefined) {
     return;

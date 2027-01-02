@@ -701,3 +701,8 @@ entries:
     tried: a trial project exporting a bare object, synced by engrenage 0.40.0
     stopped: exit 0 with only reference blocks filled; defineMetalbrainConfig.at from engrenage installs them
     created: 2027-01-02T14:05:06Z
+  - id: FR-e1ad31
+    subject: pnpm pack runs the prepare script
+    tried: Packing the package in the sandbox to count the texts it ships
+    stopped: prepare runs lefthook install, refused on .git/hooks; packed with --config.ignore-scripts=true
+    created: 2027-01-02T14:28:32Z

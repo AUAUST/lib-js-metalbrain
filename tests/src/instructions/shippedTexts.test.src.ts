@@ -78,9 +78,7 @@ test("no title or description metalbrain states exceeds its cap", async () => {
   expect(contributed).not.toHaveLength(0);
 
   const overruns = [...builtInInstructions, ...contributed].flatMap((entry) => {
-    return isInstruction(entry) && !("former" in entry)
-      ? listOverruns(entry)
-      : [];
+    return isInstruction(entry) ? listOverruns(entry) : [];
   });
 
   expect(overruns).toEqual([]);

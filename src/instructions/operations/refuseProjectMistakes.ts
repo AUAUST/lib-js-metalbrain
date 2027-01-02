@@ -44,11 +44,7 @@ export async function refuseProjectMistakes(
   for (const { entry, extension } of registry.registered(
     "agents.instructions",
   )) {
-    if (
-      extension.name !== projectOwner ||
-      !isInstruction(entry) ||
-      "former" in entry
-    ) {
+    if (extension.name !== projectOwner || !isInstruction(entry)) {
       continue;
     }
 

@@ -36,6 +36,7 @@ taps:
   - {id: FR-3081e9, at: 2027-01-01T20:34:25Z, note: metalbrain issue commands in the sandbox}
   - {id: FR-18eabc, at: 2027-01-01T21:44:42Z}
   - {id: FR-18eabc, at: 2027-01-02T00:14:43Z, note: "also .claude/settings.json, when an engrenage upgrade changes the sandbox hosts it generates; the gate then fails until synced"}
+  - {id: FR-1e98b0, at: 2027-01-02T00:36:20Z, note: NODE_USE_ENV_PROXY=1 in front of pnpm makes it work inside the sandbox}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

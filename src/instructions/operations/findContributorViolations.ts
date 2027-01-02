@@ -24,7 +24,7 @@ export async function findContributorViolations(
   for (const { entry, extension } of registry.registered(
     "agents.instructions",
   )) {
-    if (extension.name !== name || entry.kind === "fact" || "former" in entry) {
+    if (extension.name !== name || entry.kind === "fact") {
       continue;
     }
 

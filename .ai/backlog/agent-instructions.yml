@@ -54,8 +54,8 @@ entries:
   - id: BL-530fd5
     title: Walk consultants settle foreign leaves in issues their readers now distrust as external writes
     sites:
-      - data/metalbrain/skills/consultant.md
-      - data/metalbrain/skills/walking/cross-repository.md:1
+      - src/tools/planning/agents/definitions/skills/consultant.md
+      - src/tools/planning/agents/definitions/skills/walking/crossRepository.md:1
     why: "Consultant and planner edits to another registered repository's items are external writes: check refuses their decided sections and readers treat the rest as symptoms"
     want: Decide whether cross-repository plans keep foreign items, and how decisions settled for them reach that repository's agents
     created: 2026-11-26T13:52:46Z
@@ -135,10 +135,10 @@ entries:
   - id: BL-b0a5bc
     title: Procedure recipes left to condense into principles after the 2026-12 cuts
     sites:
-      - data/metalbrain/skills/planning/main-session.md
+      - src/tools/planning/agents/definitions/skills/planning/mainSession.md
       - src/tools/records/agents/definitions/skills/curation.md
-      - data/metalbrain/shared/issue-tree.md
-      - data/metalbrain/skills/walking.md
+      - src/tools/planning/agents/definitions/documents/issueTree.md
+      - src/tools/planning/agents/definitions/skills/walking.md
     want: Each recipe an agent can derive becomes a principle with its premise, stop and refusal lists kept exact
     leads:
       - "Condense session, 2026-12-06: main-session passes, issue-tree Deepening and Readiness, curation stages 2-6 remain exact recipes"
@@ -206,7 +206,7 @@ entries:
   - id: BL-a855b3
     title: A restarted walk or shape session holds a stopped remainder for the user, though its rule has it taken up without waiting
     sites:
-      - data/metalbrain/skills/walking/stops.md
+      - src/tools/planning/agents/definitions/skills/walking/stops.md
       - data/metalbrain/skills/shape.md
       - data/metalbrain/shared/dispatching.md
     why: Both skills report every hold branch found at start as held work and build on none until the user answers
@@ -222,7 +222,7 @@ entries:
     title: Metalbrain's design criteria and issue drafts rest on batiment's structure vocabulary
     sites:
       - data/metalbrain/shared/design.md
-      - data/metalbrain/rules/issue-drafts.md
+      - src/tools/planning/agents/definitions/rules/issueDrafts.md
       - data/metalbrain/skills/reviewing.md
     why: Without batiment, a planner must name a domain, role and `purpose` nothing defines, so it records new structure for each item.
     want: Metalbrain texts judge and place work in a project without batiment too
@@ -230,7 +230,7 @@ entries:
   - id: BL-30f712
     title: Hold branches assume one issue per agent, so nothing names a batch's hold branch
     sites:
-      - data/metalbrain/skills/walking/stops.md:5
+      - src/tools/planning/agents/definitions/skills/walking/stops.md:5
     why: one brief now takes all ready issues
     created: 2026-12-24T15:22:24Z
   - id: BL-18ccc5
@@ -270,7 +270,7 @@ entries:
     title: The hand-over rule contradicts walks on work of another repository, and never asks who carries messages between sessions
     sites:
       - data/metalbrain/shared/request-analysis.md:12
-      - data/metalbrain/skills/walking/cross-repository.md
+      - src/tools/planning/agents/definitions/skills/walking/crossRepository.md
     why: The rule has a main session hand such work over as a resume prompt; a walk dispatches it itself
     want:
       - "Suggested: a session needing cross-repository work knows its situation. A walk dispatches automatically; any other dispatcher may ask whether the user relays prompts between sessions"
@@ -290,8 +290,8 @@ entries:
   - id: BL-469441
     title: A walk runs the gate twice on work its session commits for agents
     sites:
-      - data/metalbrain/skills/walking.md
-      - data/metalbrain/skills/walking/autonomous.md
+      - src/tools/planning/agents/definitions/skills/walking.md
+      - src/tools/planning/agents/definitions/skills/walking/autonomous.md
     why: Only autonomous walks have workers and debuggers commit; no walk has its boundary reviewer do so, though shape and depop now do.
     want: Settle whether walk agents commit their own work, given that the boundary commit closes the plan or segment.
     done: The choice is applied, or refused with its reason.

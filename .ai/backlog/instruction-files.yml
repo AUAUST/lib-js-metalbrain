@@ -81,7 +81,7 @@ entries:
     title: No check fails when a source redefines a term the Definitions section defines
     sites:
       - data/metalbrain/sections/definitions.md
-      - data/metalbrain/shared/issue-tree.md
+      - src/tools/planning/agents/definitions/documents/issueTree.md
     want: Exempt issue section names such as Context from the redefinition check
     leads:
       - issue-tree redefined plan, segment, task and problem against Definitions (.ai/reports/condense-definitions-review.md, finding 1, before 2026-12-06)

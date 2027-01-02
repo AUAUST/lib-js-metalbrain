@@ -5,10 +5,10 @@ import {
   type Contributor,
 } from "#instructions";
 import {
-  planningDocuments,
-  planningInstructions,
+  planningDefinitionsFolder,
   planningSheetRule,
 } from "#tools/planning/agents/constants";
+import { listPlanningInstructions } from "#tools/planning/agents/utils/listPlanningInstructions.ts";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
 import { planningFeature } from "#workflows/commands/constants";
 import type { MetalbrainPackage } from "#project/profile";
@@ -34,6 +34,7 @@ export function createPlanningContributor(
       version,
     },
     root,
+    texts: new URL(`${planningDefinitionsFolder}/`, root),
     when: isActive,
     owns: {
       slots: contributionSlots,
@@ -41,7 +42,7 @@ export function createPlanningContributor(
     contributes: {
       "agents.instructions": {
         version: instructionVersion,
-        entries: [...planningInstructions, ...planningDocuments],
+        entries: listPlanningInstructions(),
       },
       "agents.rules": {
         version: ruleVersion,

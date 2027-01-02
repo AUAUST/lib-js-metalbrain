@@ -43,7 +43,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  └─ worktrees  Where a checkout and its main worktree are, read from Git's files without running it, loading only Node builtins and the file helpers needing nothing else, as every hook asks it.
 │  ├─ github  The GitHub repositories a project works with, whether or not work is planned in them: the options stating them, their owners and labels, access to GitHub's API, the committed snapshot and the label sync.
 │  ├─ planning/  options < host < contract < reads < writes < drafts < agents  Work planned as GitHub issues: the options stating it, the issues read, checked, written and drafted, and what planning gives the agents working on them.
-│  │  ├─ agents  What planning gives agents: its instruction entries, the planning sheet, and its answers to the events of a run, refusing issue writes that break the contract and briefs whose issues or drafts are not ready.
+│  │  ├─ agents[public: utils]  What planning gives agents: its instruction entries, the planning sheet, and its answers to the events of a run, refusing issue writes that break the contract and briefs whose issues or drafts are not ready.
 │  │  ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes.
 │  │  ├─ drafts  Read, check and publish local issue drafts.
 │  │  ├─ host  What planning needs from its host: the workspace, planning options, word caps, cache directory, reporter, the port settling writes, and the reader of Git beyond a checkout's repository.

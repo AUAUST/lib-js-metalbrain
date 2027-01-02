@@ -1,3 +1,4 @@
 {
-  "purpose": "What planning gives agents: its instruction entries, the planning sheet, and its answers to the events of a run, refusing issue writes that break the contract and briefs whose issues or drafts are not ready."
+  "purpose": "What planning gives agents: its instruction entries, the planning sheet, and its answers to the events of a run, refusing issue writes that break the contract and briefs whose issues or drafts are not ready.",
+  "publicRoles": ["utils"]
 }

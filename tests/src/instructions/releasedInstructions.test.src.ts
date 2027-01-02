@@ -11,10 +11,7 @@ import {
 import { readInstructionNames } from "#tests/helpers/readInstructionNames.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 import { listGitInstructions } from "#tools/git/agents";
-import {
-  planningDocuments,
-  planningInstructions,
-} from "#tools/planning/agents/constants";
+import { listPlanningInstructions } from "#tools/planning/agents/utils/listPlanningInstructions.ts";
 import { listRecordInstructions } from "#tools/records/agents";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
@@ -29,8 +26,7 @@ const instructions: readonly NamedInstruction[] = [
   ...builtInInstructions,
   ...listRecordInstructions(),
   ...listGitInstructions(),
-  ...planningInstructions,
-  ...planningDocuments,
+  ...listPlanningInstructions(),
   ...builtInDocuments,
 ];
 

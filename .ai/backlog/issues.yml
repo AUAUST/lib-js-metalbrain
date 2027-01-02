@@ -259,7 +259,7 @@ entries:
   - id: BL-ec4742
     title: walk check names a worker for items changing only agent instructions
     sites:
-      - data/metalbrain/skills/walking.md
+      - src/tools/planning/agents/definitions/skills/walking.md
     want: walk check and the planning check name a writer for such an item, so walks need no title convention
     created: 2026-12-20T14:13:02Z
   - id: BL-7166af

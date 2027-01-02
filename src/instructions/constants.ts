@@ -259,6 +259,23 @@ export const instructionDirectories = freeze({
 export const readNeeds = freeze(["always", "sessions", "condition"] as const);
 
 /**
+ * The Claude tools of the agents that read, run and edit.
+ */
+export const claudeAgentTools = freeze([
+  "Bash",
+  "Read",
+  "Edit",
+  "Write",
+  "Skill",
+  "ToolSearch",
+] as const);
+
+/**
+ * The Claude tools reaching the web.
+ */
+export const claudeWebTools = freeze(["WebSearch", "WebFetch"] as const);
+
+/**
  * Word cap role of the main session, beside each agent's `agent:<name>`.
  */
 export const mainRole = "main";

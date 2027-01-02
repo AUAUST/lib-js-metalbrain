@@ -101,8 +101,9 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `config/declarers` | Functions creating option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
 | `definitions/documents` | Documents published by name, one per module. |  | `src/**/definitions/documents/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `definitions/rules` | Rules, one per module. |  | `src/**/definitions/rules/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
-| `definitions/sections` | Sections of the root instruction file, one per module. |  | `src/**/definitions/sections/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
+| `definitions/agents` | Agents, one per module, each taking a skill's body. |  |  | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `definitions/skills` | Skills, one per module. |  | `src/**/definitions/skills/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
+| `definitions/sections` | Sections of the root instruction file, one per module. |  | `src/**/definitions/sections/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |

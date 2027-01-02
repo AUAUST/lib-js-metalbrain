@@ -96,7 +96,7 @@ entries:
   - id: BL-3e5c2a
     title: Consultant freshness forces fresh consultants mid-walk
     sites:
-      - data/metalbrain/skills/planning.md:15
+      - src/tools/planning/agents/definitions/skills/planning.md:15
       - src/runtimes/operations/checkAgentResume.ts:8
     why: "`freshness: 2` refused resumes in walk df67d597, which spent 47% on 8 fresh consultants; raising it re-writes the whole context per resume on the 5-minute cache (AUAUST/lib-js-engrenage#809)."
     want: an absolute context ceiling, a small consultant agent file, the walker batching contacts.

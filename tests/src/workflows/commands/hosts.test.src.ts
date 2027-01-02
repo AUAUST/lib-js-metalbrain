@@ -43,7 +43,7 @@ test("answers every command without any host function but listing comments", asy
 
   await expect(project.listComments()).rejects.toThrow("`host.listComments`");
 
-  expect(await host.loadWordCaps()).toEqual(await project.loadWordCaps());
+  expect(await host.loadHelpWordCaps()).toEqual(await project.loadWordCaps());
   expect(await project.loadOutputLimit()).toBe(10);
   expect(await project.loadLinkedCheckouts()).toEqual({});
   expect(await project.loadCheckouts()).toEqual([]);

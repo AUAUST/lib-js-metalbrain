@@ -95,6 +95,24 @@ test(
   },
 );
 
+test(
+  "help states the default word caps without a project or valid caps",
+  { timeout: binaryTimeout },
+  () => {
+    for (const { root } of [
+      createTemporaryProject({}),
+      createOwnProject("{ wordCaps: { debtEntry: 60 } }"),
+    ]) {
+      expect(run(root, "--help")).toMatchObject({ status: 0, stderr: "" });
+
+      const { stdout, stderr } = run(root, "backlog", "add", "--help");
+
+      expect(stderr).toBe("");
+      expect(stdout).toContain("at most 100 words");
+    }
+  },
+);
+
 test("a project named by its directory reports where asked", async () => {
   const { root } = createOwnProject("{}");
 

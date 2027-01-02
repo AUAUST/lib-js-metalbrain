@@ -6,7 +6,7 @@ export default async function (
   host: CommandHost,
   kind: WorkLogKind,
 ): Promise<string> {
-  const wordCaps = await host.loadWordCaps();
+  const wordCaps = await host.loadHelpWordCaps();
 
   return `An entry holds at most ${wordCaps[kind.wordCap]} words across its title and details, sites, facts and leads aside: the ${kind.wordCap} word cap. Each fact or lead holds at most ${statementWordCap} words.`;
 }

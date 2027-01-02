@@ -44,12 +44,21 @@ export function createCommandHost(
             }),
       );
     },
-    async loadWordCaps() {
-      const source = await provider.load(undefined, { validated: false });
+    async loadHelpWordCaps() {
+      try {
+        const source = await provider.load(undefined, { validated: false });
 
-      const { wordCaps } = await source.loadAgents();
+        const { wordCaps } = await source.loadAgents();
 
-      return wordCaps;
+        return wordCaps;
+      } catch {
+        const {
+          defaultWordCapMode,
+          defaultWordCaps,
+        } = await import("#project/profile/constants");
+
+        return { mode: defaultWordCapMode, ...defaultWordCaps };
+      }
     },
     loadRecordKinds,
     loadHelpKinds,

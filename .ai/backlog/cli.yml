@@ -46,11 +46,3 @@ entries:
     why: Extendo 0.2.0 prints a subject and a detail as fields of their own, JSON included
     want: Commands naming a subject report it as one
     created: 2026-12-25T22:01:39Z
-  - id: BL-42c0a5
-    title: Root help outside a project prints an error on backlog add
-    sites:
-      - src/workflows/commands/adapters/createCommandHost.ts
-    why: Its word caps come from a config no project gives.
-    facts:
-      - 'Help still prints and exits 0, with "The help of metalbrain backlog add failed to load" on stderr. Source: run on 2027-01-02.'
-    created: 2027-01-02T02:35:16Z

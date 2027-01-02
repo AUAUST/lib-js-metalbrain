@@ -16,10 +16,11 @@ export interface CommandHost {
    */
   loadProject(directory?: Directory): Promise<CommandProject>;
   /**
-   * The word caps of the project the run is in, read without validating its other
-   * options, for a command's help.
+   * The word caps help states: those of the project the run is in, read
+   * without validating its other options, or the defaults without a project
+   * or valid word caps.
    */
-  loadWordCaps(): Promise<WordCaps>;
+  loadHelpWordCaps(): Promise<WordCaps>;
   /**
    * Metalbrain's own record kinds and those the project the run is in declares,
    * read without validating its other options.

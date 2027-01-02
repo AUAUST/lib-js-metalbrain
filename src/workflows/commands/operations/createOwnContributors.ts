@@ -1,4 +1,4 @@
-import { gitDocuments, gitInstructions } from "#tools/git";
+import { gitDefinitionsFolder, listGitInstructions } from "#tools/git";
 import { recordInstructions } from "#tools/records/agents/constants";
 import { gitFeature, recordsFeature } from "#workflows/commands/constants";
 import { createGithubContributor } from "#workflows/commands/utils/createGithubContributor.ts";
@@ -17,10 +17,14 @@ export function createOwnContributors(
 ): readonly Contributor[] {
   return [
     createStandingContributor(textPackage, recordsFeature, recordInstructions),
-    createStandingContributor(textPackage, gitFeature, [
-      ...gitInstructions,
-      ...gitDocuments,
-    ]),
+    {
+      ...createStandingContributor(
+        textPackage,
+        gitFeature,
+        listGitInstructions(),
+      ),
+      texts: new URL(`${gitDefinitionsFolder}/`, textPackage.root),
+    },
     createPlanningContributor(textPackage, planning),
     createGithubContributor(textPackage),
   ];

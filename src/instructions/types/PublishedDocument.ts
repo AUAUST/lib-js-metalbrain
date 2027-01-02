@@ -9,7 +9,7 @@ export interface PublishedDocument {
    */
   readonly package: string;
   /**
-   * Root of the package, slash-terminated.
+   * Root of the package, or folder of its contributor's texts, slash-terminated.
    */
   readonly origin: URL;
   /**

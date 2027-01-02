@@ -32,9 +32,12 @@ describe("agent names", () => {
   test("every agent an instruction source names is registered", () => {
     const agents = listDefinedAgents();
 
-    const sources = globSync(["data/metalbrain/**/*.md", "AGENTS.md"], {
-      cwd: root,
-    });
+    const sources = globSync(
+      ["data/metalbrain/**/*.md", "src/**/definitions/**/*.md", "AGENTS.md"],
+      {
+        cwd: root,
+      },
+    );
 
     const unknown = sources.flatMap((file) => {
       return read(file)

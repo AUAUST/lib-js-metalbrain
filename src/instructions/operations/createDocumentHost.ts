@@ -11,7 +11,7 @@ import {
 import { findFact, readFact, type DocumentHost } from "#instructions/form";
 import { getTextFile } from "#instructions/operations/getTextFile.ts";
 import { findPublishedDocument } from "#instructions/utils/findPublishedDocument.ts";
-import { readPackageName } from "#instructions/utils/readPackageName.ts";
+import { listTextOrigins } from "#instructions/utils/listTextOrigins.ts";
 import type { AgentEntry } from "#instructions/ports";
 import type {
   InstructionRegistry,
@@ -77,18 +77,13 @@ export function createDocumentHost(
 
   return {
     async readText(text, owner) {
-      const shipping = (
-        published.find((document) => document.package === owner) ??
-        instructions.find(({ reference }) => {
-          return readPackageName(reference) === owner;
-        })
-      );
+      const origins = listTextOrigins(owner, { instructions, published });
 
-      if (shipping === undefined) {
+      if (origins.length === 0) {
         throw new Error(`${owner} contributes no instruction nor document`);
       }
 
-      return readFile(await getTextFile(shipping.origin, text), "utf-8");
+      return readFile(await getTextFile(origins, text, owner), "utf-8");
     },
     findDocument(reference) {
       return findPublishedDocument(published, reference);

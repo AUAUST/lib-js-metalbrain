@@ -3,7 +3,7 @@ import type { InstructionEntry } from "#instructions/ports";
 
 /**
  * An instruction registry entry a host contributes, with the root of the package
- * shipping its Markdown body.
+ * shipping its Markdown body, or the folder holding it.
  */
 export interface ContributedInstruction {
   readonly entry: InstructionEntry;

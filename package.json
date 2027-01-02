@@ -133,6 +133,8 @@
     "#tools/git": "./src/tools/git/index.ts",
     "#tools/git/agents": "./src/tools/git/agents/index.ts",
     "#tools/git/agents/constants": "./src/tools/git/agents/constants.ts",
+    "#tools/git/agents/definitions/documents": "./src/tools/git/agents/definitions/documents/index.ts",
+    "#tools/git/agents/definitions/rules": "./src/tools/git/agents/definitions/rules/index.ts",
     "#tools/git/constants": "./src/tools/git/constants.ts",
     "#tools/git/types": "./src/tools/git/types/index.ts",
     "#tools/git/worktrees": "./src/tools/git/worktrees/index.ts",

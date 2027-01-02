@@ -58,15 +58,15 @@ export async function listContributedInstructions<Scope>(
   const refused = flatMap(
     registry.leftOut("agents.instructions"),
     (contribution) => {
-      const { root } = contribution.extension;
+      const { root, texts = root } = contribution.extension;
       const read = readContribution(contribution);
 
-      return root === undefined || read === undefined
+      return texts === undefined || read === undefined
         ? []
         : [
             {
               ...read,
-              origin: root,
+              origin: texts,
               package: getPackageName(contribution.extension),
               active: false,
             },
@@ -97,7 +97,7 @@ export async function listContributedInstructions<Scope>(
     return [
       {
         ...read,
-        origin: extension.root,
+        origin: extension.texts ?? extension.root,
         package: getPackageName(extension),
         active,
         standing: (

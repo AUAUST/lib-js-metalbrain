@@ -93,11 +93,14 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `tsconfig` | TypeScript configuration of the directory's files. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `bin`, `tooling` |
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `none` | confined |  | `src` |
 | `config` | Everything that configures the domain: its definer, option declarations and sections. |  |  | values `named-match`, types `named-match` |  |  | `src`, `tests` |
+| `definitions` | The instructions the domain defines, each beside the Markdown only it reads, by kind. |  |  | values `named-match`, types `named-match` | pure |  | `src` |
 | `plugins` | The tool's own plugins, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests` |
 | `rules` | ESLint rules, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `config/definers` | The domain's `define…Config` definer. | `define<Domain>Config.ts`, `defineConfig.ts` |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `config/schemas` | Validation schemas of the option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
 | `config/declarers` | Functions creating option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
+| `definitions/documents` | Documents published by name, one per module. |  | `src/**/definitions/documents/<name>.md` | `index`, values `named-match`, types `named-match` | pure |  | `src` |
+| `definitions/rules` | Rules, one per module. |  | `src/**/definitions/rules/<name>.md` | `index`, values `named-match`, types `named-match` | pure |  | `src` |
 | `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |

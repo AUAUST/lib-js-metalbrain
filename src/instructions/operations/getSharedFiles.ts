@@ -1,52 +1,14 @@
-import { basename } from "node:path";
+import { basename, dirname } from "node:path";
 
-import { filterMap, sort } from "@auaust/toolkit/array";
+import { sort } from "@auaust/toolkit/array";
 
-import { sharedFilesKind } from "#instructions/constants";
+import { metalbrainPackage, sharedFilesKind } from "#instructions/constants";
 import { collectReadings } from "#instructions/form";
-import { listTextFiles } from "#instructions/operations/listTextFiles.ts";
+import { findTextFile } from "#instructions/operations/findTextFile.ts";
 import { findPublishedDocument } from "#instructions/utils/findPublishedDocument.ts";
 import { listRegistryDocuments } from "#instructions/utils/listRegistryDocuments.ts";
-import type {
-  InstructionRegistry,
-  PublishedDocument,
-  SharedFile,
-} from "#instructions/types";
+import type { InstructionRegistry, SharedFile } from "#instructions/types";
 import type { FragmentSources } from "#project/profile";
-import type { File } from "#types";
-
-function readShared(
-  source: File,
-  origin: URL,
-  published: readonly PublishedDocument[],
-): Pick<SharedFile, "reads" | "text"> | undefined {
-  const text = `${sharedFilesKind}/${basename(source, ".md")}`;
-
-  const found = published.find((candidate) => {
-    return (
-      candidate.origin.href === origin.href && candidate.document.text === text
-    );
-  });
-
-  if (found === undefined) {
-    return;
-  }
-
-  const { document, package: owner } = found;
-
-  const readings = collectReadings(document, owner, {
-    findDocument: (reference) => findPublishedDocument(published, reference),
-  });
-
-  return {
-    text: {
-      document,
-      package: owner,
-      published,
-    },
-    reads: readings.map((read) => `${basename(read.text)}.md`),
-  };
-}
 
 /**
  * The supporting files several skills share, shipped by the given fragment
@@ -63,44 +25,56 @@ export async function getSharedFiles({
 }): Promise<readonly SharedFile[]> {
   const published = listRegistryDocuments(instructions);
 
-  const shipped = await Promise.all(
-    fragments.origins.map(async (origin) => {
-      const files = await listTextFiles(origin, sharedFilesKind);
+  const origins = new Set(fragments.origins.map(({ href }) => href));
 
-      return files.map((found) => {
-        return { ...found, origin };
-      });
-    }),
-  );
-
-  const references = new Map<string, string>();
-
-  for (const { file, specifier } of shipped.flat()) {
-    const name = basename(file);
-
-    const first = references.get(name);
-
-    if (first !== undefined) {
-      throw new Error(
-        `Shared agent file "${name}" is shipped twice: ${first} and ${specifier}`,
-      );
-    }
-
-    references.set(name, specifier);
-  }
-
-  const files = filterMap(shipped.flat(), ({ file, specifier, origin }) => {
-    const read = readShared(file, origin, published);
-
+  const shared = published.filter(({ package: owner, origin, document }) => {
     return (
-      read && {
-        name: basename(file),
-        source: file,
-        reference: specifier,
-        ...read,
-      }
+      dirname(document.text) === sharedFilesKind &&
+      (owner === metalbrainPackage || origins.has(origin.href))
     );
   });
 
-  return sort(files, (left, right) => left.name.localeCompare(right.name));
+  const files = new Map<string, SharedFile>();
+
+  for (const { package: owner, origin, document } of shared) {
+    const found = await findTextFile(origin, document.text, owner);
+
+    if (found === undefined) {
+      continue;
+    }
+
+    const { file: source, specifier: reference } = found;
+
+    const name = basename(reference);
+    const first = files.get(name);
+
+    if (first !== undefined && first.source !== source) {
+      throw new Error(
+        `Shared agent file "${name}" is shipped twice: ${first.reference} and ${reference}`,
+      );
+    }
+
+    const readings = collectReadings(document, owner, {
+      findDocument: (read) => findPublishedDocument(published, read),
+    });
+
+    files.set(
+      name,
+      first ?? {
+        name,
+        source,
+        reference,
+        text: {
+          document,
+          package: owner,
+          published,
+        },
+        reads: readings.map(({ text }) => `${basename(text)}.md`),
+      },
+    );
+  }
+
+  return sort([...files.values()], (left, right) => {
+    return left.name.localeCompare(right.name);
+  });
 }

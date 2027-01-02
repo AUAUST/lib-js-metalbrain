@@ -137,6 +137,11 @@ export const metalbrain = "metalbrain";
 export const sharedFilesKind = "shared";
 
 /**
+ * Directory of a definitions folder holding the documents its package publishes.
+ */
+export const documentDefinitionsFolder = "documents";
+
+/**
  * Frontmatter comment directive naming the keys sync leaves as written.
  */
 export const preserveDirective = "@preserve";

@@ -39,6 +39,7 @@ export { findCitationViolations } from "#instructions/operations/findCitationVio
 export { findContributorViolations } from "#instructions/operations/findContributorViolations.ts";
 export { findMissingFragmentFiles } from "#instructions/operations/findMissingFragmentFiles.ts";
 export { findReaderViolations } from "#instructions/operations/findReaderViolations.ts";
+export { findReferencedText } from "#instructions/operations/findReferencedText.ts";
 export { findTableCellViolations } from "#instructions/operations/findTableCellViolations.ts";
 export { findTextFile } from "#instructions/operations/findTextFile.ts";
 export { getMissingDefaultRules } from "#instructions/operations/getMissingDefaultRules.ts";
@@ -115,6 +116,7 @@ export { listReferenceBlocks } from "#instructions/utils/listReferenceBlocks.ts"
 export { listReferences } from "#instructions/utils/listReferences.ts";
 export { listRegistryDocuments } from "#instructions/utils/listRegistryDocuments.ts";
 export { listRuleGlobs } from "#instructions/utils/listRuleGlobs.ts";
+export { listTextOrigins } from "#instructions/utils/listTextOrigins.ts";
 export { listTextSections } from "#instructions/utils/listTextSections.ts";
 export { listUnknownNames } from "#instructions/utils/listUnknownNames.ts";
 export { listUnreadPaths } from "#instructions/utils/listUnreadPaths.ts";

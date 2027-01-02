@@ -26,6 +26,11 @@ export interface Contributor extends ExtensionShape<
    */
   readonly root?: URL;
   /**
+   * Folder of the contributor's own texts, slash-terminated, in place of those
+   * its package exports.
+   */
+  readonly texts?: URL;
+  /**
    * Whether an instruction of the package was left out unread.
    */
   readonly isPartial?: boolean;

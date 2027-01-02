@@ -47,6 +47,45 @@ const rules = role({
   effects: { evaluation: "confined", invocation: "effectful" },
 });
 
+const definedKinds = [
+  ["sections", "Sections of the root instruction file, one per module."],
+  ["rules", "Rules, one per module."],
+  ["skills", "Skills, one per module."],
+  ["guides", "Guides, one per module."],
+  ["documents", "Documents published by name, one per module."],
+] as const;
+
+// @provisional probes whether the role fits other packages, decided when engrenage moves its instructions
+const definitions = role({
+  name: "definitions",
+  purpose: "The instructions the domain defines, each beside the Markdown only it reads, by kind.",
+  strict: true,
+  exports: "named-match",
+  effects: "pure",
+  roles: [
+    ...definedKinds.map(([name, purpose]) => {
+      return {
+        name,
+        purpose,
+        accepts: ["*.ts", "**/*.md"],
+        nesting: 1,
+        index: true,
+        exports: "named-match" as const,
+        effects: "pure",
+        companions: `src/**/definitions/${name}/<name>.md`,
+      };
+    }),
+    {
+      name: "agents",
+      purpose: "Agents, one per module, each taking a skill's body.",
+      accepts: "*.ts",
+      index: true,
+      exports: "named-match",
+      effects: "pure",
+    },
+  ],
+});
+
 const strictUtils = utils({
   exports: { values: "named-match", types: "none" },
 });
@@ -91,7 +130,7 @@ export default defineConfig({
     },
   },
   src: {
-    roles: [strictUtils, config, plugins, rules],
+    roles: [strictUtils, config, definitions, plugins, rules],
   },
   tests: {
     mirror: true,

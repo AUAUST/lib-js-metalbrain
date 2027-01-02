@@ -26,16 +26,21 @@ export async function readDefinedText(
   definition: InstructionDefinition,
   {
     origin,
+    shippedBy,
     published,
   }: {
     readonly origin: URL;
+    /**
+     * Name of the package shipping the text, that at `origin` without it.
+     */
+    readonly shippedBy?: string | undefined;
     /**
      * Every document the project's packages publish.
      */
     readonly published: readonly PublishedDocument[];
   },
 ) {
-  const found = await findTextFile(origin, definition.body.text);
+  const found = await findTextFile(origin, definition.body.text, shippedBy);
 
   if (found === undefined) {
     return;

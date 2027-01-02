@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 
+import { filterMap } from "@auaust/toolkit/array";
 import type { Registry } from "@auaust/nexus/extensions";
 
 import { builtInInstructions } from "#instructions/builtins";
@@ -48,26 +49,31 @@ export function createDefinitionHost(
     instructions.filter(({ kind }) => kind === "agent").map(({ name }) => name),
   );
 
-  const roots = new Map([
-    [metalbrainPackage, ownRoot],
+  const folders = [
+    { owner: metalbrainPackage, origin: ownRoot },
     ...extensions.map((extension) => {
-      return [getPackageName(extension), extension.root] as const;
+      return {
+        owner: getPackageName(extension),
+        origin: extension.texts ?? extension.root,
+      };
     }),
-  ]);
+  ];
 
   return {
     readers: listReaderPaths(instructions),
     holdsPackage(name) {
-      return roots.has(name);
+      return folders.some(({ owner }) => owner === name);
     },
     async readText(text, owner) {
-      const root = roots.get(owner);
+      const origins = filterMap(folders, (folder) => {
+        return folder.owner === owner ? folder.origin : undefined;
+      });
 
-      if (root === undefined) {
+      if (origins.length === 0) {
         throw new Error(`${owner} ships no text`);
       }
 
-      return readFile(await getTextFile(root, text), "utf-8");
+      return readFile(await getTextFile(origins, text, owner), "utf-8");
     },
     findDocument(reference) {
       return findPublishedDocument(documents, reference);

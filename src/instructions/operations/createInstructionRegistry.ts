@@ -9,7 +9,10 @@ import {
 } from "@auaust/toolkit/object";
 
 import { builtInInstructions } from "#instructions/builtins";
-import { instructionDirectories } from "#instructions/constants";
+import {
+  instructionDirectories,
+  metalbrainPackage,
+} from "#instructions/constants";
 import {
   listDefinedTexts,
   type InstructionDefinition,
@@ -43,6 +46,7 @@ interface DeclaredInstruction {
   readonly entry: InstructionEntry;
   readonly definition: InstructionDefinition;
   readonly origin: URL;
+  readonly package: string | undefined;
   readonly contributed: boolean;
   readonly applied: boolean;
 }
@@ -51,18 +55,23 @@ function locate(origin: URL, body: string): string {
   return `${origin.href} ${body}`;
 }
 
-async function listShipped(origins: readonly URL[]) {
+async function listShipped(
+  origins: readonly URL[],
+  owners: ReadonlyMap<string, string | undefined>,
+) {
   const shipped = new Map<string, ShippedFile>();
 
   const unique = [...new Map(origins.map((url) => [url.href, url])).values()];
 
   for (const origin of unique) {
     for (const directory of values(instructionDirectories)) {
-      const files = await listTextFiles(origin, directory);
+      const files = await listTextFiles(origin, directory, {
+        owner: owners.get(origin.href),
+      });
 
       for (const found of files) {
         shipped.set(
-          locate(origin, `${directory}/${basename(found.file, ".md")}`),
+          locate(origin, `${directory}/${basename(found.specifier, ".md")}`),
           { ...found, origin: origin.href },
         );
       }
@@ -196,16 +205,25 @@ export async function createInstructionRegistry({
         entry: createDefinedEntry(instruction),
         definition: instruction,
         origin: root,
+        package: metalbrainPackage,
         contributed: false,
         applied: true,
       };
     }),
     ...contributions.map(
-      ({ entry, definition, origin, active = true, standing = false }) => {
+      ({
+        entry,
+        definition,
+        origin,
+        package: owner,
+        active = true,
+        standing = false,
+      }) => {
         return {
           entry,
           definition,
           origin,
+          package: owner,
           contributed: !standing,
           applied: active,
         };
@@ -228,10 +246,12 @@ export async function createInstructionRegistry({
     }),
   );
 
-  const shipped = await listShipped([
-    ...profile.fragments.origins,
-    ...registered.map(({ origin }) => origin),
-  ]);
+  const shipped = await listShipped(
+    [...profile.fragments.origins, ...registered.map(({ origin }) => origin)],
+    new Map(
+      registered.map(({ origin, package: owner }) => [origin.href, owner]),
+    ),
+  );
 
   const checkedOrigins = new Set(
     [
@@ -262,6 +282,7 @@ export async function createInstructionRegistry({
     entry,
     definition,
     origin,
+    package: shippedBy,
     contributed,
     applied,
   }: (typeof registered)[number]) {
@@ -271,6 +292,7 @@ export async function createInstructionRegistry({
 
     const read = await readDefinedText(entry, definition, {
       origin,
+      shippedBy,
       published: documents,
     });
 

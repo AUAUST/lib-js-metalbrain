@@ -6,6 +6,7 @@ interface Source {
   readonly name: string;
   readonly package?: { readonly name: string };
   readonly root?: URL;
+  readonly texts?: URL;
   readonly when?: unknown;
 }
 

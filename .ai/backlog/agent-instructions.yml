@@ -23,7 +23,7 @@ entries:
   - id: BL-9797a9
     title: Dropping an agent's work in the main checkout loses its pending debt markers
     sites:
-      - data/metalbrain/shared/worktree-dispatch.md
+      - src/tools/git/agents/definitions/documents/worktreeDispatch.md
     why: "reported by a writer: the reset discards the agent's files, markers included; only the friction and discarded logs carry over."
     want: their markers carried over as backlog entries, or a stated reason to drop them.
     created: 2026-11-22T00:00:00Z
@@ -47,7 +47,7 @@ entries:
   - id: BL-a33d47
     title: Worktree dispatch carries agent-log entries by hand although record files merge as unions
     sites:
-      - data/metalbrain/shared/worktree-dispatch.md
+      - src/tools/git/agents/definitions/documents/worktreeDispatch.md
     why: Its committing and dropping steps exclude the agent logs from cherry-picks for conflicts union merge now resolves, and re-add kept entries with new IDs, losing taps and created
     want: Cherry-pick the agent logs with the rest wherever the record files merge as unions
     created: 2026-11-25T06:11:47Z
@@ -170,8 +170,8 @@ entries:
     title: Start-loaded sections and dispatch files were barely cut by the reduction passes
     sites:
       - data/metalbrain/sections
-      - data/metalbrain/shared/worktree-dispatch.md
-      - data/metalbrain/shared/foreign-checkouts.md
+      - src/tools/git/agents/definitions/documents/worktreeDispatch.md
+      - src/tools/git/agents/definitions/documents/foreignCheckouts.md
       - data/metalbrain/skills/shape
       - data/metalbrain/skills/walking
     want: Each listed file reduced or judged at its floor, caps lowered
@@ -181,7 +181,7 @@ entries:
   - id: BL-597b20
     title: Worktree dispatch moves reports by hand, and debugging names its dispatch file only for main sessions
     sites:
-      - data/metalbrain/shared/worktree-dispatch.md
+      - src/tools/git/agents/definitions/documents/worktreeDispatch.md
       - data/metalbrain/skills/debugging.md
     why: Several passages restate what the dispatch hook now checks, or work around what it now does
     want: Dispatchers move no report by hand; a dispatched debugger reaches its dispatch file from its skill

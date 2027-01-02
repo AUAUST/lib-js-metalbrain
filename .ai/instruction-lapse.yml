@@ -156,3 +156,8 @@ entries:
     happened: ran `agents hints` from source for a prose check without reading its help; it regenerates installed instructions, and only the sandbox stopped it
     expected: no command regenerating instructions where the brief forbids a sync
     created: 2027-01-02T03:43:47Z
+  - id: IL-6d6564
+    subject: cd outside a subshell
+    happened: Ran cd in several top-level commands while reading sources; two batches failed on relative paths and were rerun
+    expected: Absolute or root-relative paths, or a subshell, in every command
+    created: 2027-01-02T12:42:07Z

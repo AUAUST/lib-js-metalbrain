@@ -671,3 +671,18 @@ entries:
     tried: grep -oE with .{0,110} around a pattern
     stopped: the harness ugrep aborts on its complexity limit; reran without bounds
     created: 2027-01-02T03:37:23Z
+  - id: FR-0b8e81
+    subject: gh certificate check in the Claude Code sandbox
+    tried: gh search code with api.github.com allowed; rerun outside the sandbox
+    stopped: "tls: failed to verify certificate, x509 OSStatus -26276"
+    created: 2027-01-02T13:07:16Z
+  - id: FR-7f2dbc
+    subject: sync cannot write a barrel its loaded sources already import
+    tried: a new role with an index, its barrel empty
+    stopped: engrenage sync fails loading the sources until the barrels are handwritten
+    created: 2027-01-02T13:16:56Z
+  - id: FR-683fa0
+    subject: metalbrain sync exits 0 in silence when no runtime is preferred
+    tried: syncing a probe project whose config states no preferred runtime
+    stopped: neither output nor warning told why nothing was written
+    created: 2027-01-02T13:16:57Z

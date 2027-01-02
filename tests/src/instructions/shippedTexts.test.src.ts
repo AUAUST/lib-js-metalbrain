@@ -1,34 +1,43 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { globSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { expect, test } from "vitest";
 
 import { countWords, listTableCells } from "#foundation/markdown";
-import { collectContributors, isInstruction } from "#instructions";
+import {
+  collectContributors,
+  isInstruction,
+  type InstructionContribution,
+} from "#instructions";
 import { builtInInstructions } from "#instructions/builtins";
 import { tableCellWords } from "#instructions/constants";
-import { listOverruns } from "#instructions/form";
+import { listDefinedTexts, listOverruns } from "#instructions/form";
+import { getTextFile } from "#instructions/operations/getTextFile.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createOwnContributors } from "#workflows/commands/operations/createOwnContributors.ts";
 import { readTextPackage } from "#workflows/commands/operations/readTextPackage.ts";
 
-const directory = fileURLToPath(
-  new URL("../../../data/metalbrain", import.meta.url),
-);
+const root = fileURLToPath(new URL("../../../", import.meta.url));
+
+function listDefinitionTexts() {
+  return globSync("src/**/definitions/**/*.md", { cwd: root });
+}
 
 const hostName = /engrenage|batiment|auaust(?!\/metalbrain\/)/iu;
 
 async function readTexts() {
-  const shipped = await readdir(directory, { recursive: true });
-
-  const files = shipped.filter((file) => file.endsWith(".md"));
+  const files = [
+    ...globSync("data/metalbrain/**/*.md", { cwd: root }),
+    ...listDefinitionTexts(),
+  ];
 
   expect(files).not.toHaveLength(0);
 
   return Promise.all(
     files.map(async (file) => {
-      return { file, text: await readFile(join(directory, file), "utf-8") };
+      return { file, text: await readFile(join(root, file), "utf-8") };
     }),
   );
 }
@@ -82,4 +91,40 @@ test("no title or description metalbrain states exceeds its cap", async () => {
   });
 
   expect(overruns).toEqual([]);
+});
+
+test("every text beside a definition is one its contributor's definitions use", async () => {
+  const contributors = createOwnContributors(await readTextPackage(), {
+    planning: true,
+  });
+
+  const used = await Promise.all(
+    contributors.flatMap(({ texts, package: owner, contributes }) => {
+      const contribution = contributes?.["agents.instructions"];
+
+      if (texts === undefined || contribution === undefined) {
+        return [];
+      }
+
+      const entries = "entries" in contribution
+        ? contribution.entries
+        : contribution;
+
+      return (entries as readonly InstructionContribution[])
+        .flatMap((entry) => {
+          if (entry.kind === "fact") {
+            return [];
+          }
+
+          return listDefinedTexts(
+            entry.kind === "document" ? entry : entry.body,
+          );
+        })
+        .map((text) => getTextFile([texts], text, owner?.name ?? ""));
+    }),
+  );
+
+  expect(listDefinitionTexts().toSorted()).toEqual(
+    [...new Set(used)].map((file) => relative(root, file)).toSorted(),
+  );
 });

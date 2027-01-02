@@ -100,6 +100,8 @@
     "#tools/git",
     "#tools/git/agents",
     "#tools/git/agents/constants",
+    "#tools/git/agents/definitions/documents",
+    "#tools/git/agents/definitions/rules",
     "#tools/git/constants",
     "#tools/git/types",
     "#tools/git/worktrees",

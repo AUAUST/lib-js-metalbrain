@@ -1,6 +1,7 @@
 import { relative } from "node:path";
 
 import {
+  findReferencedText,
   locateInstruction as locate,
   readPackageName,
   type InstructionOrigin,
@@ -33,6 +34,15 @@ export async function locateInstruction(
       source: text === undefined ? reference : relative(root, text.source),
       contributor: undefined,
     };
+  }
+
+  const shipped = await findReferencedText(
+    await loadInstructionRegistry(source),
+    reference,
+  );
+
+  if (shipped !== undefined && (await isProjectFile(root, shipped))) {
+    return { source: reference, contributor: undefined };
   }
 
   const { snippetsDir } = await source.loadAgents();

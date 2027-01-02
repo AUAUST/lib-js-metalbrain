@@ -32,7 +32,7 @@ export function listPublishedDocuments(
 
       return {
         package: getPackageName(extension),
-        origin: extension.root,
+        origin: extension.texts ?? extension.root,
         names: [name, ...formerNames],
         document: { text, slots },
       };

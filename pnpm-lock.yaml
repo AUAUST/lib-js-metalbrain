@@ -223,11 +223,11 @@ importers:
         version: 2.9.1
     devDependencies:
       '@auaust/engrenage':
-        specifier: ^0.39.0
-        version: 0.39.0(@auaust/metalbrain@0.6.5(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3))(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+        specifier: ^0.40.0
+        version: 0.40.0(@auaust/metalbrain@0.7.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3))(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       '@auaust/metalbrain':
-        specifier: npm:@auaust/metalbrain@^0.6.5
-        version: 0.6.5(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)
+        specifier: npm:@auaust/metalbrain@^0.7.0
+        version: 0.7.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)
       '@auaust/toolkit':
         specifier: ^0.12.0
         version: 0.12.0(eslint@10.17.0(jiti@2.7.0))
@@ -300,12 +300,12 @@ packages:
   '@altano/repository-tools@2.1.3':
     resolution: {integrity: sha512-XziG37d1GILC6KDfGyormXDGXra8yGhJ5ux/QqhQZ0HtDrJ6pzxjVeZDtI1ikfnOMrPju5WkmnmRL4OujOVPLA==}
 
-  '@auaust/engrenage@0.39.0':
-    resolution: {integrity: sha512-P298/xbcYfZjA0KEuaPhIiEQS5DiZz5G/8EQTMs1ACqT0+zZb6lUCRTkGgmzuPkUssJWw7YbTI1b9G2ar2FOfw==}
+  '@auaust/engrenage@0.40.0':
+    resolution: {integrity: sha512-AMmINXIePiC167QC1eMi27j6w6E929n+E7UUiSwaY3veAAoU06zaYcexKTUxaW8NjWIjQnqsDy3wGE5ptFVv/A==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
-      '@auaust/metalbrain': '>=0.6.2'
+      '@auaust/metalbrain': '>=0.7.0'
       '@changesets/cli': ^3.0.0
       '@shopify/cli': ^5.0.0
       '@shopify/prettier-plugin-liquid': ^1.0.0
@@ -356,8 +356,8 @@ packages:
       eslint:
         optional: true
 
-  '@auaust/metalbrain@0.6.5':
-    resolution: {integrity: sha512-A+3nTCjy71hWSQXRgSBfR8bwNkpbTjfcSYAX/9ImXVthJ4nDV1++jadFrPUDCR+qjnK3NkUilTYoU7iwrfNhcg==}
+  '@auaust/metalbrain@0.7.0':
+    resolution: {integrity: sha512-G2OorP9QTlTnEpyttwjwVNdYrsh8YIldVWejZqS4IvswjnkhGvjSrkIkt143PEASHAmQxB91wpPDLYojuem3rw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -2530,7 +2530,7 @@ snapshots:
 
   '@altano/repository-tools@2.1.3': {}
 
-  '@auaust/engrenage@0.39.0(@auaust/metalbrain@0.6.5(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3))(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
+  '@auaust/engrenage@0.40.0(@auaust/metalbrain@0.7.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3))(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@auaust/extendo': 0.3.1(eslint@10.17.0(jiti@2.7.0))
       '@auaust/nexus': 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
@@ -2567,7 +2567,7 @@ snapshots:
       valibot: 1.6.0(typescript@6.0.3)
       yaml: 2.9.1
     optionalDependencies:
-      '@auaust/metalbrain': 0.6.5(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)
+      '@auaust/metalbrain': 0.7.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)
       '@changesets/cli': 3.2.0
       '@vitest/coverage-istanbul': 5.1.2(vitest@5.1.2)
       jscpd: 5.4.4
@@ -2599,7 +2599,7 @@ snapshots:
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
 
-  '@auaust/metalbrain@0.6.5(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)':
+  '@auaust/metalbrain@0.7.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)':
     dependencies:
       '@auaust/extendo': 0.3.1(eslint@10.17.0(jiti@2.7.0))
       '@auaust/nexus': 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))

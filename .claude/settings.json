@@ -118,7 +118,7 @@
       "pnpm metalbrain agents dispatch *"
     ],
     "network": {
-      "allowedDomains": ["github.com", "api.github.com"]
+      "allowedDomains": ["github.com", "api.github.com", "registry.npmjs.org"]
     },
     "filesystem": {
       "allowWrite": [

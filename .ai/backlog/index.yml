@@ -103,12 +103,10 @@ cli:
   purpose: Command definitions, help and program runs.
   entries:
     - BL-207e60
-    - BL-009837
     - BL-ea4fbf
     - BL-f7ca50
     - BL-e25c1a
     - BL-266192
-    - BL-5e741b
 coding-style:
   purpose: "Local conventions and linting: rules, their suppressions and limits."
   entries:

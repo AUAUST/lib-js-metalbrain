@@ -10,7 +10,7 @@ export const fieldOptions = [
     name: "sites",
     type: "string",
     placeholder: "sites",
-    description: "sites, comma-separated or one per --sites: `<path>`, `<path>:<line>` or `<path>:<start>-<end>` from the project root, naming an existing file or directory; issues as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or their URL; whole repositories as `<owner>/<repo>` or their URL",
+    description: "`<path>[:<line>[-<end>]]` from the project root, issue as `123` or `<owner>/<repo>#123`, or `<owner>/<repo>`",
     multiple: true,
     separator: ",",
   }),

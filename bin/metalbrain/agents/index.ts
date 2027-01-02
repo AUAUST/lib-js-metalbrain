@@ -4,7 +4,6 @@ import {
   option,
   type CommandDeclaration,
 } from "@auaust/extendo";
-import { helpNotes } from "@auaust/extendo/help";
 
 import { createRules } from "#bin/metalbrain/agents/rules";
 import { createSkills } from "#bin/metalbrain/agents/skills";
@@ -18,16 +17,11 @@ import type { CommandHost } from "#workflows/commands";
 export function createAgents(host: CommandHost): CommandDeclaration {
   return command({
     name: "agents",
-    description: "Check agent integration, dispatch agents, report their runs and hook times, state what each agent loads, hint at defects in the instructions and install shared rules and skills.",
+    description: "Dispatch agents, report on their runs and hooks, and check, measure or install their instructions.",
     subcommands: [
       command({
         name: "check",
-        description: "Check local agent integration without changing settings.",
-        annotations: [
-          helpNotes({
-            consider: "When hooks, settings or instructions seem not to reach agents.",
-          }),
-        ],
+        description: "Check that hooks, settings and instructions reach agents, changing nothing.",
         async action() {
           const {
             default: run,
@@ -38,7 +32,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "dispatch",
-        description: "Run an agent headless in another checkout through the client the caller names, under that checkout's instructions, agents, hooks and settings, or resume one of its sessions; block until the run ends, then print the session id and the agent's final report, exiting 1 when the run failed. A headless run cannot prompt: what would prompt is denied and listed.",
+        description: "Run an agent headless in another checkout, or resume its session, until it ends; print its session id and report.",
         arguments: [
           argument({
             name: "directory",
@@ -50,7 +44,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
             name: "client",
             type: "string",
             placeholder: "runtime",
-            description: "agent runtime whose client runs the agent, as `agents.runtimes` names it: the dispatching session's own unless the user asks for another",
+            description: "runtime running it, as `agents.runtimes` names it: your session's own unless the user asks for another",
             required: true,
           }),
           option({
@@ -92,12 +86,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "hints",
-        description: "Render the agent instructions, then list per generated file and line each candidate example marker, parenthetical holding a list or definition, rationale clause and hedge word in their prose, with the pattern it matched: on the text the working tree changed against a base, or across every instruction with --all. Hints are for weighing, so it never fails on them.",
-        annotations: [
-          helpNotes({
-            consider: "After editing agent instructions, to weigh mechanical prose defects before review.",
-          }),
-        ],
+        description: "Regenerate the instructions, then list possible prose defects in the lines changed since a base, never failing on them.",
         options: [
           option({
             name: "base",
@@ -110,7 +99,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
           option({
             name: "all",
             type: "boolean",
-            description: "hint on every line of every instruction file",
+            description: "check every line of every instruction file instead",
             default: false,
             conflicts: ["base"],
           }),
@@ -125,16 +114,11 @@ export function createAgents(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "hooks",
-        description: "Report where the time of a session's hook calls and of each check they ran went, from Node's start, with the time spent outside Node where Claude Code recorded it: the current session by default, else the latest one with records.",
-        annotations: [
-          helpNotes({
-            consider: "When tool calls feel slow, to see which hook takes its time and why.",
-          }),
-        ],
+        description: "Report where a session's hook calls and the checks they ran spent their time.",
         arguments: [
           argument({
             name: "session",
-            description: "session id",
+            description: "session id; defaults to the current session, else the latest recorded",
             optional: true,
           }),
         ],
@@ -156,12 +140,7 @@ export function createAgents(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "load",
-        description: "State the instructions the session, or the agent or skill named, loads: the words of each section under its source and the package contributing it, by when it loads, those always read apart from those read on a condition, each text counted once in the totals. Read from the instruction files as the project sync last wrote them, for each preferred runtime stating what it loads.",
-        annotations: [
-          helpNotes({
-            consider: "Before adding, moving or cutting instructions, to see who loads them and at what cost.",
-          }),
-        ],
+        description: "Count the words the session, or an agent or skill, loads, by source and by when they load, as of the last sync.",
         options: [
           option({
             name: "agent",
@@ -196,11 +175,11 @@ export function createAgents(host: CommandHost): CommandDeclaration {
       createSkills(host),
       command({
         name: "stats",
-        description: "Report the recorded agent runs of a session by role and by agent, with token counts weighted into units: the current Claude session by default, else the latest recorded one.",
+        description: "Report a session's agent runs by role and by agent, with their weighted token counts.",
         arguments: [
           argument({
             name: "session",
-            description: "session id",
+            description: "session id; defaults to the current session, else the latest recorded",
             optional: true,
           }),
         ],

@@ -1,5 +1,4 @@
 import { argument, command, type CommandDeclaration } from "@auaust/extendo";
-import { helpNotes } from "@auaust/extendo/help";
 
 import type { CommandHost } from "#workflows/commands";
 
@@ -10,12 +9,7 @@ import type { CommandHost } from "#workflows/commands";
 export function createGuide(host: CommandHost): CommandDeclaration {
   return command({
     name: "guide",
-    description: "List the guides reaching the project, advice its packages and itself give on recurring kinds of work, each by name and title with when it helps; or print the one named. Fails on an unknown name, naming those that exist.",
-    annotations: [
-      helpNotes({
-        consider: "Before designing a change.",
-      }),
-    ],
+    description: "List the guides, advice on recurring kinds of work, each with when it helps, or print the one named.",
     arguments: [
       argument({
         name: "name",

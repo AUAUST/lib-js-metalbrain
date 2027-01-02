@@ -1,5 +1,4 @@
 import { command, type CommandDeclaration } from "@auaust/extendo";
-import { helpNotes } from "@auaust/extendo/help";
 
 import { createLabels } from "#bin/metalbrain/github/labels";
 import type { CommandHost } from "#workflows/commands";
@@ -15,12 +14,7 @@ export function createGithub(host: CommandHost): CommandDeclaration {
     subcommands: [
       command({
         name: "fetch",
-        description: "Write the labels of every registered repository and the issue types and fields of their organizations to the committed GitHub snapshot.",
-        annotations: [
-          helpNotes({
-            consider: "After labels, issue types or fields change on GitHub, to refresh the committed snapshot.",
-          }),
-        ],
+        description: "Refresh the committed snapshot of the registered repositories' labels, issue types and fields.",
         async action() {
           const {
             default: run,

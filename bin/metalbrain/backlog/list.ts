@@ -64,7 +64,7 @@ export default function (host: CommandHost) {
         name: "due",
         type: "boolean",
         default: false,
-        description: "only waiting entries to check again: the entry awaited is closed, the reason of another wait rests on text alone, or a commit changed a site since it was read",
+        description: "only waiting entries to check again: what they await closed, a site changed, or their reason rests on text alone",
       }),
       full,
       since,

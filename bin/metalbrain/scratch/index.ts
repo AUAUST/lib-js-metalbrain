@@ -4,7 +4,6 @@ import {
   option,
   type CommandDeclaration,
 } from "@auaust/extendo";
-import { helpNotes } from "@auaust/extendo/help";
 
 import type { CommandHost } from "#workflows/commands";
 
@@ -19,16 +18,11 @@ export function createScratch(host: CommandHost): CommandDeclaration {
     subcommands: [
       command({
         name: "create",
-        description: "Create a directory for a trial, empty or filled with --from, and record that this session owns it; print its path and the ID removing it takes, shown only then. Refuses a volume with less than 10 GB free.",
-        annotations: [
-          helpNotes({
-            consider: "Before copying, cloning, packing or installing a project for a trial.",
-          }),
-        ],
+        description: "Create a directory for a trial, empty or from a project, printing its path and the ID its removal takes, shown once.",
         arguments: [
           argument({
             name: "parent",
-            description: "existing directory to create it in: the session's scratchpad, otherwise with --outside",
+            description: "existing directory to create it in, normally the session's scratchpad",
           }),
         ],
         options: [
@@ -36,13 +30,13 @@ export function createScratch(host: CommandHost): CommandDeclaration {
             name: "outside",
             type: "string",
             placeholder: "reason",
-            description: "why it cannot be in the session's scratchpad, which the command cannot tell apart",
+            description: "why <parent> is not the session's scratchpad, required then, though unchecked",
           }),
           option({
             name: "from",
             type: "string",
             placeholder: "directory",
-            description: "project directory to fill it from, with the files Git tracks or would track, uncommitted changes included, never ignored files, nested repositories nor `.git`; takes almost no disk space where the volume clones files",
+            description: "project to copy: the files Git tracks or would track, uncommitted changes included, never `.git` nor nested repositories",
           }),
         ],
         async action() {
@@ -55,7 +49,7 @@ export function createScratch(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "list",
-        description: "List the scratch copies recorded in the project, with their session, age and size, without their IDs, which only their creators hold.",
+        description: "List the project's scratch copies with their session, age and size, never their ID.",
         async action() {
           const {
             default: run,
@@ -66,7 +60,7 @@ export function createScratch(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "remove",
-        description: "Preview the removal of a scratch copy this session created, naming its uncommitted files and the commits found nowhere else, or remove it with --confirm. Refuses what no record proves the session created.",
+        description: "Preview the removal of a scratch copy this session created, naming its unsaved work, or remove it with --confirm.",
         arguments: [
           argument({
             name: "id",

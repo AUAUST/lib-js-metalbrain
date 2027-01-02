@@ -55,9 +55,7 @@ export default defineConfig({
   preset: "library",
   visibility: "private",
   extensions: {
-    "@auaust/extendo": {
-      "eslint.packs": { preferences: false },
-    },
+    "@auaust/extendo": {},
   },
   github: {
     repositories: {

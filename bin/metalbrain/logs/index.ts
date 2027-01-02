@@ -96,7 +96,7 @@ export const until = option({
   name: "until",
   type: "string",
   placeholder: "when",
-  description: "only entries created at or before <when>: `<n>h`, `<n>d` or `<n>w` ago, or an ISO 8601 date or date-time",
+  description: "only entries created at or before <when>, in the forms of --since",
   parse: parseWhen,
 });
 
@@ -144,7 +144,7 @@ export const createLogCommands = cache((host: CommandHost) => {
       description: "Remove a new entry recording what another does, and tap the kept one.",
       annotations: [
         helpNotes({
-          consider: "When `add` lists a similar entry recording the same thing; `add` prints this command for each one it lists.",
+          after: "Only the note stays of the removed entry: first copy what the kept one lacks with `update`.",
         }),
       ],
       arguments: [
@@ -297,11 +297,6 @@ export const createLogCommands = cache((host: CommandHost) => {
       name: "update",
       aliases: updateAliases,
       description: "Replace or remove fields of an entry.",
-      annotations: [
-        helpNotes({
-          consider: "After a merge, which keeps of the removed entry only its title or subject, as the tap's note.",
-        }),
-      ],
       arguments: [argument({ name: "id", description: "the entry's ID" })],
       options: [
         async (path: CommandPath) => {

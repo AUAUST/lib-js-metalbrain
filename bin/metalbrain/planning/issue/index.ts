@@ -14,20 +14,20 @@ import type { CommandHost } from "#workflows/commands";
 export function createIssue(host: CommandHost): CommandDeclaration {
   return command({
     name: "issue",
-    description: "Read published issues and their sub-issue trees, search, comment on and close them, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
+    description: "Read, search, comment on and close published issues, and create or edit them through local drafts.",
     subcommands: [
       command({
         name: "read",
         aliases: ["show", "view"],
-        description: "Print the issue's gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning log names, section names with their line counts, and any local draft; then its body, each `##` section that fits in the agents' output limit with those before it, naming each one left out; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name, a name no `##` section or log has printing the deeper heading of that name, and a name the issue lacks listed after the others, failing only when it lacks them all; with --comments, print after the gist and body or the sections each comment with its id and the path of its cached file; with --tree, print the issue and each open sub-issue at any depth, in tree order, each under its path from the root, with its gist or the named sections it holds, printing each closed sub-issue as one line from its parent's copy, unread with everything below it. Serves the cached copy when younger than 5 minutes, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+        description: "Print a published issue, from a copy at most 5 minutes old: its metadata, then its body or only the sections named.",
         arguments: [
           argument({
             name: "ref",
-            description: "the issue, in the current or a registered repository, as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL",
+            description: "the issue: `123`, `<repo>.123`, `<owner>/<repo>#123` or its URL",
           }),
           argument({
             name: "sections",
-            description: "names of the sections or planning logs to print, such as `Context`, `Done when` or `Re-split log`",
+            description: "sections or planning logs to print alone, such as `Context` or `Re-split log`",
             optional: true,
             variadic: true,
           }),
@@ -36,19 +36,19 @@ export function createIssue(host: CommandHost): CommandDeclaration {
           option({
             name: "comments",
             type: "boolean",
-            description: "print the issue's comments, each with its id and file",
+            description: "also print its comments, each with its id and file",
             default: false,
           }),
           option({
             name: "notes",
             type: "boolean",
-            description: "print the struck notes removed entries left, of which only the numbers print otherwise",
+            description: "print the struck notes of removed entries, otherwise only their numbers",
             default: false,
           }),
           option({
             name: "tree",
             type: "boolean",
-            description: "read the issue's whole sub-issue tree, sub-issues of registered repositories included",
+            description: "also print its open sub-issues at any depth, closed ones in one line each",
             default: false,
           }),
         ],
@@ -62,16 +62,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "search",
-        description: "Print one line per issue of the current or a registered repository matching a query in GitHub's issue search syntax, or per issue in the state without one: number, state, type, title, labels, parent and header gist. Searches GitHub on each call, never the cache.",
-        annotations: [
-          helpNotes({
-            consider: "Before filing an issue, to find those already on its subject.",
-          }),
-        ],
+        description: "Search a repository's issues on GitHub, one line each: number, state, type, title, labels, parent and gist.",
         arguments: [
           argument({
             name: "query",
-            description: "a query in GitHub's issue search syntax, such as `cache in:title label:CLI`; lists every issue in the state without one",
+            description: "query in GitHub's issue search syntax, such as `cache in:title label:CLI`; defaults to every issue",
             optional: true,
           }),
         ],
@@ -88,7 +83,7 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             name: "repo",
             type: "string",
             placeholder: "repo",
-            description: "short or full name of the registered repository to search; defaults to the current one",
+            description: "registered repository to search, by short or full name; defaults to the current one",
           }),
         ],
         async action() {
@@ -101,11 +96,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "create",
-        description: "Write `.ai/issues/new-<slug>.draft.md`, or `<repo>.new-<slug>.draft.md` with --repo, with the type's manifest, each option listed as a comment, and its contract's body skeleton; with --parent, list it in the parent draft's `subIssues`.",
+        description: "Write a new issue's draft, `.ai/issues/new-<slug>.draft.md`, with its type's manifest and body skeleton.",
         arguments: [
           argument({
             name: "type",
-            description: "the issue type's meaning or GitHub name, in any case, such as `task` or `Task`",
+            description: "issue type, by meaning or GitHub name, such as `task`",
           }),
         ],
         options: [
@@ -113,25 +108,25 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             name: "slug",
             type: "string",
             placeholder: "slug",
-            description: "a slug holding a letter, with or without the `new-` prefix; defaults to `<type>-<k>` with the first free `k`",
+            description: "draft's name, holding a letter; defaults to `<type>-<k>` with the first free `k`",
           }),
           option({
             name: "repo",
             type: "string",
             placeholder: "repo",
-            description: "short or full name of the registered repository to create the issue in; defaults to the current one",
+            description: "registered repository to create the issue in, by short or full name; defaults to the current one",
           }),
           option({
             name: "parent",
             type: "string",
             placeholder: "ref",
-            description: "the parent, as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`)",
+            description: "parent whose draft lists it: `new-<slug>`, or a claimed issue such as `123`",
           }),
           option({
             name: "after",
             type: "string",
             placeholder: "ref",
-            description: "sibling in the parent's `subIssues` to place it after, as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`); defaults to last",
+            description: "sub-issue of --parent to place it after, in the same forms; defaults to last",
           }),
         ],
         async action() {
@@ -144,16 +139,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "claim",
-        description: "For each published issue, write `.ai/issues/<ref>.md` with the manifest and body as fetched and `.ai/issues/<ref>.draft.md` with its manifest and body, then add `Drafting` to its Blockers when it belongs to the current repository; fails when a draft exists already.",
-        annotations: [
-          helpNotes({
-            consider: "Before editing a published issue, to draft it locally.",
-          }),
-        ],
+        description: "Write published issues to `.ai/issues/<ref>.draft.md`, to edit there, marking the current repository's `Drafting`.",
         arguments: [
           argument({
             name: "refs",
-            description: "the issues, each as any issue reference",
+            description: "the issues, each as `123`, `<repo>.123`, `<owner>/<repo>#123` or its URL",
             variadic: true,
             separator: ",",
           }),
@@ -168,11 +158,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "check",
-        description: "Check each ref: a ref with a local draft checks its manifest, its body against its type's contract and its references, without network; any other issue number checks the published issue against the issue contract, reporting its sub-issues and blocking issues as open, closed by an unpushed commit of a checkout closing it as GitHub reads its message, or closed on GitHub, and the checkouts' commits `Towards` it. Exit 1 with one line per finding.",
+        description: "Check drafts against their type's contract, or issues without a draft for readiness, with sub-issues and blockers.",
         arguments: [
           argument({
             name: "refs",
-            description: "drafts or issues, each as any issue reference (`123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL) or a new draft (`new-plan`, `plan`)",
+            description: "drafts as `new-<slug>`, or issues as `123`, `<repo>.123`, `<owner>/<repo>#123` or their URL",
             variadic: true,
             separator: ",",
           }),
@@ -182,7 +172,7 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             name: "for",
             type: "string",
             placeholder: "role",
-            description: "who a published issue is checked for",
+            description: "agent a published issue must be ready for",
             choices: ["worker", "debugger"],
             default: "worker",
           }),
@@ -190,7 +180,7 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             name: "checkout",
             type: "string",
             placeholder: "checkout",
-            description: "checkout whose commits up to `<ref>`, `HEAD` by default, count for its repository's issues, as `<repo>=<directory>[@<ref>]`; the current directory counts for its own repository unless a checkout names it; end with `@HEAD` when the directory holds an `@`",
+            description: "checkout whose commits closing issues count, beside the current one's: `<repo>=<directory>[@<ref>]`",
             default: [],
             multiple: true,
           }),
@@ -205,11 +195,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "publish",
-        description: "Validate the drafts as a set, merge each claimed issue with its GitHub changes since the claim, create the new issues, then set each issue's title, body, type, labels, fields, state, sub-issues and blocked-by relations, render Plan roadmaps, clear `Drafting`, print each issue's diff and delete its files. Exit 1 with one line per finding, before any write.",
+        description: "Check drafts as one set, then write them all to GitHub, merged with its changes since their claim, and delete them.",
         arguments: [
           argument({
             name: "refs",
-            description: "drafts, each as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`)",
+            description: "drafts as `new-<slug>`, or claimed issues such as `123`",
             variadic: true,
             separator: ",",
           }),
@@ -224,16 +214,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "comment",
-        description: "Post a comment on a published issue, or with --edit replace one of its comments, by the id `read --comments` prints; then refresh the cached copy of the issue and of each cached issue listing it.",
-        annotations: [
-          helpNotes({
-            consider: "When a finding or decision belongs on a published issue.",
-          }),
-        ],
+        description: "Comment on a published issue, or replace one of its comments with --edit.",
         arguments: [
           argument({
             name: "ref",
-            description: "the issue, in the current or a registered repository, as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL",
+            description: "the issue: `123`, `<repo>.123`, `<owner>/<repo>#123` or its URL",
           }),
         ],
         options: [
@@ -253,7 +238,7 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             name: "edit",
             type: "string",
             placeholder: "id",
-            description: "id of the issue's comment to replace",
+            description: "id of the comment to replace, as `read --comments` prints it",
           }),
         ],
         async action() {
@@ -266,16 +251,16 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "close",
-        description: "Close a published issue as completed, not planned or duplicate, after posting --comment on it when given; then refresh the cached copy of the issue and of each cached issue listing it. Fails before any request when the issue has a local draft: close it through the draft's `state` instead.",
+        description: "Close a published issue that has no local draft; close a drafted one through its draft's `state`.",
         annotations: [
           helpNotes({
-            consider: "A commit's `Closes` line closes its issue once on the default branch; this closes one without waiting for such a commit.",
+            consider: "Only when no commit's `Closes` line will, or the issue cannot wait for it to reach the default branch.",
           }),
         ],
         arguments: [
           argument({
             name: "ref",
-            description: "the issue, in the current or a registered repository, as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL",
+            description: "the issue: `123`, `<repo>.123`, `<owner>/<repo>#123` or its URL",
           }),
         ],
         options: [
@@ -291,7 +276,7 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             name: "duplicate-of",
             type: "string",
             placeholder: "ref",
-            description: "the canonical issue of a duplicate, as any issue reference",
+            description: "the issue it duplicates, in the same forms",
           }),
           option({
             name: "comment",
@@ -310,16 +295,11 @@ export function createIssue(host: CommandHost): CommandDeclaration {
       }),
       command({
         name: "release",
-        description: "For each issue of the current repository, remove `Drafting` from its Blockers, keeping its other options; fails when `.ai/issues/<n>.draft.md` exists.",
-        annotations: [
-          helpNotes({
-            consider: "When an issue keeps `Drafting` after its claim's draft was deleted, which leaves it blocked.",
-          }),
-        ],
+        description: "Remove `Drafting` from the current repository's issues whose draft was deleted unpublished.",
         arguments: [
           argument({
             name: "refs",
-            description: "the issues, each as any issue reference",
+            description: "the issues, such as `123`",
             variadic: true,
             separator: ",",
           }),

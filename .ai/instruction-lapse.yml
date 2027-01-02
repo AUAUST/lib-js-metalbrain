@@ -118,3 +118,8 @@ entries:
     happened: Main session ran cd .ai/issues at top level, moving the working directory
     expected: Paths from the project root, no cd outside a subshell
     created: 2027-01-02T00:53:15Z
+  - id: IL-6018e2
+    subject: command output past the output limit
+    happened: A writer printed whole command files and every group help, six calls past 10k characters
+    expected: Print only the lines or fields needed, long output to a file
+    created: 2027-01-02T01:17:49Z

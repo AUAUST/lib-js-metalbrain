@@ -19,11 +19,11 @@ export function createClaude(host: HookHost): CommandDeclaration {
     subcommands: [
       command({
         name: "PreToolUse",
-        description: "Store the start time of the tool call in Claude's PreToolUse payload from stdin, or with `guardToolUse`, deny it when the project's guards refuse it.",
+        description: "Record a tool call's start, from Claude's PreToolUse payload on stdin.",
         arguments: [
           argument({
             name: "check",
-            description: "host check to run instead",
+            description: "host check to run instead: `guardToolUse` denies the calls the project's guards refuse",
             optional: true,
             choices: ["guardToolUse"],
           }),
@@ -33,7 +33,7 @@ export function createClaude(host: HookHost): CommandDeclaration {
             name: "when",
             type: "string",
             placeholder: "conditions",
-            description: "JSON of the moments each answer of `guardToolUse` applies to, by event and name, read from the project when left out",
+            description: "JSON of the moments each `guardToolUse` answer applies to, by event and name; defaults to the project's",
           }),
         ],
         async action() {
@@ -46,11 +46,11 @@ export function createClaude(host: HookHost): CommandDeclaration {
       }),
       command({
         name: "PostToolUse",
-        description: "Log the tool call in Claude's PostToolUse payload from stdin, with its duration, output size and cost; instead, with `limitOutput`, notice a shell output past the project's output limit, or with `lintEdit`, suggest the info lint messages of the edited file.",
+        description: "Log a tool call's duration, output size and cost, from Claude's PostToolUse payload on stdin.",
         arguments: [
           argument({
             name: "check",
-            description: "host check to run instead",
+            description: "check to run instead: `limitOutput` flags long shell output, `lintEdit` suggests the edited file's info lint messages",
             optional: true,
             choices: ["limitOutput", "lintEdit"],
           }),
@@ -60,13 +60,13 @@ export function createClaude(host: HookHost): CommandDeclaration {
             name: "limit",
             type: "string",
             placeholder: "characters",
-            description: "output limit of `limitOutput`, read from the project when left out",
+            description: "output limit of `limitOutput`; defaults to the project's",
           }),
           option({
             name: "when",
             type: "string",
             placeholder: "conditions",
-            description: "JSON of the moments each answer of `lintEdit` applies to, by event and name, read from the project when left out",
+            description: "JSON of the moments each `lintEdit` answer applies to, by event and name; defaults to the project's",
           }),
         ],
         async action() {
@@ -79,7 +79,7 @@ export function createClaude(host: HookHost): CommandDeclaration {
       }),
       command({
         name: "SubagentStart",
-        description: "Mark the started subagent as running under the main worktree's agent stats until its next stop, reading Claude's SubagentStart payload from stdin.",
+        description: "Mark a subagent as running, from Claude's SubagentStart payload on stdin.",
         async action() {
           const {
             default: run,
@@ -90,11 +90,11 @@ export function createClaude(host: HookHost): CommandDeclaration {
       }),
       command({
         name: "Stop",
-        description: "Record the stopped session's run under the main worktree's agent stats, with the runs it ended without a stop, reading Claude's Stop payload from stdin; instead, with `gateStop` from a gated agent's frontmatter, block its first stop when the uncommitted files its run changed fail the project's gate.",
+        description: "Record the stopped session's run, from Claude's Stop payload on stdin.",
         arguments: [
           argument({
             name: "check",
-            description: "host check to run instead",
+            description: "host check to run instead: `gateStop` blocks a gated agent's first stop while its changed files fail the gate",
             optional: true,
             choices: ["gateStop"],
           }),
@@ -109,7 +109,7 @@ export function createClaude(host: HookHost): CommandDeclaration {
       }),
       command({
         name: "SubagentStop",
-        description: "Record the stopped subagent's run under the main worktree's agent stats, reading Claude's SubagentStop payload from stdin.",
+        description: "Record the stopped subagent's run, from Claude's SubagentStop payload on stdin.",
         async action() {
           const {
             default: run,
@@ -120,13 +120,13 @@ export function createClaude(host: HookHost): CommandDeclaration {
       }),
       command({
         name: "thoroughness",
-        description: "Warn the subagent in Claude's PreToolUse payload from stdin once its context outgrows the token limit of its thoroughness level.",
+        description: "Warn a subagent past its thoroughness level's token limit, from Claude's PreToolUse payload on stdin.",
         options: [
           option({
             name: "level",
             type: "string",
             placeholder: "level",
-            description: "thoroughness level of a brief naming no known Thoroughness: level",
+            description: "level of a brief naming no known one",
             required: true,
           }),
         ],

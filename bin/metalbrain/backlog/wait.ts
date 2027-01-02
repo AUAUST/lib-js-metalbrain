@@ -35,7 +35,7 @@ export default function (host: CommandHost) {
         name: "on",
         type: "string",
         placeholder: "kind-or-id",
-        description: `what they wait on: ${describeWaits()}; or another entry, as its ID`,
+        description: `${describeWaits()}; or an entry ID`,
         required: true,
       }),
       option({

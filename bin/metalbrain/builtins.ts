@@ -26,7 +26,7 @@ export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
   return [
     command({
       name: "sync",
-      description: "Write every agent file the project's config calls for, naming each one changed, then check them, failing on any violation, and report what the project lacks.",
+      description: "Write and check the agent files the project's config calls for, failing on violations, and report what it lacks.",
       options: [
         option({
           name: "check",

@@ -1785,6 +1785,40 @@ describe("parts of a draft changed by command", () => {
     );
   });
 
+  test("merges a list whose notes share one text", async () => {
+    const root = createFormattedProject();
+
+    publishDecisions(13);
+
+    const note = "~~Merged into Decisions 2~~";
+
+    editRemote(
+      13,
+      second,
+      `${second}\n3. ${note}\n4. ${note}\n5. Fifth. Premise: e.`,
+    );
+
+    await run(
+      root,
+      "remove",
+      "13",
+      "Decisions",
+      "5",
+      "--merged-into",
+      "Decisions 2",
+    );
+
+    editRemote(13, second, "Theirs. Premise: b.");
+
+    await expect(
+      publishIssues(await loadHost(root), citeAnything, ["13"]),
+    ).resolves.toMatchObject({ passed: true });
+
+    expect(findIssue(13).body).toContain(
+      `2. Theirs. Premise: b.\n3. ${note}\n4. ${note}\n5. ${note}`,
+    );
+  });
+
   test("merges different parts changed on both sides, renumbers a new one, and refuses the same part", async () => {
     const root = createFormattedProject();
 
@@ -1887,6 +1921,28 @@ describe("parts of a draft changed by command", () => {
     expect(read(root, "13.draft.md")).toContain('subIssues:\n  - "#12"');
 
     expect(read(root, "12.draft.md")).toContain("resplit: fits it");
+  });
+
+  test("refuses an issue moved under itself or one below it, changing no parent", async () => {
+    issues.set(12, { ...findIssue(12), subIssues: [20] });
+
+    issues.set(
+      20,
+      createIssue(20, { body: taskBody.replace("#10 · ", "#10 › #12 · ") }),
+    );
+
+    const root = createFormattedProject();
+
+    await expect(
+      runIssue(root, "update", "12", "--parent", "12"),
+    ).rejects.toThrow("cannot be its own parent");
+
+    await expect(
+      runIssue(root, "update", "12", "--parent", "20", "--why", "fits it"),
+    ).rejects.toThrow("which is below it");
+
+    expect(read(root, "10.draft.md")).toContain("#12");
+    expect(read(root, "20.draft.md")).not.toContain('#12"');
   });
 
   test("empties a field and a list, places a sub-issue after another, and takes one out of its parent", async () => {

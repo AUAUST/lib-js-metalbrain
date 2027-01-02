@@ -15,23 +15,32 @@ function toSources(list: PartList | undefined) {
 const bare = (source: string) => source.replace(/^(?:[-*+]|\d+[.)])\s+/, "");
 
 /**
- * Whether a side gave an entry of the base another place, which merging by place
- * would read as unrelated changes.
+ * Whether a side moved an entry of the base to another place, which merging by
+ * place would misread; a text several notes share moves only on leaving one.
  */
 function movesEntry(
   base: ReadonlyMap<number, string>,
   side: ReadonlyMap<number, string>,
 ) {
-  const held = new Map(
-    [...base].map(([key, source]) => {
-      return [bare(source), key];
-    }),
-  );
+  function holds(
+    entries: ReadonlyMap<number, string>,
+    key: number,
+    text: string,
+  ) {
+    const source = entries.get(key);
 
-  return [...side].some(([key, source]) => {
-    const known = held.get(bare(source));
+    return source !== undefined && bare(source) === text;
+  }
 
-    return known !== undefined && known !== key;
+  return [...base].some(([key, source]) => {
+    const text = bare(source);
+
+    return (
+      !holds(side, key, text) &&
+      [...side.keys()].some((other) => {
+        return holds(side, other, text) && !holds(base, other, text);
+      })
+    );
   });
 }
 

@@ -10,10 +10,13 @@ import type { PlanningHost } from "#tools/planning/host";
  * The drafts a publish needs beside the parents `changed` and the moved issue
  * `stem`: what lists each changed Segment, and every issue below the moved one,
  * whose header lines name their ancestors.
+ *
+ * @throws {Error} When `target`, its new parent, is one of those below it.
  */
 export async function claimAround(
   host: PlanningHost,
   stem: string,
+  target: string | undefined,
   changed: readonly OpenedDraft[],
   context: DraftsContext,
 ): Promise<readonly OpenedDraft[]> {
@@ -36,6 +39,10 @@ export async function claimAround(
   }
 
   async function claimBelow(above: string) {
+    if (above === target) {
+      throw new Error(`${stem} cannot move under ${target}, which is below it`);
+    }
+
     const draft = await openDraft(host, above, context);
 
     around.push(draft);

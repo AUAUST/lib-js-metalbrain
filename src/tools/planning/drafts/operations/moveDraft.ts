@@ -75,6 +75,10 @@ export async function moveDraft(
     ? undefined
     : resolveReferenceStem(parent, context);
 
+  if (target === stem) {
+    throw new Error(`${stem} cannot be its own parent`);
+  }
+
   const current = await findParentStem(host, stem, context);
 
   if (target === undefined && current === undefined) {
@@ -86,13 +90,13 @@ export async function moveDraft(
     fills,
   } = await relist(host, stem, defined({ current, target }), changes, context);
 
+  const around = current === target
+    ? []
+    : await claimAround(host, stem, target, changed, context);
+
   for (const draft of changed) {
     await saveDraft(host, draft);
   }
-
-  const around = current === target
-    ? []
-    : await claimAround(host, stem, changed, context);
 
   const moved = around.find((draft) => draft.stem === stem);
 

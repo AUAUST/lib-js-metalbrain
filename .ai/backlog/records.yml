@@ -97,3 +97,10 @@ entries:
     why: A test cannot mount a volume simply; every other refusal is tested (#74)
     done: A test fails when the refusal is removed
     created: 2026-12-29T01:02:25Z
+  - id: BL-e33ee5
+    title: The dispatch check and agent stats tell a work entry by the BL prefix, missing entries of declared work logs
+    sites:
+      - src/workflows/commands/adapters/createClaudeHost.ts:51
+      - bin/metalbrain/agents/actions/stats.ts:83
+    want: Entries of every work log count as work, whatever their prefix
+    created: 2027-01-02T03:15:25Z

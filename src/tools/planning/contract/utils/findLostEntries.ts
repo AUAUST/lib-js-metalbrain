@@ -14,9 +14,10 @@ function isLost(
     return false;
   }
 
-  return published.ending?.kind === "note"
-    ? kept.ending?.kind !== "note"
-    : others.has(kept.text);
+  return (
+    kept.ending?.kind !== "note" &&
+    (published.ending?.kind === "note" || others.has(kept.text))
+  );
 }
 
 /**

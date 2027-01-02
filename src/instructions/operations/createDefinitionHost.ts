@@ -12,6 +12,7 @@ import { listPublishedDocuments } from "#instructions/operations/listPublishedDo
 import { findPublishedDocument } from "#instructions/utils/findPublishedDocument.ts";
 import { getPackageName } from "#instructions/utils/getPackageName.ts";
 import { isInstruction } from "#instructions/utils/isInstruction.ts";
+import { listDistinctOrigins } from "#instructions/utils/listDistinctOrigins.ts";
 import { listKnownDocuments } from "#instructions/utils/listKnownDocuments.ts";
 import { listReaderPaths } from "#instructions/utils/listReaderPaths.ts";
 import type { Contributor } from "#instructions/types";
@@ -65,9 +66,11 @@ export function createDefinitionHost(
       return folders.some(({ owner }) => owner === name);
     },
     async readText(text, owner) {
-      const origins = filterMap(folders, (folder) => {
-        return folder.owner === owner ? folder.origin : undefined;
-      });
+      const origins = listDistinctOrigins(
+        filterMap(folders, (folder) => {
+          return folder.owner === owner ? folder.origin : undefined;
+        }),
+      );
 
       if (origins.length === 0) {
         throw new Error(`${owner} ships no text`);

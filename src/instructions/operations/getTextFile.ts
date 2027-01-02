@@ -12,11 +12,7 @@ export async function getTextFile(
   text: string,
   owner: string,
 ): Promise<File> {
-  for (const origin of new Map(
-    origins.map((url) => {
-      return [url.href, url];
-    }),
-  ).values()) {
+  for (const origin of origins) {
     const found = await findTextFile(origin, text, owner);
 
     if (found !== undefined) {

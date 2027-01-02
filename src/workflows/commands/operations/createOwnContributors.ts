@@ -1,5 +1,8 @@
 import { gitDefinitionsFolder, listGitInstructions } from "#tools/git";
-import { recordInstructions } from "#tools/records/agents/constants";
+import {
+  listRecordInstructions,
+  recordsDefinitionsFolder,
+} from "#tools/records/agents";
 import { gitFeature, recordsFeature } from "#workflows/commands/constants";
 import { createGithubContributor } from "#workflows/commands/utils/createGithubContributor.ts";
 import { createPlanningContributor } from "#workflows/commands/utils/createPlanningContributor.ts";
@@ -16,15 +19,14 @@ export function createOwnContributors(
   { planning }: { readonly planning: boolean },
 ): readonly Contributor[] {
   return [
-    createStandingContributor(textPackage, recordsFeature, recordInstructions),
-    {
-      ...createStandingContributor(
-        textPackage,
-        gitFeature,
-        listGitInstructions(),
-      ),
-      texts: new URL(`${gitDefinitionsFolder}/`, textPackage.root),
-    },
+    createStandingContributor(textPackage, recordsFeature, {
+      definitions: recordsDefinitionsFolder,
+      entries: listRecordInstructions(),
+    }),
+    createStandingContributor(textPackage, gitFeature, {
+      definitions: gitDefinitionsFolder,
+      entries: listGitInstructions(),
+    }),
     createPlanningContributor(textPackage, planning),
     createGithubContributor(textPackage),
   ];

@@ -686,3 +686,8 @@ entries:
     tried: syncing a probe project whose config states no preferred runtime
     stopped: neither output nor warning told why nothing was written
     created: 2027-01-02T13:16:57Z
+  - id: FR-afde53
+    subject: "metalbrain batiment import-surfaces: a sub-domain below an indexed domain stays private whatever its publicRoles"
+    tried: publicRoles utils on src/tools/git/agents, then on src/tools/git, to import its definitions without the index light hooks load
+    stopped: batiment/import-surfaces refused both; kept the constant planningCondition for the Git rule
+    created: 2027-01-02T13:35:24Z

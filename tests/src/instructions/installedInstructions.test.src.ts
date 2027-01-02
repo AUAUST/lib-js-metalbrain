@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { expect, onTestFinished, test } from "vitest";
 
 import { record } from "@auaust/toolkit/object";
+import { toKebabCase } from "@auaust/toolkit/string";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -46,11 +47,13 @@ function checkOut(commit: string): string {
 }
 
 function listBlocks(metalbrain: string, kind: string) {
-  return globSync(`data/metalbrain/${kind}/*.md`, { cwd: metalbrain })
+  return globSync(
+    [`data/metalbrain/${kind}/*.md`, `src/**/definitions/${kind}/*.md`],
+    { cwd: metalbrain },
+  )
+    .map((file) => `${toKebabCase(basename(file, ".md"))}.md`)
     .toSorted()
-    .map((file) => {
-      const name = basename(file);
-
+    .map((name) => {
       return {
         name,
         block: `<!-- @reference @auaust/metalbrain/${kind}/${name} -->\n<!-- @end -->\n`,

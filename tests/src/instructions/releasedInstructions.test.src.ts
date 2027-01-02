@@ -15,7 +15,7 @@ import {
   planningDocuments,
   planningInstructions,
 } from "#tools/planning/agents/constants";
-import { recordInstructions } from "#tools/records/agents/constants";
+import { listRecordInstructions } from "#tools/records/agents";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 
@@ -27,7 +27,7 @@ interface NamedInstruction {
 
 const instructions: readonly NamedInstruction[] = [
   ...builtInInstructions,
-  ...recordInstructions,
+  ...listRecordInstructions(),
   ...listGitInstructions(),
   ...planningInstructions,
   ...planningDocuments,

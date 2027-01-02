@@ -61,7 +61,7 @@ const definitions = role({
   purpose: "The instructions the domain defines, each beside the Markdown only it reads, by kind.",
   strict: true,
   exports: "named-match",
-  effects: "pure",
+  effects: "confined",
   roles: [
     ...definedKinds.map(([name, purpose]) => {
       return {
@@ -71,7 +71,7 @@ const definitions = role({
         nesting: 1,
         index: true,
         exports: "named-match" as const,
-        effects: "pure",
+        effects: "confined",
         companions: `src/**/definitions/${name}/<name>.md`,
       };
     }),
@@ -81,7 +81,7 @@ const definitions = role({
       accepts: "*.ts",
       index: true,
       exports: "named-match",
-      effects: "pure",
+      effects: "confined",
     },
   ],
 });

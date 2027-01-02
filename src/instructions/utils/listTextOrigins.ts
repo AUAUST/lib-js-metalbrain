@@ -1,3 +1,4 @@
+import { listDistinctOrigins } from "#instructions/utils/listDistinctOrigins.ts";
 import { readPackageName } from "#instructions/utils/readPackageName.ts";
 import type {
   InstructionRegistry,
@@ -24,5 +25,5 @@ export function listTextOrigins(
     }),
   ].map(({ origin }) => origin);
 
-  return [...new Map(origins.map((url) => [url.href, url])).values()];
+  return listDistinctOrigins(origins);
 }

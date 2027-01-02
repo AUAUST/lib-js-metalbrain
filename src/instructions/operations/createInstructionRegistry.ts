@@ -24,6 +24,7 @@ import { createDefinedEntry } from "#instructions/utils/createDefinedEntry.ts";
 import { createPathResolver } from "#instructions/utils/createPathResolver.ts";
 import { getInstructionPath } from "#instructions/utils/getInstructionPath.ts";
 import { leaveOutUnresolvedInstructions } from "#instructions/utils/leaveOutUnresolvedInstructions.ts";
+import { listDistinctOrigins } from "#instructions/utils/listDistinctOrigins.ts";
 import { listKnownDocuments } from "#instructions/utils/listKnownDocuments.ts";
 import type { InstructionEntry } from "#instructions/ports";
 import type {
@@ -61,9 +62,7 @@ async function listShipped(
 ) {
   const shipped = new Map<string, ShippedFile>();
 
-  const unique = [...new Map(origins.map((url) => [url.href, url])).values()];
-
-  for (const origin of unique) {
+  for (const origin of listDistinctOrigins(origins)) {
     for (const directory of values(instructionDirectories)) {
       const files = await listTextFiles(origin, directory, {
         owner: owners.get(origin.href),

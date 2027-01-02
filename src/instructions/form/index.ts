@@ -23,6 +23,7 @@ export type * from "#instructions/form/types";
 
 // @barrel utils
 export { collectReadings } from "#instructions/form/utils/collectReadings.ts";
+export { consultDocument } from "#instructions/form/utils/consultDocument.ts";
 export { defineDocument } from "#instructions/form/utils/defineDocument.ts";
 export { defineFact } from "#instructions/form/utils/defineFact.ts";
 export { defineInstruction } from "#instructions/form/utils/defineInstruction.ts";
@@ -36,8 +37,10 @@ export { listNamedDocuments } from "#instructions/form/utils/listNamedDocuments.
 export { listOverruns } from "#instructions/form/utils/listOverruns.ts";
 export { listUnknownArguments } from "#instructions/form/utils/listUnknownArguments.ts";
 export { parseDocument } from "#instructions/form/utils/parseDocument.ts";
+export { placeDocument } from "#instructions/form/utils/placeDocument.ts";
 export { readFact } from "#instructions/form/utils/readFact.ts";
 export { readMetalbrainFact } from "#instructions/form/utils/readMetalbrainFact.ts";
 export { readStatedFact } from "#instructions/form/utils/readStatedFact.ts";
 export { resolveDocument } from "#instructions/form/utils/resolveDocument.ts";
+export { whenPlanning } from "#instructions/form/utils/whenPlanning.ts";
 // @end

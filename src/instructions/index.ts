@@ -1,7 +1,10 @@
 export {
+  consultDocument,
   defineDocument,
   defineFact,
   defineInstruction,
+  placeDocument,
+  whenPlanning,
 } from "#instructions/form";
 export {
   contributionSlots,
@@ -105,6 +108,7 @@ export { isUnreadReference } from "#instructions/utils/isUnreadReference.ts";
 export { isWithdrawnReference } from "#instructions/utils/isWithdrawnReference.ts";
 export { leaveOutUnresolvedInstructions } from "#instructions/utils/leaveOutUnresolvedInstructions.ts";
 export { listContributingPackages } from "#instructions/utils/listContributingPackages.ts";
+export { listDistinctOrigins } from "#instructions/utils/listDistinctOrigins.ts";
 export { listEntryNames } from "#instructions/utils/listEntryNames.ts";
 export { listGeneratorNames } from "#instructions/utils/listGeneratorNames.ts";
 export { listInstructionHints } from "#instructions/utils/listInstructionHints.ts";

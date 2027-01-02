@@ -1,3 +1,3 @@
 {
-  "purpose": "Create, find, update, tap, merge, move and close backlog categories and entries and relocate their sites through the backlog file schema."
+  "purpose": "Create, find, update, tap, merge, move and close the categories and entries of one log of work, the backlog or a declared one, and relocate their sites; registered once per log."
 }

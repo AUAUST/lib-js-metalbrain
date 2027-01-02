@@ -1,11 +1,12 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { backlog } from "#tools/records/backlog/constants";
 import { relocateRecordSites } from "#tools/records/store";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
+  kind: WorkLogKind,
   from: string,
   to: string,
 ): Promise<void> {
@@ -15,9 +16,9 @@ export default async function (
 
   const relocations = await relocateRecordSites(
     project.filesystem,
-    backlog,
+    kind,
     { from, to },
-    await project.loadRecordOptions(backlog),
+    await project.loadRecordOptions(kind),
   );
 
   await project.settle();

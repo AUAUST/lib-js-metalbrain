@@ -1,18 +1,17 @@
 import { command, option } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
- * The command creating a backlog category, whose action asks `host` once it runs.
+ * The command creating a category, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost) {
+export default function (host: CommandHost, kind: WorkLogKind) {
   return command({
     name: "create",
-    description: "Create an empty backlog category.",
-    annotations: [
-      helpNotes({ consider: "When no backlog category owns a finding." }),
-    ],
+    description: "Create an empty category.",
+    annotations: [helpNotes({ consider: "When no category owns an entry." })],
     options: [
       option({
         name: "category",
@@ -34,7 +33,7 @@ export default function (host: CommandHost) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/create.ts");
 
-      return run.bind(undefined, host);
+      return run.bind(undefined, host, kind);
     },
     parse({ category, purpose }, _invocation) {
       return [category, purpose];

@@ -52,10 +52,10 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  ├─ records/  store < * < kinds  What agents record in the project: its backlog, their logs and the debt marked in code.
 │  │  ├─ agents  What records give agents: the instruction entries on the backlog, the agent logs and debt markers.
-│  │  ├─ backlog  The backlog record kind: its declaration, its categories and how its entries list.
+│  │  ├─ backlog  The backlog record kind: its declaration, and how the entries of every log of work are selected and list.
 │  │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
-│  │  ├─ logs  The friction, discarded, pending, missing and instruction-lapse record kinds, and those projects declare, each one YAML file.
+│  │  ├─ logs  The friction, discarded, pending, missing and instruction-lapse record kinds, and the record kinds of observations or work that projects declare.
 │  │  └─ store{ids matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search and the generated index.
 │  │     ├─ ids  Recognise and read the IDs of record entries.
 │  │     ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.

@@ -43,6 +43,7 @@ export { loadLoadPlans } from "#workflows/commands/operations/loadLoadPlans.ts";
 export { loadMetalbrainProfile } from "#workflows/commands/operations/loadMetalbrainProfile.ts";
 export { loadOwnFillers } from "#workflows/commands/operations/loadOwnFillers.ts";
 export { loadPlanningHost } from "#workflows/commands/operations/loadPlanningHost.ts";
+export { loadRecordKinds } from "#workflows/commands/operations/loadRecordKinds.ts";
 export { loadUnresolvedInstructions } from "#workflows/commands/operations/loadUnresolvedInstructions.ts";
 export { loadWorkspace } from "#workflows/commands/operations/loadWorkspace.ts";
 export { locateInstruction } from "#workflows/commands/operations/locateInstruction.ts";

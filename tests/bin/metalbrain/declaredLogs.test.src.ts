@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { listBuiltins } from "#bin/metalbrain/builtins.ts";
 import { listDeclaredLogs } from "#bin/metalbrain/declaredLogs.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -8,8 +9,11 @@ import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
+import { recordKinds } from "#tools/records/kinds/constants";
 import { checkAgentFiles } from "#workflows/commands";
 import { createConfigProvider } from "#workflows/commands/adapters/createConfigProvider.ts";
+import { commandNames, ownPaths } from "#workflows/commands/constants";
+import { listFiles } from "#workflows/hosting";
 
 const findings = {
   kind: "observation",
@@ -17,6 +21,15 @@ const findings = {
   prefix: "FD",
   purpose: "What trials showed.",
   closing: { published: "its result is public" },
+};
+
+const claims = {
+  kind: "work",
+  name: "claim",
+  prefix: "CL",
+  purpose: "What others claim.",
+  groupsApart: true,
+  closing: { settled: "both sides agreed" },
 };
 
 function createProject(logs: readonly unknown[], files = {}) {
@@ -80,7 +93,130 @@ describe("a log the project declares", { timeout: binaryTimeout }, () => {
     expect(String(failures[0]?.error)).toContain(".ai/finding.yml");
   });
 
+  test("takes the backlog's commands for work, its categories included", async () => {
+    const project = createProject([
+      claims,
+      {
+        ...claims,
+        name: "notice",
+        prefix: "NT",
+      },
+    ]);
+
+    for (const category of ["asked", "owed"]) {
+      await run(
+        "claim",
+        "create",
+        "--category",
+        category,
+        "--purpose",
+        "Claims.",
+      );
+    }
+
+    async function add(category: string, title: string) {
+      const [id = ""] = (
+        /CL-[\da-f]{6}/u.exec(
+          await run("claim", "add", category, title, "--sites", "package.json"),
+        ) ?? []
+      );
+
+      return id;
+    }
+
+    const first = await add("asked", "late refund");
+
+    const second = await add("asked", "missing invoice");
+
+    const third = await add("owed", "late refund again");
+
+    expect(project.read(".ai/claim/asked.yml")).toContain(first);
+
+    await expect(run("claim", "categories")).resolves.toContain("asked (2)");
+
+    await run("claim", "update", first, "--why", "asked twice");
+
+    await run("claim", "relate", first, second);
+
+    await run(
+      "claim",
+      "wait",
+      second,
+      "--on",
+      "user",
+      "--questions",
+      "Which invoice?",
+    );
+
+    await run("claim", "tap", first, "--note", "asked again");
+
+    await expect(run("claim", "questions")).resolves.toContain(
+      "Which invoice?",
+    );
+
+    const takeable = await run("claim", "list", "--takeable");
+
+    expect(takeable).toContain(first);
+    expect(takeable).not.toContain(`${second}:`);
+
+    await expect(run("search", "refund")).resolves.toContain(first);
+
+    await expect(run("show", first)).resolves.toContain("asked twice");
+
+    await expect(run("backlog", "list")).resolves.not.toContain(first);
+
+    await expect(run("notice", "list")).resolves.not.toContain(first);
+
+    await expect(run("claim", "merge", third, first)).rejects.toThrow(
+      "merge only within one group",
+    );
+
+    await run("claim", "unwait", second);
+
+    await run("claim", "unrelate", first, second);
+
+    await run("claim", "move", third, "--category", "asked");
+
+    await run("claim", "merge", third, first);
+
+    await expect(run("claim", "close", first)).rejects.toThrow("settled");
+
+    await run("claim", "close", first, "--event", "settled");
+
+    await run("close", second, "--event", "settled");
+
+    expect(() => project.read(".ai/claim/asked.yml")).toThrow("ENOENT");
+  });
+
+  test("takes no name of a command, nor a place metalbrain keeps", async () => {
+    const { commandHost } = createOwnHosts(createTestReporter);
+
+    const logs = new Set<string>(recordKinds.map(({ name }) => name));
+
+    const names = listBuiltins(commandHost)
+      .flatMap(({ name, aliases = [] }) => {
+        return [name, ...aliases];
+      })
+      .filter((name) => !logs.has(name));
+
+    expect([...names, "help", "hook"].toSorted()).toEqual(commandNames);
+
+    const files = await listFiles();
+
+    const places = files
+      .filter(({ name }) => name !== "records")
+      .flatMap(({ globs }) => globs)
+      .filter((glob) => glob.startsWith(".ai/"))
+      .map((glob) => glob.replace(/\/$/u, ""));
+
+    expect(ownPaths.map((path) => path.replace(/\/$/u, "")).toSorted()).toEqual(
+      places.toSorted(),
+    );
+  });
+
   test.each([
+    [{ ...findings, name: "planning" }, 'The name "planning"'],
+    [{ ...claims, name: "reports" }, ".ai/reports"],
     [{ ...findings, name: "friction" }, 'The name "friction"'],
     [{ ...findings, prefix: "BL" }, "namespace BL is already the backlog"],
   ])(

@@ -1,9 +1,10 @@
-import { backlog } from "#tools/records/backlog/constants";
 import { moveRecord } from "#tools/records/store";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
+  kind: WorkLogKind,
   id: string,
   category: string,
 ): Promise<void> {
@@ -11,10 +12,10 @@ export default async function (
 
   await moveRecord(
     project.filesystem,
-    backlog,
+    kind,
     id,
     category,
-    await project.loadRecordOptions(backlog),
+    await project.loadRecordOptions(kind),
   );
 
   await project.settle();

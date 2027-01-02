@@ -1,24 +1,23 @@
 import { argument, command, option } from "@auaust/extendo";
 import { defined, entries } from "@auaust/toolkit/object";
 
-import { backlog } from "#tools/records/backlog/constants";
 import {
   statementWordCap,
   waitReasonWordCap,
 } from "#tools/records/store/constants";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
-function describeWaits() {
-  return entries(backlog.waits)
+function describeWaits(kind: WorkLogKind) {
+  return entries(kind.waits)
     .map(([name, { description }]) => `\`${name}\`, ${description}`)
     .join("; ");
 }
 
 /**
- * The command stating what backlog entries wait on, whose action asks
- * `host` once it runs.
+ * The command stating what entries wait on, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost) {
+export default function (host: CommandHost, kind: WorkLogKind) {
   return command({
     name: "wait",
     description: "State what entries wait on, replacing what they stated, none when an ID is unknown.",
@@ -35,7 +34,7 @@ export default function (host: CommandHost) {
         name: "on",
         type: "string",
         placeholder: "kind-or-id",
-        description: `${describeWaits()}; or an entry ID`,
+        description: `${describeWaits(kind)}; or an entry ID`,
         required: true,
       }),
       option({
@@ -63,7 +62,7 @@ export default function (host: CommandHost) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/wait.ts");
 
-      return run.bind(undefined, host);
+      return run.bind(undefined, host, kind);
     },
     parse(ids, { on, why, questions, read }, _invocation) {
       return [

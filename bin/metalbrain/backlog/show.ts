@@ -1,15 +1,15 @@
 import { argument, command } from "@auaust/extendo";
 
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
- * The command printing backlog entries in full, whose action asks `host`
- * once it runs.
+ * The command printing entries in full, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost) {
+export default function (host: CommandHost, kind: WorkLogKind) {
   return command({
     name: "show",
-    description: "Print backlog entries in full.",
+    description: "Print entries in full.",
     arguments: [
       argument({
         name: "ids",
@@ -24,7 +24,7 @@ export default function (host: CommandHost) {
       return run.bind(undefined, host);
     },
     parse(ids, _invocation) {
-      return [ids, "backlog"];
+      return [ids, kind.name];
     },
   });
 }

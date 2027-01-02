@@ -1,9 +1,4 @@
-/**
- * A log as a project declares it: its kind fixes its entries' fields,
- * its name its file.
- */
-export interface LogDeclaration {
-  readonly kind: "observation";
+interface LogDeclarationBase {
   /**
    * The log's command group, as in `pnpm metalbrain <name> …`.
    */
@@ -21,3 +16,17 @@ export interface LogDeclaration {
    */
   readonly closing?: Readonly<Record<string, string>> | undefined;
 }
+
+/**
+ * A log as a project declares it: its kind fixes its entries' fields and commands,
+ * its name its file, or its directory for a log of work.
+ */
+export type LogDeclaration =
+  | (LogDeclarationBase & { readonly kind: "observation" })
+  | (LogDeclarationBase & {
+      readonly kind: "work";
+      /**
+       * Whether entries merge only within their category.
+       */
+      readonly groupsApart?: boolean | undefined;
+    });

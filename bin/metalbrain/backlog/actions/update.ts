@@ -1,19 +1,20 @@
-import { backlog } from "#tools/records/backlog/constants";
 import {
   resolveRecordSites,
   updateRecord,
   type RecordChanges,
 } from "#tools/records/store";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
+  kind: WorkLogKind,
   id: string,
   {
     unset,
     sites,
     ...values
-  }: RecordChanges<typeof backlog.fields> & {
+  }: RecordChanges<WorkLogKind["fields"]> & {
     readonly unset: readonly string[];
   },
 ): Promise<void> {
@@ -21,7 +22,7 @@ export default async function (
 
   await updateRecord(
     project.filesystem,
-    backlog,
+    kind,
     id,
     {
       values: {
@@ -35,7 +36,7 @@ export default async function (
       },
       unset,
     },
-    await project.loadRecordOptions(backlog),
+    await project.loadRecordOptions(kind),
   );
 
   await project.settle();

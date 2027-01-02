@@ -3,7 +3,7 @@ import { option } from "@auaust/extendo";
 import { facts, leads } from "#tools/records/store/constants";
 
 /**
- * The options setting the fields of a backlog entry.
+ * The options setting the fields of an entry.
  */
 export const fieldOptions = [
   option({

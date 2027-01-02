@@ -1,6 +1,5 @@
 // @barrel operations
-export { createBacklogCategory } from "#tools/records/backlog/operations/createBacklogCategory.ts";
-export { selectBacklogEntries } from "#tools/records/backlog/operations/selectBacklogEntries.ts";
+export { selectWorkEntries } from "#tools/records/backlog/operations/selectWorkEntries.ts";
 // @end
 
 // @barrel utils

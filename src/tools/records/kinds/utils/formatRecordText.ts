@@ -2,12 +2,11 @@ import {
   formatBacklogEntryLine,
   formatBacklogEntryTitle,
 } from "#tools/records/backlog";
-import { backlog } from "#tools/records/backlog/constants";
 import { formatRecordWait } from "#tools/records/kinds/utils/formatRecordWait.ts";
-import { formatLogEntryLine } from "#tools/records/logs";
+import { formatLogEntryLine, isWorkLog } from "#tools/records/logs";
 import type { ListedRecord, RecordKind } from "#tools/records/store";
 
-// @debt the `category` flag branches backlog's line format only; a kind declaring its own line parts would let trees and lists compose them
+// @debt the `category` flag branches the line format of work logs only; a kind declaring its own line parts would let trees and lists compose them
 /**
  * The text of a listed entry of `kind` after its ID, as its kind's `list`
  * prints it, followed by the entries related to it, its wait, then its tap
@@ -20,8 +19,8 @@ export function formatRecordText(
     category = true,
   }: {
     /**
-     * `false` leaves out the backlog entry's category, for output showing
-     * it above the line.
+     * `false` leaves out a work entry's category, for output showing it
+     * above the line.
      */
     category?: boolean;
   } = {},
@@ -30,7 +29,7 @@ export function formatRecordText(
     ? formatBacklogEntryLine
     : formatBacklogEntryTitle;
 
-  const line = kind.name === backlog.name
+  const line = isWorkLog(kind)
     ? formatBacklog(record)
     : formatLogEntryLine(kind, record);
 

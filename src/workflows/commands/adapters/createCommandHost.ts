@@ -12,14 +12,12 @@ export function createCommandHost(
   getReporter: () => Reporter,
 ): CommandHost {
   async function loadRecordKinds(): Promise<readonly RecordKind[]> {
-    const [{ listRecordKinds }, source] = await Promise.all([
-      import("#tools/records/kinds"),
+    const [{ loadRecordKinds: load }, source] = await Promise.all([
+      import("#workflows/commands/operations/loadRecordKinds.ts"),
       provider.load(undefined, { validated: false }),
     ]);
 
-    const { logs } = await source.loadAgents();
-
-    return listRecordKinds(logs);
+    return load(source);
   }
 
   async function loadHelpKinds(): Promise<readonly RecordKind[]> {

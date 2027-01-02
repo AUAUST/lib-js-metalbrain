@@ -1,9 +1,6 @@
-import {
-  option,
-  type CommandPath,
-  type OptionDeclaration,
-} from "@auaust/extendo";
+import type { CommandPath, OptionDeclaration } from "@auaust/extendo";
 
+import { event } from "#bin/metalbrain/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
@@ -22,14 +19,5 @@ export default async function (
     return name === undefined || kind.name === name;
   });
 
-  return kinds.some(({ closing }) => closing !== undefined)
-    ? [
-        option({
-          name: "event",
-          type: "string",
-          placeholder: "name",
-          description: "what closes them, where a log requires it; refusals list the names",
-        }),
-      ]
-    : [];
+  return kinds.some(({ closing }) => closing !== undefined) ? [event] : [];
 }

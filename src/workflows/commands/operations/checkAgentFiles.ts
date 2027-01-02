@@ -10,7 +10,6 @@ import {
 import { tableCellWords, wordCapsFileName } from "#instructions/constants";
 import { metalbrainStateDirectory } from "#project/workspace/constants";
 import { hasPreferredAgents } from "#runtimes";
-import { listRecordKinds } from "#tools/records/kinds";
 import { findRecordViolations, throwViolations } from "#tools/records/store";
 import { createCitationPolicy } from "#workflows/commands/adapters/createCitationPolicy.ts";
 import {
@@ -22,6 +21,7 @@ import { isProjectFile } from "#workflows/commands/operations/isProjectFile.ts";
 import { listGeneratedRules } from "#workflows/commands/operations/listGeneratedRules.ts";
 import { loadInstructionInputs } from "#workflows/commands/operations/loadInstructionInputs.ts";
 import { loadLoadPlans } from "#workflows/commands/operations/loadLoadPlans.ts";
+import { loadRecordKinds } from "#workflows/commands/operations/loadRecordKinds.ts";
 import { locateInstruction } from "#workflows/commands/operations/locateInstruction.ts";
 import { reportAgentFiles } from "#workflows/commands/operations/reportAgentFiles.ts";
 import { resolveRecordWriteOptions } from "#workflows/commands/operations/resolveRecordWriteOptions.ts";
@@ -48,11 +48,9 @@ function readingInstructions(
 
 const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
   async "records"(source) {
-    const { logs } = await source.loadAgents();
-
     const violations: string[] = [];
 
-    for (const kind of listRecordKinds(logs)) {
+    for (const kind of await loadRecordKinds(source)) {
       violations.push(
         ...(await findRecordViolations(
           source.filesystem,

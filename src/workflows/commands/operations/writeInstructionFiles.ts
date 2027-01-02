@@ -7,10 +7,10 @@ import {
   updateInstructionFiles,
   writeGeneratedRules,
 } from "#runtimes";
-import { backlog, backlogRecordIndex } from "#tools/records/backlog/constants";
 import { debtDirective } from "#tools/records/debt/constants";
-import { writeRecordIndex } from "#tools/records/store";
+import { resolveRecordIndex, writeRecordIndex } from "#tools/records/store";
 import { loadInstructionInputs } from "#workflows/commands/operations/loadInstructionInputs.ts";
+import { loadRecordKinds } from "#workflows/commands/operations/loadRecordKinds.ts";
 import type { ProjectSource } from "#workflows/commands/ports";
 import type {
   AgentFilePart,
@@ -47,8 +47,9 @@ async function writeRules(
 
 /**
  * Stages the `parts` that are instruction files in `source`'s project: its
- * generated rules, its installed skills, agents and rules with the backlog index,
- * then their `@reference` blocks. Stages nothing without a preferred agent.
+ * generated rules, its installed skills, agents and rules with the index of
+ * each log of work, then their `@reference` blocks. Stages nothing without
+ * a preferred agent.
  */
 export async function writeInstructionFiles(
   source: ProjectSource,
@@ -73,8 +74,12 @@ export async function writeInstructionFiles(
   if (includes(parts, "instructions")) {
     await updateInstructionFiles({ ...inputs, warn });
 
-    if (await source.filesystem.exists(backlogRecordIndex)) {
-      await writeRecordIndex(source.filesystem, backlog);
+    for (const kind of await loadRecordKinds(source)) {
+      const index = resolveRecordIndex(kind);
+
+      if (index !== undefined && (await source.filesystem.exists(index))) {
+        await writeRecordIndex(source.filesystem, kind);
+      }
     }
   }
 

@@ -11,7 +11,7 @@ bin/  The `metalbrain` CLI: a Node program published with the package and run in
    ├─ agents{rules skills}  Agent lifecycle and instruction commands.
    │  ├─ rules  Install shared agent rules.
    │  └─ skills  Install shared agent skills.
-   ├─ backlog  Create, find, update, tap, merge, move and close backlog categories and entries and relocate their sites through the backlog file schema.
+   ├─ backlog  Create, find, update, tap, merge, move and close the categories and entries of one log of work, the backlog or a declared one, and relocate their sites; registered once per log.
    ├─ github{labels}  Snapshot GitHub metadata and sync the current repository's labels.
    │  └─ labels  Sync the current repository's labels with the config.
    ├─ guide  List the guides reaching a project and print one.

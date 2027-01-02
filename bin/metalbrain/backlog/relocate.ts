@@ -1,15 +1,16 @@
 import { argument, command } from "@auaust/extendo";
 
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
- * The command rewriting the backlog sites under a moved path, whose action
- * asks `host` once it runs.
+ * The command rewriting the sites under a moved path, whose action asks
+ * `host` once it runs.
  */
-export default function (host: CommandHost) {
+export default function (host: CommandHost, kind: WorkLogKind) {
   return command({
     name: "relocate",
-    description: "Rewrite the backlog sites under a moved file or directory to its new path.",
+    description: "Rewrite the sites under a moved file or directory to its new path.",
     arguments: [
       argument({
         name: "old",
@@ -25,7 +26,7 @@ export default function (host: CommandHost) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/relocate.ts");
 
-      return run.bind(undefined, host);
+      return run.bind(undefined, host, kind);
     },
   });
 }

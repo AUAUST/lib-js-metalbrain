@@ -1,10 +1,10 @@
-import { backlog } from "#tools/records/backlog/constants";
 import {
   isRecordId,
   listRecordPaths,
   listRecords,
   namesEntry,
   type ListedRecord,
+  type RecordKind,
 } from "#tools/records/store";
 import type { Filesystem } from "#project/files";
 import type { File } from "#types";
@@ -40,13 +40,14 @@ function isAwaitedGone(
 
 async function hasSiteChanged(
   filesystem: Filesystem,
+  kind: RecordKind,
   { entry }: ListedRecord,
   read: string,
   listChangedPaths: ChangedPathLister,
 ): Promise<boolean> {
   const changed = await listChangedPaths(read);
 
-  const paths = listRecordPaths(backlog, entry);
+  const paths = listRecordPaths(kind, entry);
 
   if (
     changed === undefined ||
@@ -73,8 +74,9 @@ async function hasSiteChanged(
  * alone; or a path changed since the commit it was read at, or that commit
  * or every path is gone.
  */
-export async function selectBacklogEntries(
+export async function selectWorkEntries(
   filesystem: Filesystem,
+  kind: RecordKind,
   records: readonly ListedRecord[],
   {
     takeable,
@@ -103,7 +105,7 @@ export async function selectBacklogEntries(
 
   const changes = new Map<string, ReturnType<ChangedPathLister>>();
 
-  const open = await listRecords(filesystem, backlog);
+  const open = await listRecords(filesystem, kind);
 
   const waits = new Map(
     open.map(({ entry, wait }) => {
@@ -129,13 +131,19 @@ export async function selectBacklogEntries(
         return !isEntry;
       }
 
-      return hasSiteChanged(filesystem, record, wait.read, async (commit) => {
-        const known = changes.get(commit) ?? listChangedPaths(commit);
+      return hasSiteChanged(
+        filesystem,
+        kind,
+        record,
+        wait.read,
+        async (commit) => {
+          const known = changes.get(commit) ?? listChangedPaths(commit);
 
-        changes.set(commit, known);
+          changes.set(commit, known);
 
-        return known;
-      });
+          return known;
+        },
+      );
     }),
   );
 

@@ -649,3 +649,8 @@ entries:
     tried: a minor changeset for a new option
     stopped: the gate takes minor as breaking below 1.0; set patch
     created: 2027-01-02T02:16:43Z
+  - id: FR-4dc158
+    subject: createTemporaryProject read throws on a missing file
+    tried: expecting undefined once a command removed the file
+    stopped: ENOENT; expected the throw instead
+    created: 2027-01-02T02:25:19Z

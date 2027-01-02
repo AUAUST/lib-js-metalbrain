@@ -11,18 +11,24 @@ import {
   updateAliases,
 } from "#bin/metalbrain/logs";
 import { backlog } from "#tools/records/backlog/constants";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
- * Declares the backlog's commands, whose actions ask `host` once they run.
+ * Declares the command group of the work log `kind`, whose actions ask `host`
+ * once they run; `consider` tells when to use it.
  */
-export function createBacklog(host: CommandHost): CommandDeclaration {
+export function defineWorkLog(
+  host: CommandHost,
+  kind: WorkLogKind,
+  consider?: string,
+): CommandDeclaration {
   const { search, merge, tap } = createLogCommands(host);
 
   function mount(
     name: string,
     loadModule: () => Promise<{
-      default(host: CommandHost): CommandDeclaration;
+      default(host: CommandHost, kind: WorkLogKind): CommandDeclaration;
     }>,
     aliases: readonly string[] = [],
   ) {
@@ -33,19 +39,15 @@ export function createBacklog(host: CommandHost): CommandDeclaration {
       async load() {
         const { default: declare } = await loadModule();
 
-        return declare(host);
+        return declare(host, kind);
       },
     });
   }
 
   return command({
-    name: "backlog",
-    description: backlog.purpose,
-    annotations: [
-      helpNotes({
-        consider: "To keep findings and deferred work no issue tracks, for later sessions to take up.",
-      }),
-    ],
+    name: kind.name,
+    description: kind.purpose,
+    annotations: consider === undefined ? [] : [helpNotes({ consider })],
     subcommands: [
       mount("categories", () => {
         return import("#bin/metalbrain/backlog/categories.ts");
@@ -102,4 +104,15 @@ export function createBacklog(host: CommandHost): CommandDeclaration {
       }),
     ],
   });
+}
+
+/**
+ * Declares the backlog's commands.
+ */
+export function createBacklog(host: CommandHost): CommandDeclaration {
+  return defineWorkLog(
+    host,
+    backlog,
+    "To keep findings and deferred work no issue tracks, for later sessions to take up.",
+  );
 }

@@ -2,24 +2,24 @@ import { argument, command, CommandUsageError, option } from "@auaust/extendo";
 import { keys } from "@auaust/toolkit/object";
 
 import { full, pickForm, since, until } from "#bin/metalbrain/logs";
-import { backlog } from "#tools/records/backlog/constants";
 import { isRecordId } from "#tools/records/store/ids";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
-function listWaitKinds() {
-  return keys(backlog.waits)
+function listWaitKinds(kind: WorkLogKind) {
+  return keys(kind.waits)
     .map((name) => `\`${name}\``)
     .join(", ");
 }
 
-function checkAwaited(awaited: string | undefined) {
+function checkAwaited(kind: WorkLogKind, awaited: string | undefined) {
   if (
     awaited !== undefined &&
     !isRecordId(awaited) &&
-    !Object.hasOwn(backlog.waits, awaited)
+    !Object.hasOwn(kind.waits, awaited)
   ) {
     throw new CommandUsageError(
-      `--waits-on ${awaited}: expected one of ${listWaitKinds()}, or an entry ID`,
+      `--waits-on ${awaited}: expected one of ${listWaitKinds(kind)}, or an entry ID`,
     );
   }
 
@@ -27,12 +27,12 @@ function checkAwaited(awaited: string | undefined) {
 }
 
 /**
- * The command listing backlog entries, whose action asks `host` once it runs.
+ * The command listing entries, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost) {
+export default function (host: CommandHost, kind: WorkLogKind) {
   return command({
     name: "list",
-    description: "List the backlog entries.",
+    description: "List the entries.",
     arguments: [
       argument({
         name: "category",
@@ -58,7 +58,7 @@ export default function (host: CommandHost) {
         name: "waits-on",
         type: "string",
         placeholder: "kind-or-id",
-        description: `only entries waiting on one of ${listWaitKinds()}, or on the entry of that ID`,
+        description: `only entries waiting on one of ${listWaitKinds(kind)}, or on the entry of that ID`,
       }),
       option({
         name: "due",
@@ -75,7 +75,7 @@ export default function (host: CommandHost) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/list.ts");
 
-      return run.bind(undefined, host);
+      return run.bind(undefined, host, kind);
     },
     parse(
       positional,
@@ -88,7 +88,7 @@ export default function (host: CommandHost) {
         period,
         {
           takeable,
-          waitsOn: checkAwaited(waitsOn),
+          waitsOn: checkAwaited(kind, waitsOn),
           due,
         },
       ];

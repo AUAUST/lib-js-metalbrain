@@ -3,15 +3,16 @@ import { helpNotes } from "@auaust/extendo/help";
 
 import { fieldOptions } from "#bin/metalbrain/backlog/fields.ts";
 import { requireForm } from "#bin/metalbrain/logs";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
- * The command adding a backlog entry, whose action asks `host` once it runs.
+ * The command adding an entry, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost) {
+export default function (host: CommandHost, kind: WorkLogKind) {
   return command({
     name: "add",
-    description: "Add a backlog entry and print its ID.",
+    description: "Add an entry and print its ID.",
     arguments: [
       argument({
         name: "category",
@@ -62,7 +63,7 @@ export default function (host: CommandHost) {
             default: describeWordCaps,
           } = await import("#bin/metalbrain/backlog/actions/wordCapHelp.ts");
 
-          return describeWordCaps(host);
+          return describeWordCaps(host, kind);
         },
       }),
     ],
@@ -71,7 +72,7 @@ export default function (host: CommandHost) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/add.ts");
 
-      return run.bind(undefined, host);
+      return run.bind(undefined, host, kind);
     },
     parse(
       positionalCategory,

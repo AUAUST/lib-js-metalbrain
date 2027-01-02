@@ -72,6 +72,16 @@ export const full = option({
   default: false,
 });
 
+/**
+ * What closes an entry, for the logs naming it.
+ */
+export const event = option({
+  name: "event",
+  type: "string",
+  placeholder: "name",
+  description: "what closes them, where a log requires it; refusals list the names",
+});
+
 function parseWhen(text: string): Date {
   const when = parsePointInTime(text, new Date());
 

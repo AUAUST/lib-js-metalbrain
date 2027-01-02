@@ -1,18 +1,20 @@
-import { createBacklogCategory } from "#tools/records/backlog";
-import { backlog } from "#tools/records/backlog/constants";
+import { createRecordGroup } from "#tools/records/store";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
+  kind: WorkLogKind,
   category: string,
   purpose: string,
 ): Promise<void> {
   const project = await host.loadProject();
 
-  const { disclosure } = await project.loadRecordOptions(backlog);
+  const { disclosure } = await project.loadRecordOptions(kind);
 
-  await createBacklogCategory(
+  await createRecordGroup(
     project.filesystem,
+    kind,
     category,
     purpose,
     disclosure,

@@ -1,9 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { claudeRuntime } from "#harnesses/claude/constants";
+import { statsDirectory } from "#hooks/constants";
 import { handoffsDirectory, reportsDirectory } from "#instructions/constants";
 import { gitDirectory } from "#tools/git/constants";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
+import { scratchpadFile } from "#tools/records/backlog/constants";
 import type { HookRoots } from "#runtimes";
 
 /**
@@ -13,6 +15,36 @@ export const ownLocalFiles = freeze([
   issueDraftsDirectory,
   handoffsDirectory,
   reportsDirectory,
+] as const);
+
+/**
+ * The names and aliases of metalbrain's commands that are no log's, which a test
+ * holds to those it declares.
+ */
+export const commandNames = freeze([
+  "agents",
+  "close",
+  "debt",
+  "github",
+  "guide",
+  "help",
+  "hook",
+  "planning",
+  "read",
+  "scratch",
+  "search",
+  "show",
+  "sync",
+] as const);
+
+/**
+ * What metalbrain keeps beside its logs where they are kept, which a test holds
+ * to the files it lists.
+ */
+export const ownPaths = freeze([
+  ...ownLocalFiles,
+  statsDirectory,
+  scratchpadFile,
 ] as const);
 
 /**

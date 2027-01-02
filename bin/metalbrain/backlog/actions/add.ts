@@ -1,6 +1,5 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { backlog } from "#tools/records/backlog/constants";
 import { listMergeHints } from "#tools/records/kinds";
 import {
   addRecord,
@@ -8,10 +7,12 @@ import {
   resolveRecordSites,
   type RecordChanges,
 } from "#tools/records/store";
+import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
+  kind: WorkLogKind,
   category: string,
   title: string,
   {
@@ -19,7 +20,7 @@ export default async function (
     related = [],
     sites,
     ...values
-  }: Omit<RecordChanges<typeof backlog.fields>, "title"> & {
+  }: Omit<RecordChanges<WorkLogKind["fields"]>, "title"> & {
     readonly keywords?: readonly string[] | undefined;
     readonly related?: readonly string[] | undefined;
   },
@@ -32,7 +33,7 @@ export default async function (
 
   const id = await addRecord(
     filesystem,
-    backlog,
+    kind,
     category,
     {
       title,
@@ -44,16 +45,16 @@ export default async function (
       ),
       ...values,
     },
-    await project.loadRecordOptions(backlog),
+    await project.loadRecordOptions(kind),
   );
 
   if (related.length > 0) {
     await relateRecords(
       filesystem,
-      backlog,
+      kind,
       id,
       related,
-      await project.loadRecordOptions(backlog),
+      await project.loadRecordOptions(kind),
     );
   }
 
@@ -61,7 +62,7 @@ export default async function (
 
   reporter.log(id);
 
-  const hints = await listMergeHints(filesystem, backlog, id, { keywords });
+  const hints = await listMergeHints(filesystem, kind, id, { keywords });
 
   for (const line of hints) {
     reporter.log(line);

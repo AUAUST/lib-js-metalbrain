@@ -2,6 +2,19 @@ import { defineMetalbrainConfig } from "@auaust/engrenage/metalbrain";
 
 export default defineMetalbrainConfig.at(import.meta.url)({
   compass: "Metalbrain gives any project what it needs to work with coding agents: the instructions they follow, the records and issues they keep, and the hooks and commands that guide, check and dispatch them. It knows a project through its own configuration.",
+  instructions: {
+    texts: ".config/metalbrain/instructions",
+    version: "2.2",
+    entries: [
+      {
+        kind: "guide",
+        name: "adding-a-command",
+        title: "Adding a command",
+        description: "When the `metalbrain` CLI gains a command, a subcommand or a group.",
+        body: { text: "guides/adding-a-command" },
+      },
+    ],
+  },
   github: {
     labels: {
       Agents: "Agent runtimes: their settings, hooks, guards, dispatch, models and efforts.",

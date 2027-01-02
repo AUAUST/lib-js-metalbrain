@@ -7,16 +7,25 @@ const namespacePattern = /^[A-Z]+$/u;
  * characters than uppercase letters, and one an earlier kind already declares.
  */
 export function findNamespaceViolations(
-  kinds: readonly Pick<RecordKind, "name" | "namespace">[],
+  kinds: readonly (Pick<RecordKind, "name" | "namespace"> & {
+    /**
+     * The package declaring it, if any, which its violations name.
+     */
+    readonly contributor?: string | undefined;
+  })[],
 ): string[] {
   const violations: string[] = [];
 
   const owners = new Map<string, string>();
 
-  for (const { name, namespace } of kinds) {
+  for (const { name, namespace, contributor } of kinds) {
+    const origin = contributor === undefined
+      ? ""
+      : `, declared by ${contributor}`;
+
     if (!namespacePattern.test(namespace)) {
       violations.push(
-        `The ${name} kind's namespace "${namespace}" holds other characters than uppercase letters`,
+        `The ${name} kind's namespace "${namespace}" holds other characters than uppercase letters${origin}`,
       );
     }
 
@@ -26,7 +35,7 @@ export function findNamespaceViolations(
       owners.set(namespace, name);
     } else {
       violations.push(
-        `The ${name} kind's namespace ${namespace} is already the ${owner} kind's`,
+        `The ${name} kind's namespace ${namespace} is already the ${owner} kind's${origin}`,
       );
     }
   }

@@ -94,6 +94,7 @@ agents:
     - BL-faa006
     - BL-7913e9
     - BL-173c54
+    - BL-7415ae
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -107,6 +108,7 @@ cli:
     - BL-f7ca50
     - BL-e25c1a
     - BL-266192
+    - BL-42c0a5
 coding-style:
   purpose: "Local conventions and linting: rules, their suppressions and limits."
   entries:

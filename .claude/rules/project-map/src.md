@@ -29,7 +29,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  ├─ documents  The documents metalbrain publishes by name to the definitions of every package.
 │  │  └─ skills  The built-in skill entries, and their bodies, which the agents sharing one take as theirs.
 │  ├─ form*  The form instructions are defined in, with the types of what a package contributes: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
-│  └─ slots  The extension slots packages fill with instructions, rule generators and the sites sandboxed commands may reach: the version of each contract, the shape its entries are checked against, and where a listed package states them.
+│  └─ slots  The extension slots packages fill with instructions, rule generators, the sites sandboxed commands may reach and logs: the version of each contract, the shape its entries are checked against, and where a listed package states them.
 ├─ project/  #project/…  files < changes < workspace < profile < texts  The project agents work in, whatever tools it uses.
 │  ├─ changes  The changes to the project's files, held until they are written, and what became of each.
 │  ├─ files  The port through which metalbrain reads and writes the project's files.

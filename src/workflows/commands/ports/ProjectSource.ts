@@ -3,6 +3,7 @@ import type { Reporter } from "@auaust/extendo/reports";
 import type {
   AgentRuleGenerator,
   ContributedInstruction,
+  LogDeclaration,
   PublishedDocument,
   UnreadContribution,
 } from "#instructions";
@@ -138,6 +139,15 @@ export interface ProjectSource {
    * reach, each once.
    */
   loadSites(): Promise<readonly string[]>;
+  /**
+   * The logs packages declare, each with the package declaring it.
+   */
+  loadContributedLogs(): Promise<
+    readonly {
+      readonly declaration: LogDeclaration;
+      readonly contributor: string;
+    }[]
+  >;
   /**
    * What the project's options and extensions state that metalbrain accepts
    * though its user may have to act on it, each once.

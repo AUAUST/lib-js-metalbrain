@@ -3,6 +3,7 @@ export type {
   AgentRuleGenerator,
   DirectoryDescription,
   GeneratedRule,
+  LogDeclaration,
   SiteContribution,
 } from "#instructions/ports";
 export type { InstructionContribution } from "#instructions/types";

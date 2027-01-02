@@ -1,17 +1,22 @@
 import type { ExtensionShape } from "@auaust/nexus/extensions";
 
-import type { AgentRuleGenerator, SiteContribution } from "#instructions/ports";
+import type {
+  AgentRuleGenerator,
+  LogDeclaration,
+  SiteContribution,
+} from "#instructions/ports";
 import type { InstructionContribution } from "#instructions/types/InstructionContribution.ts";
 
 /**
- * What contributes instructions, rule generators and sites to a project; inactive
- * when `when` is `false`.
+ * What contributes instructions, rule generators, sites and logs to a project;
+ * inactive when `when` is `false`.
  */
 export interface Contributor extends ExtensionShape<
   {
     "agents.instructions": InstructionContribution;
     "agents.rules": AgentRuleGenerator;
     "agents.sites": SiteContribution;
+    "agents.logs": LogDeclaration;
   },
   object,
   boolean

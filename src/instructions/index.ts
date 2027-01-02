@@ -7,9 +7,11 @@ export {
   contributionSlots,
   instructionSlot,
   instructionVersion,
+  logSlot,
   ruleVersion,
   siteSlot,
   siteVersion,
+  statedLogSchema,
 } from "#instructions/slots/constants";
 export type {
   DocumentCondition,

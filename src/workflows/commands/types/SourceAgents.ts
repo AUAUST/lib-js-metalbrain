@@ -1,6 +1,6 @@
 import type { SubagentCacheTtl } from "#harnesses/claude";
+import type { LogDeclaration } from "#instructions";
 import type { ResolvedAgents } from "#runtimes";
-import type { LogDeclaration } from "#tools/records/logs";
 import type { Globs } from "#types";
 
 /**
@@ -47,7 +47,7 @@ export interface SourceAgents extends ResolvedAgents {
    */
   readonly localFiles: Globs;
   /**
-   * The logs the project declares beside metalbrain's own, none without it.
+   * The logs the config declares beside metalbrain's own, none without it.
    */
   readonly logs?: readonly LogDeclaration[];
   /**

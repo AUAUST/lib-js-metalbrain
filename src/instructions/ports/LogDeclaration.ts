@@ -18,8 +18,9 @@ interface LogDeclarationBase {
 }
 
 /**
- * A log as a project declares it: its kind fixes its entries' fields and commands,
- * its name its file, or its directory for a log of work.
+ * A log as a project's config or a listed package, in its `agents.logs` slot,
+ * declares it: its kind fixes its entries' fields and commands, its name its
+ * file, or its directory for a log of work.
  */
 export type LogDeclaration =
   | (LogDeclarationBase & { readonly kind: "observation" })

@@ -183,6 +183,19 @@ export async function createConfigSource(
     return deduplicate(contributions.flatMap(({ entry }) => entry.hosts));
   }
 
+  async function loadContributedLogs() {
+    const registry = await loadContributors();
+
+    const contributions = await registry.contributions(
+      "agents.logs",
+      undefined,
+    );
+
+    return map(contributions, ({ entry, extension }) => {
+      return { declaration: entry, contributor: getPackageName(extension) };
+    });
+  }
+
   function describeOption(name: SourceOption): string {
     return (
       describeHostOption?.(name) ??
@@ -297,6 +310,7 @@ export async function createConfigSource(
     },
     loadRuleGenerators,
     loadSites,
+    loadContributedLogs,
     host,
   };
 }

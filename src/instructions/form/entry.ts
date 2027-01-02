@@ -20,5 +20,6 @@ export type {
   DirectoryDescription,
   GeneratedRule,
   InstructionContribution,
+  LogDeclaration,
   SiteContribution,
 } from "#instructions/form";

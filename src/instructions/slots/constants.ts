@@ -12,6 +12,8 @@ import {
   picklist,
   pipe,
   record,
+  regex,
+  strictObject,
   string,
   variant,
   type GenericSchema,
@@ -37,7 +39,11 @@ import type {
   InstructionDefinition,
   InstructionDocument,
 } from "#instructions/form";
-import type { AgentRuleGenerator, SiteContribution } from "#instructions/ports";
+import type {
+  AgentRuleGenerator,
+  LogDeclaration,
+  SiteContribution,
+} from "#instructions/ports";
 import type {
   InstructionContribution,
   InstructionKind,
@@ -347,6 +353,74 @@ export const siteSlot = freeze({
   entry: siteContribution,
 } as const) satisfies SlotDeclaration<SiteContribution>;
 
+const dashedName = pipe(
+  string(),
+  regex(/^[a-z]+(-[a-z]+)*$/u, "Expected lowercase words joined by dashes"),
+);
+
+const filledText = pipe(string(), minLength(1));
+
+const logFields = {
+  name: dashedName,
+  prefix: pipe(string(), regex(/^[A-Z]+$/u, "Expected uppercase letters")),
+  purpose: filledText,
+  closing: optional(record(dashedName, filledText)),
+};
+
+type DeclaredLog<Kind extends LogDeclaration["kind"]> = Extract<
+  LogDeclaration,
+  { readonly kind: Kind }
+>;
+
+const observationLogFields = {
+  kind: literal("observation"),
+  ...logFields,
+} satisfies EntryFields<DeclaredLog<"observation">>;
+
+const workLogFields = {
+  kind: literal("work"),
+  ...logFields,
+  groupsApart: optional(boolean()),
+} satisfies EntryFields<DeclaredLog<"work">>;
+
+/**
+ * A log as a config declares it, refusing any other field.
+ */
+export const statedLogSchema: GenericSchema<unknown, LogDeclaration> = variant(
+  "kind",
+  [strictObject(observationLogFields), strictObject(workLogFields)],
+);
+
+/**
+ * Version of the contract logs are contributed in.
+ */
+export const logVersion = "1.0";
+
+/**
+ * Where a listed package states the logs it declares.
+ */
+export const logsPackageSource = freeze({
+  path: agentsPackageSource.path,
+  key: "logs",
+} as const) satisfies PackageSource;
+
+/**
+ * Shape of each entry of the `agents.logs` slot.
+ */
+export const logContribution: StandardSchemaV1<
+  unknown,
+  LogDeclaration
+> = variant("kind", [object(observationLogFields), object(workLogFields)]);
+
+/**
+ * The `agents.logs` slot, for any extension opening it to state as is.
+ */
+export const logSlot = freeze({
+  packages: logsPackageSource,
+  version: logVersion,
+  entry: logContribution,
+} as const) satisfies SlotDeclaration<LogDeclaration>;
+
 /**
  * The slots a config's `extensions` choose among.
  */
@@ -354,4 +428,5 @@ export const contributionSlots = freeze({
   "agents.instructions": instructionSlot,
   "agents.rules": ruleSlot,
   "agents.sites": siteSlot,
+  "agents.logs": logSlot,
 } as const);

@@ -1,11 +1,11 @@
 import { defined } from "@auaust/toolkit/object";
 
 import { observationKind, workKind } from "#tools/records/store/constants";
-import type { LogDeclaration } from "#tools/records/logs/types";
+import type { LogDeclaration } from "#instructions";
 import type { RecordKind } from "#tools/records/store";
 
 /**
- * The record kind a project's `declaration` states.
+ * The record kind `declaration` states.
  */
 export function createLogKind(declaration: LogDeclaration): RecordKind {
   const { name, prefix, purpose, closing } = declaration;

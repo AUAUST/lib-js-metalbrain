@@ -232,3 +232,85 @@ describe("a log the project declares", { timeout: binaryTimeout }, () => {
     },
   );
 });
+
+describe("a log a listed package declares", { timeout: binaryTimeout }, () => {
+  function createListing(
+    entries: readonly unknown[],
+    logs: readonly unknown[] = [],
+    choice: unknown = {},
+  ) {
+    const directory = "node_modules/@acme/legal";
+
+    const config = {
+      preferred: ["claude"],
+      logs,
+      extensions: { "@acme/legal": choice },
+    };
+
+    return createProject([], {
+      ".config/metalbrain.mjs": `export default ${JSON.stringify(config)};`,
+      [`${directory}/package.json`]: JSON.stringify({
+        name: "@acme/legal",
+        version: "1.0.0",
+        type: "module",
+        exports: { "./agents": "./agents.js" },
+      }),
+      [`${directory}/agents.js`]: `export default ${JSON.stringify({
+        logs: { version: "1.0", entries },
+      })};`,
+    });
+  }
+
+  test("works as one of the config's", async () => {
+    const project = createListing([findings, claims]);
+
+    await run("finding", "add", "slow start", "--observed", "it took 3 s");
+
+    await run("claim", "create", "--category", "owed", "--purpose", "Owed.");
+
+    await run("claim", "add", "owed", "the deposit");
+
+    expect(project.read(".ai/finding.yml")).toContain("FD-");
+
+    await expect(run("search", "deposit")).resolves.toContain("CL-");
+  });
+
+  test("is left out by the project's choice", async () => {
+    createListing([findings, claims], [], {
+      "agents.logs": { claim: false },
+    });
+
+    const { commandHost } = createOwnHosts(createTestReporter);
+
+    const groups = await listDeclaredLogs(commandHost);
+
+    expect(groups).toHaveLength(1);
+  });
+
+  test.each([
+    [
+      { ...findings, prefix: "FN" },
+      'The name "finding" is already another log\'s, declared by @acme/legal',
+    ],
+    [
+      { ...findings, name: "trial" },
+      "namespace FD is already the finding kind's, declared by @acme/legal",
+    ],
+    [{ ...claims, name: "reports" }, "already in use, declared by @acme/legal"],
+    [{ ...claims, prefix: "cl" }, "@acme/legal"],
+  ])("is refused under its package's name", async (log, fault) => {
+    createListing([log], [findings]);
+
+    const { commandHost } = createOwnHosts(createTestReporter);
+
+    await expect(commandHost.loadRecordKinds()).rejects.toThrow(fault);
+  });
+
+  test("is refused when it declares one name twice", async () => {
+    createListing([findings, { ...findings, prefix: "FN" }]);
+
+    const { commandHost } = createOwnHosts(createTestReporter);
+
+    await expect(commandHost.loadRecordKinds()).rejects.toThrow("@acme/legal");
+  });
+});

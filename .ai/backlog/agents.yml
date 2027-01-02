@@ -435,3 +435,11 @@ entries:
     want: The fragment-files check covers each guide reaching the project as rendered, the citations check those the project states.
     done: A check fails on a guide naming a missing file.
     created: 2027-01-01T20:45:30Z
+  - id: BL-7415ae
+    title: Dispatch hook loads 409 and 415 modules, past its ceilings of 402 and 408
+    sites:
+      - tests/bin/metalbrain/hook/claude/hookCeilings.test.dist.ts
+    why: The gate runs no dist test, so the build alone fails.
+    facts:
+      - "A build of `ffc5567` fails both dispatch cases of hookCeilings. Source: run on 2027-01-02."
+    created: 2027-01-02T02:35:15Z

@@ -1100,6 +1100,68 @@ ${planBody}
     ]);
   });
 
+  async function claimMovedChild() {
+    issues.set(12, { ...findIssue(12), subIssues: [20] });
+
+    issues.set(
+      20,
+      createIssue(20, { body: taskBody.replace("#10 · ", "#10 › #12 · ") }),
+    );
+
+    const root = createProject();
+
+    await claimIssues(await loadHost(root), ["12", "13"]);
+
+    await runIssue(root, "update", "20", "--parent", "13", "--why", "fits 13");
+
+    const host = await loadHost(root);
+
+    await claimIssues(host, ["20"]);
+
+    await host.workspace.filesystem.write(
+      ".ai/issues/20.draft.md",
+      withResplit(
+        read(root, "20.draft.md").replace("#10 › #12 · ", "#10 › #13 · "),
+        "fits 13",
+      ),
+    );
+
+    await host.settler.settle();
+
+    return { root, host: await loadHost(root) };
+  }
+
+  test("logs a re-split once when publish fails at, then after, detaching the sub-issue", async () => {
+    const { root, host } = await claimMovedChild();
+
+    skipRetryDelays();
+
+    failing = "DELETE /repos/AUAUST/app/issues/12/sub_issue";
+
+    await expect(
+      publishIssues(host, citeAnything, ["12", "13", "20"]),
+    ).rejects.toThrow("500");
+
+    expect(findIssue(12).subIssues).toEqual([20]);
+
+    failing = "POST /repos/AUAUST/app/issues/13/sub_issues";
+
+    await expect(
+      publishIssues(await loadHost(root), citeAnything, ["12", "13", "20"]),
+    ).rejects.toThrow("500");
+
+    expect(findIssue(12).subIssues).toEqual([]);
+
+    expect(findIssue(10).comments).toEqual([
+      {
+        id: 1,
+        body: expect.stringMatching(
+          /^Re-split log\n\n- \d{4}-\d{2}-\d{2} · #12, #20: fits 13$/,
+        ),
+      },
+    ]);
+  });
+
   test("writes no log comment when publish fails before any write", async () => {
     const comment = {
       id: 7,
@@ -1795,6 +1857,58 @@ describe("parts of a draft changed by command", () => {
     expect(read(root, "13.draft.md")).toContain('subIssues:\n  - "#12"');
 
     expect(listIssueFiles(root, ["12.draft.md"])).toEqual([]);
+  });
+
+  test("empties a field and a list, places a sub-issue after another, and takes one out of its parent", async () => {
+    const root = createFormattedProject();
+
+    await runIssue(root, "update", "13", "--blocked-by", "11");
+
+    await runIssue(root, "update", "13", "--fields", "Blockers=Delayed");
+
+    const set = /^Blockers:\n {2}- Delayed$[\s\S]*^blockedBy:\n {2}- "#11"$/m;
+
+    expect(read(root, "13.draft.md")).toMatch(set);
+
+    await runIssue(root, "update", "13", "--unset", "blockedBy,Blockers");
+
+    expect(read(root, "13.draft.md")).toMatch(
+      /^Blockers: \[\]$[\s\S]*^blockedBy: \[\]$/m,
+    );
+
+    await expect(
+      runIssue(root, "update", "13", "--unset", "Nature"),
+    ).rejects.toThrow("set Nature");
+
+    await expect(
+      runIssue(root, "update", "11", "--after", "12"),
+    ).rejects.toThrow("pass --parent too");
+
+    await runIssue(root, "update", "11", "--parent", "10", "--after", "12");
+
+    function listChildren() {
+      return [...read(root, "10.draft.md").matchAll(/ref: "(#\d+)"/g)].map(
+        ([, child]) => child,
+      );
+    }
+
+    expect(listChildren().slice(0, 2)).toEqual(["#12", "#11"]);
+
+    expect(
+      await runIssue(
+        root,
+        "update",
+        "12",
+        "--parent",
+        "none",
+        "--why",
+        "stands alone",
+      ),
+    ).toEqual(["12: taken out of 10"]);
+
+    expect(listChildren()).not.toContain("#12");
+
+    expect(read(root, "10.draft.md")).toContain("resplit: stands alone");
   });
 });
 

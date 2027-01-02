@@ -308,13 +308,3 @@ entries:
     related:
       - BL-e25ae9
     created: 2026-12-29T00:44:43Z
-  - id: BL-e4bca7
-    title: A publish failing after it detaches sub-issues loses the re-split reason
-    sites:
-      - src/tools/planning/drafts/operations/publishIssues.ts
-      - src/tools/planning/drafts/operations/resolveResplits.ts
-    why: logs are written after the links; a rerun finds no removed child left, so it refuses `resplit` as unneeded
-    want: the re-split logged once, whatever step a publish fails at
-    leads:
-      - "Read at 59b3f45, 2027-01-01, never reproduced: writeDrafts runs detachSubIssues, linkPublishedIssue, then writePlanningLogs"
-    created: 2027-01-01T18:11:25Z

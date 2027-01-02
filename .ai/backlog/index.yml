@@ -201,7 +201,6 @@ issues:
     - BL-f785f6
     - BL-bf2dbc
     - BL-e13ef6
-    - BL-e4bca7
 records:
   purpose: The backlog, agent logs and debt markers, their IDs and commands.
   entries:

@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@auaust/extendo':
-        specifier: ^0.3.1
-        version: 0.3.1(eslint@10.17.0(jiti@2.7.0))
+        specifier: ^0.3.2
+        version: 0.3.2(eslint@10.17.0(jiti@2.7.0))
       '@auaust/nexus':
         specifier: ~0.0.3
         version: 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
@@ -347,8 +347,8 @@ packages:
       vitest:
         optional: true
 
-  '@auaust/extendo@0.3.1':
-    resolution: {integrity: sha512-TmJeqZEkiMLcj4Krpw3fzEL0L/XSFc7yTViJc4vY1va/c6ZLkIxxx73w0C3zK6sI3e2uQOxG1KWlti4cS6frhA==}
+  '@auaust/extendo@0.3.2':
+    resolution: {integrity: sha512-us5V/+MdcoEnxrboJ385aw5ZaH8zerCnvAn/FzXsD+GQi9kkacy6iZvLvWo7SsoBu/jITQEiM5o8fMonz+OmRw==}
     engines: {node: '>=24'}
     peerDependencies:
       eslint: ^10.0.0
@@ -2532,7 +2532,7 @@ snapshots:
 
   '@auaust/engrenage@0.40.0(@auaust/metalbrain@0.8.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3))(@changesets/cli@3.2.0)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vitest/coverage-istanbul@5.1.2)(baseline-browser-mapping@2.11.46)(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(jscpd@5.4.4)(lefthook@2.3.3)(magicast@0.5.5)(node-releases@2.0.71)(prettier@3.10.3)(tsdown@0.23.12(tsx@4.23.16)(typescript@6.0.3))(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
-      '@auaust/extendo': 0.3.1(eslint@10.17.0(jiti@2.7.0))
+      '@auaust/extendo': 0.3.2(eslint@10.17.0(jiti@2.7.0))
       '@auaust/nexus': 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0))
       '@standard-schema/spec': 1.1.0
@@ -2592,7 +2592,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@auaust/extendo@0.3.1(eslint@10.17.0(jiti@2.7.0))':
+  '@auaust/extendo@0.3.2(eslint@10.17.0(jiti@2.7.0))':
     dependencies:
       leven: 4.1.0
       std-env: 4.3.0
@@ -2601,7 +2601,7 @@ snapshots:
 
   '@auaust/metalbrain@0.8.0(eslint@10.17.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)':
     dependencies:
-      '@auaust/extendo': 0.3.1(eslint@10.17.0(jiti@2.7.0))
+      '@auaust/extendo': 0.3.2(eslint@10.17.0(jiti@2.7.0))
       '@auaust/nexus': 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
       exsolve: 1.3.1
       ignore: 7.0.18

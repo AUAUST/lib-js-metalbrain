@@ -17,3 +17,9 @@ entries:
     why: the move needs the release; the declaration stays provisional until then
     owner: "#107"
     created: 2027-01-02T01:58:31Z
+  - id: PD-ab4ebd
+    subject: replay of the missed-package case
+    what: In a project holding extendo only through other packages, have fresh agents build a CLI without naming extendo, with and without the AGENTS.md line, and see whether they adopt it
+    why: "#40 is proven by fixtures only; needs the metalbrain release holding it and an extendo release stating when it helps"
+    owner: main session
+    created: 2027-01-02T14:54:04Z

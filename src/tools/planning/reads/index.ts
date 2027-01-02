@@ -18,6 +18,7 @@ export { findIssueStem } from "#tools/planning/reads/utils/findIssueStem.ts";
 export { listIssueLogs } from "#tools/planning/reads/utils/listIssueLogs.ts";
 export { listIssueSections } from "#tools/planning/reads/utils/listIssueSections.ts";
 export { locateDraft } from "#tools/planning/reads/utils/locateDraft.ts";
+export { omitEntryNotes } from "#tools/planning/reads/utils/omitEntryNotes.ts";
 export { renderIssueBody } from "#tools/planning/reads/utils/renderIssueBody.ts";
 export { renderIssueComments } from "#tools/planning/reads/utils/renderIssueComments.ts";
 export { renderIssueGist } from "#tools/planning/reads/utils/renderIssueGist.ts";

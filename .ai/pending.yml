@@ -17,3 +17,9 @@ entries:
     why: numbers cited elsewhere stay true
     owner: "#105"
     created: 2027-01-01T18:34:30Z
+  - id: PD-e55ed6
+    subject: command descriptions within the preferences cap
+    what: "once the #104 worker ends: enable the pack, suppress its findings with ESLint, then one writer removes each suppression as it cuts the description to the fewest words agents need to understand the command; same dispatch as PD-f278cb"
+    why: the worker edits the same command files; verbose help costs every agent
+    owner: BL-5e741b
+    created: 2027-01-02T01:08:12Z

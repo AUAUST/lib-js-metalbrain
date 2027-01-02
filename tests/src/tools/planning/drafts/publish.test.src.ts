@@ -923,6 +923,51 @@ ${planBody}
     );
   });
 
+  test.each([
+    ["2. y, because p.\n3. z, because p.", "2. z, because p.", 2],
+    ["3. z, because p.", "", 3],
+    ["2. y, because p.", "2. ~~Merged into 1~~", undefined],
+  ])(
+    "publishes a removed published entry only with its note: %j to %j",
+    async (from, to, lost) => {
+      const root = createProject();
+
+      const host = await loadHost(root);
+
+      const entries = "1. x, because p.\n2. y, because p.\n3. z, because p.";
+
+      const issue = findIssue(10);
+
+      issue.body = issue.body.replace(
+        "## Done when",
+        () => `## Decisions\n\n${entries}\n\n## Done when`,
+      );
+
+      await claimIssues(host, ["10"]);
+
+      await host.workspace.filesystem.write(
+        ".ai/issues/10.draft.md",
+        read(root, "10.draft.md").replace(from, () => to),
+      );
+
+      await host.settler.settle();
+
+      const { lines, passed } = await publishIssues(host, citeAnything, ["10"]);
+
+      expect(passed).toBe(lost === undefined);
+
+      if (lost === undefined) {
+        expect(issue.body).toContain("2. ~~Merged into 1~~\n3. z");
+      } else {
+        expect(lines).toEqual([
+          expect.stringContaining(
+            `10: **Decisions** lost its published entry ${lost}:`,
+          ),
+        ]);
+      }
+    },
+  );
+
   test("stops naming the issue and the key changed both in the draft and on GitHub", async () => {
     const {
       host,

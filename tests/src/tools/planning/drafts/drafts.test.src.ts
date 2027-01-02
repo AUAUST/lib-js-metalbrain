@@ -719,6 +719,44 @@ Compass: the segment
     });
   });
 
+  test("passes struck notes and disproven entries within their form and cap, uncounted, and fails any other and citations of questions", async () => {
+    const live = Array.from({ length: 15 }, (_, index) => {
+      return `${index + 3}. l${index}, bearing on f.`;
+    }).join("\n");
+
+    const source = await createProject({
+      ".ai/issues/new-x.draft.md": first.replace("## Done when", () => {
+        return `## Leads\n\n1. ~~Merged into 3~~\n2. ~~${"g ".repeat(36)}lacks h~~ h is in \`a.ts\`\n${live}\n\n## Done when`;
+      }),
+      ".ai/issues/new-y.draft.md": first.replace("## Done when", () => {
+        return `## Leads\n\n1. ~~Dropped because f.~~\n2. ~~g~~ ${"w ".repeat(16)}\n3. l, as question 2 asks.\n\n## Decisions\n\n1. ~~x~~ because p.\n2. ~~Dropped because f.~~\n\n## Done when`;
+      }),
+    });
+
+    const { lines, passed } = await checkDrafts(source, "new-x", "new-y");
+
+    expect(passed).toBe(false);
+
+    expect(lines.filter((line) => line.startsWith("new-x"))).toEqual([
+      "new-x: ready",
+    ]);
+
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('"question 2" cites a question'),
+        expect.stringContaining("**Leads** entry 1 is struck in no known form"),
+        expect.stringContaining(
+          "**Leads** entry 2 holds a finding of 16 words",
+        ),
+        expect.stringContaining(
+          "**Decisions** entry 1 is struck in no known form",
+        ),
+      ]),
+    );
+
+    expect(lines).toHaveLength(5);
+  });
+
   test("warns on a section over its word cap without failing the draft", async () => {
     const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(

@@ -305,6 +305,34 @@ describe("readIssue", () => {
     );
   });
 
+  test("omits the notes of removed entries but their numbers, unless asked, and keeps disproven entries", async () => {
+    const { source } = await createProject();
+
+    issueBody = `${issueBody}\n## Leads\n\n1. ~~Moved to #12~~\n2. ~~g~~ h\n3. i\n4. ~~Merged into 3~~\n\n## Provides\n\np\n`;
+
+    const read = await readIssue(await loadPlanningHost(source), "10");
+
+    const options = {
+      sections: [],
+      comments: false,
+      limit: 10_000,
+    };
+
+    expect(renderIssueRead(read, options)).toContain(
+      "## Leads\n\nNotes of removed entries omitted, printed by --notes: 1, 4\n\n2. ~~g~~ h\n3. i\n\n## Provides",
+    );
+
+    expect(renderIssueRead(read, options)).not.toContain("\n\n\n");
+
+    expect(renderIssueRead(read, { ...options, sections: ["Leads"] })).toMatch(
+      /--notes: 1, 4\n\n2\. ~~g~~ h\n3\. i$/,
+    );
+
+    expect(renderIssueRead(read, { ...options, notes: true })).toContain(
+      "1. ~~Moved to #12~~\n2. ~~g~~ h\n3. i\n4. ~~Merged into 3~~",
+    );
+  });
+
   test("prints the gist and the body, leaving out each section past the output limit by name", async () => {
     const { source } = await createProject();
 

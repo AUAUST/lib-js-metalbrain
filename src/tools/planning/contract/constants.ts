@@ -61,6 +61,27 @@ export const entrySubsectionLeadLimit = 150;
 
 export const entryWordLimit = 40;
 
+/**
+ * The most words of a struck note or of a disproven entry's finding.
+ */
+export const endingWordLimit = 15;
+
+/**
+ * Sections whose entries end disproven, struck with their finding.
+ */
+export const disprovableSections: ReadonlySet<string> = new Set([
+  leadsSection,
+  assumptionsSection,
+]);
+
+/**
+ * Sections whose entries may end dropped, nothing holding them any more.
+ */
+export const droppableSections: ReadonlySet<string> = new Set([
+  factsSection,
+  decisionsSection,
+]);
+
 export const sectionEntryLimit = 15;
 
 export const sectionWordLimit = 500;

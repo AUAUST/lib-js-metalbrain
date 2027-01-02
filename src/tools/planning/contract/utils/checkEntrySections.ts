@@ -9,6 +9,8 @@ import {
 } from "#foundation/markdown";
 import {
   chainSeparator,
+  disprovableSections,
+  endingWordLimit,
   entrySectionLeadLimit,
   entrySections,
   entrySubsectionLeadLimit,
@@ -16,9 +18,11 @@ import {
   sectionEntryLimit,
   sectionWordLimit,
 } from "#tools/planning/contract/constants";
+import { listSectionEntries } from "#tools/planning/contract/utils/listSectionEntries.ts";
 import type {
   IssueFinding,
   ParsedIssueBody,
+  SectionEntry,
 } from "#tools/planning/contract/types";
 
 const subsectionDepth = 3;
@@ -134,11 +138,15 @@ function checkEntryWords(
   content: string,
   items: readonly MarkdownItem[],
   entry: string,
+  findings: ReadonlyMap<number, number>,
   path = "",
 ): string[] {
   return items.flatMap((item, index) => {
     const label = `${path}${index + 1}`;
-    const words = countEntryWords(content, item);
+
+    const words = (
+      countEntryWords(content, item) - (findings.get(item.start) ?? 0)
+    );
 
     const own = words > entryWordLimit
       ? [
@@ -148,12 +156,37 @@ function checkEntryWords(
 
     return [
       ...own,
-      ...checkEntryWords(content, item.items, entry, `${label}.`),
+      ...checkEntryWords(content, item.items, entry, findings, `${label}.`),
     ];
   });
 }
 
+function checkEnding(
+  name: string,
+  { text, ending }: SectionEntry,
+  label: number,
+) {
+  if (ending?.kind === "invalid") {
+    const own = disprovableSections.has(name)
+      ? "`~~<text>~~ <finding>`"
+      : "`~~Dropped because <why>~~`";
+
+    return `entry ${label} is struck in no known form: write \`~~Moved to <part>~~\`, \`~~Merged into <part>~~\` or ${own}.`;
+  }
+
+  if (ending === undefined) {
+    return;
+  }
+
+  const words = countWords(ending.kind === "note" ? text : ending.finding);
+
+  return words > endingWordLimit
+    ? `entry ${label} holds a ${ending.kind === "note" ? "note" : "finding"} of ${words} words, over ${endingWordLimit}: trim it.`
+    : undefined;
+}
+
 function checkSize(
+  name: string,
   content: string,
   blocks: readonly MarkdownBlock[],
   entry: string,
@@ -162,12 +195,35 @@ function checkSize(
     return "items" in block ? block.items : [];
   });
 
-  const words = countWords(content);
+  const endings = listSectionEntries(name, content);
+
+  const ended = endings.filter(({ ending }) => {
+    return ending?.kind === "note" || ending?.kind === "disproven";
+  });
+
+  const findings = new Map(
+    endings.flatMap(({ start, ending }) => {
+      return ending?.kind === "disproven"
+        ? [[start, countWords(ending.finding)] as const]
+        : [];
+    }),
+  );
+
+  const live = items.length - ended.length;
+
+  const words = ended.reduce((total, { start, end }) => {
+    return total - countWords(content.slice(start, end));
+  }, countWords(content));
 
   return assemble(
-    checkEntryWords(content, items, entry),
-    items.length > sectionEntryLimit && [
-      `holds ${items.length} entries, over ${sectionEntryLimit}: move each entry only some sub-issues need into the leaves needing it.`,
+    endings
+      .map((entry, index) => {
+        return checkEnding(name, entry, entry.number ?? index + 1);
+      })
+      .filter((message) => message !== undefined),
+    checkEntryWords(content, items, entry, findings),
+    live > sectionEntryLimit && [
+      `holds ${live} entries, over ${sectionEntryLimit}: move each entry only some sub-issues need into the leaves needing it.`,
     ],
     words > sectionWordLimit && [
       `runs ${words} words, over ${sectionWordLimit}: trim its entries' verbosity first, then move each entry only some sub-issues need into the leaves needing it.`,
@@ -188,7 +244,7 @@ export function checkEntrySections({
     const blocks = listBlocks(content);
     const groups = splitGroups(blocks);
 
-    const sized = checkSize(content, blocks, entry).map((message) => {
+    const sized = checkSize(name, content, blocks, entry).map((message) => {
       return { rule: "entry-size", message: `**${name}** ${message}` };
     });
 

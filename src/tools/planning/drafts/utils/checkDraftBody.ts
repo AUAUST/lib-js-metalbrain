@@ -1,6 +1,7 @@
 import { assemble } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
+import { listProseLines } from "#foundation/markdown";
 import { formatWordCapFinding } from "#project/texts";
 import {
   checkBlockersField,
@@ -17,6 +18,9 @@ import {
   type IssueFinding,
 } from "#tools/planning/contract";
 import type { WordCaps } from "#project/profile";
+
+// A question or planning point leaves no trace once settled, so its number names another.
+const usedUpCitationPattern = /\b(?:questions?|planning(?: points?)?)(?:\*\*|\]\([^)]*\))?,? #?\d{1,2}\b/gi;
 
 export function checkDraftBody(
   body: string,
@@ -50,6 +54,16 @@ export function checkDraftBody(
     }),
     audience !== undefined &&
       checkIssueAudience(meaning, parsed, subIssues, audience, contractNames),
+    listProseLines(body)
+      .flatMap(({ text }) => {
+        return text.match(usedUpCitationPattern) ?? [];
+      })
+      .map((citation) => {
+        return {
+          rule: "used-up-citation",
+          message: `"${citation}" cites a question or planning point by its number, which goes once it is settled: name the decision it awaits by subject.`,
+        };
+      }),
     checkBlockersField(listOpenSections(parsed), blockers, contractNames),
     meaning !== undefined && checkEntrySections(parsed),
     measureIssueWrite("This issue", "body", body, wordCaps).map(

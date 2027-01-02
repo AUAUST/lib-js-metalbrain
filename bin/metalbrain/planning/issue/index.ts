@@ -40,6 +40,12 @@ export function createIssue(host: CommandHost): CommandDeclaration {
             default: false,
           }),
           option({
+            name: "notes",
+            type: "boolean",
+            description: "print the struck notes removed entries left, of which only the numbers print otherwise",
+            default: false,
+          }),
+          option({
             name: "tree",
             type: "boolean",
             description: "read the issue's whole sub-issue tree, sub-issues of registered repositories included",

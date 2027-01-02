@@ -4,7 +4,11 @@ import { entries } from "@auaust/toolkit/object";
 
 import { parseStem } from "#foundation/references";
 import { validate } from "#foundation/validation";
-import { fetchIssue, isSameIssue } from "#tools/planning/contract";
+import {
+  fetchIssue,
+  findLostEntries,
+  isSameIssue,
+} from "#tools/planning/contract";
 import { readDraft } from "#tools/planning/drafts/operations/readDraft.ts";
 import { createManifestSchema } from "#tools/planning/drafts/utils/createManifestSchema.ts";
 import { findPublishedLocation } from "#tools/planning/drafts/utils/findPublishedLocation.ts";
@@ -118,13 +122,15 @@ export async function fetchPublishedDraft(
 
   // @debt The merge returns the formatted remote body, so publishing a draft whose body is unchanged can rewrite GitHub's body with formatter-only changes.
 
+  const published = await normalize(
+    toDraftBody(remote.body, access.repository, context, draft.contract),
+  );
+
   const body = mergeDraftBody({
     base: await normalize(
       toDraftBody(fetched.body, access.repository, context, draft.contract),
     ),
-    remote: await normalize(
-      toDraftBody(remote.body, access.repository, context, draft.contract),
-    ),
+    remote: published,
     local: await normalize(draft.draft.body),
   });
 
@@ -143,8 +149,10 @@ export async function fetchPublishedDraft(
     },
   );
 
-  if (lines.length > 0) {
-    return lines;
+  const lost = body === undefined ? [] : findLostEntries(published, body);
+
+  if (lines.length > 0 || lost.length > 0) {
+    return [...lines, ...lost.map((message) => `${draft.stem}: ${message}`)];
   }
 
   draft.body = body ?? draft.body;

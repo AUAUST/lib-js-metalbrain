@@ -2,6 +2,7 @@ import { assemble } from "@auaust/toolkit/array";
 
 import { listIssueLogs } from "#tools/planning/reads/utils/listIssueLogs.ts";
 import { listIssueSections } from "#tools/planning/reads/utils/listIssueSections.ts";
+import { omitEntryNotes } from "#tools/planning/reads/utils/omitEntryNotes.ts";
 import { renderIssueComments } from "#tools/planning/reads/utils/renderIssueComments.ts";
 import { renderIssueGist } from "#tools/planning/reads/utils/renderIssueGist.ts";
 import { selectIssueSections } from "#tools/planning/reads/utils/selectIssueSections.ts";
@@ -37,7 +38,12 @@ export function renderIssueTree(
   {
     sections,
     comments,
-  }: { readonly sections: readonly string[]; readonly comments: boolean },
+    notes = false,
+  }: {
+    readonly sections: readonly string[];
+    readonly comments: boolean;
+    readonly notes?: boolean;
+  },
 ): string {
   const held = listReads(tree).map(listSectionNames);
 
@@ -56,9 +62,11 @@ export function renderIssueTree(
   }
 
   function renderBody(
-    read: IssueRead,
+    given: IssueRead,
     selected: readonly string[],
   ): readonly string[] {
+    const read = notes ? given : { ...given, body: omitEntryNotes(given.body) };
+
     return assemble(
       sections.length === 0 && [renderIssueGist(read)],
       selected.length > 0 && [selectIssueSections(read, selected)],

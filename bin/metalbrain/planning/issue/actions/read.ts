@@ -12,7 +12,11 @@ export default async function (
   host: CommandHost,
   reference: string,
   sections: readonly string[],
-  { comments, tree }: { comments: boolean; tree: boolean },
+  {
+    comments,
+    notes,
+    tree,
+  }: { comments: boolean; notes: boolean; tree: boolean },
 ): Promise<void> {
   const { reporter } = getRunContext();
 
@@ -27,10 +31,12 @@ export default async function (
       ? renderIssueTree(await readIssueTree(planning, reference), {
           sections,
           comments,
+          notes,
         })
       : renderIssueRead(await readIssue(planning, reference), {
           sections,
           comments,
+          notes,
           limit: outputLimit,
         }),
   );

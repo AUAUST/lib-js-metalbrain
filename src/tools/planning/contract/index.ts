@@ -33,6 +33,7 @@ export { findContractMeaning } from "#tools/planning/contract/utils/findContract
 export { findGhCommand } from "#tools/planning/contract/utils/findGhCommand.ts";
 export { findIssueContract } from "#tools/planning/contract/utils/findIssueContract.ts";
 export { findIssueShape } from "#tools/planning/contract/utils/findIssueShape.ts";
+export { findLostEntries } from "#tools/planning/contract/utils/findLostEntries.ts";
 export { findTypeMeaning } from "#tools/planning/contract/utils/findTypeMeaning.ts";
 export { formatIssueCheck } from "#tools/planning/contract/utils/formatIssueCheck.ts";
 export { formatIssueTreeCheck } from "#tools/planning/contract/utils/formatIssueTreeCheck.ts";
@@ -45,6 +46,7 @@ export { listFollowers } from "#tools/planning/contract/utils/listFollowers.ts";
 export { listLogLines } from "#tools/planning/contract/utils/listLogLines.ts";
 export { listOpenSections } from "#tools/planning/contract/utils/listOpenSections.ts";
 export { listOwnReferences } from "#tools/planning/contract/utils/listOwnReferences.ts";
+export { listSectionEntries } from "#tools/planning/contract/utils/listSectionEntries.ts";
 export { measureIssueWrite } from "#tools/planning/contract/utils/measureIssueWrite.ts";
 export { parseIssueBody } from "#tools/planning/contract/utils/parseIssueBody.ts";
 export { parseIssueList } from "#tools/planning/contract/utils/parseIssueList.ts";

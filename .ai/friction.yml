@@ -633,3 +633,8 @@ entries:
     tried: Traced both dists to find the extra module
     stopped: The ceiling test names a count, never the module added
     created: 2027-01-02T00:30:21Z
+  - id: FR-fc7a0d
+    subject: git commit output redirected to a file
+    tried: Redirected a commit and its gate output to a log file, to bound what it prints
+    stopped: The hook refuses any redirection but 2>&1, which keeps the signing key away; committed plainly
+    created: 2027-01-02T01:07:58Z

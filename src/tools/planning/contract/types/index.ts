@@ -33,4 +33,5 @@ export type * from "#tools/planning/contract/types/PlanningLog.ts";
 export type * from "#tools/planning/contract/types/ReadyIssue.ts";
 export type * from "#tools/planning/contract/types/RelatedIssue.ts";
 export type * from "#tools/planning/contract/types/RoadmapEntry.ts";
+export type * from "#tools/planning/contract/types/SectionEntry.ts";
 export type * from "#tools/planning/contract/types/WalkedIssue.ts";

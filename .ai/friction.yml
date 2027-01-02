@@ -39,6 +39,7 @@ taps:
   - {id: FR-1e98b0, at: 2027-01-02T00:36:20Z, note: NODE_USE_ENV_PROXY=1 in front of pnpm makes it work inside the sandbox}
   - {id: FR-4b56c5, at: 2027-01-02T01:57:26Z, note: engrenage sync needs the alias it would generate}
   - {id: FR-604882, at: 2027-01-02T03:07:15Z, note: pnpm exec in a scratch copy with linked node_modules}
+  - {id: FR-02088e, at: 2027-01-02T03:20:32Z, note: engrenage sync after deleting a module}
 entries:
   - id: FR-f43e5b
     subject: shell directory shared by parallel calls

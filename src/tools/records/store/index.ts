@@ -52,7 +52,6 @@ export { addRelatedIds } from "#tools/records/store/utils/addRelatedIds.ts";
 export { appendRecordEntry } from "#tools/records/store/utils/appendRecordEntry.ts";
 export { appendRecordTaps } from "#tools/records/store/utils/appendRecordTaps.ts";
 export { checkTapNote } from "#tools/records/store/utils/checkTapNote.ts";
-export { createRelatedSchema } from "#tools/records/store/utils/createRelatedSchema.ts";
 export { createWaitSchema } from "#tools/records/store/utils/createWaitSchema.ts";
 export { explainClosingRefusal } from "#tools/records/store/utils/explainClosingRefusal.ts";
 export { findNamespaceViolations } from "#tools/records/store/utils/findNamespaceViolations.ts";

@@ -5,11 +5,7 @@ import {
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
-import {
-  createLogCommands,
-  readAliases,
-  updateAliases,
-} from "#bin/metalbrain/logs";
+import { createLogCommands, updateAliases } from "#bin/metalbrain/logs";
 import { backlog } from "#tools/records/backlog/constants";
 import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
@@ -23,7 +19,7 @@ export function defineWorkLog(
   kind: WorkLogKind,
   consider?: string,
 ): CommandDeclaration {
-  const { search, merge, tap } = createLogCommands(host);
+  const { search, show, merge, tap } = createLogCommands(host);
 
   function mount(
     name: string,
@@ -56,13 +52,7 @@ export function defineWorkLog(
         return import("#bin/metalbrain/backlog/list.ts");
       }),
       search,
-      mount(
-        "show",
-        () => {
-          return import("#bin/metalbrain/backlog/show.ts");
-        },
-        readAliases,
-      ),
+      show,
       tap,
       mount("wait", () => {
         return import("#bin/metalbrain/backlog/wait.ts");

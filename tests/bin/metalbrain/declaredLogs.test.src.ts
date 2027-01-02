@@ -243,6 +243,21 @@ describe("a log the project declares", { timeout: binaryTimeout }, () => {
     );
   });
 
+  test("is refused when it names closing events but none", async () => {
+    createProject([
+      {
+        ...findings,
+        closing: {},
+      },
+    ]);
+
+    const { commandHost } = createOwnHosts(createTestReporter);
+
+    await expect(commandHost.loadRecordKinds()).rejects.toThrow(
+      "at least one event",
+    );
+  });
+
   test.each([
     [{ ...findings, name: "planning" }, 'The name "planning"'],
     [{ ...claims, name: "reports" }, ".ai/reports"],

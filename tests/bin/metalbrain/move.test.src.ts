@@ -128,6 +128,14 @@ describe("an entry moved to another log", () => {
     expect(file).toContain("a third time");
   });
 
+  test("shows in its log's list the relations entries of other logs name", async () => {
+    createProject();
+
+    await run("backlog", "relate", related, noted);
+
+    await expect(run("friction", "list")).resolves.toContain(related);
+  });
+
   test("keeps the relations and waits naming it, until it closes", async () => {
     const project = await createMoved();
 

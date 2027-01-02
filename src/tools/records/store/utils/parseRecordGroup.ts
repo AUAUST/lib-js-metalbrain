@@ -22,7 +22,6 @@ import {
 import { parse as parseYaml } from "yaml";
 
 import { createRecordIdSchema } from "#tools/records/store/ids";
-import { createRelatedSchema } from "#tools/records/store/utils/createRelatedSchema.ts";
 import { createWaitSchema } from "#tools/records/store/utils/createWaitSchema.ts";
 import { formatRecordTime } from "#tools/records/store/utils/formatRecordTime.ts";
 import type {
@@ -138,7 +137,9 @@ function createEntrySchemas({ fields, waits }: RecordKind) {
     unknown,
     { readonly related?: readonly string[]; readonly wait?: RecordWait }
   > = object({
-    related: exactOptional(createRelatedSchema()),
+    related: exactOptional(
+      pipe(array(createRecordIdSchema()), minLength(1, "expected IDs")),
+    ),
     wait: exactOptional(createWaitSchema({ waits })),
   });
 

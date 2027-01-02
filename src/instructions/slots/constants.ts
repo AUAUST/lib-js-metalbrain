@@ -5,6 +5,7 @@ import {
   lazy,
   literal,
   looseObject,
+  minEntries,
   minLength,
   number,
   object,
@@ -364,7 +365,12 @@ const logFields = {
   name: dashedName,
   prefix: pipe(string(), regex(/^[A-Z]+$/u, "Expected uppercase letters")),
   purpose: filledText,
-  closing: optional(record(dashedName, filledText)),
+  closing: optional(
+    pipe(
+      record(dashedName, filledText),
+      minEntries(1, "Expected at least one event"),
+    ),
+  ),
 };
 
 type DeclaredLog<Kind extends LogDeclaration["kind"]> = Extract<

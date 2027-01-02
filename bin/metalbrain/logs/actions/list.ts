@@ -8,6 +8,7 @@ import {
 import {
   listRecords,
   pickRecordValues,
+  readRecordRelations,
   type RecordPeriod,
 } from "#tools/records/store";
 import type { CommandHost } from "#workflows/commands";
@@ -21,7 +22,9 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const kind = findNamedRecordKind(await host.loadRecordKinds(), name);
+  const kinds = await host.loadRecordKinds();
+
+  const kind = findNamedRecordKind(kinds, name);
 
   const filters = Object.entries(pickRecordValues(kind, options));
 
@@ -32,6 +35,7 @@ export default async function (
     kind,
     undefined,
     period,
+    await readRecordRelations(project.filesystem, kinds),
   );
 
   const records = entries

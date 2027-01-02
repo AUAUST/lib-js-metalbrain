@@ -6,7 +6,7 @@ import {
   workKind,
 } from "#tools/records/store/constants";
 import type { GroupedRecordKind } from "#tools/records/store";
-import type { Directory, File, Globs } from "#types";
+import type { Directory, File } from "#types";
 
 /**
  * Directory holding a group file per backlog category and their index.
@@ -28,13 +28,6 @@ export const backlog = freeze({
  * Generated index of the backlog's categories and entries.
  */
 export const backlogRecordIndex = `${backlogDirectory}/${recordIndexName}${recordFileExtension}` satisfies File;
-
-/**
- * Files outside the records whose entry IDs the record migrations rewrite.
- */
-export const backlogReferenceFiles = freeze([
-  ".ai/**/*.md",
-] as const) satisfies Globs;
 
 /**
  * Notes file of ideas, bugs and follow-ups that curation turns into

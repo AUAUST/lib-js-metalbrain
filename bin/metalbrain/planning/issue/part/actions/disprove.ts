@@ -1,7 +1,7 @@
-import { getRunContext } from "@auaust/extendo";
-
 import { replacePart } from "#tools/planning/drafts";
 import type { CommandHost } from "#workflows/commands";
+
+import changeDraft from "#bin/metalbrain/planning/issue/actions/changeDraft.ts";
 
 export default async function (
   host: CommandHost,
@@ -10,18 +10,7 @@ export default async function (
   number: string,
   finding: string,
 ): Promise<void> {
-  const project = await host.loadProject();
-
-  const lines = await replacePart(
-    await project.loadPlanning(),
-    reference,
-    { section, number },
-    { finding },
-  );
-
-  await project.settle();
-
-  for (const line of lines) {
-    getRunContext().reporter.log(line);
-  }
+  await changeDraft(host, (planning) => {
+    return replacePart(planning, reference, { section, number }, { finding });
+  });
 }

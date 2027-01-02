@@ -63,13 +63,15 @@ function listManifestChanges(
       fields.map((text) => {
         const separator = text.indexOf("=");
 
-        if (separator === -1) {
-          throw new Error(`Write a field as \`<name>=<value>\`, not ${text}`);
+        const value = text.slice(separator + 1).trim();
+
+        if (separator === -1 || value === "") {
+          throw new Error(
+            `Write a field as \`<name>=<value>\`, not ${text}; --unset empties one`,
+          );
         }
 
         const { name, dataType } = findField(text.slice(0, separator));
-
-        const value = text.slice(separator + 1).trim();
 
         return [
           name,

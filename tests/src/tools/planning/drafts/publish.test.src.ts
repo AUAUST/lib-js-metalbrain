@@ -1911,6 +1911,10 @@ describe("parts of a draft changed by command", () => {
       runIssue(root, "update", "13", "--fields", "Nature=Odd"),
     ).rejects.toThrow("is not an option of Nature");
 
+    await expect(
+      runIssue(root, "update", "13", "--fields", "Nature="),
+    ).rejects.toThrow("--unset empties one");
+
     expect(
       await runIssue(
         root,

@@ -144,3 +144,8 @@ entries:
     happened: staging and commit with output sent to a file, refused by a hook
     expected: plain commit alone in its call
     created: 2027-01-02T03:28:02Z
+  - id: IL-e7dfb5
+    subject: commit with redirected output
+    happened: ran git commit with its output sent to a log and followed by echo and tail; the hook refused it
+    expected: run the commit alone in its call, unpiped
+    created: 2027-01-02T03:33:30Z

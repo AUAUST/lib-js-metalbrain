@@ -7,7 +7,7 @@ import {
 
 import { createHook, hookCommand } from "#bin/metalbrain/hook";
 import type { Directory } from "#types";
-import type { SourceProvider } from "#workflows/commands";
+import type { CommandHost, SourceProvider } from "#workflows/commands";
 
 const programName = "metalbrain";
 
@@ -29,22 +29,17 @@ async function loadConfigProvider(
   });
 }
 
-async function loadBuiltins(
+async function loadHost(
   loadProvider: (directory: Directory) => Promise<SourceProvider>,
-): Promise<readonly CommandDeclaration[]> {
-  const [{ listBuiltins }, { createCommandHost }, provider] = await Promise.all(
-    [
-      import("#bin/metalbrain/builtins.ts"),
-      import("#workflows/commands/adapters/createCommandHost.ts"),
-      loadConfigProvider(loadProvider),
-    ],
-  );
+): Promise<CommandHost> {
+  const [{ createCommandHost }, provider] = await Promise.all([
+    import("#workflows/commands/adapters/createCommandHost.ts"),
+    loadConfigProvider(loadProvider),
+  ]);
 
-  return listBuiltins(
-    createCommandHost(provider, () => {
-      return getRunContext().reporter;
-    }),
-  );
+  return createCommandHost(provider, () => {
+    return getRunContext().reporter;
+  });
 }
 
 /**
@@ -58,6 +53,11 @@ export function createMetalbrain({
 }: {
   loadProvider(directory: Directory): Promise<SourceProvider>;
 }): CommandDeclaration {
+  /**
+   * The host of the current run, a new one each time its commands are listed.
+   */
+  let host: Promise<CommandHost> | undefined;
+
   return command({
     name: programName,
     description: "Run agent tooling: dispatch, planning, GitHub metadata, records and hooks.",
@@ -71,8 +71,23 @@ export function createMetalbrain({
           return createClaudeHost(() => loadConfigProvider(loadProvider));
         },
       }),
-      () => {
-        return loadBuiltins(loadProvider);
+      async () => {
+        host = loadHost(loadProvider);
+
+        const [
+          { listBuiltins },
+          commandHost,
+        ] = await Promise.all([import("#bin/metalbrain/builtins.ts"), host]);
+
+        return listBuiltins(commandHost);
+      },
+      async () => {
+        const [{ listDeclaredLogs }, commandHost] = await Promise.all([
+          import("#bin/metalbrain/declaredLogs.ts"),
+          host ?? loadHost(loadProvider),
+        ]);
+
+        return listDeclaredLogs(commandHost);
       },
     ],
   });

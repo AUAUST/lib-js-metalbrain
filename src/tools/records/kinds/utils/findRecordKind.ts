@@ -1,22 +1,24 @@
-import { recordKinds } from "#tools/records/kinds/constants";
-import { parseRecordId } from "#tools/records/store";
+import { parseRecordId, type RecordKind } from "#tools/records/store";
 
 /**
- * The record kind whose namespace opens the entry ID `id`.
+ * The one of `kinds` whose namespace opens the entry ID `id`.
  *
  * @throws {Error} When `id` has no entry ID's form or no kind declares
  * its namespace.
  */
-export function findRecordKind(id: string): (typeof recordKinds)[number] {
+export function findRecordKind(
+  kinds: readonly RecordKind[],
+  id: string,
+): RecordKind {
   const namespace = parseRecordId(id)?.namespace;
 
-  const kind = recordKinds.find((candidate) => {
+  const kind = kinds.find((candidate) => {
     return candidate.namespace === namespace;
   });
 
   if (kind === undefined) {
     throw new Error(
-      `"${id}": expected an entry ID as <namespace>-xxxxxx, 6 hex characters, its namespace one of ${recordKinds
+      `"${id}": expected an entry ID as <namespace>-xxxxxx, 6 hex characters, its namespace one of ${kinds
         .map((candidate) => `${candidate.namespace} (${candidate.name})`)
         .join(", ")}`,
     );

@@ -13,7 +13,7 @@ export default async function (
 
   const wordCaps = await project.loadWordCaps();
 
-  const kind = findNamedRecordKind(kindName);
+  const kind = findNamedRecordKind(await host.loadRecordKinds(), kindName);
 
   await mergeRecord(
     project.filesystem,

@@ -13,5 +13,6 @@ export { formatRecordQuestionTree } from "#tools/records/kinds/utils/formatRecor
 export { formatRecordText } from "#tools/records/kinds/utils/formatRecordText.ts";
 export { formatRecordTree } from "#tools/records/kinds/utils/formatRecordTree.ts";
 export { formatRecordWait } from "#tools/records/kinds/utils/formatRecordWait.ts";
+export { listRecordKinds } from "#tools/records/kinds/utils/listRecordKinds.ts";
 export { readRecordId } from "#tools/records/kinds/utils/readRecordId.ts";
 // @end

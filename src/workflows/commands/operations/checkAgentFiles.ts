@@ -10,12 +10,8 @@ import {
 import { tableCellWords, wordCapsFileName } from "#instructions/constants";
 import { metalbrainStateDirectory } from "#project/workspace/constants";
 import { hasPreferredAgents } from "#runtimes";
-import { recordKinds } from "#tools/records/kinds/constants";
-import {
-  findNamespaceViolations,
-  findRecordViolations,
-  throwViolations,
-} from "#tools/records/store";
+import { listRecordKinds } from "#tools/records/kinds";
+import { findRecordViolations, throwViolations } from "#tools/records/store";
 import { createCitationPolicy } from "#workflows/commands/adapters/createCitationPolicy.ts";
 import {
   addRuleCommand,
@@ -52,9 +48,11 @@ function readingInstructions(
 
 const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
   async "records"(source) {
-    const violations = findNamespaceViolations(recordKinds);
+    const { logs } = await source.loadAgents();
 
-    for (const kind of recordKinds) {
+    const violations: string[] = [];
+
+    for (const kind of listRecordKinds(logs)) {
       violations.push(
         ...(await findRecordViolations(
           source.filesystem,

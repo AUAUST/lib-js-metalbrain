@@ -1,4 +1,5 @@
 import type { WordCaps } from "#project/profile";
+import type { RecordKind } from "#tools/records/store";
 import type { Directory } from "#types";
 import type { CommandProject } from "#workflows/commands/ports/CommandProject.ts";
 
@@ -19,4 +20,23 @@ export interface CommandHost {
    * options, for a command's help.
    */
   loadWordCaps(): Promise<WordCaps>;
+  /**
+   * Metalbrain's own record kinds and those the project the run is in declares,
+   * read without validating its other options.
+   *
+   * @throws When there is no project, or a declaration is refused.
+   */
+  loadRecordKinds(): Promise<readonly RecordKind[]>;
+  /**
+   * The kinds help states: those `loadRecordKinds` answers, or metalbrain's own
+   * alone without a project or valid declarations.
+   */
+  loadHelpKinds(): Promise<readonly RecordKind[]>;
+  /**
+   * The log kind named `name` for its commands' help, the project's config read
+   * only for a log metalbrain does not hold itself.
+   *
+   * @throws When no log holds `name`.
+   */
+  findLogKind(name: string): Promise<RecordKind>;
 }

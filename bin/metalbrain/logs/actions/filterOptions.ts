@@ -4,10 +4,13 @@ import {
   type OptionDeclaration,
 } from "@auaust/extendo";
 
-import { findLogKind } from "#tools/records/logs/lookup";
+import type { CommandHost } from "#workflows/commands";
 
-export default function (path: CommandPath): readonly OptionDeclaration[] {
-  const kind = findLogKind(path.at(-2) ?? "");
+export default async function (
+  host: CommandHost,
+  path: CommandPath,
+): Promise<readonly OptionDeclaration[]> {
+  const kind = await host.findLogKind(path.at(-2) ?? "");
 
   return Object.entries(kind.fields)
     .filter(([, { type }]) => {

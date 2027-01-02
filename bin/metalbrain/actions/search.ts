@@ -5,9 +5,9 @@ import { assemble } from "@auaust/toolkit/array";
 
 import { quoteShellWord } from "#foundation/shell";
 import { findNamedRecordKind, formatRecordTree } from "#tools/records/kinds";
-import { recordKinds } from "#tools/records/kinds/constants";
 import {
   searchRecords,
+  type RecordKind,
   type RecordPeriod,
   type RecordQuery,
 } from "#tools/records/store";
@@ -55,6 +55,7 @@ function formatRerun({
 
 async function search(
   filesystem: Filesystem,
+  recordKinds: readonly RecordKind[],
   words: readonly string[],
   options: Readonly<Record<string, unknown>>,
   kindName: string | undefined,
@@ -72,7 +73,7 @@ async function search(
 
   const kinds = kindName === undefined
     ? recordKinds.filter(({ search }) => search !== undefined)
-    : [findNamedRecordKind(kindName)];
+    : [findNamedRecordKind(recordKinds, kindName)];
 
   const {
     relaxed,
@@ -118,6 +119,7 @@ export default async function (
 
   const reports = await search(
     project.filesystem,
+    await host.loadRecordKinds(),
     words,
     options,
     kindName,

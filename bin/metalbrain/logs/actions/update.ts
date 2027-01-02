@@ -1,11 +1,7 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { findLogKind } from "#tools/records/logs/lookup";
-import {
-  pickRecordValues,
-  updateRecord,
-  type RecordKind,
-} from "#tools/records/store";
+import { findNamedRecordKind } from "#tools/records/kinds";
+import { pickRecordValues, updateRecord } from "#tools/records/store";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
@@ -16,7 +12,7 @@ export default async function (
 ): Promise<void> {
   const project = await host.loadProject();
 
-  const kind: RecordKind = findLogKind(name);
+  const kind = findNamedRecordKind(await host.loadRecordKinds(), name);
 
   await updateRecord(
     project.filesystem,

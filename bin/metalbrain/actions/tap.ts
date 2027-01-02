@@ -14,11 +14,16 @@ export default async function (
 
   const wordCaps = await project.loadWordCaps();
 
-  await tapRecords(filesystem, ids, createRecordKindResolver(kindName), {
-    note,
-    noteCap: wordCaps.logEntry,
-    optionsOf: (kind) => project.loadRecordOptions(kind),
-  });
+  await tapRecords(
+    filesystem,
+    ids,
+    createRecordKindResolver(await host.loadRecordKinds(), kindName),
+    {
+      note,
+      noteCap: wordCaps.logEntry,
+      optionsOf: (kind) => project.loadRecordOptions(kind),
+    },
+  );
 
   await project.settle();
 }

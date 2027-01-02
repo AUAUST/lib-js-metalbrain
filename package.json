@@ -173,7 +173,7 @@
     "#tools/records/kinds/constants": "./src/tools/records/kinds/constants.ts",
     "#tools/records/logs": "./src/tools/records/logs/index.ts",
     "#tools/records/logs/constants": "./src/tools/records/logs/constants.ts",
-    "#tools/records/logs/lookup": "./src/tools/records/logs/lookup/index.ts",
+    "#tools/records/logs/types": "./src/tools/records/logs/types/index.ts",
     "#tools/records/store": "./src/tools/records/store/index.ts",
     "#tools/records/store/constants": "./src/tools/records/store/constants.ts",
     "#tools/records/store/ids": "./src/tools/records/store/ids/index.ts",

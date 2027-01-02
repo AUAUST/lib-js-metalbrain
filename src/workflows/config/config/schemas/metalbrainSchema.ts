@@ -13,6 +13,7 @@ import { extensionsSchema } from "#workflows/config/config/schemas/extensionsSch
 import { factsSchema } from "#workflows/config/config/schemas/factsSchema.ts";
 import { hostSchema } from "#workflows/config/config/schemas/hostSchema.ts";
 import { instructionsSchema } from "#workflows/config/config/schemas/instructionsSchema.ts";
+import { logsSchema } from "#workflows/config/config/schemas/logsSchema.ts";
 
 export const metalbrainSchema = declareObject(
   {
@@ -52,6 +53,7 @@ export const metalbrainSchema = declareObject(
     extensions: extensionsSchema,
     facts: factsSchema,
     instructions: instructionsSchema,
+    logs: logsSchema,
     host: hostSchema,
   },
   {

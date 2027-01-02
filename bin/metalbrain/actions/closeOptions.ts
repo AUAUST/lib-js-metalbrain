@@ -4,17 +4,21 @@ import {
   type OptionDeclaration,
 } from "@auaust/extendo";
 
-import { recordKinds } from "#tools/records/kinds/constants";
-import type { RecordKind } from "#tools/records/store";
+import type { CommandHost } from "#workflows/commands";
 
 /**
  * The `--event` of the `close` at `path`, when a kind it closes entries of
  * names closing events.
  */
-export default function (path: CommandPath): readonly OptionDeclaration[] {
+export default async function (
+  host: CommandHost,
+  path: CommandPath,
+): Promise<readonly OptionDeclaration[]> {
   const name = path.at(-2);
 
-  const kinds: readonly RecordKind[] = recordKinds.filter((kind) => {
+  const all = await host.loadHelpKinds();
+
+  const kinds = all.filter((kind) => {
     return name === undefined || kind.name === name;
   });
 

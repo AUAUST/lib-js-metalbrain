@@ -26,10 +26,11 @@ export default async function (
   const { filesystem } = project;
 
   // @debt a missed ID could be looked up in the record files' git history, telling a closed entry from one never recorded and printing its last state
-  const {
-    located,
-    failures,
-  } = await locateRecords(filesystem, ids, createRecordKindResolver(kindName));
+  const { located, failures } = await locateRecords(
+    filesystem,
+    ids,
+    createRecordKindResolver(await host.loadRecordKinds(), kindName),
+  );
 
   const records = await Promise.all(
     located.map(async ({ kind, found }) => {

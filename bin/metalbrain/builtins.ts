@@ -98,7 +98,7 @@ export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
             default: listOptions,
           } = await import("#bin/metalbrain/actions/closeOptions.ts");
 
-          return listOptions(path);
+          return listOptions(host, path);
         },
       ],
       async action() {

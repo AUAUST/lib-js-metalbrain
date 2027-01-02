@@ -222,7 +222,7 @@ export const createLogCommands = cache((host: CommandHost) => {
             default: listFieldOptions,
           } = await import("#bin/metalbrain/logs/actions/fieldOptions.ts");
 
-          return listFieldOptions(path);
+          return listFieldOptions(host, path);
         },
       ],
       async action() {
@@ -254,7 +254,7 @@ export const createLogCommands = cache((host: CommandHost) => {
             default: listFilterOptions,
           } = await import("#bin/metalbrain/logs/actions/filterOptions.ts");
 
-          return listFilterOptions(path);
+          return listFilterOptions(host, path);
         },
       ],
       async action() {
@@ -304,7 +304,7 @@ export const createLogCommands = cache((host: CommandHost) => {
             default: listFieldOptions,
           } = await import("#bin/metalbrain/logs/actions/fieldOptions.ts");
 
-          return listFieldOptions(path);
+          return listFieldOptions(host, path);
         },
       ],
       async action() {
@@ -335,7 +335,7 @@ export const createLogCommands = cache((host: CommandHost) => {
             default: listOptions,
           } = await import("#bin/metalbrain/actions/closeOptions.ts");
 
-          return listOptions(path);
+          return listOptions(host, path);
         },
       ],
       async action() {

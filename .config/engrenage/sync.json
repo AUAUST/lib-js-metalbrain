@@ -140,7 +140,7 @@
     "#tools/records/kinds/constants",
     "#tools/records/logs",
     "#tools/records/logs/constants",
-    "#tools/records/logs/lookup",
+    "#tools/records/logs/types",
     "#tools/records/store",
     "#tools/records/store/constants",
     "#tools/records/store/ids",

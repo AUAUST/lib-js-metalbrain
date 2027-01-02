@@ -1,7 +1,10 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { formatRecordDetailTree, formatRecordTree } from "#tools/records/kinds";
-import { findLogKind } from "#tools/records/logs/lookup";
+import {
+  findNamedRecordKind,
+  formatRecordDetailTree,
+  formatRecordTree,
+} from "#tools/records/kinds";
 import {
   listRecords,
   pickRecordValues,
@@ -18,7 +21,7 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const kind = findLogKind(name);
+  const kind = findNamedRecordKind(await host.loadRecordKinds(), name);
 
   const filters = Object.entries(pickRecordValues(kind, options));
 

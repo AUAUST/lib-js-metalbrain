@@ -17,3 +17,9 @@ entries:
     why: numbers cited elsewhere stay true
     owner: "#105"
     created: 2027-01-01T18:34:30Z
+  - id: PD-f8d192
+    subject: consumer ledgers moved to a declared log
+    what: "after the release carrying #112 and #113: have the consumer declare its ledgers as a work log with closing events and groups apart, move its entries, then judge the trial of #107 Decisions 2"
+    why: the move needs the release; the declaration stays provisional until then
+    owner: "#107"
+    created: 2027-01-02T01:58:31Z

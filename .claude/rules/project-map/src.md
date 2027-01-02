@@ -55,8 +55,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  │  ├─ backlog  The backlog record kind: its declaration, its categories and how its entries list.
 │  │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
-│  │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
-│  │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
+│  │  ├─ logs  The friction, discarded, pending, missing and instruction-lapse record kinds, and those projects declare, each one YAML file.
 │  │  └─ store{ids matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search and the generated index.
 │  │     ├─ ids  Recognise and read the IDs of record entries.
 │  │     ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.

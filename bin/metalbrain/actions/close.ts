@@ -43,7 +43,10 @@ export default async function (
 
   const { filesystem } = project;
 
-  const kindOf = createRecordKindResolver(kindName);
+  const kindOf = createRecordKindResolver(
+    await host.loadRecordKinds(),
+    kindName,
+  );
 
   const linked = await listLinked(filesystem, ids, kindOf);
 

@@ -1,12 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { listMergeHints } from "#tools/records/kinds";
-import { findLogKind } from "#tools/records/logs/lookup";
-import {
-  addRecord,
-  pickRecordValues,
-  type RecordKind,
-} from "#tools/records/store";
+import { findNamedRecordKind, listMergeHints } from "#tools/records/kinds";
+import { addRecord, pickRecordValues } from "#tools/records/store";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
@@ -21,7 +16,7 @@ export default async function (
 
   const { filesystem } = project;
 
-  const kind: RecordKind = findLogKind(name);
+  const kind = findNamedRecordKind(await host.loadRecordKinds(), name);
 
   const id = await addRecord(
     filesystem,

@@ -1,5 +1,6 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
+import type { RecordKind } from "#tools/records/store";
 import type { CommandHost, SourceProvider } from "#workflows/commands/ports";
 
 /**
@@ -10,6 +11,27 @@ export function createCommandHost(
   provider: SourceProvider,
   getReporter: () => Reporter,
 ): CommandHost {
+  async function loadRecordKinds(): Promise<readonly RecordKind[]> {
+    const [{ listRecordKinds }, source] = await Promise.all([
+      import("#tools/records/kinds"),
+      provider.load(undefined, { validated: false }),
+    ]);
+
+    const { logs } = await source.loadAgents();
+
+    return listRecordKinds(logs);
+  }
+
+  async function loadHelpKinds(): Promise<readonly RecordKind[]> {
+    try {
+      return await loadRecordKinds();
+    } catch {
+      const { recordKinds } = await import("#tools/records/kinds/constants");
+
+      return recordKinds;
+    }
+  }
+
   return {
     async loadProject(directory) {
       const {
@@ -30,6 +52,29 @@ export function createCommandHost(
       const { wordCaps } = await source.loadAgents();
 
       return wordCaps;
+    },
+    loadRecordKinds,
+    loadHelpKinds,
+    async findLogKind(name) {
+      const { logKinds } = await import("#tools/records/logs/constants");
+
+      const isNamed = (candidate: RecordKind) => candidate.name === name;
+
+      const own = logKinds.find(isNamed);
+
+      if (own !== undefined) {
+        return own;
+      }
+
+      const kinds = await loadHelpKinds();
+
+      const kind = kinds.find(isNamed);
+
+      if (kind === undefined) {
+        throw new Error(`No log "${name}"`);
+      }
+
+      return kind;
     },
   };
 }

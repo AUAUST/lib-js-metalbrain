@@ -62,6 +62,7 @@ export { findPublishedLocation } from "#tools/planning/drafts/utils/findPublishe
 export { findReferenceStem } from "#tools/planning/drafts/utils/findReferenceStem.ts";
 export { findSubIssue } from "#tools/planning/drafts/utils/findSubIssue.ts";
 export { findTypeNodeId } from "#tools/planning/drafts/utils/findTypeNodeId.ts";
+export { holdsResplit } from "#tools/planning/drafts/utils/holdsResplit.ts";
 export { insertSection } from "#tools/planning/drafts/utils/insertSection.ts";
 export { insertSubIssue } from "#tools/planning/drafts/utils/insertSubIssue.ts";
 export { isClaimedStem } from "#tools/planning/drafts/utils/isClaimedStem.ts";
@@ -92,6 +93,7 @@ export { removeSubIssue } from "#tools/planning/drafts/utils/removeSubIssue.ts";
 export { renderDraft } from "#tools/planning/drafts/utils/renderDraft.ts";
 export { renderDraftReferences } from "#tools/planning/drafts/utils/renderDraftReferences.ts";
 export { renderPart } from "#tools/planning/drafts/utils/renderPart.ts";
+export { renderResplit } from "#tools/planning/drafts/utils/renderResplit.ts";
 export { resolveIssueLocation } from "#tools/planning/drafts/utils/resolveIssueLocation.ts";
 export { resolveManifestTarget } from "#tools/planning/drafts/utils/resolveManifestTarget.ts";
 export { resolvePartPlace } from "#tools/planning/drafts/utils/resolvePartPlace.ts";

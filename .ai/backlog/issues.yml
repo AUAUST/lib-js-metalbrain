@@ -308,9 +308,9 @@ entries:
     related:
       - BL-e25ae9
     created: 2026-12-29T00:44:43Z
-  - id: BL-a1dea4
-    title: Rerunning a publish that failed after detaching a child refuses its `resplit` as unneeded, not saying the reason is already logged
+  - id: BL-2a6079
+    title: Publishing again after a failure logs a re-split twice when the date changed or the drafts sharing its reason did
     sites:
-      - src/tools/planning/drafts/operations/resolveResplits.ts:136
-    want: The refusal says the reason is logged when it is, so the agent removes it without doubt
-    created: 2027-01-02T03:16:59Z
+      - src/tools/planning/drafts/operations/writePlanningLogs.ts
+    why: Lines are matched whole, date and issues included
+    created: 2027-01-02T03:27:56Z

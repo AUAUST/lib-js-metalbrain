@@ -1159,7 +1159,7 @@ ${planBody}
     expect(findIssue(20).body).toContain("#10 › #11 › #13 › #12 · ");
   });
 
-  test("logs a re-split once when publish fails at, then after, detaching the sub-issue", async () => {
+  test("logs a re-split once when publish fails at, then after, detaching the sub-issue, then refuses its reason as logged", async () => {
     const { root, host } = await claimMovedChild();
 
     skipRetryDelays();
@@ -1188,6 +1188,21 @@ ${planBody}
         ),
       },
     ]);
+
+    failing = undefined;
+
+    requests = [];
+
+    await expect(
+      publishIssues(await loadHost(root), citeAnything, ["12", "13", "20"]),
+    ).resolves.toEqual({
+      lines: ["12", "20"].map((stem) => {
+        return `${stem}: sets \`resplit\` but its re-split is done and this reason already logged in the Plan's \`Re-split log\` comment: remove it`;
+      }),
+      passed: false,
+    });
+
+    expect(listWrites()).toEqual([]);
   });
 
   test("writes no log comment when publish fails before any write", async () => {

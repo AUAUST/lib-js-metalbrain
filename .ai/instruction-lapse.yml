@@ -134,3 +134,13 @@ entries:
     happened: two commands printed 44k and 22k characters of chunk lists and diffs
     expected: only the lines needed, the rest in a file
     created: 2027-01-02T03:06:37Z
+  - id: IL-33d663
+    subject: guessing a command option instead of reading its help
+    happened: passed --site to backlog add, refused
+    expected: read --help first
+    created: 2027-01-02T03:27:59Z
+  - id: IL-d844be
+    subject: git commit chained and redirected in one call
+    happened: staging and commit with output sent to a file, refused by a hook
+    expected: plain commit alone in its call
+    created: 2027-01-02T03:28:02Z

@@ -1,26 +1,16 @@
 import { safeParse } from "valibot";
-import { isSeq } from "yaml";
 
 import { assemble } from "@auaust/toolkit/array";
 
-import { parseStem } from "#foundation/references";
-import { createGithubClient } from "#tools/github";
-import { fetchIssue } from "#tools/planning/contract";
+import { moveDraft } from "#tools/planning/drafts/operations/moveDraft.ts";
 import { openDraft } from "#tools/planning/drafts/operations/openDraft.ts";
-import { readLocalDrafts } from "#tools/planning/drafts/operations/readLocalDrafts.ts";
 import { resolveDraftsContext } from "#tools/planning/drafts/operations/resolveDraftsContext.ts";
 import { saveDraft } from "#tools/planning/drafts/operations/saveDraft.ts";
 import { canonicalizeManifest } from "#tools/planning/drafts/utils/canonicalizeManifest.ts";
 import { createManifestSchema } from "#tools/planning/drafts/utils/createManifestSchema.ts";
-import { findDraftContract } from "#tools/planning/drafts/utils/findDraftContract.ts";
 import { findDraftRepository } from "#tools/planning/drafts/utils/findDraftRepository.ts";
-import { findSubIssue } from "#tools/planning/drafts/utils/findSubIssue.ts";
-import { insertSubIssue } from "#tools/planning/drafts/utils/insertSubIssue.ts";
-import { removeSubIssue } from "#tools/planning/drafts/utils/removeSubIssue.ts";
 import { resolveManifestTarget } from "#tools/planning/drafts/utils/resolveManifestTarget.ts";
 import { resolveReferenceStem } from "#tools/planning/drafts/utils/resolveReferenceStem.ts";
-import { toLocalStem } from "#tools/planning/drafts/utils/toLocalStem.ts";
-import { locateDraft, resolveStem } from "#tools/planning/reads";
 import type {
   DraftChanges,
   DraftsContext,
@@ -125,111 +115,10 @@ function checkChanges(
   }
 }
 
-async function findParentStem(
-  host: PlanningHost,
-  stem: string,
-  context: DraftsContext,
-) {
-  const drafts = await readLocalDrafts(host.workspace.filesystem);
-
-  for (const [parent, draft] of drafts) {
-    const subIssues = draft?.manifest.get("subIssues", true);
-
-    if (
-      isSeq(subIssues) &&
-      findSubIssue(subIssues.items, stem, context) !== -1
-    ) {
-      return parent;
-    }
-  }
-
-  const parsed = parseStem(stem);
-
-  if (parsed?.kind !== "issue") {
-    return;
-  }
-
-  const { parent } = await fetchIssue(
-    {
-      repository: resolveStem(parsed, context).repository,
-      client: await createGithubClient(),
-      contractNames: context.contractNames,
-    },
-    parsed.number,
-  );
-
-  const held = parent && toLocalStem(parent, context);
-
-  return held === undefined || drafts.has(held) ? undefined : held;
-}
-
-async function moveUnder(
-  host: PlanningHost,
-  stem: string,
-  { parent, after, why }: DraftChanges,
-  context: DraftsContext,
-) {
-  const target = parent === undefined || parent === "none"
-    ? undefined
-    : resolveReferenceStem(parent, context);
-
-  const current = await findParentStem(host, stem, context);
-
-  if (target === undefined && current === undefined) {
-    throw new Error(`${stem} has no parent`);
-  }
-
-  const old = current === undefined
-    ? undefined
-    : await openDraft(host, current, context);
-
-  const entry = old && removeSubIssue(old.manifest, stem, context);
-
-  if (old !== undefined && why !== undefined && current !== target) {
-    old.manifest.set("resplit", why);
-  }
-
-  const next = target === undefined || target === current
-    ? old
-    : await openDraft(host, target, context);
-
-  if (next !== undefined && target !== undefined) {
-    insertSubIssue(next, stem, { after, entry }, context);
-  }
-
-  const changed = [...new Set([old, next])].filter((draft) => {
-    return draft !== undefined;
-  });
-
-  for (const draft of changed) {
-    await saveDraft(host, draft);
-  }
-
-  const fills = (
-    next !== undefined &&
-    target !== undefined &&
-    entry === undefined &&
-    findDraftContract(next.manifest, context.contractNames)?.subIssues ===
-      "roadmap"
-  );
-
-  return assemble(
-    changed.flatMap(({ lines }) => lines),
-    [
-      target === undefined
-        ? `${stem}: taken out of ${current ?? ""}`
-        : `${stem}: listed in ${target}`,
-    ],
-    fills && [`${target}: write the gist of ${stem} in ${locateDraft(target)}`],
-    changed.length > 1 && [
-      `Publish ${changed.map((draft) => draft.stem).join(" and ")} together`,
-    ],
-  );
-}
-
 /**
  * Changes what the draft of `reference` states beside its body: its manifest,
- * and the parent listing it, whose drafts it opens instead of the issue's own.
+ * and the parent listing it. A published issue changing parent has every draft
+ * its publish needs opened beside its parents', each stating why it moved.
  */
 export async function updateDraft(
   host: PlanningHost,
@@ -296,7 +185,7 @@ export async function updateDraft(
   }
 
   if (parent !== undefined) {
-    lines.push(...(await moveUnder(host, stem, changes, context)));
+    lines.push(...(await moveDraft(host, stem, changes, context)));
   }
 
   return lines;

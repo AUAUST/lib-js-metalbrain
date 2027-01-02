@@ -1,12 +1,5 @@
 purpose: Test infrastructure and coverage gaps.
 entries:
-  - id: BL-456d16
-    title: No test covers a resumed re-split logging once
-    sites:
-      - tests/src/tools/planning/drafts/publish.test.src.ts:809
-    why: the interrupted-publish test checked the Re-split log written once on resume through a child addition, which S.1 no longer counts as a re-split.
-    want: one case resuming a failed publish of a genuine re-split, expecting a single log line.
-    created: 2026-11-22T00:00:00Z
   - id: BL-89522e
     title: Unlisting one package keeping the shared files of others beside a common skill is untested
     sites:

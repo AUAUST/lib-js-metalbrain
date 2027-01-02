@@ -219,7 +219,6 @@ records:
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:
-    - BL-456d16
     - BL-89522e
     - BL-5c4e8a
     - BL-3b8d62

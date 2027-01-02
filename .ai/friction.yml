@@ -643,8 +643,3 @@ entries:
     tried: sync after adding modules whose barrel exports other sources already import
     stopped: sync loads the sources first, so a barrel lacking the export fails it; barrels filled by hand
     created: 2027-01-02T01:34:33Z
-  - id: FR-e021bb
-    subject: issue update --parent leaves out the other drafts to publish
-    tried: published the two parents the command names
-    stopped: publish also wants the moved child, claimed, its header line changed and its own resplit; found by three refusals
-    created: 2027-01-02T01:41:35Z

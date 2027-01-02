@@ -1110,26 +1110,54 @@ ${planBody}
 
     const root = createProject();
 
-    await claimIssues(await loadHost(root), ["12", "13"]);
-
-    await runIssue(root, "update", "20", "--parent", "13", "--why", "fits 13");
-
-    const host = await loadHost(root);
-
-    await claimIssues(host, ["20"]);
-
-    await host.workspace.filesystem.write(
-      ".ai/issues/20.draft.md",
-      withResplit(
-        read(root, "20.draft.md").replace("#10 › #12 · ", "#10 › #13 · "),
-        "fits 13",
-      ),
+    const lines = await runIssue(
+      root,
+      "update",
+      "20",
+      "--parent",
+      "13",
+      "--why",
+      "fits 13",
     );
 
-    await host.settler.settle();
+    expect(lines.at(-1)).toBe("Publish 12,13,20 together");
 
     return { root, host: await loadHost(root) };
   }
+
+  test("publishes what moving an issue holding another readied", async () => {
+    issues.set(12, { ...findIssue(12), subIssues: [20] });
+
+    issues.set(
+      20,
+      createIssue(20, { body: taskBody.replace("#10 · ", "#10 › #12 · ") }),
+    );
+
+    const root = createProject();
+
+    const lines = await runIssue(
+      root,
+      "update",
+      "12",
+      "--parent",
+      "13",
+      "--why",
+      "fits 13",
+    );
+
+    expect(lines.at(-1)).toBe("Publish 10,13,12,20 together");
+
+    expect(
+      await publishIssues(await loadHost(root), citeAnything, [
+        "10",
+        "13",
+        "12",
+        "20",
+      ]),
+    ).toMatchObject({ passed: true });
+
+    expect(findIssue(20).body).toContain("#10 › #11 › #13 › #12 · ");
+  });
 
   test("logs a re-split once when publish fails at, then after, detaching the sub-issue", async () => {
     const { root, host } = await claimMovedChild();
@@ -1846,8 +1874,10 @@ describe("parts of a draft changed by command", () => {
       ),
     ).toEqual([
       "10: claimed",
+      "12: claimed",
       "12: listed in 13",
-      "Publish 10 and 13 together",
+      expect.stringMatching(/^12: .*write the header line for 13, now `.+`$/),
+      "Publish 10,13,12 together",
     ]);
 
     expect(read(root, "10.draft.md")).not.toContain("#12");
@@ -1856,7 +1886,7 @@ describe("parts of a draft changed by command", () => {
 
     expect(read(root, "13.draft.md")).toContain('subIssues:\n  - "#12"');
 
-    expect(listIssueFiles(root, ["12.draft.md"])).toEqual([]);
+    expect(read(root, "12.draft.md")).toContain("resplit: fits it");
   });
 
   test("empties a field and a list, places a sub-issue after another, and takes one out of its parent", async () => {
@@ -1904,7 +1934,9 @@ describe("parts of a draft changed by command", () => {
         "--why",
         "stands alone",
       ),
-    ).toEqual(["12: taken out of 10"]);
+    ).toEqual(["12: claimed", "12: taken out of 10", "Publish 10,12 together"]);
+
+    expect(read(root, "12.draft.md")).not.toMatch(/^resplit:| · /m);
 
     expect(listChildren()).not.toContain("#12");
 

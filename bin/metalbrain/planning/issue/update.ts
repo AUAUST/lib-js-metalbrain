@@ -57,7 +57,7 @@ export default function (host: CommandHost) {
         name: "parent",
         type: "string",
         placeholder: "ref",
-        description: "the issue to list it under, or `none`, changed in the drafts of both parents",
+        description: "the issue to list it under, or `none`; readies every draft to publish with it",
       }),
       option({
         name: "after",

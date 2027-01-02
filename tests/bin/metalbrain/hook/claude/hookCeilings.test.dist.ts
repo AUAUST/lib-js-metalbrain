@@ -24,13 +24,13 @@ const ceilings = [
     345,
     ["git"],
   ],
-  ["guardToolUse, naming git", guard, runs("git status"), 110, 590, []],
+  ["guardToolUse, naming git", guard, runs("git status"), 112, 590, []],
   [
     "guardToolUse, naming gh and an issue",
     guard,
     runs("gh issue view 1"),
-    405,
-    1920,
+    275,
+    1300,
     [],
   ],
   [
@@ -43,8 +43,8 @@ const ceilings = [
         prompt: "Sail\n\nThoroughness: scoped",
       },
     },
-    402,
-    1850,
+    250,
+    1150,
     [],
   ],
   [
@@ -54,8 +54,8 @@ const ceilings = [
       tool_name: "Agent",
       tool_input: { subagent_type: "x", prompt: "Sail" },
     },
-    408,
-    1850,
+    255,
+    1150,
     [],
   ],
   [
@@ -65,8 +65,8 @@ const ceilings = [
       tool_name: "SendMessage",
       tool_input: { to: "agent" },
     },
-    400,
-    1850,
+    255,
+    1150,
     [],
   ],
   ["limitOutput, within the limit", limit, prints("short"), 47, 120, []],
@@ -78,8 +78,8 @@ const ceilings = [
       tool_name: "Edit",
       tool_input: { file_path: "package.json" },
     },
-    395,
-    1850,
+    245,
+    1150,
     [],
   ],
   [
@@ -113,7 +113,7 @@ const ceilings = [
     116,
     [],
   ],
-  ["gateStop", ["Stop", "gateStop"], agent, 400, 1850, ["git"]],
+  ["gateStop", ["Stop", "gateStop"], agent, 260, 1150, ["git"]],
 ] as const;
 
 test.each(ceilings)(

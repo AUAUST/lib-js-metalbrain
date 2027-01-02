@@ -2,6 +2,7 @@ taps:
   - {id: IL-4efc1c, at: 2027-01-01T18:52:15Z, note: "writer printed several whole instruction files in one call, 54k characters"}
   - {id: IL-4efc1c, at: 2027-01-01T18:59:29Z}
   - {id: IL-4efc1c, at: 2027-01-01T21:44:43Z, note: "writer on PD-572cd9 and PD-87e677: three calls of 10k to 19k characters"}
+  - {id: IL-2e4a70, at: 2027-01-02T02:57:41Z, note: changed directory outside a subshell}
 entries:
   - id: IL-431241
     subject: defining a thing against what it came from
@@ -128,3 +129,8 @@ entries:
     happened: two lines opened with verbs the gate refuses, costing a gate run
     expected: read the changesets rule first
     created: 2027-01-02T02:45:11Z
+  - id: IL-df0d4c
+    subject: unbounded command output
+    happened: two commands printed 44k and 22k characters of chunk lists and diffs
+    expected: only the lines needed, the rest in a file
+    created: 2027-01-02T03:06:37Z

@@ -68,3 +68,8 @@ entries:
     need: build each commit since a release to find which one broke the build
     instead: scratch create, then git archive and a node_modules symlink per commit
     created: 2027-01-01T20:16:26Z
+  - id: MI-c558b0
+    subject: modules a built hook loads, per commit and source file
+    need: find which commit made a hook load more, and what
+    instead: script building each commit in a scratch copy and reading chunk source maps
+    created: 2027-01-02T03:06:36Z

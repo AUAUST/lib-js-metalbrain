@@ -1,5 +1,45 @@
 # @auaust/metalbrain
 
+## 0.8.0
+
+### Minor Changes
+
+- Add struck notes to issues: a fact, lead, assumption or decision removed from a published issue leaves `~~Moved to <part>~~`, `~~Merged into <part>~~` or, among facts and decisions, `~~Dropped because <why>~~` under its number, and a disproven lead or assumption stays as `~~<text>~~ <finding>`, each of 15 words at most and none counted in its section's limits (0ae9b8ef7)
+- Add `--notes` to `planning issue read`, which otherwise prints of those notes only their numbers (0ae9b8ef7)
+- Change! `planning issue publish` to refuse a draft that lost a numbered entry GitHub holds without its note, and the checks of drafts to refuse a struck entry of another form and a question or planning point cited by number (0ae9b8ef7)
+  - Migrate: In each local draft, put the removed entry's note back under its number, and name the decision awaited by its subject.
+- Change! the slot `agents.instructions` to read only definitions: a package stating a bare list, or the version `1.0`, is left out of the sync, a warning naming it and what to update (2b9dcd034)
+  - Migrate: State `{ version: "2.0", entries }`, each entry written with `defineInstruction`, its `title`, `description` and `body` in code. Turn each block marker of its Markdown texts into a `{{name}}` slot, and delete their frontmatter.
+- Remove! the types `AgentEntry`, `InstructionEntry`, `RuleEntry`, `SectionEntry` and `SkillEntry` from `@auaust/metalbrain/instructions` (2b9dcd034)
+  - Migrate: Use `InstructionDefinition`, or `Extract<InstructionDefinition, { kind: "rule" }>` for one kind. In a project on `@auaust/engrenage` 0.37.0 to 0.39.1 type-checking library declarations (`skipLibCheck: false`), upgrade it to 0.40.0: theirs import `InstructionEntry`.
+- Add `read` beside `show`, and `edit` beside `update`, to the backlog, every log and the top-level commands that hold them; `planning issue show` reads an issue as `read` does (a8144e551)
+- Add the subject of a log entry as an argument of `add`, as in `metalbrain friction add 'git add' …`, beside `--subject` (a8144e551)
+- Change! giving a backlog category or title both as an argument and as its option to fail even when both hold the same text, as a log subject does (a8144e551)
+  - Migrate: Give it once, in either form.
+
+### Patch Changes
+
+- Add the `logs` config option, declaring logs of work, with the backlog's commands, or of observations beside metalbrain's own (26a40f13b)
+- Add to a declaration `closing`, the events one of which `close --event` must name to close an entry, and for a log of work `groupsApart`, which refuses merging entries of different categories (26a40f13b)
+- Add the `agents.logs` slot, where a package declares logs for the projects listing it (26a40f13b)
+- Add a line on each declared log to the agent records rule, and the `declared-logs` fact holding those lines (26a40f13b)
+- Add declared logs' files to those a stopping run may change unchecked, and to `listFiles` of `hosting/v1` when given a project (26a40f13b)
+- Fix agent stats leaving out the entries of declared logs, and those moved from another log, that a brief's `Backlog:` lines name (db24d947c)
+- Fix the help of work logs printing an error outside a project, stating the default word caps there (ae29caa72)
+- Fix publishing again after a failure past a re-split refusing its `resplit` as needless: the refusal now says the reason is already logged (e8daa4fa7)
+- Add `move`, moving entries to another log with their IDs, creation dates, taps and links (0c3223cce)
+- Change every command taking an ID to find its entry in whichever log holds it, whatever the prefix (0c3223cce)
+- Change relations and waits to name entries of any log (0c3223cce)
+- Add `planning issue part`, whose `add`, `update`, `remove`, `disprove` and `move` change one numbered fact, lead, assumption or decision in an issue's draft, claiming the issue when it has none (cd04fbfe6)
+- Add `planning issue update`, which changes the title, labels, fields, blocking issues, state and parent of an issue in the drafts concerned (cd04fbfe6)
+- Change `planning issue publish` to merge by part: different sections or entries changed in the draft and on GitHub both survive, a new entry taking the next number free, and only the same part changed on both sides is refused (cd04fbfe6)
+- Fix the reason of a re-split being lost when a publish fails after detaching sub-issues (cd04fbfe6)
+- Change the issue instructions to have agents change numbered entries, metadata and parents by command, an entry of a published issue keeping its number once ended (78fa52cfc)
+- Change the record instructions to have agents declare a log for entries of a nature none holds, name the event closing an entry, look entries up by ID in any log, and move misfiled ones with `metalbrain move` (78fa52cfc)
+- Add to `planning issue update --parent`, for a published issue, every draft its publish needs: it claims the issue, those below it and what lists a changed segment, sets `resplit` from `--why`, and names the header line left to write (456cfb41e)
+- Change the help of commands to state only what choosing and using each one takes, every description within 120 characters (d5a6bfff2)
+- Change the help of the backlog and of each log to open with what its entries are for (4373754d5)
+
 ## 0.7.0
 
 ### Minor Changes

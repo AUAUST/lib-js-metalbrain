@@ -6,6 +6,7 @@ import { entries, keys } from "@auaust/toolkit/object";
 
 import { addAgentSkills } from "#runtimes";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
 import {
@@ -16,34 +17,42 @@ import {
 
 const name = "@fixtures/subject";
 
-const body = "---\ntitle: Subject\ndescription: The subject.\n---\n\nKnow the subject.\n";
+const body = "Know the subject.\n";
 
-const instructions = [
+const guide = {
+  text: "skills/guide",
+  slots: {
+    steps: {
+      kind: "read",
+      documents: [{ text: "skills/guide/steps" }],
+      need: "condition",
+    },
+  },
+};
+
+const instructions = defineEntries([
   {
     kind: "rule",
     name: "subject",
-    category: "fixture",
     paths: ["subject/**"],
   },
   {
     kind: "skill",
     name: "guide",
-    category: "fixture",
+    body: guide,
   },
   {
     kind: "agent",
     name: "guide-agent",
-    category: "fixture",
     description: "Guides.",
-    body: "skills/guide",
+    body: guide,
   },
   {
     kind: "agent",
     name: "helper",
-    category: "fixture",
     description: "Helps.",
   },
-];
+]);
 
 const helperOff = {
   [name]: {
@@ -65,7 +74,7 @@ function createProject(extensions: unknown) {
       },
       {
         "rules/subject.md": body,
-        "skills/guide.md": body,
+        "skills/guide.md": "Know the subject, by {{steps}}.\n",
         "agents/helper.md": "Know the subject.\n",
         "skills/guide/steps.md": "Take the steps.\n",
       },
@@ -89,23 +98,20 @@ test("a renamed skill and agent keep the readers, word caps and installed files 
     ...renderInstructionPackage(
       name,
       {
-        instructions: [
+        instructions: defineEntries([
           {
             kind: "rule",
             name: "subject",
-            category: "fixture",
             readers: { "skills/manual": "always" },
           },
           {
             kind: "skill",
             name: "guide",
             formerNames: ["manual"],
-            category: "fixture",
           },
           {
             kind: "agent",
             name: "guide-agent",
-            category: "fixture",
             description: "Guides.",
             body: "skills/guide",
           },
@@ -113,10 +119,9 @@ test("a renamed skill and agent keep the readers, word caps and installed files 
             kind: "agent",
             name: "helper",
             formerNames: ["aide"],
-            category: "fixture",
             description: "Helps.",
           },
-        ],
+        ]),
       },
       {
         "rules/subject.md": body,
@@ -188,14 +193,13 @@ describe("the files of a listed package", () => {
       ...renderInstructionPackage(
         name,
         {
-          instructions: [
+          instructions: defineEntries([
             {
               kind: "skill",
               name: "guide",
               formerNames: ["manual"],
-              category: "fixture",
             },
-          ],
+          ]),
         },
         {
           "skills/guide.md": body,

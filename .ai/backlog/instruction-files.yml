@@ -9,6 +9,9 @@ taps:
   - {id: BL-1988c0, at: 2026-12-28T18:09:43Z, note: An instruction naming a document left out as too new is told to update the package publishing it}
   - {id: BL-9cfec8, at: 2026-12-29T13:27:40Z, note: "Reported too for the file of an agent a package contributes and for a shared document: left without its block, sync says nothing (workers on #37 and #48, by reading)"}
   - {id: BL-c9219e, at: 2026-12-29T17:24:14Z, note: "what #62 still needs once the command instructions are rewritten, 2026-12-29; more record forms are now stated"}
+  - {id: BL-93956a, at: 2027-01-02T00:30:05Z, note: Packages can no longer contribute texts with markers (#109); only project snippets under `snippetsDir` can still hold an indented one}
+  - {id: BL-2130b9, at: 2027-01-02T00:30:06Z, note: "Still open after #109: both readers serve project snippets and installed `@reference` blocks"}
+  - {id: BL-633e23, at: 2027-01-02T00:30:20Z, note: "Since #109 the check judges only the readers rules name, readings coming from the definitions themselves"}
 entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently
@@ -193,7 +196,7 @@ entries:
   - id: BL-633e23
     title: This repository's own instruction texts escape the check that entries state what their readers read
     sites:
-      - src/instructions/operations/findReadingViolations.ts
+      - src/instructions/operations/findReaderViolations.ts
     why: The check judges the texts and entries of the running package, here the installed release
     want: A test of this repository judges the source's texts against the source's entries
     facts:

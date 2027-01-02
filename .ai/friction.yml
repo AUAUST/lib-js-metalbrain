@@ -627,3 +627,8 @@ entries:
     tried: "`gh run list` and `planning issue read 103` sandboxed; `gh` rerun outside it"
     stopped: TLS verification fails for `gh`, name resolution for Node
     created: 2027-01-01T21:37:47Z
+  - id: FR-782fad
+    subject: Bundling splits off a chunk when a shared importer goes, breaking hook module ceilings
+    tried: Traced both dists to find the extra module
+    stopped: The ceiling test names a count, never the module added
+    created: 2027-01-02T00:30:21Z

@@ -82,7 +82,7 @@ async function indexDefined(
   const texts = new Map<string, InstructionText>();
 
   for (const instruction of instructions) {
-    if (!instruction.active || !("document" in instruction.text)) {
+    if (!instruction.active) {
       continue;
     }
 
@@ -104,11 +104,7 @@ async function indexShared(
 ): Promise<ReadonlyMap<string, InstructionText>> {
   const files = await getSharedFiles(sources);
 
-  return new Map(
-    files
-      .filter(({ text }) => "document" in text)
-      .map(({ reference, text }) => [reference, text]),
-  );
+  return new Map(files.map(({ reference, text }) => [reference, text]));
 }
 
 /**

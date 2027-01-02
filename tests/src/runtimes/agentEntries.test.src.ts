@@ -10,7 +10,7 @@ import { loadInstructionInputs, writeAgentFiles } from "#workflows/commands";
 
 type Project = ReturnType<typeof createInstructionProject>;
 
-const guide = "---\ntitle: Guide\ndescription: A guide.\n---\n\n# Guide\n";
+const guide = "# Guide\n";
 
 const guideSkill = { kind: "skill", name: "guide" };
 
@@ -59,9 +59,8 @@ describe("agent entries", () => {
     expect(written[0]).toContain("name: helper\ndescription: The helper.\n");
     expect(written[1]).toContain("name: aide\ndescription: The aide.\n");
 
-    for (const content of written) {
-      expect(content).toContain(block("agents/helper", "# Helper"));
-    }
+    expect(written[0]).toContain(block("agents/helper", "# Helper"));
+    expect(written[1]).toContain(block("agents/aide", "# Helper"));
 
     const fill = createReferenceFiller(
       await loadInstructionInputs(await loadOwnSource(project.root)),
@@ -69,7 +68,7 @@ describe("agent entries", () => {
 
     await expect(
       fill(
-        ["@fixtures/instructions/metalbrain/agents/helper.md"],
+        ["@fixtures/instructions/metalbrain/agents/aide.md"],
         ".claude/agents/aide.md",
       ),
     ).resolves.toMatchObject({ body: expect.stringContaining("# Helper") });

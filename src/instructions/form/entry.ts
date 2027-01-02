@@ -16,14 +16,9 @@ export type {
   ListJoin,
 } from "#instructions/form";
 export type {
-  AgentEntry,
   AgentRuleGenerator,
   DirectoryDescription,
   GeneratedRule,
   InstructionContribution,
-  InstructionEntry,
-  RuleEntry,
-  SectionEntry,
   SiteContribution,
-  SkillEntry,
 } from "#instructions/form";

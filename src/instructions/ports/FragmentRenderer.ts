@@ -11,7 +11,7 @@ export interface FragmentRenderer {
    */
   render(body: string, source: File, skill?: SkillRendering): Promise<string>;
   /**
-   * Renders the body of an instruction text, whichever form it is written in.
+   * Renders the body of an instruction a package defines.
    */
   renderText(text: InstructionText, skill?: SkillRendering): Promise<string>;
 }

@@ -5,7 +5,7 @@ import type { SupportingText } from "#instructions/types/SupportingText.ts";
  */
 export interface SharedFile extends SupportingText {
   /**
-   * Names of the shared files a document reads, those its markers name aside.
+   * Names of the shared files a document reads.
    */
   readonly reads: readonly string[];
 }

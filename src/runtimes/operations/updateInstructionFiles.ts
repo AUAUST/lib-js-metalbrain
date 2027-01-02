@@ -146,13 +146,8 @@ async function listReadDocuments(
 
   const read = await Promise.all(
     instructions
-      .filter(({ entry, active, text, reference }) => {
-        return (
-          active &&
-          "document" in text &&
-          !readsBesideSkill(entry) &&
-          installed.has(reference)
-        );
+      .filter(({ entry, active, reference }) => {
+        return active && !readsBesideSkill(entry) && installed.has(reference);
       })
       .map(({ listSupporting }) => listSupporting()),
   );

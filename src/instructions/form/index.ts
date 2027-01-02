@@ -1,14 +1,9 @@
 // @debt this child re-exports its parent's contribution types only to publish them: the parent as entry would also publish its `constants.ts`, which an internal domain could hold instead
 export type {
-  AgentEntry,
   AgentRuleGenerator,
   DirectoryDescription,
   GeneratedRule,
-  InstructionEntry,
-  RuleEntry,
-  SectionEntry,
   SiteContribution,
-  SkillEntry,
 } from "#instructions/ports";
 export type { InstructionContribution } from "#instructions/types";
 

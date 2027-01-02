@@ -3,7 +3,6 @@ import type {
   FactDefinition,
   InstructionDefinition,
 } from "#instructions/form";
-import type { FormerInstruction } from "#instructions/types/FormerInstruction.ts";
 
 /**
  * An entry of the `agents.instructions` slot once read.
@@ -11,5 +10,4 @@ import type { FormerInstruction } from "#instructions/types/FormerInstruction.ts
 export type InstructionContribution =
   | InstructionDefinition
   | DocumentDefinition
-  | FactDefinition
-  | FormerInstruction;
+  | FactDefinition;

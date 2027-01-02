@@ -36,7 +36,7 @@ export { findBrokenCitations } from "#instructions/operations/findBrokenCitation
 export { findCitationViolations } from "#instructions/operations/findCitationViolations.ts";
 export { findContributorViolations } from "#instructions/operations/findContributorViolations.ts";
 export { findMissingFragmentFiles } from "#instructions/operations/findMissingFragmentFiles.ts";
-export { findReadingViolations } from "#instructions/operations/findReadingViolations.ts";
+export { findReaderViolations } from "#instructions/operations/findReaderViolations.ts";
 export { findTableCellViolations } from "#instructions/operations/findTableCellViolations.ts";
 export { findTextFile } from "#instructions/operations/findTextFile.ts";
 export { getMissingDefaultRules } from "#instructions/operations/getMissingDefaultRules.ts";
@@ -57,7 +57,6 @@ export { listTextFiles } from "#instructions/operations/listTextFiles.ts";
 export { locateInstruction } from "#instructions/operations/locateInstruction.ts";
 export { parseInstruction } from "#instructions/operations/parseInstruction.ts";
 export { readDefinedText } from "#instructions/operations/readDefinedText.ts";
-export { readMarkdownText } from "#instructions/operations/readMarkdownText.ts";
 export { refuseFileClashes } from "#instructions/operations/refuseFileClashes.ts";
 export { refuseProjectMistakes } from "#instructions/operations/refuseProjectMistakes.ts";
 export { removeFileBlocks } from "#instructions/operations/removeFileBlocks.ts";

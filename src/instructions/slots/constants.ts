@@ -13,7 +13,6 @@ import {
   pipe,
   record,
   string,
-  union,
   variant,
   type GenericSchema,
 } from "valibot";
@@ -38,18 +37,8 @@ import type {
   InstructionDefinition,
   InstructionDocument,
 } from "#instructions/form";
+import type { AgentRuleGenerator, SiteContribution } from "#instructions/ports";
 import type {
-  AgentEntry,
-  AgentRuleGenerator,
-  InstructionEntry,
-  InstructionMetadata,
-  RuleEntry,
-  SectionEntry,
-  SiteContribution,
-  SkillEntry,
-} from "#instructions/ports";
-import type {
-  FormerInstruction,
   InstructionContribution,
   InstructionKind,
 } from "#instructions/types";
@@ -87,17 +76,6 @@ const described = {
   default: optional(boolean()),
 };
 
-const metadata = {
-  ...described,
-  when: optional(
-    custom<NonNullable<InstructionEntry["when"]>>(
-      isFunction,
-      "Expected a function",
-    ),
-  ),
-  readings: optional(record(string(), picklist(readNeeds))),
-} satisfies EntryFields<InstructionMetadata>;
-
 const ruleReaders = optional(record(string(), picklist(readNeeds)));
 
 const skillInvocation = optional(picklist(["explicit", "implicit"]));
@@ -117,47 +95,6 @@ const agentFields = {
   thoroughness: optional(string()),
   ceiling: optional(number()),
 };
-
-const formerEntry: GenericSchema<unknown, InstructionEntry> = variant("kind", [
-  object({
-    ...metadata,
-    kind: literal("section"),
-  } satisfies EntryFields<SectionEntry>),
-  object({
-    ...metadata,
-    kind: literal("rule"),
-    paths: optional(
-      union([
-        array(string()),
-        custom<Extract<RuleEntry["paths"], (...args: never) => unknown>>(
-          isFunction,
-          "Expected a function",
-        ),
-      ]),
-    ),
-    readers: ruleReaders,
-  } satisfies EntryFields<RuleEntry>),
-  object({
-    ...metadata,
-    kind: literal("skill"),
-    invocation: skillInvocation,
-  } satisfies EntryFields<SkillEntry>),
-  object({
-    ...metadata,
-    ...agentFields,
-    kind: literal("agent"),
-    body: optional(string()),
-  } satisfies EntryFields<AgentEntry>),
-]);
-
-/**
- * Shape of each entry whose body is a Markdown text written with markers, the
- * former form of the `agents.instructions` slot.
- */
-export const instructionEntry: StandardSchemaV1<
-  unknown,
-  InstructionEntry
-> = formerEntry;
 
 const named = { package: string(), name: string() };
 
@@ -293,17 +230,9 @@ const factDefinition: GenericSchema<
   }),
 ]);
 
-// @debt a package can state `former` itself, which goes with the marker texts once engrenage and protomatic define theirs
-const formerInstruction = object({
-  kind: picklist(["section", "rule", "skill", "agent"]),
-  name: string(),
-  former: formerEntry,
-} satisfies Record<keyof FormerInstruction, unknown>);
-
 /**
- * Shape of each entry of the `agents.instructions` slot: a definition, a
- * document published by name, a fact asked of projects, or an entry upgraded
- * from the former form.
+ * Shape of each entry of the `agents.instructions` slot: a definition, a document
+ * published by name, or a fact asked of projects.
  */
 export const instructionContribution: StandardSchemaV1<
   unknown,
@@ -311,10 +240,6 @@ export const instructionContribution: StandardSchemaV1<
 > = lazy((input): GenericSchema<unknown, InstructionContribution> => {
   if (!isPlainObject(input)) {
     return instructionDefinition;
-  }
-
-  if ("former" in input) {
-    return formerInstruction;
   }
 
   switch (input.kind) {
@@ -346,20 +271,6 @@ export const instructionSlot = freeze({
   nameScope: "kind",
   packages: agentsPackageSource,
   version: instructionVersion,
-  former: [
-    {
-      entry: instructionEntry,
-      upgrade: (entry: InstructionEntry) => {
-        return {
-          value: {
-            kind: entry.kind,
-            name: entry.name,
-            former: entry,
-          } satisfies FormerInstruction,
-        };
-      },
-    },
-  ],
   entry: instructionContribution,
 } as const) satisfies SlotDeclaration<InstructionContribution>;
 

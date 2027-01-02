@@ -42,8 +42,8 @@ export async function refuseFileClashes(
     }),
   );
 
-  for (const { entry, active, text, listSupporting } of instructions) {
-    if (!active || !("document" in text)) {
+  for (const { entry, active, listSupporting } of instructions) {
+    if (!active) {
       continue;
     }
 
@@ -56,10 +56,6 @@ export async function refuseFileClashes(
       : mainSharedDirectory;
 
     for (const { name, text: read } of await listSupporting()) {
-      if (!("document" in read)) {
-        continue;
-      }
-
       const file = `${directory}/${name}`;
       const first = installed.get(file) ?? read;
 

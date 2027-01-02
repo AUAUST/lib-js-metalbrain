@@ -1,7 +1,6 @@
 import { basename } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-import { isFunction } from "@auaust/toolkit";
 import { partition } from "@auaust/toolkit/array";
 import {
   entries as listEntries,
@@ -17,7 +16,6 @@ import {
 } from "#instructions/form";
 import { listTextFiles } from "#instructions/operations/listTextFiles.ts";
 import { readDefinedText } from "#instructions/operations/readDefinedText.ts";
-import { readMarkdownText } from "#instructions/operations/readMarkdownText.ts";
 import { refuseFileClashes } from "#instructions/operations/refuseFileClashes.ts";
 import { createDefinedEntry } from "#instructions/utils/createDefinedEntry.ts";
 import { createPathResolver } from "#instructions/utils/createPathResolver.ts";
@@ -43,7 +41,7 @@ interface ShippedFile {
 
 interface DeclaredInstruction {
   readonly entry: InstructionEntry;
-  readonly definition?: InstructionDefinition | undefined;
+  readonly definition: InstructionDefinition;
   readonly origin: URL;
   readonly contributed: boolean;
   readonly applied: boolean;
@@ -75,16 +73,16 @@ async function listShipped(origins: readonly URL[]) {
 }
 
 /**
- * The entry an agent's definition gives, naming the skill of its package whose
- * very body it has, as one written with markers does.
+ * The entry an agent's definition gives, naming the skill of its package
+ * whose very body it has.
  */
 function shareBody(
   entry: InstructionEntry,
-  definition: InstructionDefinition | undefined,
+  definition: InstructionDefinition,
   origin: URL,
   candidates: readonly DeclaredInstruction[],
 ): InstructionEntry {
-  if (definition === undefined || entry.kind !== "agent") {
+  if (entry.kind !== "agent") {
     return entry;
   }
 
@@ -92,7 +90,7 @@ function shareBody(
     return (
       candidate.entry.kind === "skill" &&
       candidate.origin.href === origin.href &&
-      isDeepStrictEqual(candidate.definition?.body, definition.body)
+      isDeepStrictEqual(candidate.definition.body, definition.body)
     );
   });
 
@@ -105,15 +103,9 @@ function settleNames<Entry extends InstructionEntry>(
   entry: Entry,
   resolvePath: (path: string) => string,
 ): Entry {
-  function rename(readings: InstructionReadings | undefined) {
-    return readings && mapKeys(readings, resolvePath);
-  }
-
-  return {
-    ...entry,
-    readings: rename(entry.readings),
-    ...(entry.kind === "rule" && { readers: rename(entry.readers) }),
-  };
+  return entry.kind === "rule" && entry.readers !== undefined
+    ? { ...entry, readers: mapKeys(entry.readers, resolvePath) }
+    : entry;
 }
 
 function settlePaths(
@@ -126,7 +118,7 @@ function settlePaths(
 
   const { paths: declared, ...rule } = entry;
 
-  const paths = isFunction(declared) ? declared(profile) : declared;
+  const paths = declared?.(profile);
 
   return paths === undefined ? rule : { ...rule, paths };
 }
@@ -159,14 +151,13 @@ function collectRuleReadings(
  * each resolved to its Markdown body and evaluated against the profile, an agent
  * sharing an inactive skill's body being inactive too. An inactive contribution
  * without a body is left out. Rules join the `readings` of their `readers`,
- * inactive ones included. `readings` and `readers` name entries by their current
- * names, whichever they were written with. A definition naming what the project
- * does not know is left out, as if its package did not contribute it.
+ * inactive ones included. `readers` name entries by their current names, whichever
+ * they were written with. A definition naming what the project does not know is
+ * left out, as if its package did not contribute it.
  *
  * @throws {Error} Two applied entries of a kind share a name or a former one,
- * an entry's package ships no body for it, an agent sharing a body declares
- * `readings`, or a package ships a body no entry registers, or two documents
- * would install as one file.
+ * an entry's package ships no body for it, or a package ships a body no entry
+ * registers, or two documents would install as one file.
  */
 export async function createInstructionRegistry({
   profile,
@@ -254,10 +245,7 @@ export async function createInstructionRegistry({
   const inactiveSkills = new Set(
     registered
       .filter(({ entry, applied }) => {
-        return (
-          entry.kind === "skill" &&
-          !(applied && (entry.when?.(profile) ?? true))
-        );
+        return entry.kind === "skill" && !applied;
       })
       .map(({ entry, origin }) => locate(origin, getInstructionPath(entry))),
   );
@@ -279,15 +267,12 @@ export async function createInstructionRegistry({
   }: (typeof registered)[number]) {
     const { kind, name } = entry;
 
-    const body = getInstructionPath(entry);
-    const location = locate(origin, body);
+    const location = locate(origin, getInstructionPath(entry));
 
-    const read = definition === undefined
-      ? readMarkdownText(entry, shipped.get(location), origin)
-      : await readDefinedText(entry, definition, {
-          origin,
-          published: documents,
-        });
+    const read = await readDefinedText(entry, definition, {
+      origin,
+      published: documents,
+    });
 
     if (applied) {
       const first = names.get(`${kind} ${name}`);
@@ -299,16 +284,6 @@ export async function createInstructionRegistry({
       }
 
       names.set(`${kind} ${name}`, origin.href);
-
-      if (
-        kind === "agent" &&
-        entry.body !== undefined &&
-        entry.readings !== undefined
-      ) {
-        throw new Error(
-          `Agent "${name}" takes the readings of the entry whose body it shares and declares none`,
-        );
-      }
     }
 
     if (read === undefined) {
@@ -317,7 +292,7 @@ export async function createInstructionRegistry({
       }
 
       throw new Error(
-        `Agent ${kind} "${name}" has no text ${definition?.body.text ?? body}.md exported by ${origin.href}`,
+        `Agent ${kind} "${name}" has no text ${definition.body.text}.md exported by ${origin.href}`,
       );
     }
 
@@ -334,7 +309,7 @@ export async function createInstructionRegistry({
       active: (
         applied &&
         !inactiveSkills.has(location) &&
-        (entry.when?.(profile) ?? true)
+        (entry.kind !== "rule" || (entry.when?.(profile) ?? true))
       ),
       contributed,
     };
@@ -376,7 +351,6 @@ export async function createInstructionRegistry({
       ...instruction,
       readings: {
         ...ruleReadings.get(getInstructionPath(entry)),
-        ...entry.readings,
         ...(entry.kind === "agent" && entry.body !== undefined
           ? {}
           : documentReadings),

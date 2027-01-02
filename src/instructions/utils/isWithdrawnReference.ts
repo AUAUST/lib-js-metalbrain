@@ -27,12 +27,9 @@ export function isWithdrawnReference(
 
   return (
     isEntry &&
-    own.some(({ text }) => "document" in text) &&
+    own.length > 0 &&
     !own.some((registered) => {
-      return (
-        registered.reference === reference &&
-        (registered.active || "source" in registered.text)
-      );
+      return registered.reference === reference && registered.active;
     })
   );
 }

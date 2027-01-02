@@ -1,6 +1,7 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 
 /**
  * A temporary project whose own config lists a package stating instruction
@@ -11,14 +12,10 @@ export function createInstructionProject({
   bodies,
   files = {},
 }: {
-  instructions: readonly object[];
+  instructions: Parameters<typeof defineEntries>[0];
   bodies: Record<string, string>;
   files?: Record<string, string>;
 }) {
-  const contributed = instructions.map((entry) => {
-    return { category: "fixture", ...entry };
-  });
-
   return createTemporaryProject({
     ".config/metalbrain.mjs": 'export default { preferred: ["claude"], extensions: ["@fixtures/instructions"] };',
     "AGENTS.md": "Instructions\n",
@@ -38,7 +35,7 @@ export function createInstructionProject({
           }),
       ]),
     }),
-    "node_modules/@fixtures/instructions/agents.js": `export default ${JSON.stringify({ instructions: contributed })};`,
+    "node_modules/@fixtures/instructions/agents.js": `export default ${JSON.stringify({ instructions: defineEntries(instructions) })};`,
     ...Object.fromEntries(
       entries(bodies).map(([name, body]) => {
         return [

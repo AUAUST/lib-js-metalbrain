@@ -4,7 +4,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createInstructionProject } from "#tests/helpers/createInstructionProject.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
-const body = "---\ntitle: Guide\ndescription: Guides.\n---\n\nFollow it.\n";
+const body = "Follow it.\n";
 
 function createProject(entry: object) {
   return createInstructionProject({

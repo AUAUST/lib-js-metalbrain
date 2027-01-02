@@ -21,14 +21,10 @@ function readContribution({
 
   const names = formerNames === undefined ? {} : { formerNames };
 
-  return "former" in entry
-    ? {
-        entry: { ...entry.former, ...names },
-      }
-    : {
-        entry: { ...createDefinedEntry(entry), ...names },
-        definition: entry,
-      };
+  return {
+    entry: { ...createDefinedEntry(entry), ...names },
+    definition: entry,
+  };
 }
 
 /**

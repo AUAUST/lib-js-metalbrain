@@ -265,7 +265,7 @@ test("a rule whose globs resolve to none does not apply", async () => {
 
   const profile = await loadMetalbrainProfile(source);
 
-  const { when } = createDefinedEntry({
+  const entry = createDefinedEntry({
     ...described,
     kind: "rule",
     name: "owned",
@@ -280,6 +280,8 @@ test("a rule whose globs resolve to none does not apply", async () => {
       text: "rules/subject",
     },
   });
+
+  const when = entry.kind === "rule" ? entry.when : undefined;
 
   expect(when?.(profile)).toBe(true);
   expect(when?.({ ...profile, owners: [] })).toBe(false);
@@ -305,7 +307,7 @@ test("an instruction turned off needs no text", async () => {
   await expect(sync(project)).resolves.toBeDefined();
 });
 
-test("a condition holds for documents installed for instructions written with markers", async () => {
+test("a condition holds for documents other packages' instructions install", async () => {
   function testInstalled(document: string) {
     return {
       kind: "condition",
@@ -313,7 +315,7 @@ test("a condition holds for documents installed for instructions written with ma
     };
   }
 
-  const former = "@fixtures/former";
+  const other = "@fixtures/other";
 
   const project = createProject({
     entries: [
@@ -333,18 +335,27 @@ test("a condition holds for documents installed for instructions written with ma
       },
     ],
     others: {
-      [former]: {
-        version: "1.0",
+      [other]: {
+        version: "2.0",
         entries: [
           {
+            ...described,
             kind: "skill",
             name: "marked",
-            category: "fixture",
-            readings: { "shared/analysis": "always" },
+            body: {
+              text: "skills/marked",
+              slots: {
+                analysis: {
+                  kind: "read",
+                  documents: [reference("analysis", metalbrain)],
+                  need: "always",
+                },
+              },
+            },
           },
         ],
         texts: {
-          "skills/marked.md": "---\ntitle: Marked\ndescription: Marked.\n---\n\nRead\n\n<!-- @shared-file analysis.md -->\n<!-- @end -->\n",
+          "skills/marked.md": "Read {{analysis}}.\n",
         },
       },
     },

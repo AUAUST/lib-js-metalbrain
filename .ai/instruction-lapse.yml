@@ -108,3 +108,8 @@ entries:
     happened: "a writer brief held `Commit: closing`, quoting no user consent to an exception"
     expected: the dispatcher reviews and commits a writer diff
     created: 2027-01-01T19:54:50Z
+  - id: IL-ec3bd2
+    subject: Work carried on past the second thoroughness warning
+    happened: A half-done test migration was finished past the limit, to reach a passing commit
+    expected: Stop at the first coherent step, sized at the first warning
+    created: 2027-01-02T00:30:22Z

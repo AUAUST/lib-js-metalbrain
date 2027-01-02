@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { countLoadWords } from "#instructions";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { loadLoadPlans } from "#workflows/commands";
 
@@ -201,11 +202,21 @@ describe("loadLoadPlans", () => {
             type: "module",
             exports: {
               "./agents": "./agents.js",
-              "./metalbrain/rules/*.md": "./*.md",
+              "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
             },
           }),
-          "node_modules/@fixtures/instructions/agents.js": `export default { instructions: [{ kind: "rule", name: "terms", category: "fixture", readers: { "skills/debugging": "${need}" } }] };`,
-          "node_modules/@fixtures/instructions/terms.md": "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
+          "node_modules/@fixtures/instructions/agents.js": `export default ${JSON.stringify(
+            {
+              instructions: defineEntries([
+                {
+                  kind: "rule",
+                  name: "terms",
+                  readers: { "skills/debugging": need },
+                },
+              ]),
+            },
+          )};`,
+          "node_modules/@fixtures/instructions/metalbrain/rules/terms.md": "Terms.\n",
           ".claude/rules/terms.md": `---\npaths: [legal/**]\n---\n\n${reference(terms, "Terms.")}`,
           ".claude/skills/debugging/SKILL.md": reference(
             `${engrenage}/skills/debugging.md`,

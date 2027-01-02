@@ -11,10 +11,10 @@ import type {
 export function listRegistryDocuments(
   instructions: InstructionRegistry,
 ): readonly PublishedDocument[] {
-  for (const { text } of instructions) {
-    if ("document" in text) {
-      return text.published;
-    }
+  const [first] = instructions;
+
+  if (first !== undefined) {
+    return first.text.published;
   }
 
   throw new Error(

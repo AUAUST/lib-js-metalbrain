@@ -1,42 +1,33 @@
-import { describe, expect, test } from "vitest";
+import { expect, test } from "vitest";
 
 import { getRuleTemplates } from "#instructions/operations/getRuleTemplates.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
 import {
   loadFragmentRenderer,
   loadInstructionRegistry,
 } from "#workflows/commands";
 
-async function renderFixtureRule(options: string, directive: string) {
+test("writes the paths a package registers its rule with to the rule file's frontmatter", async () => {
   const project = createTemporaryProject({
-    ".config/metalbrain.mjs": [
-      "export default {",
-      `  ${options}`,
-      '  extensions: ["@fixtures/filled-rules"],',
-      "};",
-    ].join("\n"),
-    "node_modules/@fixtures/filled-rules/package.json": JSON.stringify({
-      name: "@fixtures/filled-rules",
-      type: "module",
-      exports: {
-        "./agents": "./agents.js",
-        "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
+    ".config/metalbrain.mjs": 'export default { extensions: ["@fixtures/rules"] };',
+    ...renderInstructionPackage(
+      "@fixtures/rules",
+      {
+        instructions: defineEntries([
+          {
+            kind: "rule",
+            name: "pathed",
+            paths: ["fixture/**"],
+          },
+        ]),
       },
-    }),
-    "node_modules/@fixtures/filled-rules/agents.js": 'export default { instructions: [{ kind: "rule", name: "filled-rule", category: "fixture", paths: ["fixture/**"] }] };',
-    "node_modules/@fixtures/filled-rules/metalbrain/rules/filled-rule.md": [
-      "---",
-      "title: Filled rule",
-      "description: A rule holding a filler directive.",
-      "---",
-      "",
-      "# Filled rule",
-      "",
-      `<!-- ${directive} -->`,
-      "<!-- @end -->",
-      "",
-    ].join("\n"),
+      {
+        "rules/pathed.md": "Pathed.\n",
+      },
+    ),
   });
 
   const source = await loadOwnSource(project.root);
@@ -46,40 +37,7 @@ async function renderFixtureRule(options: string, directive: string) {
     instructions: await loadInstructionRegistry(source),
   });
 
-  return templates.find(({ name }) => name === "filled-rule")?.content;
-}
-
-describe("getRuleTemplates", () => {
-  test("writes the paths a package registers its rule with to the rule file's frontmatter", async () => {
-    const content = await renderFixtureRule("", "@owners");
-
-    expect(content).toMatch(/^---\npaths:\n {2}- fixture\/\*\*\n---\n/u);
-  });
-
-  test("renders filler directives into the rule file it creates", async () => {
-    const content = await renderFixtureRule(
-      'compass: "Sells boats.",',
-      "@compass",
-    );
-
-    expect(content).toContain("# Filled rule\n\nSells boats.\n");
-    expect(content).not.toContain("@compass");
-  });
-
-  test("states the configured word caps in the rule a sync renders", async () => {
-    const content = await renderFixtureRule(
-      "wordCaps: { compass: 80 },",
-      "@word-caps compass context doneWhen",
-    );
-
-    expect(content).toContain(
-      [
-        "| Text | Word cap |",
-        "| --- | --- |",
-        "| Plan **Compass** | 80 |",
-        "| Issue **Context** | 120 |",
-        "| Issue **Done when** | 110 |",
-      ].join("\n"),
-    );
-  });
+  expect(templates.find(({ name }) => name === "pathed")?.content).toMatch(
+    /^---\npaths:\n {2}- fixture\/\*\*\n---\n/u,
+  );
 });

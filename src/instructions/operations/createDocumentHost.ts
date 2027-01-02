@@ -7,7 +7,6 @@ import {
   mainSharedDirectory,
   mainSharedFiles,
   metalbrainPackage,
-  sharedFilesKind,
 } from "#instructions/constants";
 import { findFact, readFact, type DocumentHost } from "#instructions/form";
 import { getTextFile } from "#instructions/operations/getTextFile.ts";
@@ -108,28 +107,16 @@ export function createDocumentHost(
       for (const {
         active,
         reference: reader,
-        readings,
-        text: read,
         listSupporting,
       } of instructions) {
         if (!active || installed?.has(reader) === false) {
           continue;
         }
 
-        if (
-          "source" in read &&
-          document.text in readings &&
-          (posix.dirname(document.text) === sharedFilesKind ||
-            readPackageName(reader) === reference.package)
-        ) {
-          return true;
-        }
-
         const supporting = await listSupporting();
 
         const isRead = supporting.some(({ text }) => {
           return (
-            "document" in text &&
             text.package === reference.package &&
             text.document.text === document.text
           );

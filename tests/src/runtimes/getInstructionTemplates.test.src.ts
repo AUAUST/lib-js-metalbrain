@@ -8,6 +8,7 @@ import {
 import { metalbrainHook } from "#runtimes/constants";
 import { getInstructionTemplates } from "#runtimes/operations/getInstructionTemplates.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { loadInstructionInputs } from "#workflows/commands";
 import { hookRoots } from "#workflows/commands/constants";
@@ -41,15 +42,14 @@ async function render(agent: object) {
     }),
     "node_modules/@fixtures/instructions/agents.js": `export default ${JSON.stringify(
       {
-        instructions: [
+        instructions: defineEntries([
           {
             kind: "agent",
             name: "helper",
-            category: "fixture",
             description: "Helper",
             ...agent,
           },
-        ],
+        ]),
       },
     )};`,
     "node_modules/@fixtures/instructions/metalbrain/agents/helper.md": "# Helper\n",

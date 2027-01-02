@@ -9,7 +9,7 @@ import type { InstructionText, SkillRendering } from "#instructions/types";
  * @throws {Error} Its slots cannot be filled.
  */
 export function renderDefinedText(
-  text: Extract<InstructionText, { readonly package: string }>,
+  text: InstructionText,
   project: Parameters<typeof createDocumentHost>[0],
   skill?: SkillRendering,
 ): Promise<string> {

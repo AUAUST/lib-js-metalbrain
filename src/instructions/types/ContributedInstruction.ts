@@ -8,9 +8,9 @@ import type { InstructionEntry } from "#instructions/ports";
 export interface ContributedInstruction {
   readonly entry: InstructionEntry;
   /**
-   * The definition the entry comes from, none for one written with markers.
+   * The definition the entry comes from.
    */
-  readonly definition?: InstructionDefinition;
+  readonly definition: InstructionDefinition;
   readonly origin: URL;
   /**
    * Name of the package, which messages name the entry's origin by.

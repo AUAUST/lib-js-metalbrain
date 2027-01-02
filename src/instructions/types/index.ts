@@ -4,7 +4,6 @@ export type * from "#instructions/types/BrokenCitation.ts";
 export type * from "#instructions/types/ContributedInstruction.ts";
 export type * from "#instructions/types/ContributionFinding.ts";
 export type * from "#instructions/types/Contributor.ts";
-export type * from "#instructions/types/FormerInstruction.ts";
 export type * from "#instructions/types/FragmentConditions.ts";
 export type * from "#instructions/types/GeneratedFrontmatter.ts";
 export type * from "#instructions/types/HarnessFiles.ts";

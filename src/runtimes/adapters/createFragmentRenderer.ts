@@ -1,12 +1,9 @@
-import { readFile } from "node:fs/promises";
-
 import {
   createSkillFileFiller,
   createWordCapsFiller,
   fillOwners,
   getSharedFiles,
   listInstalledReferences,
-  parseInstruction,
   renderDefinedText,
   renderFragment,
   type FragmentConditions,
@@ -58,10 +55,11 @@ function findSharedFile(
 }
 
 /**
- * Creates the instruction fragment renderer, filtering `@extension` and `@file`
- * blocks and adding `@word-caps`, `@agent-limits`, `@owners`, `@skill-file`,
- * `@shared-file` and `@shared-body` fillers; `@shared-body` inlines a shared
- * file's text, rendered in its includer's context.
+ * Creates the instruction renderer. A definition renders from its slots; a
+ * fragment of the project is written with markers, filtering `@extension`
+ * and `@file` blocks and adding `@word-caps`, `@agent-limits`, `@owners`,
+ * `@skill-file`, `@shared-file` and `@shared-body` fillers; `@shared-body`
+ * inlines a shared file's text.
  */
 export function createFragmentRenderer({
   profile,
@@ -95,7 +93,6 @@ export function createFragmentRenderer({
   let shared: ReturnType<typeof getSharedFiles> | undefined;
 
   function createSharedBodyFiller(
-    inlined: readonly string[],
     skill: SkillRendering | undefined,
   ): BlockFillers[string] {
     return async (...args) => {
@@ -107,31 +104,19 @@ export function createFragmentRenderer({
       const files = await shared;
 
       const file = findSharedFile(files, args);
-      const { name } = file;
-
-      if (inlined.includes(name)) {
-        throw new Error(
-          `Shared file ${name} inlines itself: ${[...inlined, name].join(" > ")}`,
-        );
-      }
 
       for (const read of file.reads) {
         skill?.onSharedFile?.(read);
       }
 
-      return renderInlined(file.text, [...inlined, name], skill);
+      return renderText(file.text, skill);
     };
   }
 
-  async function renderInlining(
-    body: string,
-    source: File,
-    inlined: readonly string[],
-    skill: SkillRendering | undefined,
-  ) {
+  async function render(body: string, source: File, skill?: SkillRendering) {
     const shareable = {
       ...fillers,
-      "shared-body": createSharedBodyFiller(inlined, skill),
+      "shared-body": createSharedBodyFiller(skill),
     };
 
     return renderFragment(
@@ -155,43 +140,23 @@ export function createFragmentRenderer({
     );
   }
 
-  async function render(body: string, source: File, skill?: SkillRendering) {
-    return renderInlining(body, source, [], skill);
-  }
-
-  async function renderInlined(
-    text: InstructionText,
-    inlined: readonly string[],
-    skill: SkillRendering | undefined,
-  ) {
-    if ("document" in text) {
-      return renderDefinedText(
-        text,
-        {
-          profile,
-          instructions,
-          filesystem,
-          listInstalled: (
-            instructionFiles &&
-            (() => {
-              return listInstalledReferences({ filesystem, instructionFiles });
-            })
-          ),
-          renderAgentLimits,
-        },
-        skill,
-      );
-    }
-
-    const {
-      body,
-    } = parseInstruction(await readFile(text.source, "utf-8"), text.source);
-
-    return renderInlining(body, text.source, inlined, skill);
-  }
-
   async function renderText(text: InstructionText, skill?: SkillRendering) {
-    return renderInlined(text, [], skill);
+    return renderDefinedText(
+      text,
+      {
+        profile,
+        instructions,
+        filesystem,
+        listInstalled: (
+          instructionFiles &&
+          (() => {
+            return listInstalledReferences({ filesystem, instructionFiles });
+          })
+        ),
+        renderAgentLimits,
+      },
+      skill,
+    );
   }
 
   return { render, renderText };

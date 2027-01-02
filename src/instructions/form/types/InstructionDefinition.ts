@@ -8,7 +8,7 @@ import type {
   SkillEntry,
 } from "#instructions/ports";
 
-type Stated = "body" | "paths" | "readings" | "when";
+type Stated = "body" | "paths" | "when";
 
 interface Described {
   readonly title: string;

@@ -2,61 +2,8 @@ import { expect, test } from "vitest";
 
 import { collectExtensions } from "@auaust/nexus/extensions";
 
-import { defineInstruction, type InstructionEntry } from "#instructions";
+import { defineInstruction } from "#instructions";
 import { instructionSlot } from "#instructions/slots/constants";
-
-test("another package offers metalbrain's slot from its declaration alone", () => {
-  const agent = {
-    kind: "agent",
-    name: "helper",
-    category: "fixture",
-    description: "Helps.",
-    effort: "high",
-    efforts: {
-      complex: "max",
-    },
-    runtimes: {
-      claude: { tools: ["Read"] },
-    },
-    gate: true,
-    thoroughness: "scoped",
-    ceiling: 100_000,
-    body: "skills/guide",
-  } as const satisfies InstructionEntry;
-
-  const registry = collectExtensions(
-    [
-      {
-        name: "host",
-        package: {
-          name: "@acme/host",
-          version: "1.0.0",
-        },
-        owns: {
-          slots: { "agents.instructions": instructionSlot },
-        },
-        contributes: {
-          "agents.instructions": [agent],
-        },
-      },
-    ],
-    {
-      isActive: () => true,
-    },
-  );
-
-  expect(registry.findings.map(({ kind }) => kind)).toEqual(["upgraded"]);
-
-  expect(
-    registry.registered("agents.instructions").map(({ entry }) => entry),
-  ).toEqual([
-    {
-      kind: "agent",
-      name: "helper",
-      former: agent,
-    },
-  ]);
-});
 
 const rule = defineInstruction({
   kind: "rule",

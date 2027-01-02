@@ -25,10 +25,7 @@ function isKind<Kind extends TemplateEntry["kind"]>(kind: Kind) {
 /**
  * The active registry entries of an installed kind but agents, in registry order,
  * each with its title, description and text, and its body once a renderer is
- * given, empty without one. `conditional` marks an entry a host contributed or
- * the condition of one written with markers gates.
- *
- * @throws {Error} A body's frontmatter holds more than its title and description.
+ * given, empty without one. `conditional` marks an entry a host contributed.
  */
 export async function getRegisteredTemplates<
   Kind extends TemplateEntry["kind"],
@@ -74,9 +71,7 @@ export async function getRegisteredTemplates<
         source,
         reference,
         text,
-        conditional: (
-          contributed || (!("document" in text) && entry.when !== undefined)
-        ),
+        conditional: contributed,
         body: await render(text),
         supporting: await Promise.all(
           supportingTexts.map(async (supported) => {

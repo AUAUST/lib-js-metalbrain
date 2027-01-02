@@ -3,7 +3,7 @@ import { filter } from "@auaust/toolkit/array";
 import {
   findCitationViolations,
   findMissingFragmentFiles,
-  findReadingViolations,
+  findReaderViolations,
   findTableCellViolations,
   settleWordCaps,
 } from "#instructions";
@@ -107,23 +107,17 @@ const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
       }),
     );
   }),
-  "readings": readingInstructions(
-    async ({ root }, { fragments, instructions, runtimes }) => {
-      throwViolations(
-        "Instruction entries misstate what their readers read; value each document and rule in the entry's readings, each reader of a rule in its readers:",
-        await findReadingViolations({
-          instructions,
-          fragments,
-          skillDirectories: runtimes.flatMap(({ skills }) => {
-            return skills ?? [];
-          }),
-          async isOwned(file) {
-            return isProjectFile(root, file);
-          },
-        }),
-      );
-    },
-  ),
+  "readings": readingInstructions(async ({ root }, { instructions }) => {
+    throwViolations(
+      "Rules name readers that read nothing; name in each rule's readers only entries with readings of their own:",
+      await findReaderViolations({
+        instructions,
+        async isOwned(file) {
+          return isProjectFile(root, file);
+        },
+      }),
+    );
+  }),
   "word-caps": readingInstructions(
     async (source, { workspace, instructions }) => {
       const plans = await loadLoadPlans(source);

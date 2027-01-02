@@ -8,6 +8,7 @@ import { addAgentSkills } from "#runtimes";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
 import { renderRulePackage } from "#tests/helpers/renderRulePackage.ts";
@@ -26,25 +27,19 @@ const name = "@fixtures/subject";
 
 const directory = `node_modules/${name}`;
 
-const body = "---\ntitle: Subject\ndescription: The subject.\n---\n\nKnow the subject.\n";
+const body = "Know the subject.\n";
 
-const entries = [
-  {
-    kind: "rule",
-    name: "subject",
-    category: "fixture",
-  },
-  {
-    kind: "skill",
-    name: "guide",
-    category: "fixture",
-  },
-];
+const contributed = defineEntries([
+  { kind: "rule", name: "subject" },
+  { kind: "skill", name: "guide" },
+]);
+
+const { entries } = contributed;
 
 function createProject({
   extensions,
   planning = false,
-  instructions = entries,
+  instructions = contributed,
   statement = {},
   files = {},
   installed = {},
@@ -127,6 +122,32 @@ describe("the packages metalbrain's config lists", () => {
     );
   });
 
+  test("are left out in the former form, with a warning to update their package", async () => {
+    const project = createProject({
+      extensions: [name],
+      instructions: [
+        {
+          kind: "rule",
+          name: "subject",
+          category: "fixture",
+        },
+      ],
+    });
+
+    expect(await listActive(project)).not.toContain("rule/subject");
+
+    const findings = await (await loadSource(project)).loadFindings();
+
+    expect(findings).toMatchObject([
+      {
+        source: name,
+        message: expect.stringMatching(
+          /versions before 2\.0 being no longer read.*Update @fixtures\/subject\.$/u,
+        ),
+      },
+    ]);
+  });
+
   test("are left out alone, with a warning, in a version metalbrain does not read", async () => {
     const project = createProject({
       extensions: [
@@ -168,11 +189,7 @@ describe("the packages metalbrain's config lists", () => {
       instructions: {
         version: "2.3",
         entries: [
-          {
-            kind: "rule",
-            name: "subject",
-            former: rule,
-          },
+          rule,
           {
             ...skill,
             title: "Guide",
@@ -217,11 +234,7 @@ describe("the packages metalbrain's config lists", () => {
         instructions: {
           version: "2.3",
           entries: [
-            {
-              kind: "rule",
-              name: "subject",
-              former: rule,
-            },
+            rule,
             {
               kind: "later",
               name: "subject",
@@ -235,26 +248,24 @@ describe("the packages metalbrain's config lists", () => {
   });
 
   test("stop on a former name two instructions claim until one is left out", async () => {
-    const instructions = [
+    const instructions = defineEntries([
       {
         kind: "rule",
         name: "subject",
-        category: "fixture",
         formerNames: ["topic"],
+        readers: { "skills/manual": "always" },
       },
       {
         kind: "rule",
         name: "matter",
-        category: "fixture",
         formerNames: ["topic"],
       },
       {
         kind: "skill",
         name: "guide",
-        category: "fixture",
-        readings: { "rules/topic": "always" },
+        formerNames: ["manual"],
       },
-    ];
+    ]);
 
     const files = { "rules/matter.md": body };
 
@@ -294,7 +305,7 @@ describe("the packages metalbrain's config lists", () => {
 
     project.write(
       "source.mjs",
-      `export default ${JSON.stringify({ instructions: entries })};`,
+      `export default ${JSON.stringify({ instructions: contributed })};`,
     );
 
     expect(await listActive(project)).toContain("rule/subject");
@@ -409,7 +420,10 @@ describe("the packages metalbrain's config lists", () => {
       "a malformed instruction",
       {
         extensions: [name],
-        instructions: [{ kind: "rules", name: "subject" }],
+        instructions: {
+          version: "2.0",
+          entries: [{ kind: "rules", name: "subject" }],
+        },
       },
       /@fixtures\/subject [\s\S]*`agents\.instructions`[\s\S]*entry 1 is refused, `kind`/u,
     ],
@@ -591,7 +605,7 @@ describe("what a package installed", () => {
     { timeout: workflowTimeout },
     async () => {
       const { found: before, failures } = await sync({
-        instructions: entries,
+        instructions: contributed,
         install: true,
       });
 
@@ -616,7 +630,7 @@ describe("what a package installed", () => {
       ]);
 
       const { found: after } = await sync({
-        instructions: entries,
+        instructions: contributed,
         text,
         files: unread.found,
       });
@@ -662,7 +676,7 @@ describe("what a package installed", () => {
     ],
   ])("stays alone once its entry holds an unknown %s", async (_, entry) => {
     const { found: before } = await sync({
-      instructions: entries,
+      instructions: contributed,
       install: true,
     });
 
@@ -680,7 +694,7 @@ describe("what a package installed", () => {
 
   test.each([
     { instructions: "3.0", rules: "1.0" },
-    { instructions: "1.0", rules: "1.1" },
+    { instructions: "2.0", rules: "1.1" },
   ])(
     "stays beside what it contributes that can be read, instructions in $instructions and rules in $rules",
     async (versions) => {
@@ -689,7 +703,7 @@ describe("what a package installed", () => {
         : '"map.js"';
 
       const { found: before } = await sync({
-        instructions: entries,
+        instructions: contributed,
         install: true,
       });
 
@@ -722,7 +736,7 @@ describe("what a package installed", () => {
         },
       });
 
-      const isRead = versions.instructions === "1.0";
+      const isRead = versions.instructions === "2.0";
 
       expect(failures).toEqual([]);
       expect(Object.keys(found)).toEqual(installed);
@@ -755,12 +769,12 @@ describe("what a package installed", () => {
 
   test("goes once its package leaves the config, another left unread", async () => {
     const { found: before } = await sync({
-      instructions: entries,
+      instructions: contributed,
       install: true,
     });
 
     const { found } = await sync({
-      instructions: [rule],
+      instructions: { version: "2.0", entries: [rule] },
       rules: "9.0",
       extensions: [generators],
       files: before,

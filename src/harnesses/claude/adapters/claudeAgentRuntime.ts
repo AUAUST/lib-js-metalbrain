@@ -1,7 +1,6 @@
 import { checkClaudeSettings } from "#harnesses/claude/adapters/checkClaudeSettings.ts";
 import { claudeFrontmatter } from "#harnesses/claude/adapters/claudeFrontmatter.ts";
 import { dispatchClaudeAgent } from "#harnesses/claude/adapters/dispatchClaudeAgent.ts";
-import { listClaudeFiles } from "#harnesses/claude/adapters/listClaudeFiles.ts";
 import { claudeRuntime } from "#harnesses/claude/constants";
 import type { AgentRuntime } from "#runtimes";
 
@@ -19,7 +18,15 @@ function toLoader<Part>(part: Part) {
 export const claudeAgentRuntime: AgentRuntime = {
   ...claudeRuntime,
   frontmatter: toLoader(claudeFrontmatter),
-  files: toLoader(listClaudeFiles),
+  files: {
+    async load() {
+      const {
+        listClaudeFiles,
+      } = await import("#harnesses/claude/adapters/listClaudeFiles.ts");
+
+      return listClaudeFiles;
+    },
+  },
   settings: toLoader(checkClaudeSettings),
   dispatcher: toLoader(dispatchClaudeAgent),
 };

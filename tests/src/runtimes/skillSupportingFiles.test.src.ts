@@ -1,52 +1,65 @@
-import { existsSync, rmSync, writeFileSync } from "node:fs";
-
 import { describe, expect, test } from "vitest";
 
 import { addAgentSkills } from "#runtimes/operations/addAgentSkills.ts";
 import { createReferenceFiller } from "#runtimes/operations/createReferenceFiller.ts";
 import { checkInstalledAgents } from "#tests/helpers/checkInstalledAgents.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { defineEntries } from "#tests/helpers/defineEntries.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
 import { loadInstructionInputs, writeAgentFiles } from "#workflows/commands";
 
 const reference = "@fixtures/skills/metalbrain/skills/guide/notes.md";
 
-const directory = "node_modules/@fixtures/skills";
+const skillReference = "@fixtures/skills/metalbrain/skills/guide.md";
 
 const synced = [".claude/skills/guide/notes.md"];
 
-function renderSkill(title: string, body: string) {
-  return `---\ntitle: ${title}\ndescription: A fixture skill.\n---\n\n${body}\n`;
-}
-
 function createProject({
-  agent = "",
-  body = "Read `notes.md` beside this skill.",
-  supporting = "notes.md",
-  options = "",
+  file = "notes",
+  snippet,
 }: {
-  agent?: string;
-  body?: string;
-  supporting?: string;
-  options?: string | undefined;
+  file?: string;
+  snippet?: string;
 } = {}) {
-  return createTemporaryProject({
-    ".config/metalbrain.mjs": `export default { preferred: ["claude"], extensions: ["@fixtures/skills"], ${options} };`,
-    [`${directory}/agents.js`]: `export default { instructions: [{ kind: "skill", name: "guide", category: "fixture" }${agent}] };`,
-    "AGENTS.md": "Instructions\n",
-    [`${directory}/package.json`]: JSON.stringify({
-      name: "@fixtures/skills",
-      type: "module",
-      exports: {
-        "./agents": "./agents.js",
-        "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
+  const body = {
+    text: "skills/guide",
+    slots: {
+      file: {
+        kind: "read",
+        documents: [{ text: `skills/guide/${file}` }],
+        need: "condition",
       },
-    }),
-    [`${directory}/metalbrain/skills/guide.md`]: renderSkill(
-      "Guide",
-      `# Guide\n\n${body}`,
+    },
+  };
+
+  return createTemporaryProject({
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], extensions: ["@fixtures/skills"], snippetsDir: "snippets" };',
+    "AGENTS.md": "Instructions\n",
+    ...renderInstructionPackage(
+      "@fixtures/skills",
+      {
+        instructions: defineEntries([
+          {
+            kind: "skill",
+            name: "guide",
+            body,
+          },
+          {
+            kind: "agent",
+            name: "guider",
+            body,
+          },
+        ]),
+      },
+      {
+        "skills/guide.md": "# Guide\n\nRead {{file}}.\n",
+        [`skills/guide/${file}.md`]: "# Notes\n\nRead on demand.\n",
+      },
     ),
-    [`${directory}/metalbrain/skills/guide/${supporting}`]: "# Notes\n\nRead on demand.\n",
+    ...(snippet !== undefined && {
+      [`snippets/${skillReference}`]: `# Guide\n\nOverridden:\n\n${snippet}\n<!-- @end -->\n`,
+    }),
   });
 }
 
@@ -105,25 +118,8 @@ describe("skill supporting files", () => {
     ]);
   });
 
-  test("removes the synced copies once their source is gone, keeping the skill", async () => {
-    const project = createProject();
-
-    const filesystem = await install(project);
-
-    rmSync(project.resolve(`${directory}/metalbrain/skills/guide/notes.md`));
-
-    await filesystem.write(".claude/skills/guide/other.md", "Project notes\n");
-
-    await sync(project);
-
-    expect(await filesystem.glob(".claude/skills/**/*.*")).toEqual([
-      ".claude/skills/guide/SKILL.md",
-      ".claude/skills/guide/other.md",
-    ]);
-  });
-
   test("lets an agent skill reach its supporting file through its rendered path", async () => {
-    const project = createAgentProject("mode.md");
+    const project = createProject({ file: "mode" });
 
     const filesystem = await install(project);
 
@@ -151,199 +147,47 @@ describe("skill supporting files", () => {
     ]);
   });
 
-  test("renders a skill file in a snippet overriding the skill", async () => {
-    const project = createAgentProject("mode.md", 'snippetsDir: "snippets"');
+  test.each([
+    ["@skill-file notes.md", "`.claude/skills/guide/notes.md`"],
+    ["@shared-file analysis.md", "`.claude/skills/guide/analysis.md`"],
+    ["@shared-body design.md", "## Design criteria"],
+  ])(
+    "renders %s in a snippet overriding the skill",
+    async (directive, rendered) => {
+      const project = createProject({ snippet: `<!-- ${directive} -->` });
 
-    const filesystem = await install(project);
+      await install(project);
 
-    await filesystem.write(
-      "snippets/@fixtures/skills/metalbrain/skills/guide.md",
-      "# Guide\n\nOverridden:\n\n<!-- @skill-file mode.md -->\n<!-- @end -->\n",
-    );
+      const source = await loadOwnSource(project.root);
 
-    await filesystem.flush();
+      const fill = createReferenceFiller(await loadInstructionInputs(source));
 
-    const fill = createReferenceFiller(
-      await loadInstructionInputs(await loadOwnSource(project.root)),
-    );
+      const filled = await fill(
+        [skillReference],
+        ".claude/skills/guide/SKILL.md",
+      );
+
+      expect(filled).toMatchObject({
+        body: expect.stringContaining("Overridden:"),
+      });
+
+      expect(filled).toMatchObject({ body: expect.stringContaining(rendered) });
+    },
+  );
+
+  test("fails on a snippet naming no supporting file, listing the skill's", async () => {
+    const project = createProject({
+      snippet: "<!-- @skill-file missing.md -->",
+    });
+
+    const source = await loadOwnSource(project.root);
+
+    const fill = createReferenceFiller(await loadInstructionInputs(source));
 
     await expect(
-      fill(
-        ["@fixtures/skills/metalbrain/skills/guide.md"],
-        ".claude/skills/guide/SKILL.md",
-      ),
-    ).resolves.toMatchObject({
-      body: expect.stringMatching(
-        /Overridden:[^]*`\.claude\/skills\/guide\/mode\.md`/u,
-      ),
-    });
-  });
-
-  test("fails on a skill file naming no supporting file, listing the skill's", async () => {
-    const project = createAgentProject("missing.md");
-
-    await expect(sync(project)).rejects.toThrow(
-      'Expected one supporting file of skill "guide": mode.md',
+      fill([skillReference], ".claude/skills/guide/SKILL.md"),
+    ).rejects.toThrow(
+      'Expected one supporting file of skill "guide": notes.md',
     );
   });
 });
-
-function createSharedProject({
-  guide = "",
-  steps = "# Steps\n\nShared.\n",
-}: { guide?: string; steps?: string } = {}) {
-  const shared = "Steps:\n\n<!-- @shared-file steps.md -->\n<!-- @end -->";
-
-  return createTemporaryProject({
-    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], extensions: ["@fixtures/skills"] };',
-    [`${directory}/agents.js`]: 'export default { instructions: [{ kind: "skill", name: "guide", category: "fixture" }, { kind: "agent", name: "guider", category: "fixture", body: "skills/guide", description: "Guider" }, { kind: "skill", name: "other", category: "fixture" }] };',
-    "AGENTS.md": "Instructions\n",
-    [`${directory}/package.json`]: JSON.stringify({
-      name: "@fixtures/skills",
-      type: "module",
-      exports: {
-        "./agents": "./agents.js",
-        "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
-        "./metalbrain/shared/*.md": "./metalbrain/shared/*.md",
-      },
-    }),
-    [`${directory}/metalbrain/skills/guide.md`]: renderSkill(
-      "Guide",
-      guide || shared,
-    ),
-    [`${directory}/metalbrain/skills/other.md`]: renderSkill(
-      "Other",
-      `${shared}\n\n<!-- @extension absent -->\n<!-- @shared-file gone.md -->\n<!-- @end -->\n<!-- @end -->`,
-    ),
-    [`${directory}/metalbrain/shared/steps.md`]: steps,
-    [`${directory}/metalbrain/shared/unused.md`]: "# Unused\n",
-  });
-}
-
-describe("shared skill files", () => {
-  const sharedReference = "@fixtures/skills/metalbrain/shared/steps.md";
-
-  test("installs a shared file beside each skill referencing it, rendered as its path", async () => {
-    const project = createSharedProject();
-
-    const filesystem = await install(project, ["guide", "other"]);
-
-    for (const name of ["guide", "other"]) {
-      expect(project.read(`.claude/skills/${name}/steps.md`)).toBe(
-        `<!-- @reference ${sharedReference} -->\n\n# Steps\n\nShared.\n\n<!-- @end -->\n`,
-      );
-
-      expect(project.read(`.claude/skills/${name}/SKILL.md`)).toContain(
-        `\`.claude/skills/${name}/steps.md\``,
-      );
-    }
-
-    expect(await filesystem.glob(".claude/skills/*/unused.md")).toEqual([]);
-  });
-
-  test("inlines a shared file's rendered body into the skill and its agent, installing no copy", async () => {
-    const project = createSharedProject({
-      guide: "Steps:\n\n<!-- @shared-body steps.md -->\n<!-- @end -->",
-    });
-
-    await install(project);
-
-    for (const file of [
-      ".claude/skills/guide/SKILL.md",
-      ".claude/agents/guider.md",
-    ]) {
-      expect(project.read(file)).toContain("Steps:\n\n# Steps\n\nShared.\n");
-    }
-
-    expect(existsSync(project.resolve(".claude/skills/guide/steps.md"))).toBe(
-      false,
-    );
-  });
-
-  test("renders metalbrain's shared documents a skill written with markers names, installing what they read", async () => {
-    const project = createSharedProject({
-      guide: "<!-- @shared-body design.md -->\n<!-- @end -->\n\n<!-- @shared-file steps.md -->\n<!-- @end -->",
-      steps: "# Steps\n\n<!-- @shared-file request-analysis.md -->\n<!-- @end -->\n",
-    });
-
-    const filesystem = await install(project);
-
-    await sync(project);
-
-    const skill = ".claude/skills/guide";
-
-    expect(await filesystem.glob(`${skill}/*.md`)).toEqual(
-      ["SKILL.md", "compatibility.md", "request-analysis.md", "steps.md"].map(
-        (file) => `${skill}/${file}`,
-      ),
-    );
-
-    for (const file of ["skills/guide/SKILL.md", "agents/guider.md"]) {
-      const installed = project.read(`.claude/${file}`);
-
-      expect(installed).toContain("## Design criteria");
-      expect(installed).toContain(`\n\`${skill}/compatibility.md\`\n`);
-      expect(installed).not.toContain("{{");
-    }
-
-    expect(project.read(`${skill}/steps.md`)).toContain(
-      `\`${skill}/request-analysis.md\``,
-    );
-
-    const requestAnalysis = project.read(`${skill}/request-analysis.md`);
-
-    expect(requestAnalysis).toContain("# Request analysis");
-    expect(requestAnalysis).not.toContain("foreign-checkouts");
-  });
-
-  test("fails on a shared file inlining itself, naming the chain", async () => {
-    const project = createSharedProject({
-      guide: "<!-- @shared-body steps.md -->\n<!-- @end -->",
-      steps: "# Steps\n\n<!-- @shared-body steps.md -->\n<!-- @end -->\n",
-    });
-
-    await expect(sync(project)).rejects.toThrow(
-      "Shared file steps.md inlines itself: steps.md > steps.md",
-    );
-  });
-
-  test("fails on an unknown shared file and removes a copy once its skill no longer references it", async () => {
-    const project = createSharedProject();
-
-    await install(project, ["guide", "other"]);
-
-    const guide = project.resolve(`${directory}/metalbrain/skills/guide.md`);
-
-    writeFileSync(
-      guide,
-      project
-        .read(`${directory}/metalbrain/skills/guide.md`)
-        .replace("steps.md", "missing.md"),
-    );
-
-    await expect(sync(project)).rejects.toThrow(
-      /Expected one shared file of skill "guide": .*\bsteps\.md\b/,
-    );
-
-    writeFileSync(guide, renderSkill("Guide", "No steps."));
-
-    await sync(project);
-
-    expect(existsSync(project.resolve(".claude/skills/guide/steps.md"))).toBe(
-      false,
-    );
-
-    expect(existsSync(project.resolve(".claude/skills/other/steps.md"))).toBe(
-      true,
-    );
-  });
-});
-
-function createAgentProject(file: string, options?: string) {
-  return createProject({
-    options,
-    agent: ', { kind: "agent", name: "guider", category: "fixture", body: "skills/guide", description: "Guider" }',
-    body: `Read this file first:\n\n<!-- @skill-file ${file} -->\n<!-- @end -->`,
-    supporting: "mode.md",
-  });
-}

@@ -18,7 +18,7 @@ export interface AgentEntry extends InstructionMetadata {
    * The body the agent shares with another entry of its package, as its path under
    * the package's texts without `.md`, such as `skills/guide`; `agents/<name>`
    * without it. An agent sharing a skill's body applies only where the skill
-   * does and takes its `readings`, declaring none.
+   * does and takes its readings.
    */
   readonly body?: string | undefined;
   /**

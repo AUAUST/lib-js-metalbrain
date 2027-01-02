@@ -54,15 +54,13 @@ export function leaveOutUnresolvedInstructions(
     const resolved = kept.filter((contribution) => {
       const { entry, definition, origin, active = true } = contribution;
 
-      const unknown = definition === undefined
-        ? []
-        : listUnknownNames(definition, {
-            declared,
-            facts,
-            published,
-            agents,
-            unread: given,
-          });
+      const unknown = listUnknownNames(definition, {
+        declared,
+        facts,
+        published,
+        agents,
+        unread: given,
+      });
 
       if (unknown.length === 0) {
         return true;

@@ -23,22 +23,20 @@ export interface RegisteredInstruction<
    */
   readonly source: File;
   /**
-   * Package specifier of the body, or for a definition of its entry.
+   * Package specifier of the entry.
    */
   readonly reference: string;
   readonly text: InstructionText;
   /**
    * The title and description of the instruction.
-   *
-   * @throws {Error} The body's frontmatter states anything else.
    */
   describe(): Promise<{
     readonly title: string;
     readonly description: string;
   }>;
   /**
-   * The texts installed beside the skill holding the instruction's body, or else
-   * in the shared folder, those its markers name aside.
+   * The texts installed beside the skill holding the instruction's body, or
+   * else in the shared folder.
    */
   listSupporting(): Promise<readonly SupportingText[]>;
   /**
@@ -50,8 +48,8 @@ export interface RegisteredInstruction<
    */
   readonly active: boolean;
   /**
-   * What the entry's readers read beyond its body: its `readings` and the rules
-   * naming it in their `readers`.
+   * What the entry's readers read beyond its body: the documents it names and
+   * the rules naming it in their `readers`.
    */
   readonly readings: InstructionReadings;
   /**

@@ -1,6 +1,6 @@
 import { basename } from "node:path";
 
-import { sort } from "@auaust/toolkit/array";
+import { filterMap, sort } from "@auaust/toolkit/array";
 
 import { sharedFilesKind } from "#instructions/constants";
 import { collectReadings } from "#instructions/form";
@@ -19,7 +19,7 @@ function readShared(
   source: File,
   origin: URL,
   published: readonly PublishedDocument[],
-): Pick<SharedFile, "reads" | "text"> {
+): Pick<SharedFile, "reads" | "text"> | undefined {
   const text = `${sharedFilesKind}/${basename(source, ".md")}`;
 
   const found = published.find((candidate) => {
@@ -29,10 +29,7 @@ function readShared(
   });
 
   if (found === undefined) {
-    return {
-      text: { source },
-      reads: [],
-    };
+    return;
   }
 
   const { document, package: owner } = found;
@@ -53,7 +50,7 @@ function readShared(
 
 /**
  * The supporting files several skills share, shipped by the given fragment
- * sources, sorted by file name, each a document where a package publishes it.
+ * sources and published by their package, sorted by file name.
  *
  * @throws {Error} Two origins ship a shared file of the same name.
  */
@@ -92,13 +89,17 @@ export async function getSharedFiles({
     references.set(name, specifier);
   }
 
-  const files = shipped.flat().map(({ file, specifier, origin }) => {
-    return {
-      name: basename(file),
-      source: file,
-      reference: specifier,
-      ...readShared(file, origin, published),
-    };
+  const files = filterMap(shipped.flat(), ({ file, specifier, origin }) => {
+    const read = readShared(file, origin, published);
+
+    return (
+      read && {
+        name: basename(file),
+        source: file,
+        reference: specifier,
+        ...read,
+      }
+    );
   });
 
   return sort(files, (left, right) => left.name.localeCompare(right.name));

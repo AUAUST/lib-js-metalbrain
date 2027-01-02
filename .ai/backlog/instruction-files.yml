@@ -32,8 +32,8 @@ entries:
   - id: BL-a13caf
     title: AGENTS.md cannot name the analysis method or dispatching.md for every runtime
     sites:
-      - data/metalbrain/sections/analysis.md:14
-      - data/metalbrain/sections/analysis.md:27
+      - src/instructions/builtins/definitions/sections/analysis.md:14
+      - src/instructions/builtins/definitions/sections/analysis.md:27
     why: "Both pointers name one skill's Claude copy, in a region on that file: lost without the skill."
     want: both read through the form, as request-analysis already is
     facts:
@@ -42,7 +42,7 @@ entries:
   - id: BL-77e41f
     title: No check warns on instruction sentences whose condition or scope hangs on a participle or absolute phrase
     sites:
-      - data/metalbrain/sections/writing.md:14
+      - src/instructions/builtins/definitions/sections/writing.md:14
     why: Over-compressed rules hide conditions and scope; a heuristic sync warning would catch them before review
     want: Decide whether a warning-only sync check is worth its false positives
     created: 2026-11-22T00:00:00Z
@@ -55,7 +55,7 @@ entries:
   - id: BL-359cd9
     title: No warning flags illustrative markers in changed instruction lines
     sites:
-      - data/metalbrain/skills/instruction-writing.md:63
+      - src/instructions/builtins/definitions/skills/instructionWriting.md:63
     want: A mechanical warning on changed instruction lines holding parenthesized lists or illustrative markers, catching what the cold read misses
     created: 2026-11-22T00:00:00Z
   - id: BL-df9230
@@ -80,7 +80,7 @@ entries:
   - id: BL-ddc099
     title: No check fails when a source redefines a term the Definitions section defines
     sites:
-      - data/metalbrain/sections/definitions.md
+      - src/instructions/builtins/definitions/sections/definitions.md
       - src/tools/planning/agents/definitions/documents/issueTree.md
     want: Exempt issue section names such as Context from the redefinition check
     leads:
@@ -142,7 +142,7 @@ entries:
   - id: BL-094cd4
     title: No command installs every shared rule and skill at once
     sites:
-      - data/metalbrain/skills
+      - src/instructions/builtins/definitions/skills
     why: init installs a subset; each other rule or skill takes its own agents rules add or agents skills add call
     want: One command installing all those that apply to the project
     leads:

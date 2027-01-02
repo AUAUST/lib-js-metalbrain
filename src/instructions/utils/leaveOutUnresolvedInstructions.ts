@@ -1,4 +1,4 @@
-import { builtInInstructions } from "#instructions/builtins";
+import { listBuiltInInstructions } from "#instructions/builtins";
 import { listUnknownNames } from "#instructions/utils/listUnknownNames.ts";
 import { listUnreadPaths } from "#instructions/utils/listUnreadPaths.ts";
 import type {
@@ -46,7 +46,7 @@ export function leaveOutUnresolvedInstructions(
     kept: readonly ContributedInstruction[],
   ): readonly ContributedInstruction[] {
     const agents = new Set(
-      [...builtInInstructions, ...kept.map(({ entry }) => entry)]
+      [...listBuiltInInstructions(), ...kept.map(({ entry }) => entry)]
         .filter(({ kind }) => kind === "agent")
         .map(({ name }) => name),
     );

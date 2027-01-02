@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import { filterMap } from "@auaust/toolkit/array";
 
-import { builtInDocuments } from "#instructions/builtins";
+import { listBuiltInDocuments } from "#instructions/builtins";
 import {
   mainSharedDirectory,
   mainSharedFiles,
@@ -27,7 +27,7 @@ export async function refuseFileClashes(
     string,
     Pick<DocumentReading, "document" | "package">
   >(
-    filterMap(builtInDocuments, ({ text, slots }) => {
+    filterMap(listBuiltInDocuments(), ({ text, slots }) => {
       const name = `${posix.basename(text)}.md`;
 
       return mainSharedFiles.some((file) => file === name)

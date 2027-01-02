@@ -2,7 +2,6 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
-import type { DocumentPart } from "#instructions/form";
 import type { InstructionKind } from "#instructions/types";
 import type { WordCapKind } from "#project/profile";
 import type { Directory, File, Globs } from "#types";
@@ -28,98 +27,6 @@ export const endMarker = `${markdownBlocks.open}@end${markdownBlocks.close}`;
 export const metalbrainPackage = "@auaust/metalbrain";
 
 /**
- * The slot deciding a region kept while the project plans.
- */
-export const planningCondition = freeze({
-  kind: "condition",
-  test: {
-    kind: "extension",
-    package: metalbrainPackage,
-    name: "@auaust/metalbrain/planning",
-  },
-} as const satisfies DocumentPart);
-
-/**
- * The slots of a text whose readers always weigh and examine by the methods of
- * metalbrain's documents.
- */
-export const analysisSlots = freeze({
-  "analysis": {
-    kind: "read",
-    need: "always",
-    documents: [{ package: metalbrainPackage, document: "analysis" }],
-  },
-  "request-analysis": {
-    kind: "read",
-    need: "always",
-    documents: [{ package: metalbrainPackage, document: "request-analysis" }],
-  },
-} as const satisfies Readonly<Record<string, DocumentPart>>);
-
-/**
- * The slots reading, on a condition, the documents several skills consult,
- * by document.
- */
-export const consultedDocuments = freeze({
-  "architecture-review": {
-    kind: "read",
-    need: "condition",
-    documents: [
-      { package: metalbrainPackage, document: "architecture-review" },
-    ],
-  },
-  "dispatching": {
-    kind: "read",
-    need: "condition",
-    documents: [{ package: metalbrainPackage, document: "dispatching" }],
-  },
-  "foreign-checkouts": {
-    kind: "read",
-    need: "condition",
-    documents: [{ package: metalbrainPackage, document: "foreign-checkouts" }],
-  },
-  "housekeeping": {
-    kind: "read",
-    need: "condition",
-    documents: [{ package: metalbrainPackage, document: "housekeeping" }],
-  },
-} as const satisfies Readonly<Record<string, DocumentPart>>);
-
-/**
- * The slots of a text whose readers always dispatch agents into worktrees.
- */
-export const dispatchSlots = freeze({
-  "dispatching": {
-    kind: "read",
-    need: "always",
-    documents: [{ package: metalbrainPackage, document: "dispatching" }],
-  },
-  "worktree-dispatch": {
-    kind: "read",
-    need: "always",
-    documents: [{ package: metalbrainPackage, document: "worktree-dispatch" }],
-  },
-} as const satisfies Readonly<Record<string, DocumentPart>>);
-
-/**
- * The slots taking the text of the documents several skills hold, by document.
- */
-export const placedDocuments = freeze({
-  delivery: {
-    kind: "place",
-    document: { package: metalbrainPackage, document: "delivery" },
-  },
-  design: {
-    kind: "place",
-    document: { package: metalbrainPackage, document: "design" },
-  },
-  dispatched: {
-    kind: "place",
-    document: { package: metalbrainPackage, document: "dispatched" },
-  },
-} as const satisfies Readonly<Record<string, DocumentPart>>);
-
-/**
  * Owner named by the references to the texts of the project's own entries, a
  * name no package can take.
  */
@@ -140,6 +47,11 @@ export const sharedFilesKind = "shared";
  * Directory of a definitions folder holding the documents its package publishes.
  */
 export const documentDefinitionsFolder = "documents";
+
+/**
+ * Folder of the definitions of the built-in instructions in metalbrain.
+ */
+export const builtInDefinitionsFolder = "src/instructions/builtins/definitions" satisfies Directory;
 
 /**
  * Frontmatter comment directive naming the keys sync leaves as written.

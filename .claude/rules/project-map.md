@@ -35,7 +35,7 @@ Trees: `name*` public domain, `{…}` sub-domains, `<alias>…` import alias, `[
 | `tests` | Behavior tests of the package, run against source and build. |
 | `bin` | The `metalbrain` CLI: a Node program published with the package and run in the user's project, each command thin over `src` domains. |
 | `tooling` | Scripts and local tool extensions maintaining this repository. |
-| `data` | Static files published with the package for its code and its users' projects to read: the instruction texts, and the facts on models and thoroughness. |
+| `data` | Static files published with the package for its code and its users' projects to read: the `AGENTS.md` template, and the facts on models and thoroughness. |
 
 The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable` file may import a root index or entry file of `src`, `tooling`. `bin`, `tooling` import `src` only through a domain's index, entry and public roles.
 
@@ -99,11 +99,11 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `config/definers` | The domain's `define…Config` definer. | `define<Domain>Config.ts`, `defineConfig.ts` |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `config/schemas` | Validation schemas of the option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
 | `config/declarers` | Functions creating option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
+| `definitions/agents` | Agents, one per module, each taking a skill's body. |  |  | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `definitions/documents` | Documents published by name, one per module. |  | `src/**/definitions/documents/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `definitions/rules` | Rules, one per module. |  | `src/**/definitions/rules/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
-| `definitions/agents` | Agents, one per module, each taking a skill's body. |  |  | `index`, values `named-match`, types `named-match` | confined |  | `src` |
-| `definitions/skills` | Skills, one per module. |  | `src/**/definitions/skills/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `definitions/sections` | Sections of the root instruction file, one per module. |  | `src/**/definitions/sections/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
+| `definitions/skills` | Skills, one per module. |  | `src/**/definitions/skills/<name>.md` | `index`, values `named-match`, types `named-match` | confined |  | `src` |
 | `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |

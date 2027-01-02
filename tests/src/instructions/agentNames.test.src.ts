@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { builtInInstructions } from "#instructions/builtins";
+import { listBuiltInInstructions } from "#instructions/builtins";
 import { listPlanningInstructions } from "#tools/planning/agents/utils/listPlanningInstructions.ts";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
@@ -22,7 +22,7 @@ function read(file: string) {
 
 function listDefinedAgents() {
   return new Set<string>(
-    [...builtInInstructions, ...listPlanningInstructions()]
+    [...listBuiltInInstructions(), ...listPlanningInstructions()]
       .filter(({ kind }) => kind === "agent")
       .map(({ name }) => name),
   );
@@ -33,7 +33,11 @@ describe("agent names", () => {
     const agents = listDefinedAgents();
 
     const sources = globSync(
-      ["data/metalbrain/**/*.md", "src/**/definitions/**/*.md", "AGENTS.md"],
+      [
+        "data/metalbrain/templates/*.md",
+        "src/**/definitions/**/*.md",
+        "AGENTS.md",
+      ],
       {
         cwd: root,
       },

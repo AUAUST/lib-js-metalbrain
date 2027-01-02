@@ -112,8 +112,8 @@ entries:
   - id: BL-073588
     title: "`planning issue check` cannot check a draft by path"
     sites:
-      - data/metalbrain/skills/implement.md:45
-    why: it takes only draft stems under the current checkout's `.ai/issues/`; a `Draft:` brief carries an absolute path, often outside the worker's worktree, so the worker cannot check its draft before implementing.
+      - src/instructions/builtins/definitions/skills/implement.md:45
+    why: it takes only the stem of a draft of the current checkout; a `Draft:` brief carries an absolute path, often outside the worker's worktree, so the worker cannot check its draft before implementing.
     want: the command accepting a draft path, then the implement rule covering `Draft:` briefs too.
     created: 2026-11-22T00:00:00Z
   - id: BL-f4306f

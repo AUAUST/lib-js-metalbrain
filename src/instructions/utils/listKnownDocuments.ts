@@ -1,17 +1,19 @@
-import { builtInDocuments } from "#instructions/builtins";
+import { getBuiltInOrigin, listBuiltInDocuments } from "#instructions/builtins";
 import { metalbrainPackage } from "#instructions/constants";
 import type { PublishedDocument } from "#instructions/types";
 
 /**
- * Every document definitions may name: metalbrain's own, shipped at `origin`,
+ * Every document definitions may name: metalbrain's own, installed at `root`,
  * then those `published` by other packages.
  */
 export function listKnownDocuments(
   published: readonly PublishedDocument[],
-  origin: URL,
+  root: URL,
 ): readonly PublishedDocument[] {
+  const origin = getBuiltInOrigin(root);
+
   return [
-    ...builtInDocuments.map(({ name, formerNames = [], text, slots }) => {
+    ...listBuiltInDocuments().map(({ name, formerNames = [], text, slots }) => {
       return {
         package: metalbrainPackage,
         origin,

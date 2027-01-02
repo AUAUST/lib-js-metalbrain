@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { metalbrainPackage, planningCondition } from "#instructions/constants";
+import { metalbrainPackage } from "#instructions/constants";
 import type { InstructionDefinition } from "#instructions";
 
 export const git = freeze({
@@ -23,7 +23,14 @@ export const git = freeze({
         name: "owners",
         join: "or",
       },
-      planning: planningCondition,
+      planning: {
+        kind: "condition",
+        test: {
+          kind: "extension",
+          package: metalbrainPackage,
+          name: "@auaust/metalbrain/planning",
+        },
+      },
     },
   },
 } as const satisfies InstructionDefinition);

@@ -36,7 +36,7 @@ entries:
   - id: BL-6b22ea
     title: The model fact to name specific behaviors justifies lists of cases
     sites:
-      - data/metalbrain/skills/instruction-writing.md
+      - src/instructions/builtins/definitions/skills/instructionWriting.md
     want: Model facts define when naming a behavior is the rule itself and when it only illustrates one
     created: 2026-11-22T00:00:00Z
   - id: BL-d0f942
@@ -67,7 +67,7 @@ entries:
   - id: BL-89dddf
     title: Decisions recorded without a premise have no stated reading
     sites:
-      - data/metalbrain/sections/precedence.md:15
+      - src/instructions/builtins/definitions/sections/precedence.md:15
     why: Issues and records written before premises keep premise-less decisions until next edited; Precedence binds a decision only while its premise holds
     want: Every role reads a premise-less decision the same way; the analysis method alone states one reading
     facts:
@@ -76,8 +76,8 @@ entries:
   - id: BL-12290b
     title: A provisional choice made in code has no permitted mark in a project that declares no @provisional doc tag
     sites:
-      - data/metalbrain/sections/decision-protocol.md:17
-      - data/metalbrain/sections/implementation.md:10
+      - src/instructions/builtins/definitions/sections/decisionProtocol.md:17
+      - src/instructions/builtins/definitions/sections/implementation.md:10
     why: Agents in such projects either write a forbidden comment or leave the provisional choice unmarked
     facts:
       - Implementation allows @provisional and @experimental doc tags only where the project declares them (sections/implementation.md:10)
@@ -86,7 +86,7 @@ entries:
   - id: BL-9f7733
     title: Dispatchers deleting a consumed report left by an earlier session may hit the auto-mode deletion denial
     sites:
-      - data/metalbrain/shared/dispatching.md:24
+      - src/instructions/builtins/definitions/documents/dispatching.md:24
     why: Auto mode denies deleting a pre-session file with uncommitted changes unless the user names it (AGENTS.md › Shell); reports are never committed
     want: Dispatchers delete consumed reports without a permission stop
     leads:
@@ -110,7 +110,7 @@ entries:
   - id: BL-845a01
     title: No design check reaches a skill-less main session or curation when they propose a record kind or field
     sites:
-      - data/metalbrain/shared/design.md
+      - src/instructions/builtins/definitions/documents/design.md
     want: a design-time basis check loaded by every role that proposes record designs
     facts:
       - "The reach was deferred here, AUAUST/lib-js-engrenage#1107 Decisions"
@@ -148,7 +148,7 @@ entries:
   - id: BL-f204e8
     title: Request analysis lists the work types that draft a missing Compass instead of stating a criterion
     sites:
-      - data/metalbrain/shared/request-analysis.md
+      - src/instructions/builtins/definitions/documents/requestAnalysis.md
     want: Step 1 states one criterion deciding when an agent drafts a Compass
     leads:
       - 'second reduction writer, 2026-12-20: "work whose direction its request leaves open" reaches every role and may pause main sessions more often'
@@ -169,11 +169,11 @@ entries:
   - id: BL-9a3f35
     title: Start-loaded sections and dispatch files were barely cut by the reduction passes
     sites:
-      - data/metalbrain/sections
+      - src/instructions/builtins/definitions/sections
       - src/tools/git/agents/definitions/documents/worktreeDispatch.md
       - src/tools/git/agents/definitions/documents/foreignCheckouts.md
-      - data/metalbrain/skills/shape
-      - data/metalbrain/skills/walking
+      - src/instructions/builtins/definitions/skills/shape
+      - src/tools/planning/agents/definitions/skills/walking
     want: Each listed file reduced or judged at its floor, caps lowered
     leads:
       - "second reduction writer, 2026-12-20: decision-protocol user bullets, about 130 words, serve only main sessions yet every dispatched agent loads them"
@@ -182,7 +182,7 @@ entries:
     title: Worktree dispatch moves reports by hand, and debugging names its dispatch file only for main sessions
     sites:
       - src/tools/git/agents/definitions/documents/worktreeDispatch.md
-      - data/metalbrain/skills/debugging.md
+      - src/instructions/builtins/definitions/skills/debugging.md
     why: Several passages restate what the dispatch hook now checks, or work around what it now does
     want: Dispatchers move no report by hand; a dispatched debugger reaches its dispatch file from its skill
     facts:
@@ -193,8 +193,8 @@ entries:
     title: Which rule groups to drop to reach half the word caps of AUAUST/lib-js-engrenage@0601499a5
     sites:
       - src/tools/records/agents/definitions/rules/agentRecords.md
-      - data/metalbrain/sections
-      - data/metalbrain/shared/design.md
+      - src/instructions/builtins/definitions/sections
+      - src/instructions/builtins/definitions/documents/design.md
     why: Rewording alone left every role about 900 to 1650 words over the target on 2026-12-20
     want: The user keeps the target and picks groups, or retires it
     leads:
@@ -207,8 +207,8 @@ entries:
     title: A restarted walk or shape session holds a stopped remainder for the user, though its rule has it taken up without waiting
     sites:
       - src/tools/planning/agents/definitions/skills/walking/stops.md
-      - data/metalbrain/skills/shape.md
-      - data/metalbrain/shared/dispatching.md
+      - src/instructions/builtins/definitions/skills/shape.md
+      - src/instructions/builtins/definitions/documents/dispatching.md
     why: Both skills report every hold branch found at start as held work and build on none until the user answers
     want: A session start tells a remainder awaiting its next agent from work held on a decision, and takes up the former
     created: 2026-12-20T19:02:05Z
@@ -221,9 +221,9 @@ entries:
   - id: BL-87d6ae
     title: Metalbrain's design criteria and issue drafts rest on batiment's structure vocabulary
     sites:
-      - data/metalbrain/shared/design.md
+      - src/instructions/builtins/definitions/documents/design.md
       - src/tools/planning/agents/definitions/rules/issueDrafts.md
-      - data/metalbrain/skills/reviewing.md
+      - src/instructions/builtins/definitions/skills/reviewing.md
     why: Without batiment, a planner must name a domain, role and `purpose` nothing defines, so it records new structure for each item.
     want: Metalbrain texts judge and place work in a project without batiment too
     created: 2026-12-24T01:01:44Z
@@ -236,7 +236,7 @@ entries:
   - id: BL-18ccc5
     title: A mixed batch runs at its hardest issue's effort and level, an all-trivial one at the scoped limit however long
     sites:
-      - data/metalbrain/shared/dispatching.md:38
+      - src/instructions/builtins/definitions/documents/dispatching.md:38
     done: runs show the cost is negligible, or the level fits the batch
     created: 2026-12-24T15:22:27Z
   - id: BL-f9a301
@@ -269,7 +269,7 @@ entries:
   - id: BL-55ed1d
     title: The hand-over rule contradicts walks on work of another repository, and never asks who carries messages between sessions
     sites:
-      - data/metalbrain/shared/request-analysis.md:12
+      - src/instructions/builtins/definitions/documents/requestAnalysis.md:12
       - src/tools/planning/agents/definitions/skills/walking/crossRepository.md
     why: The rule has a main session hand such work over as a resume prompt; a walk dispatches it itself
     want:
@@ -283,7 +283,7 @@ entries:
   - id: BL-532286
     title: engrenage Environment section sends agents to help for forms their context gives
     sites:
-      - data/metalbrain/sections/shell.md
+      - src/instructions/builtins/definitions/sections/shell.md
     why: Its clause "taking a command arguments from --help, never from memory" competes with Shell, Known, which owns the rule since 2026-12-29 (#62)
     want: engrenage data/metalbrain/sections/environment.md drops that clause
     created: 2026-12-29T17:23:06Z

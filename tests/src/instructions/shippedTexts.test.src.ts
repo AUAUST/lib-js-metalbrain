@@ -11,7 +11,11 @@ import {
   isInstruction,
   type InstructionContribution,
 } from "#instructions";
-import { builtInInstructions } from "#instructions/builtins";
+import {
+  getBuiltInOrigin,
+  listBuiltInDocuments,
+  listBuiltInInstructions,
+} from "#instructions/builtins";
 import { tableCellWords } from "#instructions/constants";
 import { listDefinedTexts, listOverruns } from "#instructions/form";
 import { getTextFile } from "#instructions/operations/getTextFile.ts";
@@ -29,7 +33,7 @@ const hostName = /engrenage|batiment|auaust(?!\/metalbrain\/)/iu;
 
 async function readTexts() {
   const files = [
-    ...globSync("data/metalbrain/**/*.md", { cwd: root }),
+    ...globSync("data/metalbrain/templates/*.md", { cwd: root }),
     ...listDefinitionTexts(),
   ];
 
@@ -86,31 +90,42 @@ test("no title or description metalbrain states exceeds its cap", async () => {
 
   expect(contributed).not.toHaveLength(0);
 
-  const overruns = [...builtInInstructions, ...contributed].flatMap((entry) => {
-    return isInstruction(entry) ? listOverruns(entry) : [];
-  });
+  const overruns = [...listBuiltInInstructions(), ...contributed].flatMap(
+    (entry) => {
+      return isInstruction(entry) ? listOverruns(entry) : [];
+    },
+  );
 
   expect(overruns).toEqual([]);
 });
 
 test("every text beside a definition is one its contributor's definitions use", async () => {
-  const contributors = createOwnContributors(await readTextPackage(), {
+  const textPackage = await readTextPackage();
+
+  const contributed = createOwnContributors(textPackage, {
     planning: true,
+  }).flatMap(({ texts, contributes }) => {
+    const contribution = contributes?.["agents.instructions"];
+
+    if (texts === undefined || contribution === undefined) {
+      return [];
+    }
+
+    const entries = "entries" in contribution
+      ? contribution.entries
+      : contribution;
+
+    return { texts, entries: entries as readonly InstructionContribution[] };
   });
 
+  const builtIn = {
+    texts: getBuiltInOrigin(textPackage.root),
+    entries: [...listBuiltInInstructions(), ...listBuiltInDocuments()],
+  };
+
   const used = await Promise.all(
-    contributors.flatMap(({ texts, package: owner, contributes }) => {
-      const contribution = contributes?.["agents.instructions"];
-
-      if (texts === undefined || contribution === undefined) {
-        return [];
-      }
-
-      const entries = "entries" in contribution
-        ? contribution.entries
-        : contribution;
-
-      return (entries as readonly InstructionContribution[])
+    [builtIn, ...contributed].flatMap(({ texts, entries }) => {
+      return entries
         .flatMap((entry) => {
           if (entry.kind === "fact") {
             return [];
@@ -120,7 +135,7 @@ test("every text beside a definition is one its contributor's definitions use", 
             entry.kind === "document" ? entry : entry.body,
           );
         })
-        .map((text) => getTextFile([texts], text, owner?.name ?? ""));
+        .map((text) => getTextFile([texts], text, textPackage.name));
     }),
   );
 

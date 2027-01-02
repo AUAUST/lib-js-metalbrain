@@ -16,7 +16,7 @@ const agent = "a1";
 test("the dispatched agents' instructions state the rules the warnings give", () => {
   const instructions = readFileSync(
     new URL(
-      "../../../../data/metalbrain/shared/dispatched.md",
+      "../../../../src/instructions/builtins/definitions/documents/dispatched.md",
       import.meta.url,
     ),
     "utf-8",

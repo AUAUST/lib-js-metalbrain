@@ -3,7 +3,10 @@ import { readFile } from "node:fs/promises";
 import { filterMap } from "@auaust/toolkit/array";
 import type { Registry } from "@auaust/nexus/extensions";
 
-import { builtInInstructions } from "#instructions/builtins";
+import {
+  getBuiltInOrigin,
+  listBuiltInInstructions,
+} from "#instructions/builtins";
 import { metalbrainPackage } from "#instructions/constants";
 import { findFact, type DefinitionHost } from "#instructions/form";
 import { getTextFile } from "#instructions/operations/getTextFile.ts";
@@ -44,14 +47,14 @@ export function createDefinitionHost(
     return isInstruction(entry) ? { ...entry, formerNames } : [];
   });
 
-  const instructions = [...builtInInstructions, ...contributed];
+  const instructions = [...listBuiltInInstructions(), ...contributed];
 
   const agents = new Set(
     instructions.filter(({ kind }) => kind === "agent").map(({ name }) => name),
   );
 
   const folders = [
-    { owner: metalbrainPackage, origin: ownRoot },
+    { owner: metalbrainPackage, origin: getBuiltInOrigin(ownRoot) },
     ...extensions.map((extension) => {
       return {
         owner: getPackageName(extension),

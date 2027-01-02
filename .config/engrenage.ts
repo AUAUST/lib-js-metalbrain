@@ -142,10 +142,6 @@ export default defineConfig({
   data: {
     exports: {
       "./templates/*.md": "data/metalbrain/templates/*.md",
-      "./rules/*.md": "data/metalbrain/rules/*.md",
-      "./sections/*.md": "data/metalbrain/sections/*.md",
-      "./skills/*.md": "data/metalbrain/skills/*.md",
-      "./shared/*.md": "data/metalbrain/shared/*.md",
       "./package.json": "package.json",
     },
   },

@@ -8,7 +8,7 @@ entries:
   - id: BL-5c5288
     title: The compaction note rests on Claude Code behavior no check watches
     sites:
-      - data/metalbrain/shared/handoffs.md
+      - src/instructions/builtins/definitions/documents/handoffs.md
     done: a check, or a recorded test per Claude Code minor, shows the last reply and the skill survive
     facts:
       - Claude Code 2.1.341 to 2.1.358 re-attached the loaded skill in 81 of 81 compactions; 2.1.326 to 2.1.337 missed 19 of 86 (transcripts, 2026-12-29).

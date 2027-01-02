@@ -28,15 +28,7 @@ const modules = [
 
 test("the package exports only the entries answering a stated need", () => {
   expect(keys(manifest.exports).toSorted()).toEqual(
-    [
-      ...modules,
-      "./package.json",
-      "./rules/*.md",
-      "./sections/*.md",
-      "./shared/*.md",
-      "./skills/*.md",
-      "./templates/*.md",
-    ].toSorted(),
+    [...modules, "./package.json", "./templates/*.md"].toSorted(),
   );
 });
 

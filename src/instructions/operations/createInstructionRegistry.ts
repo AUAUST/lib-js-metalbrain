@@ -8,7 +8,10 @@ import {
   values,
 } from "@auaust/toolkit/object";
 
-import { builtInInstructions } from "#instructions/builtins";
+import {
+  getBuiltInOrigin,
+  listBuiltInInstructions,
+} from "#instructions/builtins";
 import {
   instructionDirectories,
   metalbrainPackage,
@@ -189,6 +192,8 @@ export async function createInstructionRegistry({
 
   const documents = listKnownDocuments(published, root);
 
+  const builtInOrigin = getBuiltInOrigin(root);
+
   const {
     contributions,
     partial,
@@ -199,11 +204,11 @@ export async function createInstructionRegistry({
   });
 
   const declared: readonly DeclaredInstruction[] = [
-    ...builtInInstructions.map((instruction) => {
+    ...listBuiltInInstructions().map((instruction) => {
       return {
         entry: createDefinedEntry(instruction),
         definition: instruction,
-        origin: root,
+        origin: builtInOrigin,
         package: metalbrainPackage,
         contributed: false,
         applied: true,

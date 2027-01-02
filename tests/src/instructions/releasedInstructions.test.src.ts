@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 
 import {
-  builtInDocuments,
-  builtInInstructions,
+  listBuiltInDocuments,
+  listBuiltInInstructions,
   removedInstructions,
 } from "#instructions/builtins";
 import { readInstructionNames } from "#tests/helpers/readInstructionNames.ts";
@@ -23,11 +23,11 @@ interface NamedInstruction {
 }
 
 const instructions: readonly NamedInstruction[] = [
-  ...builtInInstructions,
+  ...listBuiltInInstructions(),
   ...listRecordInstructions(),
   ...listGitInstructions(),
   ...listPlanningInstructions(),
-  ...builtInDocuments,
+  ...listBuiltInDocuments(),
 ];
 
 function listNames(entries: readonly NamedInstruction[]): readonly string[] {

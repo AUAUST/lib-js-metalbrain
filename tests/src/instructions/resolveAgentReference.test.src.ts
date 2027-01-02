@@ -39,10 +39,10 @@ describe("resolveAgentReference", () => {
 
     expect(
       await resolve(
-        "@auaust/metalbrain/sections/precedence.md",
+        "@auaust/metalbrain/templates/AGENTS.md",
         import.meta.filename,
       ),
-    ).toMatch(/\/data\/metalbrain\/sections\/precedence\.md$/);
+    ).toMatch(/\/data\/metalbrain\/templates\/AGENTS\.md$/);
   });
 
   test("resolves package fragments exported only under the import condition", async () => {

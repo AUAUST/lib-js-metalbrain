@@ -186,7 +186,7 @@ entries:
       - src/tools/planning/agents/operations/checkAgentDispatch.ts
       - src/tools/planning/contract/utils/checkIssueReadiness.ts
       - src/tools/planning/contract/utils/listFollowers.ts
-      - data/metalbrain/skills/implement.md
+      - src/instructions/builtins/definitions/skills/implement.md
     why: walk check lists such issues as followers to brief together, and a stopped remainder is to be briefed with the next issue
     want: An open blocker briefed earlier in the same brief refuses neither the dispatch nor the worker
     facts:
@@ -216,7 +216,7 @@ entries:
   - id: BL-47e6cb
     title: The instruction-writing model facts lack the 5.6 models
     sites:
-      - data/metalbrain/skills/instruction-writing/model-facts.md
+      - src/instructions/builtins/definitions/skills/instructionWriting/modelFacts.md
     want: Prompting guidance covers Opus 5.6 and Sonnet 5.6.
     facts:
       - Opus 5.6 is the default Opus on most plans since Claude Code 2.1.354, at $4/$20 per Mtok (Claude Code changelog).
@@ -234,7 +234,7 @@ entries:
   - id: BL-9fcc03
     title: No reminder to quote the user exactly when writing a user-decision credit
     sites:
-      - data/metalbrain/sections/precedence.md
+      - src/instructions/builtins/definitions/sections/precedence.md
     want: A hook reminds an agent writing text resembling a user-decision credit that its quote must be the exact words
     created: 2026-12-20T20:56:56Z
   - id: BL-2f3232

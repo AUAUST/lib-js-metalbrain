@@ -510,7 +510,7 @@ test("records a run without the thoroughness state it cannot read, naming its fi
   ]);
 });
 
-test("a stop records the same issue whichever form its brief used", async () => {
+test("a stop records the same issue whichever form its brief used, and the entries of any log", async () => {
   const forms = ["12", "#12", "tool.12", "acme/tool#12", "gone.12"];
 
   const project = createTemporaryProject({
@@ -520,7 +520,9 @@ test("a stop records the same issue whichever form its brief used", async () => 
       forms.map((form, index) => {
         const brief = {
           type: "user",
-          message: { content: `Issue: ${form}` },
+          message: {
+            content: `Issue: ${form}\nBacklog: UFO-00be01\nBacklog: the sail`,
+          },
         };
 
         return [`agent-${index}.jsonl`, `${JSON.stringify(brief)}\n`];
@@ -566,6 +568,10 @@ test("a stop records the same issue whichever form its brief used", async () => 
     a3: ["acme/tool#12"],
     a4: undefined,
   });
+
+  expect(runs.map(({ backlog }) => backlog)).toEqual(
+    forms.map(() => ["UFO-00be01"]),
+  );
 });
 
 test("aggregates runs of several sessions by role, model and day", async () => {
@@ -618,7 +624,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
 });
 
 test("attributes a run to its brief lines and hand-back outcome", async () => {
-  const brief = "Issue: AUAUST/lib-js-engrenage#809\nIssue: AUAUST/lib-js-toolkit#12\nBacklog: BL-3fa9c1\nBacklog: agents.24\nBacklog: FR-00be01\nBacklog: BL-00be01\nThoroughness: standard\n\nconsultant for plan #800; Backlog: BL-aaaaaa is quoted.";
+  const brief = "Issue: AUAUST/lib-js-engrenage#809\nIssue: AUAUST/lib-js-toolkit#12\nBacklog: BL-3fa9c1\nBacklog: agents.24\nBacklog: UFO-00be01\nBacklog: BL-00be01\nThoroughness: standard\n\nconsultant for plan #800; Backlog: BL-aaaaaa is quoted.";
 
   const handback = renderTranscript([
     {
@@ -655,7 +661,7 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
     summarizeAgentTask({ agent: "agent" }, read, briefReaders),
   ).resolves.toEqual({
     issues: ["AUAUST/lib-js-engrenage#809", "AUAUST/lib-js-toolkit#12"],
-    backlog: ["BL-3fa9c1", "BL-00be01"],
+    backlog: ["BL-3fa9c1", "UFO-00be01", "BL-00be01"],
     outcome: "thoroughness",
   });
 

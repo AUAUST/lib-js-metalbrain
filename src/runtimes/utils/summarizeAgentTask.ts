@@ -4,7 +4,7 @@ import { renderReference } from "#foundation/references";
 import { mainAgent } from "#hooks/constants";
 import { reportMarkers } from "#runtimes/constants";
 import { readBriefLines } from "#runtimes/utils/readBriefLines.ts";
-import type { BacklogEntryCheck, IssueParser } from "#runtimes/ports";
+import type { IssueParser, WorkEntryCheck } from "#runtimes/ports";
 import type {
   AgentOutcome,
   AgentRun,
@@ -36,8 +36,8 @@ export async function summarizeAgentTask(
   { brief = "", report }: Pick<AgentTranscript, "brief" | "report">,
   {
     parseIssue,
-    isBacklogEntry,
-  }: { parseIssue: IssueParser; isBacklogEntry: BacklogEntryCheck },
+    isWorkEntry,
+  }: { parseIssue: IssueParser; isWorkEntry: WorkEntryCheck },
 ): Promise<AgentTask> {
   const locations = await Promise.all(
     readBriefLines(brief, "Issue").map(parseIssue),
@@ -50,7 +50,7 @@ export async function summarizeAgentTask(
   const draft = readBriefLines(brief, "Draft").find((value) => value !== "");
 
   const entries = readBriefLines(brief, "Backlog").filter((entry) => {
-    return isBacklogEntry(entry);
+    return isWorkEntry(entry);
   });
 
   return {

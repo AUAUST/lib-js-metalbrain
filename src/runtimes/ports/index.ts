@@ -3,7 +3,6 @@
 export type * from "#runtimes/ports/AgentCommitLister.ts";
 export type * from "#runtimes/ports/AgentDispatcher.ts";
 export type * from "#runtimes/ports/AgentRuntime.ts";
-export type * from "#runtimes/ports/BacklogEntryCheck.ts";
 export type * from "#runtimes/ports/BinaryTrap.ts";
 export type * from "#runtimes/ports/BinaryTrapFinder.ts";
 export type * from "#runtimes/ports/HostCheck.ts";
@@ -12,3 +11,4 @@ export type * from "#runtimes/ports/IssueParser.ts";
 export type * from "#runtimes/ports/RuntimeFiles.ts";
 export type * from "#runtimes/ports/RuntimeFrontmatter.ts";
 export type * from "#runtimes/ports/RuntimeSettingsCheck.ts";
+export type * from "#runtimes/ports/WorkEntryCheck.ts";

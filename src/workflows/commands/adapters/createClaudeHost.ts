@@ -45,10 +45,10 @@ export function createClaudeHost(
         return source.loadGithub();
       });
     },
-    async loadBacklogEntryCheck() {
-      const { isBacklogEntryId } = await import("#tools/records/backlog");
+    async loadWorkEntryCheck() {
+      const { isRecordId } = await import("#tools/records/store");
 
-      return isBacklogEntryId;
+      return isRecordId;
     },
     async loadProject(directory) {
       const provider = await loadProvider();

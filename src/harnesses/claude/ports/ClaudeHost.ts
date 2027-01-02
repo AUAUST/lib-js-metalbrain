@@ -1,7 +1,7 @@
 import type { ReferenceContext } from "#foundation/references";
 import type { ClaudeProject } from "#harnesses/claude/ports/ClaudeProject.ts";
 import type { AnyHookAnswer } from "#hooks";
-import type { BacklogEntryCheck } from "#runtimes";
+import type { WorkEntryCheck } from "#runtimes";
 import type { Directory, File } from "#types";
 
 /**
@@ -39,9 +39,9 @@ export interface ClaudeHost {
    */
   loadReferences(root: Directory): Promise<ReferenceContext>;
   /**
-   * What tells the backlog entries a brief names.
+   * What tells the log entries a brief names as work.
    */
-  loadBacklogEntryCheck(): Promise<BacklogEntryCheck>;
+  loadWorkEntryCheck(): Promise<WorkEntryCheck>;
   /**
    * The project a hook runs in, from any `directory` it holds.
    */

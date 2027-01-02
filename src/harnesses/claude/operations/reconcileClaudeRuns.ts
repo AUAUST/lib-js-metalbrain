@@ -7,8 +7,8 @@ import {
   formatSkippedFiles,
   readRunningAgents,
   resolveAgentRunFile,
-  type BacklogEntryCheck,
   type IssueParser,
+  type WorkEntryCheck,
 } from "#runtimes";
 import type { Directory, File } from "#types";
 
@@ -23,11 +23,11 @@ export async function reconcileClaudeRuns(
   sessions: readonly string[],
   {
     parseIssue,
-    isBacklogEntry,
+    isWorkEntry,
     warn,
   }: {
     parseIssue: IssueParser;
-    isBacklogEntry: BacklogEntryCheck;
+    isWorkEntry: WorkEntryCheck;
     warn?: ((message: string) => void) | undefined;
   },
 ): Promise<void> {
@@ -58,7 +58,7 @@ export async function reconcileClaudeRuns(
         transcript,
         {
           parseIssue,
-          isBacklogEntry,
+          isWorkEntry,
           warn,
           stopped: false,
         },

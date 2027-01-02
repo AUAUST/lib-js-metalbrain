@@ -14,8 +14,8 @@ import {
   writeAgentRun,
   type AgentRun,
   type AgentRunThoroughness,
-  type BacklogEntryCheck,
   type IssueParser,
+  type WorkEntryCheck,
 } from "#runtimes";
 import type { Directory, File } from "#types";
 
@@ -74,12 +74,12 @@ export async function recordClaudeRun(
   transcript: File,
   {
     parseIssue,
-    isBacklogEntry,
+    isWorkEntry,
     warn,
     ...options
   }: {
     parseIssue: IssueParser;
-    isBacklogEntry: BacklogEntryCheck;
+    isWorkEntry: WorkEntryCheck;
     warn?: ((message: string) => void) | undefined;
     stopped?: boolean;
   },
@@ -114,7 +114,7 @@ export async function recordClaudeRun(
           ...summarizeAgentCalls(read),
           ...(await summarizeAgentTask(run, read, {
             parseIssue: parseKnownIssue,
-            isBacklogEntry,
+            isWorkEntry,
           })),
           ...(await readRunThoroughness(directory, run, warn)),
         },

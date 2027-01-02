@@ -1,5 +1,5 @@
 import { createIssueParser } from "#runtimes";
-import { isBacklogEntryId } from "#tools/records/backlog";
+import { isRecordId } from "#tools/records/store";
 
 /**
  * The readers of a brief's `Issue:` lines in `acme/project`, which registers no
@@ -10,5 +10,5 @@ export const briefReaders = {
     repository: () => Promise.resolve("acme/project"),
     registry: () => Promise.resolve(new Map()),
   }),
-  isBacklogEntry: isBacklogEntryId,
+  isWorkEntry: isRecordId,
 };

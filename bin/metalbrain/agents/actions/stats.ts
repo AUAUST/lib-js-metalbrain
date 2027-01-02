@@ -14,7 +14,7 @@ import {
   type AgentRun,
 } from "#runtimes";
 import { resolveMainWorktree } from "#tools/git/worktrees";
-import { isBacklogEntryId } from "#tools/records/backlog";
+import { isRecordId } from "#tools/records/store";
 import type { CommandHost } from "#workflows/commands";
 
 function selectSince(
@@ -80,7 +80,7 @@ export default async function (
 
   await reconcileClaudeRuns(directory, await listAgentSessions(directory), {
     parseIssue: createIssueParser(await project.loadReferences()),
-    isBacklogEntry: isBacklogEntryId,
+    isWorkEntry: isRecordId,
     warn(message) {
       reporter.warn(message);
     },

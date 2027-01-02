@@ -50,7 +50,7 @@ function createHost(
         ? declared[name]
         : undefined;
     },
-    readFact(fact) {
+    async readFact(fact) {
       return readMetalbrainFact(fact, {
         profile: {
           owners,

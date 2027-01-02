@@ -36,6 +36,7 @@ export function createDocumentHost(
     filesystem,
     listInstalled,
     logs,
+    listHelpers,
     renderAgentLimits,
   }: {
     readonly profile: MetalbrainProfile;
@@ -49,6 +50,11 @@ export function createDocumentHost(
      * A line on each log the project or a package it lists declares.
      */
     readonly logs: readonly string[];
+    /**
+     * The packages every machine installs that state when they help, called only
+     * for a text asking for them.
+     */
+    listHelpers(): Promise<readonly string[]>;
     renderAgentLimits(agents: readonly AgentEntry[]): string;
   },
   {
@@ -131,11 +137,15 @@ export function createDocumentHost(
     },
     locate,
     findFact: (fact) => findFact(fact, profile.facts),
-    readFact(fact) {
+    async readFact(fact) {
+      const isListed = (
+        fact.package === metalbrainPackage && fact.name === "guides"
+      );
+
       return readFact(fact, {
         profile,
         agents,
-        guides,
+        guides: isListed ? [...guides, ...(await listHelpers())] : guides,
         logs,
         renderAgentLimits,
       });

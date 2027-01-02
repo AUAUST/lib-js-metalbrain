@@ -706,3 +706,8 @@ entries:
     tried: Packing the package in the sandbox to count the texts it ships
     stopped: prepare runs lefthook install, refused on .git/hooks; packed with --config.ignore-scripts=true
     created: 2027-01-02T14:28:32Z
+  - id: FR-1b7658
+    subject: engrenage sync fails before writing a barrel another module already imports from
+    tried: sync after adding an operation imported through its domain index
+    stopped: metalbrain is its own host, so the missing export stopped the sync that adds it; added the barrel line by hand
+    created: 2027-01-02T14:49:48Z

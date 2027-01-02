@@ -1,7 +1,7 @@
 ## Implementation
 
 {{#guides}}
-- **Before designing a change.** `pnpm metalbrain guide` lists the project's guides, advice on its recurring kinds of work, each with when it helps; `pnpm metalbrain guide <name>` prints one.
+- **Before designing or building.** `pnpm metalbrain guide` lists guides on recurring work and what installed packages provide, each with when it helps; `pnpm metalbrain guide <name>` prints a guide.
 {{/guides}}
 - **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context, any other agent only where your skill, these instructions or the user asks.
 - Write only these comments, simplifying code that needs any other, or docs, to be understood: tool directives, within their rules; `@debt` markers, on what stays unclear included; `@provisional` and `@experimental` doc tags where the project declares them; JSDoc the lint asks for; comments the user requests.

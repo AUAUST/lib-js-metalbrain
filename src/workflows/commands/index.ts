@@ -32,6 +32,7 @@ export { isProjectFile } from "#workflows/commands/operations/isProjectFile.ts";
 export { listFeatures } from "#workflows/commands/operations/listFeatures.ts";
 export { listGeneratedRules } from "#workflows/commands/operations/listGeneratedRules.ts";
 export { listGuides } from "#workflows/commands/operations/listGuides.ts";
+export { listHelpers } from "#workflows/commands/operations/listHelpers.ts";
 export { listRuleOwners } from "#workflows/commands/operations/listRuleOwners.ts";
 export { listUnresolvedFindings } from "#workflows/commands/operations/listUnresolvedFindings.ts";
 export { loadFragmentRenderer } from "#workflows/commands/operations/loadFragmentRenderer.ts";

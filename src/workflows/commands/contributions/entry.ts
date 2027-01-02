@@ -1,1 +1,4 @@
-export { findContributionViolations } from "#workflows/commands/contributions";
+export {
+  findContributionViolations,
+  findHelpViolations,
+} from "#workflows/commands/contributions";

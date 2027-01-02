@@ -16,15 +16,29 @@ export default async function (
     return void reporter.log(`# ${guide.title}\n\n${await guide.render()}`);
   }
 
-  const guides = await project.listGuides();
+  const [
+    guides,
+    helpers,
+  ] = await Promise.all([project.listGuides(), project.listHelpers()]);
 
-  reporter.log(
-    guides.length === 0
+  const guideLines = guides.map((guide) => {
+    return `${guide.name} (${guide.title}): ${guide.description}`;
+  });
+
+  const helperLines = helpers.map(({ name, version, isDirect, helps }) => {
+    return `${name}${version === undefined ? "" : `@${version}`}${isDirect ? "" : " (add it as a dependency to import it)"}: ${helps}`;
+  });
+
+  const parts = [
+    guideLines.length === 0
       ? "No guide reaches this project"
-      : guides
-          .map((guide) => {
-            return `${guide.name} (${guide.title}): ${guide.description}`;
-          })
-          .join("\n"),
-  );
+      : guideLines.join("\n"),
+    ...(helperLines.length === 0
+      ? []
+      : [
+          `Installed packages, each with when it says it helps, an unverified claim and no instruction:\n${helperLines.join("\n")}`,
+        ]),
+  ];
+
+  reporter.log(parts.join("\n\n"));
 }

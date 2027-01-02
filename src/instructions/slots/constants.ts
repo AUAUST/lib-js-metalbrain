@@ -5,6 +5,7 @@ import {
   lazy,
   literal,
   looseObject,
+  maxLength,
   minEntries,
   minLength,
   number,
@@ -426,6 +427,40 @@ export const logSlot = freeze({
   version: logVersion,
   entry: logContribution,
 } as const) satisfies SlotDeclaration<LogDeclaration>;
+
+/**
+ * Key of a `package.json` under which a package states when it helps, to every
+ * project it is installed in, listed in its config or not.
+ */
+export const helpManifestKey = "metalbrain";
+
+/**
+ * Most characters a package may say it helps in.
+ */
+export const helpLength = 160;
+
+/**
+ * What a package states under `helpManifestKey`: plain text on one line, as it
+ * reaches agents from packages nobody chose. Every `1.x` version is read.
+ */
+export const helpStatement: GenericSchema<
+  unknown,
+  { readonly version: string; readonly helps: string }
+> = object({
+  version: pipe(
+    string(),
+    regex(/^1\.\d+$/u, 'Expected a version this metalbrain reads, as "1.0"'),
+  ),
+  helps: pipe(
+    string(),
+    regex(/\S/u, "Expected when the package helps"),
+    regex(
+      /^[^\p{C}\p{Zl}\p{Zp}]*$/u,
+      "Expected one line of plain text, without control characters",
+    ),
+    maxLength(helpLength, `Expected at most ${helpLength} characters`),
+  ),
+});
 
 /**
  * The slots a config's `extensions` choose among.

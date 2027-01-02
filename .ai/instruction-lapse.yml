@@ -171,3 +171,8 @@ entries:
     happened: A reviewer opened several read commands with cd into a source directory
     expected: Paths from the repository root, or cd within a subshell
     created: 2027-01-02T14:28:36Z
+  - id: IL-c0d137
+    subject: approved design detail dropped while shortening an issue
+    happened: a decision trimmed to its word cap lost the installed version the user had approved showing; the worker built the listing without it
+    expected: an approved point kept, or split into its own decision, when a cap forces a trim
+    created: 2027-01-02T14:52:33Z

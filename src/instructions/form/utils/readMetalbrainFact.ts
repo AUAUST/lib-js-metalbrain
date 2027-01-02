@@ -43,7 +43,8 @@ export function readMetalbrainFact(
       readonly active: boolean;
     }[];
     /**
-     * The name of each guide reaching the project.
+     * The name of each guide reaching the project and each installed package
+     * stating when it helps.
      */
     readonly guides: readonly string[];
     /**

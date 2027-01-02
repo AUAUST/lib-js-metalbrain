@@ -32,7 +32,7 @@ export interface DocumentHost {
    *
    * @throws {Error} One of its arguments is unknown.
    */
-  readFact(fact: FactPart): FactValue | undefined;
+  readFact(fact: FactPart): Promise<FactValue | undefined>;
   /**
    * Whether the extension is active, one of a package contributing nothing being
    * inactive; none when its package contributes without declaring it.

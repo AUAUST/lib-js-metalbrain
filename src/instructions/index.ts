@@ -8,6 +8,8 @@ export {
 } from "#instructions/form";
 export {
   contributionSlots,
+  helpManifestKey,
+  helpStatement,
   instructionSlot,
   instructionVersion,
   logSlot,

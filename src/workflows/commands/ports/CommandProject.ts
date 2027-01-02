@@ -19,6 +19,7 @@ import type { Directory } from "#types";
 import type {
   AgentFileFailure,
   Guide,
+  Helper,
   InstructionInputs,
   SourceOption,
 } from "#workflows/commands/types";
@@ -124,6 +125,11 @@ export interface CommandProject extends BriefHost {
    * @throws {Error} None has that name, naming those that exist.
    */
   findGuide(name: string): Promise<Guide>;
+  /**
+   * The installed packages stating when they help, those the project depends on
+   * directly first, then by name.
+   */
+  listHelpers(): Promise<readonly Helper[]>;
   /**
    * What each preferred runtime stating its loads loads, by its name.
    */

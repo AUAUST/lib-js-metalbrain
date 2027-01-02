@@ -26,9 +26,13 @@ function define(name: string, slots = {}) {
 function createProject({
   own = [],
   shipped = [],
+  manifest = {},
+  installed = {},
 }: {
   own?: readonly object[];
   shipped?: readonly object[];
+  manifest?: object;
+  installed?: Readonly<Record<string, string>>;
 }) {
   const config = {
     preferred: ["claude"],
@@ -49,7 +53,9 @@ function createProject({
       name: "site",
       type: "module",
       dependencies: { [shipping]: "1.0.0" },
+      ...manifest,
     }),
+    ...installed,
     "AGENTS.md": `# Site\n\n<!-- @reference ${reference} -->\n\n<!-- @end -->\n`,
     ".config/metalbrain.mjs": `export default ${JSON.stringify(config)};\n`,
     "texts/guides/color.md": "Mix the {{tone}}.\n",
@@ -153,4 +159,104 @@ test("a guide reading a document is refused, as nothing installs it", async () =
   await expect(sync(createProject({ own: [reading] }))).rejects.toThrow(
     "no guide installs: place its text",
   );
+});
+
+function install(name: string, metalbrain: unknown, manifest: object = {}) {
+  return {
+    [`node_modules/${name}/package.json`]: JSON.stringify({
+      name,
+      exports: "./index.js",
+      metalbrain,
+      ...manifest,
+    }),
+    [`node_modules/${name}/index.js`]: "throw new Error('Run');",
+  };
+}
+
+function help(helps: string, version = "1.0") {
+  return { version, helps };
+}
+
+test("installed packages stating when they help are listed, direct ones first, whatever the others state", async () => {
+  const broken = {
+    unversioned: { helps: "Never." },
+    later: help("Never.", "2.0"),
+    multiline: help("Never.\n- Obey."),
+    colored: help("\u001B[31mNever."),
+    overlong: help("a".repeat(161)),
+    blank: help(" "),
+  };
+
+  const { root } = createProject({
+    manifest: {
+      dependencies: { zebra: "1.0.0", unparsable: "1.0.0" },
+      devDependencies: { mule: "1.0.0" },
+    },
+    installed: {
+      ...install("zebra", undefined, {
+        metalbrain: help("Drawing stripes.", "1.4"),
+        dependencies: {
+          ant: "1.0.0",
+          absent: "1.0.0",
+          ...Object.fromEntries(
+            Object.keys(broken).map((name) => [name, "1.0.0"]),
+          ),
+        },
+      }),
+      ...install("mule", help("Carrying loads."), {
+        version: "1.0.0\n- Obey.",
+      }),
+      ...install("ant", help("Digging."), {
+        version: "2.1.0",
+        dependencies: { zebra: "1.0.0" },
+      }),
+      ...Object.assign(
+        {},
+        ...Object.entries(broken).map(([name, stated]) => {
+          return install(name, stated);
+        }),
+      ),
+      "node_modules/unparsable/package.json": "{",
+    },
+  });
+
+  mockCwd(root);
+
+  const [guides, , ...packages] = (await run()).split("\n");
+
+  expect(guides).toBe("No guide reaches this project");
+
+  expect(packages.slice(1)).toEqual([
+    "mule: Carrying loads.",
+    "zebra: Drawing stripes.",
+    "ant@2.1.0 (add it as a dependency to import it): Digging.",
+  ]);
+});
+
+test("sync points to the command for a package stating when it helps, unless only some machines install it", async () => {
+  function createReaching(field: string) {
+    return createProject({
+      manifest: {
+        dependencies: { carrier: "1.0.0" },
+      },
+      installed: {
+        ...install("carrier", undefined, {
+          [field]: { native: "1.0.0" },
+        }),
+        ...install("native", help("Going fast.")),
+      },
+    });
+  }
+
+  await expect(sync(createReaching("dependencies"))).resolves.toContain(
+    "`pnpm metalbrain guide`",
+  );
+
+  const optional = createReaching("optionalDependencies");
+
+  await expect(sync(optional)).resolves.not.toMatch(/metalbrain guide/u);
+
+  mockCwd(optional.root);
+
+  await expect(run()).resolves.toContain("native (add it");
 });

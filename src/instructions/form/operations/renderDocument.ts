@@ -120,7 +120,7 @@ export async function renderDocument(
       }
 
       case "fact": {
-        const value = readStatedFact(part, host);
+        const value = await readStatedFact(part, host);
 
         if (value === undefined) {
           throw new Error(
@@ -150,7 +150,7 @@ export async function renderDocument(
 
     switch (part.kind) {
       case "fact": {
-        return readStatedFact(part, host) !== undefined;
+        return (await readStatedFact(part, host)) !== undefined;
       }
       case "condition": {
         return testCondition(part.test, host);

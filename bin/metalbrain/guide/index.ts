@@ -9,7 +9,7 @@ import type { CommandHost } from "#workflows/commands";
 export function createGuide(host: CommandHost): CommandDeclaration {
   return command({
     name: "guide",
-    description: "List the guides, advice on recurring kinds of work, each with when it helps, or print the one named.",
+    description: "List the guides on recurring kinds of work and what installed packages help with, or print the guide named.",
     arguments: [
       argument({
         name: "name",

@@ -9,7 +9,7 @@ paths:
 src/  foundation < project < hooks < instructions < runtimes < * < workflows  [isolated]  The published package, within the Compass.  (global roles: types constants.ts *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json)
 ├─ foundation/  #foundation/…  Primitives without project knowledge.
 │  ├─ blocks  Mark blocks in a text and fill their content.
-│  ├─ data  Find files shipped with the package, and the packages a project has installed.
+│  ├─ data  Find files shipped with the package, and the packages a project has installed, through others or not.
 │  ├─ filesystem  Resolve and compare paths, match them against globs, and read and write single files.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
@@ -26,7 +26,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 ├─ instructions{builtins form* slots}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
 │  ├─ builtins  The built-in instruction entries: metalbrain's own sections, rules, skills and agents, and the documents it publishes by name to the definitions of every package.
 │  ├─ form*  The form instructions are defined in, with the types of what a package contributes: plain data filling the slots and regions of Markdown texts, rendered to the Markdown agents read, valued for its readings and checked against its texts.
-│  └─ slots  The extension slots packages fill with instructions, rule generators, the sites sandboxed commands may reach and logs: the version of each contract, the shape its entries are checked against, and where a listed package states them.
+│  └─ slots  The extension slots packages fill with instructions, rule generators, the sites sandboxed commands may reach and logs: the version of each contract, the shape its entries are checked against, and where a listed package states them; and the statement any installed package makes of when it helps.
 ├─ project/  #project/…  files < changes < workspace < profile < texts  The project agents work in, whatever tools it uses.
 │  ├─ changes  The changes to the project's files, held until they are written, and what became of each.
 │  ├─ files  The port through which metalbrain reads and writes the project's files.
@@ -60,7 +60,7 @@ src/  foundation < project < hooks < instructions < runtimes < * < workflows  [i
 │  └─ scratch  The scratch copies agents make: the record proving which session created each, what one holds that exists nowhere else, and the removal refusing any it cannot prove.
 └─ workflows/  #workflows/…  config < lint < commands < hosting  What joins the core, the harnesses and the tools for a project, and offers them to it, to metalbrain's commands and to the tools hosting metalbrain.
    ├─ commands{contributions*}  The host answering metalbrain's commands and hooks, from the source a config states a project through.
-   │  └─ contributions*  The check a package runs in its own tests on the instructions it contributes.
+   │  └─ contributions*  The checks a package runs in its own tests on the instructions it contributes and its statement of when it helps.
    ├─ config*  Metalbrain's own config file: its definer, its options with their defaults, and its loading, none read from the project's other files.
    ├─ hosting*  The versioned functions a tool runs metalbrain through on a project it hosts, declaring all it calls on what that tool hands in.
    └─ lint*  Metalbrain's ESLint plugin: the rules holding files to the formats metalbrain defines, the packs grouping them and their types.

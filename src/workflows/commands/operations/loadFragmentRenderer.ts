@@ -3,6 +3,7 @@ import { cache } from "@auaust/toolkit/function";
 import { createFragmentRenderer, listPlacedGlobs } from "#runtimes";
 import { recordKinds } from "#tools/records/kinds/constants";
 import { describeLog } from "#tools/records/logs";
+import { listHelpers } from "#workflows/commands/operations/listHelpers.ts";
 import { loadInstructionRegistry } from "#workflows/commands/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainProfile } from "#workflows/commands/operations/loadMetalbrainProfile.ts";
 import { loadOwnFillers } from "#workflows/commands/operations/loadOwnFillers.ts";
@@ -33,6 +34,13 @@ async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
     fillers,
     filesystem: source.filesystem,
     logs: kinds.slice(recordKinds.length).map(describeLog),
+    async listHelpers() {
+      const helpers = await listHelpers(source);
+
+      return helpers
+        .filter(({ isRequired }) => isRequired)
+        .map(({ name }) => name);
+    },
     instructionFiles: [...instructionFiles, ...listPlacedGlobs(runtimes)],
   });
 }

@@ -1,6 +1,9 @@
 import { expect, test } from "vitest";
 
-import { findContributionViolations } from "@auaust/metalbrain/instructions/check";
+import {
+  findContributionViolations,
+  findHelpViolations,
+} from "@auaust/metalbrain/instructions/check";
 import { entries, keys, record } from "@auaust/toolkit/object";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -232,5 +235,33 @@ test("a package's check refuses an overlong description by its kind", async () =
   ).resolves.toEqual([
     'rule "overlong": `description` holds 31 words, over 30; shorten it',
     'agent "wordy": `description` holds 101 words, over 100; shorten it',
+  ]);
+});
+
+test("a package's check refuses a statement of when it helps that projects would ignore", async () => {
+  function check(manifest: object) {
+    const { root } = createTemporaryProject({
+      "package.json": JSON.stringify({ name: own, ...manifest }),
+    });
+
+    return findHelpViolations({ root });
+  }
+
+  await expect(
+    check({
+      metalbrain: { version: "1.0", helps: "Building a command-line program." },
+    }),
+  ).resolves.toEqual([]);
+
+  await expect(
+    check({
+      metalbrain: { version: "1.0", helps: "a".repeat(161) },
+    }),
+  ).resolves.toEqual([
+    "package.json: `metalbrain.helps`: Expected at most 160 characters",
+  ]);
+
+  await expect(check({})).resolves.toEqual([
+    expect.stringMatching(/^package\.json: `metalbrain`: /u),
   ]);
 });

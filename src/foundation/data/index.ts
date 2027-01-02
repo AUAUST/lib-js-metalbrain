@@ -3,6 +3,7 @@
 export { findInstalledManifest } from "#foundation/data/operations/findInstalledManifest.ts";
 export { findInstalledPackage } from "#foundation/data/operations/findInstalledPackage.ts";
 export { listDataFiles } from "#foundation/data/operations/listDataFiles.ts";
+export { listInstalledDependencies } from "#foundation/data/operations/listInstalledDependencies.ts";
 // @end
 
 // @barrel types

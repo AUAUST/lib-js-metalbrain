@@ -68,6 +68,7 @@ export function createFragmentRenderer({
   filesystem,
   instructionFiles,
   logs,
+  listHelpers,
 }: {
   profile: MetalbrainProfile;
   instructions: InstructionRegistry;
@@ -82,6 +83,10 @@ export function createFragmentRenderer({
    * A line on each log the project or a package it lists declares.
    */
   logs: readonly string[];
+  /**
+   * The packages every machine installs that state when they help.
+   */
+  listHelpers(): Promise<readonly string[]>;
 }): FragmentRenderer {
   const fillers: BlockFillers = {
     ...contributed,
@@ -159,6 +164,7 @@ export function createFragmentRenderer({
           })
         ),
         logs,
+        listHelpers,
         renderAgentLimits,
       },
       skill,

@@ -15,6 +15,7 @@
     "#bin/metalbrain/logs",
     "#bin/metalbrain/planning",
     "#bin/metalbrain/planning/issue",
+    "#bin/metalbrain/planning/issue/part",
     "#bin/metalbrain/planning/walk",
     "#bin/metalbrain/scratch",
     "#foundation/*",

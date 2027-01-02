@@ -1,33 +1,5 @@
-import { assemble } from "@auaust/toolkit/array";
-
-import { splitSections } from "#foundation/markdown";
-import {
-  chainSeparator,
-  entrySections,
-} from "#tools/planning/contract/constants";
-import { listSectionEntries } from "#tools/planning/contract/utils/listSectionEntries.ts";
+import { listNumberedEntries } from "#tools/planning/contract/utils/listNumberedEntries.ts";
 import type { SectionEntry } from "#tools/planning/contract/types";
-
-function listNumbered(body: string) {
-  return new Map(
-    splitSections(body, 2).flatMap(({ name = "", source }) => {
-      return name in entrySections
-        ? listSectionEntries(name, source)
-            .filter((entry) => entry.number !== undefined)
-            .map((entry) => {
-              const group = entry.group === name ? undefined : entry.group;
-
-              const where = assemble(
-                [name],
-                group !== undefined && [group],
-              ).join(chainSeparator);
-
-              return [`${where} ${entry.number}`, { where, entry }] as const;
-            })
-        : [];
-    }),
-  );
-}
 
 function isLost(
   published: SectionEntry,
@@ -52,8 +24,8 @@ function isLost(
  * one no longer holds, without the note its removal leaves.
  */
 export function findLostEntries(published: string, next: string): string[] {
-  const before = listNumbered(published);
-  const after = listNumbered(next);
+  const before = listNumberedEntries(published);
+  const after = listNumberedEntries(next);
 
   const texts = new Set([...before.values()].map(({ entry }) => entry.text));
 

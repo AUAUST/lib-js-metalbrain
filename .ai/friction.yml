@@ -638,3 +638,8 @@ entries:
     tried: Redirected a commit and its gate output to a log file, to bound what it prints
     stopped: The hook refuses any redirection but 2>&1, which keeps the signing key away; committed plainly
     created: 2027-01-02T01:07:58Z
+  - id: FR-5e2d43
+    subject: engrenage sync
+    tried: sync after adding modules whose barrel exports other sources already import
+    stopped: sync loads the sources first, so a barrel lacking the export fails it; barrels filled by hand
+    created: 2027-01-02T01:34:33Z

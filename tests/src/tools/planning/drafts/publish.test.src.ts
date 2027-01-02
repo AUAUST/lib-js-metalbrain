@@ -729,6 +729,29 @@ async function claimTable(root: string, remote: string | undefined) {
   return publishIssues(await loadHost(root), citeAnything, ["13"]);
 }
 
+async function runIssue(root: string, ...argv: readonly string[]) {
+  mockCwd(root);
+
+  const reporter = createTestReporter();
+
+  await runProgram(program({ root: metalbrain }), {
+    output: reporter.output,
+    argv: ["node", "metalbrain", "planning", "issue", ...argv],
+  });
+
+  const code = process.exitCode;
+
+  process.exitCode = undefined;
+
+  const lines = reporter.messages.map(({ text }) => text);
+
+  if (code !== undefined && code !== 0) {
+    throw new Error(lines.join("\n"));
+  }
+
+  return lines.filter((line) => !line.startsWith("synced: "));
+}
+
 describe("claimIssues and publishIssues", () => {
   test("keeps the first draft of a claim, formatted, when the second fails", async () => {
     const root = createFormattedProject();
@@ -1545,18 +1568,16 @@ ${segmentDoneWhen}
     expect(findIssue(13).body).toContain("- Done more.");
   });
 
-  test("still reports a body conflict when GitHub changed another section", async () => {
+  test("publishes a section changed in the draft beside another GitHub changed", async () => {
     const root = createFormattedProject();
 
-    const { lines, passed } = await claimTable(root, "- remote");
+    const { passed } = await claimTable(root, "- remote");
 
-    expect(passed).toBe(false);
+    expect(passed).toBe(true);
 
-    expect(lines).toEqual([
-      expect.stringMatching(
-        /^13: `body` changed both in the draft and on GitHub since the claim/,
-      ),
-    ]);
+    expect(findIssue(13).body).toContain("- Done more.");
+
+    expect(findIssue(13).body).toContain("- remote");
   });
 
   test("claims an issue's files already formatted", async () => {
@@ -1571,6 +1592,209 @@ ${segmentDoneWhen}
 
       expect(await format(content, { parser: "markdown" })).toBe(content);
     }
+  });
+});
+
+describe("parts of a draft changed by command", () => {
+  const first = "First choice. Premise: a.";
+  const second = "Second choice. Premise: b.";
+
+  function run(root: string, ...argv: readonly string[]) {
+    return runIssue(root, "part", ...argv);
+  }
+
+  function publishDecisions(number: number) {
+    findIssue(number).body = taskBody.replace(
+      "## Done when",
+      () => `## Decisions\n\n1. ${first}\n2. ${second}\n\n## Done when`,
+    );
+  }
+
+  function editRemote(number: number, from: string, to: string) {
+    const issue = findIssue(number);
+
+    issue.body = issue.body.replace(from, () => to);
+  }
+
+  test("adds, replaces, removes, disproves and moves parts of claimed issues, sent by one write each at publish", async () => {
+    const root = createFormattedProject();
+
+    publishDecisions(13);
+
+    expect(
+      await run(root, "add", "13", "decision", "Third. Premise: c."),
+    ).toEqual(["13: claimed", "13: Decisions 3 added"]);
+
+    await run(root, "update", "13", "Decisions", "1", "Changed. Premise: a.");
+
+    await run(root, "add", "13", "Leads", "Seen at x. Bears on y.");
+
+    await run(root, "disprove", "13", "Leads", "1", "y never ran.");
+
+    await run(root, "add", "13", "Decisions", "Fourth. Premise: d.");
+
+    expect(await run(root, "remove", "13", "Decisions", "3")).toEqual([
+      expect.stringMatching(/^13: Decisions 3 removed without a note/),
+    ]);
+
+    expect(
+      await run(root, "move", "13", "Decisions", "2", "--to", "12"),
+    ).toEqual(["12: claimed", "13: Decisions 2 moved to Decisions 1 of #12"]);
+
+    requests = [];
+
+    await publishIssues(await loadHost(root), citeAnything, ["12", "13"]);
+
+    expect(findIssue(13).body).toContain(
+      "1. Changed. Premise: a.\n2. ~~Moved to Decisions 1 of #12~~\n3. Fourth. Premise: d.",
+    );
+
+    expect(findIssue(13).body).toContain(
+      "1. ~~Seen at x. Bears on y.~~ y never ran.",
+    );
+
+    expect(findIssue(12).body).toContain(`1. ${second}`);
+
+    expect(
+      listWrites().filter((request) => request.startsWith("PATCH")),
+    ).toEqual([
+      "PATCH /repos/AUAUST/app/issues/12",
+      "PATCH /repos/AUAUST/app/issues/13",
+    ]);
+  });
+
+  test("refuses a text over its cap before claiming, and a published part removed without a note", async () => {
+    const root = createFormattedProject();
+
+    publishDecisions(13);
+
+    await expect(
+      run(root, "add", "13", "Decisions", "word ".repeat(41)),
+    ).rejects.toThrow("runs 41 words, over 40");
+
+    expect(listIssueFiles(root, ["13.draft.md"])).toEqual([]);
+
+    await expect(run(root, "remove", "13", "Decisions", "1")).rejects.toThrow(
+      "say what became of it",
+    );
+
+    await expect(
+      run(
+        root,
+        "remove",
+        "13",
+        "Decisions",
+        "1",
+        "--dropped",
+        "word ".repeat(15),
+      ),
+    ).rejects.toThrow("over 15");
+
+    await expect(run(root, "add", "13", "Context", "x")).rejects.toThrow(
+      "holds no numbered parts",
+    );
+  });
+
+  test("merges different parts changed on both sides, renumbers a new one, and refuses the same part", async () => {
+    const root = createFormattedProject();
+
+    publishDecisions(13);
+
+    await run(root, "update", "13", "Decisions", "1", "Mine. Premise: a.");
+
+    await run(root, "add", "13", "Decisions", "Added here. Premise: c.");
+
+    editRemote(13, second, "Theirs. Premise: b.\n3. Added there. Premise: d.");
+
+    const {
+      lines,
+      passed,
+    } = await publishIssues(await loadHost(root), citeAnything, ["13"]);
+
+    expect(passed).toBe(true);
+
+    expect(lines).toContain(
+      "13: Decisions 3 is now 4, as GitHub gave 3 to another since the claim",
+    );
+
+    expect(findIssue(13).body).toContain(
+      "1. Mine. Premise: a.\n2. Theirs. Premise: b.\n3. Added there. Premise: d.\n4. Added here. Premise: c.",
+    );
+
+    await run(root, "update", "13", "Decisions", "1", "Again. Premise: a.");
+
+    await run(
+      root,
+      "add",
+      "13",
+      "Decisions",
+      "As Decisions 5 says. Premise: e.",
+    );
+
+    editRemote(13, "Mine.", "Remote.");
+
+    editRemote(13, "Premise: c.", "Premise: c.\n5. Taken. Premise: f.");
+
+    requests = [];
+
+    const refused = await publishIssues(await loadHost(root), citeAnything, [
+      "13",
+    ]);
+
+    expect(refused.lines).toEqual([
+      expect.stringMatching(/^13: \*\*Decisions\*\* 1 changed both/),
+      expect.stringMatching(/^13: cites Decisions 5 of 13.*cite 6$/),
+    ]);
+
+    expect(listWrites()).toEqual([]);
+  });
+
+  test("sets fields, blockers and state, and moves an issue to another parent through both parents' drafts", async () => {
+    const root = createFormattedProject();
+
+    await runIssue(
+      root,
+      "update",
+      "13",
+      "--fields",
+      "nature=Chore",
+      "--blocked-by",
+      "11",
+      "--state",
+      "not planned",
+    );
+
+    expect(read(root, "13.draft.md")).toMatch(
+      /Nature: Chore[\s\S]*blockedBy:\n {2}- "#11"\nstate: not planned/,
+    );
+
+    await expect(
+      runIssue(root, "update", "13", "--fields", "Nature=Odd"),
+    ).rejects.toThrow("is not an option of Nature");
+
+    expect(
+      await runIssue(
+        root,
+        "update",
+        "12",
+        "--parent",
+        "13",
+        "--why",
+        "fits it",
+      ),
+    ).toEqual([
+      "10: claimed",
+      "12: listed in 13",
+      "Publish 10 and 13 together",
+    ]);
+
+    expect(read(root, "10.draft.md")).not.toContain("#12");
+
+    expect(read(root, "10.draft.md")).toContain("resplit: fits it");
+
+    expect(read(root, "13.draft.md")).toContain('subIssues:\n  - "#12"');
+
+    expect(listIssueFiles(root, ["12.draft.md"])).toEqual([]);
   });
 });
 

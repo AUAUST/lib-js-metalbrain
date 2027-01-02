@@ -48,6 +48,7 @@
     "#bin/metalbrain/logs": "./bin/metalbrain/logs/index.ts",
     "#bin/metalbrain/planning": "./bin/metalbrain/planning/index.ts",
     "#bin/metalbrain/planning/issue": "./bin/metalbrain/planning/issue/index.ts",
+    "#bin/metalbrain/planning/issue/part": "./bin/metalbrain/planning/issue/part/index.ts",
     "#bin/metalbrain/planning/walk": "./bin/metalbrain/planning/walk/index.ts",
     "#bin/metalbrain/scratch": "./bin/metalbrain/scratch/index.ts",
     "#foundation/*": "./src/foundation/*",

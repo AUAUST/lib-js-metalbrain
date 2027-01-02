@@ -116,6 +116,7 @@ function toPublished(
     body: draft.body,
     remote: undefined,
     ancestors: [],
+    renumbered: [],
     meaning,
     contract,
     target: resolveManifestTarget(context.snapshot, repository),
@@ -360,14 +361,6 @@ async function writeDrafts(
     await updatePublishedIssue(publication, draft, body);
   }
 
-  for (const draft of drafts) {
-    await detachSubIssues(publication, draft, wrote);
-  }
-
-  for (const draft of drafts) {
-    await linkPublishedIssue(publication, draft, wrote);
-  }
-
   const date = new Date().toISOString().slice(0, 10);
 
   await writePlanningLogs(
@@ -386,6 +379,14 @@ async function writeDrafts(
     wrote,
   );
 
+  for (const draft of drafts) {
+    await detachSubIssues(publication, draft, wrote);
+  }
+
+  for (const draft of drafts) {
+    await linkPublishedIssue(publication, draft, wrote);
+  }
+
   const diffs: string[] = [];
 
   const summaries: string[] = [];
@@ -402,5 +403,11 @@ async function writeDrafts(
     summaries.push(summary);
   }
 
-  return { lines: [...diffs, ...summaries], passed: true };
+  const renumbered = drafts.flatMap(({ stem, renumbered: entries }) => {
+    return entries.map(({ where, from, to }) => {
+      return `${stem}: ${where} ${from} is now ${to}, as GitHub gave ${from} to another since the claim`;
+    });
+  });
+
+  return { lines: [...diffs, ...renumbered, ...summaries], passed: true };
 }

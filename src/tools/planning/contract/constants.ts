@@ -86,6 +86,8 @@ export const sectionEntryLimit = 15;
 
 export const sectionWordLimit = 500;
 
+export const sectionSizeRule = "section-size";
+
 export const pendingPlanningSections = freeze([
   "Fix",
   housekeepingSection,

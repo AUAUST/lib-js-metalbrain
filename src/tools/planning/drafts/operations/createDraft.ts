@@ -1,30 +1,24 @@
-import { Document, isMap, isScalar, isSeq } from "yaml";
+import { Document } from "yaml";
 
-import { isString } from "@auaust/toolkit";
 import { hasOwn, keys, record } from "@auaust/toolkit/object";
 
-import { isSlug, toDraftReference } from "#foundation/references";
+import { isSlug } from "#foundation/references";
 import { newDraftPrefix } from "#foundation/references/constants";
 import {
   findContractMeaning,
   findIssueContract,
   type ContractNames,
-  type RoadmapEntry,
 } from "#tools/planning/contract";
 import { headerPlaceholder } from "#tools/planning/drafts/constants";
 import { readDraft } from "#tools/planning/drafts/operations/readDraft.ts";
 import { resolveDraftsContext } from "#tools/planning/drafts/operations/resolveDraftsContext.ts";
-import { findReferenceStem } from "#tools/planning/drafts/utils/findReferenceStem.ts";
+import { insertSubIssue } from "#tools/planning/drafts/utils/insertSubIssue.ts";
 import { listManifestOptions } from "#tools/planning/drafts/utils/listManifestOptions.ts";
 import { renderDraft } from "#tools/planning/drafts/utils/renderDraft.ts";
 import { resolveManifestTarget } from "#tools/planning/drafts/utils/resolveManifestTarget.ts";
 import { resolveReferenceStem } from "#tools/planning/drafts/utils/resolveReferenceStem.ts";
 import { typeMeanings } from "#tools/planning/options/constants";
-import {
-  locateDraft,
-  resolveStemRepository,
-  type StemContext,
-} from "#tools/planning/reads";
+import { locateDraft, resolveStemRepository } from "#tools/planning/reads";
 import type { Filesystem } from "#project/files";
 import type { DraftsContext } from "#tools/planning/drafts/types";
 import type { PlanningHost } from "#tools/planning/host";
@@ -97,44 +91,9 @@ async function chooseSlug(
   }
 }
 
-function readEntryReference(item: unknown) {
-  if (isScalar(item)) {
-    return item.value;
-  }
-
-  return isMap(item) ? item.get("ref") : undefined;
-}
-
-function findInsertion(
-  items: readonly unknown[],
-  after: string | undefined,
-  file: File,
-  context: StemContext,
-) {
-  if (after === undefined) {
-    return items.length;
-  }
-
-  const stem = resolveReferenceStem(after, context);
-
-  const index = items.findIndex((item) => {
-    return (
-      findReferenceStem(String(readEntryReference(item)), context) === stem
-    );
-  });
-
-  if (index === -1) {
-    throw new Error(
-      `--after ${after}: ${toDraftReference(stem)} is not in \`subIssues\` of ${file}`,
-    );
-  }
-
-  return index + 1;
-}
-
 async function listInParent(
   filesystem: Filesystem,
-  context: StemContext & Pick<DraftsContext, "contractNames">,
+  context: DraftsContext,
   stem: string,
   { parent, after }: Placement,
 ) {
@@ -160,42 +119,12 @@ async function listInParent(
 
   const { manifest, body } = draft;
 
-  const type = manifest.get("type");
-
-  const meaning = findContractMeaning(
-    context.contractNames,
-    isString(type) ? type : undefined,
+  insertSubIssue(
+    { stem: resolveReferenceStem(parent, context), manifest },
+    stem,
+    { after },
+    context,
   );
-
-  const reference = toDraftReference(stem);
-
-  const entry: RoadmapEntry | string = (
-    findIssueContract(meaning)?.subIssues === "roadmap"
-  )
-    ? {
-        ref: reference,
-        gist: "",
-        sections: [],
-      }
-    : reference;
-
-  if (!manifest.has("subIssues")) {
-    manifest.set("subIssues", manifest.createNode([]));
-  }
-
-  const subIssues = manifest.get("subIssues", true);
-
-  if (!isSeq(subIssues)) {
-    throw new Error(`\`subIssues\` of ${file} is not a list`);
-  }
-
-  subIssues.items.splice(
-    findInsertion(subIssues.items, after, file, context),
-    0,
-    manifest.createNode(entry),
-  );
-
-  subIssues.flow = false;
 
   await filesystem.write(file, renderDraft(manifest, body));
 }

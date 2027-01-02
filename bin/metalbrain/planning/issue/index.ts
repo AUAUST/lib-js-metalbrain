@@ -1,11 +1,13 @@
 import {
   argument,
   command,
+  commandMount,
   option,
   type CommandDeclaration,
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
+import { createPart } from "#bin/metalbrain/planning/issue/part";
 import type { CommandHost } from "#workflows/commands";
 
 /**
@@ -156,6 +158,19 @@ export function createIssue(host: CommandHost): CommandDeclaration {
           return run.bind(undefined, host);
         },
       }),
+      commandMount({
+        name: "update",
+        aliases: ["edit"],
+        origin: "#bin/metalbrain/planning/issue/update.ts",
+        async load() {
+          const {
+            default: declare,
+          } = await import("#bin/metalbrain/planning/issue/update.ts");
+
+          return declare(host);
+        },
+      }),
+      createPart(host),
       command({
         name: "check",
         description: "Check drafts against their type's contract, or issues without a draft for readiness, with sub-issues and blockers.",

@@ -169,10 +169,7 @@ entries:
     sites:
       - src/tools/planning/drafts/utils/checkExternalDraft.ts
       - src/tools/planning/contract/operations/checkGithubCommand.ts
-    want: Sub-issue and blocked-by links edited by one command, across registered repositories, without republishing bodies
-    leads:
-      - "Publish of the interscript.146 draft was refused: an external draft keeps only Context, Leads, Done when (2026-12-04)"
-      - The gh issue-read guard and cached copies lacking issue ids left the user to run the gh API calls (2026-12-04)
+    want: An external issue's links published from its claimed draft while the body it holds on GitHub stays unchanged
     created: 2026-12-04T10:48:19Z
   - id: BL-39e0fb
     title: Cached issues keep parent, sub-issue and blocked-by links changed outside metalbrain

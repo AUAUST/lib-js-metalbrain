@@ -2,14 +2,22 @@
 
 export type * from "#tools/planning/drafts/types/BodySection.ts";
 export type * from "#tools/planning/drafts/types/Draft.ts";
+export type * from "#tools/planning/drafts/types/DraftBodyMerge.ts";
+export type * from "#tools/planning/drafts/types/DraftChanges.ts";
 export type * from "#tools/planning/drafts/types/DraftManifest.ts";
 export type * from "#tools/planning/drafts/types/DraftsContext.ts";
 export type * from "#tools/planning/drafts/types/FieldValue.ts";
 export type * from "#tools/planning/drafts/types/IssuesCheck.ts";
 export type * from "#tools/planning/drafts/types/ManifestField.ts";
 export type * from "#tools/planning/drafts/types/ManifestTarget.ts";
+export type * from "#tools/planning/drafts/types/MergeVersions.ts";
+export type * from "#tools/planning/drafts/types/OpenedDraft.ts";
+export type * from "#tools/planning/drafts/types/PartAddress.ts";
+export type * from "#tools/planning/drafts/types/PartList.ts";
+export type * from "#tools/planning/drafts/types/PartPlace.ts";
 export type * from "#tools/planning/drafts/types/PlanLog.ts";
 export type * from "#tools/planning/drafts/types/Publication.ts";
 export type * from "#tools/planning/drafts/types/PublishedDraft.ts";
 export type * from "#tools/planning/drafts/types/ReleasedIssue.ts";
+export type * from "#tools/planning/drafts/types/RenumberedEntry.ts";
 export type * from "#tools/planning/drafts/types/Resplit.ts";

@@ -44,9 +44,11 @@ export { isModelSection } from "#tools/planning/contract/utils/isModelSection.ts
 export { isSameIssue } from "#tools/planning/contract/utils/isSameIssue.ts";
 export { listFollowers } from "#tools/planning/contract/utils/listFollowers.ts";
 export { listLogLines } from "#tools/planning/contract/utils/listLogLines.ts";
+export { listNumberedEntries } from "#tools/planning/contract/utils/listNumberedEntries.ts";
 export { listOpenSections } from "#tools/planning/contract/utils/listOpenSections.ts";
 export { listOwnReferences } from "#tools/planning/contract/utils/listOwnReferences.ts";
 export { listSectionEntries } from "#tools/planning/contract/utils/listSectionEntries.ts";
+export { locateEntry } from "#tools/planning/contract/utils/locateEntry.ts";
 export { measureIssueWrite } from "#tools/planning/contract/utils/measureIssueWrite.ts";
 export { parseIssueBody } from "#tools/planning/contract/utils/parseIssueBody.ts";
 export { parseIssueList } from "#tools/planning/contract/utils/parseIssueList.ts";
@@ -66,6 +68,7 @@ export { renderLocalCommit } from "#tools/planning/contract/utils/renderLocalCom
 export { renderPlanningLog } from "#tools/planning/contract/utils/renderPlanningLog.ts";
 export { renderPlanningSheet } from "#tools/planning/contract/utils/renderPlanningSheet.ts";
 export { renderRoadmap } from "#tools/planning/contract/utils/renderRoadmap.ts";
+export { renumberEntry } from "#tools/planning/contract/utils/renumberEntry.ts";
 export { stripExternalWriteMarker } from "#tools/planning/contract/utils/stripExternalWriteMarker.ts";
 export { stripHeaderChain } from "#tools/planning/contract/utils/stripHeaderChain.ts";
 export { toIssueKey } from "#tools/planning/contract/utils/toIssueKey.ts";

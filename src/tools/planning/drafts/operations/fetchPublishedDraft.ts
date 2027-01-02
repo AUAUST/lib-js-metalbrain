@@ -11,6 +11,7 @@ import {
 } from "#tools/planning/contract";
 import { readDraft } from "#tools/planning/drafts/operations/readDraft.ts";
 import { createManifestSchema } from "#tools/planning/drafts/utils/createManifestSchema.ts";
+import { findMiscitedParts } from "#tools/planning/drafts/utils/findMiscitedParts.ts";
 import { findPublishedLocation } from "#tools/planning/drafts/utils/findPublishedLocation.ts";
 import { listDraftReferences } from "#tools/planning/drafts/utils/listDraftReferences.ts";
 import { locateFetchedIssue } from "#tools/planning/drafts/utils/locateFetchedIssue.ts";
@@ -126,7 +127,7 @@ export async function fetchPublishedDraft(
     toDraftBody(remote.body, access.repository, context, draft.contract),
   );
 
-  const body = mergeDraftBody({
+  const merge = mergeDraftBody({
     base: await normalize(
       toDraftBody(fetched.body, access.repository, context, draft.contract),
     ),
@@ -143,19 +144,34 @@ export async function fetchPublishedDraft(
     context.contractNames,
   );
 
-  const lines = assemble(body === undefined && ["body"], conflicts).map(
-    (key) => {
-      return `${draft.stem}: \`${key}\` changed both in the draft and on GitHub since the claim: merge ${draft.stem}'s change into the draft`;
-    },
+  const lines = assemble(
+    merge.conflicts,
+    conflicts.map((key) => `\`${key}\``),
+  ).map((part) => {
+    return `${draft.stem}: ${part} changed both in the draft and on GitHub since the claim: set it as GitHub holds it, publish, then change it again`;
+  });
+
+  const lost = merge.conflicts.length > 0
+    ? []
+    : findLostEntries(published, merge.body);
+
+  const miscited = findMiscitedParts(
+    draft.stem,
+    merge.renumbered,
+    publication.drafts,
   );
 
-  const lost = body === undefined ? [] : findLostEntries(published, body);
-
-  if (lines.length > 0 || lost.length > 0) {
-    return [...lines, ...lost.map((message) => `${draft.stem}: ${message}`)];
+  if (lines.length > 0 || lost.length > 0 || miscited.length > 0) {
+    return [
+      ...lines,
+      ...lost.map((message) => `${draft.stem}: ${message}`),
+      ...miscited,
+    ];
   }
 
-  draft.body = body ?? draft.body;
+  draft.body = merge.body;
+
+  draft.renumbered = merge.renumbered;
 
   for (const [key, value] of entries(manifest)) {
     draft.draft.manifest.set(key, draft.draft.manifest.createNode(value));

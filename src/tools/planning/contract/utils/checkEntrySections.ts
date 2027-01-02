@@ -16,6 +16,7 @@ import {
   entrySubsectionLeadLimit,
   entryWordLimit,
   sectionEntryLimit,
+  sectionSizeRule,
   sectionWordLimit,
 } from "#tools/planning/contract/constants";
 import { listSectionEntries } from "#tools/planning/contract/utils/listSectionEntries.ts";
@@ -139,10 +140,11 @@ function checkEntryWords(
   items: readonly MarkdownItem[],
   entry: string,
   findings: ReadonlyMap<number, number>,
+  numbers: ReadonlyMap<number, number | undefined>,
   path = "",
 ): string[] {
   return items.flatMap((item, index) => {
-    const label = `${path}${index + 1}`;
+    const label = `${path}${numbers.get(item.start) ?? index + 1}`;
 
     const words = (
       countEntryWords(content, item) - (findings.get(item.start) ?? 0)
@@ -156,7 +158,14 @@ function checkEntryWords(
 
     return [
       ...own,
-      ...checkEntryWords(content, item.items, entry, findings, `${label}.`),
+      ...checkEntryWords(
+        content,
+        item.items,
+        entry,
+        findings,
+        numbers,
+        `${label}.`,
+      ),
     ];
   });
 }
@@ -190,7 +199,7 @@ function checkSize(
   content: string,
   blocks: readonly MarkdownBlock[],
   entry: string,
-) {
+): IssueFinding[] {
   const items = blocks.flatMap((block) => {
     return "items" in block ? block.items : [];
   });
@@ -209,19 +218,24 @@ function checkSize(
     }),
   );
 
+  const numbers = new Map(endings.map(({ start, number }) => [start, number]));
+
   const live = items.length - ended.length;
 
   const words = ended.reduce((total, { start, end }) => {
     return total - countWords(content.slice(start, end));
   }, countWords(content));
 
-  return assemble(
+  const entrySized = assemble(
     endings
       .map((entry, index) => {
         return checkEnding(name, entry, entry.number ?? index + 1);
       })
       .filter((message) => message !== undefined),
-    checkEntryWords(content, items, entry, findings),
+    checkEntryWords(content, items, entry, findings, numbers),
+  );
+
+  const sectionSized = assemble(
     live > sectionEntryLimit && [
       `holds ${live} entries, over ${sectionEntryLimit}: move each entry only some sub-issues need into the leaves needing it.`,
     ],
@@ -229,6 +243,15 @@ function checkSize(
       `runs ${words} words, over ${sectionWordLimit}: trim its entries' verbosity first, then move each entry only some sub-issues need into the leaves needing it.`,
     ],
   );
+
+  return [
+    ...entrySized.map((message) => {
+      return { rule: "entry-size", message: `**${name}** ${message}` };
+    }),
+    ...sectionSized.map((message) => {
+      return { rule: sectionSizeRule, message: `**${name}** ${message}` };
+    }),
+  ];
 }
 
 export function checkEntrySections({
@@ -244,9 +267,7 @@ export function checkEntrySections({
     const blocks = listBlocks(content);
     const groups = splitGroups(blocks);
 
-    const sized = checkSize(name, content, blocks, entry).map((message) => {
-      return { rule: "entry-size", message: `**${name}** ${message}` };
-    });
+    const sized = checkSize(name, content, blocks, entry);
 
     const formatted = groups.flatMap((group, index) => {
       const where = group.heading === undefined

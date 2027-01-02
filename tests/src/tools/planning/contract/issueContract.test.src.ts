@@ -286,7 +286,7 @@ f
         `- ${"w ".repeat(40)}\n1. ${"w ".repeat(30)}\n   - ${"w ".repeat(41)}`,
       ),
     ).toEqual([
-      "**Decisions** entry 2.1 runs 41 words, over 40: trim its verbosity first, then split what remains into separate entries, each one decision with its premise.",
+      "**Decisions** entry 1.1 runs 41 words, over 40: trim its verbosity first, then split what remains into separate entries, each one decision with its premise.",
     ]);
 
     expect(check(`| D |\n| - |\n| ${"w ".repeat(40)}|`)).toEqual([]);

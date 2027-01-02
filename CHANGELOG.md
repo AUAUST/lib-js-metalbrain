@@ -1,5 +1,20 @@
 # @auaust/metalbrain
 
+## 0.9.0
+
+### Minor Changes
+
+- Remove! the exports of every instruction text, `rules/*.md`, `sections/*.md`, `skills/*.md` and `shared/*.md`, whose `@reference` markers resolve as before (df06425fe)
+  - Migrate: where a module or test imports or resolves one of these files, read the installed instruction instead; markers need no change
+
+### Patch Changes
+
+- Change the lowest `@auaust/extendo` installed to 0.3.2, the first that `metalbrain guide` lists for building a command-line program (5bf74508e)
+- Add installed packages stating when they help to `metalbrain guide`, those installed only through others included (8341bff8c)
+- Add the `metalbrain` key of a package's `package.json`, as `{ "version": "1.0", "helps": "<when it helps>" }`, telling every project it is installed in when it helps (8341bff8c)
+- Add `findHelpViolations` to `@auaust/metalbrain/instructions/check`, with which a package's tests check that statement (8341bff8c)
+- Change the line of `AGENTS.md` on `metalbrain guide` to cover these packages, and install it where one exists without a guide (8341bff8c)
+
 ## 0.8.1
 
 ### Patch Changes

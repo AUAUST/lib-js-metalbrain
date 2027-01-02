@@ -36,4 +36,4 @@ A `findGateBypass` that cannot read a command throws an error whose `name` is `S
 - A new value of an option the installed metalbrain already knows: it is refused, beside a `host` too. State a new option instead.
 - Places under `.ai/`: `listFiles` answers them.
 - Hook commands in agents' settings: a sync rewrites them.
-- The Markdown files behind `@reference` paths: a sync and `fillReference` answer their text.
+- A file at the path an `@reference` marker names: a sync and `fillReference` answer its text.

@@ -691,3 +691,13 @@ entries:
     tried: publicRoles utils on src/tools/git/agents, then on src/tools/git, to import its definitions without the index light hooks load
     stopped: batiment/import-surfaces refused both; kept the constant planningCondition for the Git rule
     created: 2027-01-02T13:35:24Z
+  - id: FR-693013
+    subject: "metalbrain data exports: a pattern whose directory is gone fails sync and the packed package with ENOENT"
+    tried: moving the last texts out of data, then sync to drop their export patterns
+    stopped: sync loads the stale patterns before rewriting them; removed by hand from package.json, empty directories having hidden it locally
+    created: 2027-01-02T14:05:03Z
+  - id: FR-14ae16
+    subject: "engrenage sync: a plain default export in .config/metalbrain.ts installs no skill files nor planning sheet, without a word"
+    tried: a trial project exporting a bare object, synced by engrenage 0.40.0
+    stopped: exit 0 with only reference blocks filled; defineMetalbrainConfig.at from engrenage installs them
+    created: 2027-01-02T14:05:06Z

@@ -1,12 +1,11 @@
 import { argument, command } from "@auaust/extendo";
 
-import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command relating entries, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost, kind: WorkLogKind) {
+export default function (host: CommandHost) {
   return command({
     name: "relate",
     description: "Name entries to consider together with an entry; either side shows them, and closing one lists the others.",
@@ -24,7 +23,7 @@ export default function (host: CommandHost, kind: WorkLogKind) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/relate.ts");
 
-      return run.bind(undefined, host, kind);
+      return run.bind(undefined, host);
     },
     parse(id, others, _invocation) {
       return [id, others];

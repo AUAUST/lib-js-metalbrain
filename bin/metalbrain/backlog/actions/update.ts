@@ -8,7 +8,6 @@ import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
-  kind: WorkLogKind,
   id: string,
   {
     unset,
@@ -22,7 +21,7 @@ export default async function (
 
   await updateRecord(
     project.filesystem,
-    kind,
+    await host.loadRecordKinds(),
     id,
     {
       values: {
@@ -36,7 +35,7 @@ export default async function (
       },
       unset,
     },
-    await project.loadRecordOptions(kind),
+    async (kind) => project.loadRecordOptions(kind),
   );
 
   await project.settle();

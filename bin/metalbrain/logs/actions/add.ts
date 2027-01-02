@@ -16,10 +16,13 @@ export default async function (
 
   const { filesystem } = project;
 
-  const kind = findNamedRecordKind(await host.loadRecordKinds(), name);
+  const kinds = await host.loadRecordKinds();
+
+  const kind = findNamedRecordKind(kinds, name);
 
   const id = await addRecord(
     filesystem,
+    kinds,
     kind,
     kind.name,
     pickRecordValues(kind, options),

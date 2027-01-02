@@ -7,6 +7,7 @@ import type { Filesystem } from "#project/files";
 import type {
   RecordGroup,
   RecordKind,
+  RecordOptionsLoader,
   RecordWriteOptions,
 } from "#tools/records/store/types";
 
@@ -68,19 +69,17 @@ async function findIndexViolations(
 
 /**
  * Each departure of the group files of `kind` from its schema, those
- * `findRecordEntryViolations` finds in an entry included: an ID another entry
- * holds, a tap or relation naming no entry, and an index out of date.
+ * `findRecordEntryViolations` finds in an entry included, and of its index from
+ * them; adds the entries' IDs to `owners`, each with the file holding it.
  */
-export async function findRecordViolations(
+async function findKindViolations(
   filesystem: Filesystem,
   kind: RecordKind,
+  groups: readonly RecordGroup[],
+  owners: Map<string, string>,
   options: RecordWriteOptions,
 ): Promise<string[]> {
   const violations: string[] = [];
-
-  const owners = new Map<string, string>();
-
-  const groups = await readRecordGroups(filesystem, kind);
 
   for (const group of groups) {
     const { file } = group;
@@ -134,7 +133,45 @@ export async function findRecordViolations(
 
   return [
     ...violations,
-    ...listDanglingRelations(kind, groups, owners),
     ...(await findIndexViolations(filesystem, kind, groups)),
+  ];
+}
+
+/**
+ * What `findKindViolations` finds in each of `kinds`, an ID two entries hold
+ * whatever their logs, and each relation naming no entry of any.
+ */
+export async function findRecordViolations(
+  filesystem: Filesystem,
+  kinds: readonly RecordKind[],
+  optionsOf: RecordOptionsLoader,
+): Promise<string[]> {
+  const owners = new Map<string, string>();
+
+  const read = await Promise.all(
+    kinds.map(async (kind) => {
+      return { kind, groups: await readRecordGroups(filesystem, kind) };
+    }),
+  );
+
+  const violations: string[] = [];
+
+  for (const { kind, groups } of read) {
+    violations.push(
+      ...(await findKindViolations(
+        filesystem,
+        kind,
+        groups,
+        owners,
+        await optionsOf(kind),
+      )),
+    );
+  }
+
+  return [
+    ...violations,
+    ...read.flatMap(({ kind, groups }) => {
+      return listDanglingRelations(kind, groups, owners);
+    }),
   ];
 }

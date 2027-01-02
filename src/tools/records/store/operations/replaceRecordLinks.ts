@@ -22,35 +22,37 @@ function replaceWait(node: YAMLMap, from: string, to: string | undefined) {
 }
 
 /**
- * Stages every `kind` entry linking to `from` linking to `to` instead, an entry
- * left linking to itself losing the link. Without `to`, relations to `from` go
- * and waits on it stay, showing they are due.
+ * Stages every entry of `kinds` linking to `from` linking to `to` instead, an
+ * entry left linking to itself losing the link. Without `to`, relations to `from`
+ * go and waits on it stay, showing they are due.
  */
 export async function replaceRecordLinks(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
   from: string,
   to?: string,
 ): Promise<void> {
-  if (kind.related !== true && kind.waits === undefined) {
-    return;
-  }
+  const linking = kinds.filter(({ related, waits }) => {
+    return related === true || waits !== undefined;
+  });
 
-  for (const { name } of await readRecordGroups(filesystem, kind)) {
-    const {
-      file,
-      document,
-      entries,
-    } = await readRecordDocument(filesystem, kind, name);
+  for (const kind of linking) {
+    for (const { name } of await readRecordGroups(filesystem, kind)) {
+      const {
+        file,
+        document,
+        entries,
+      } = await readRecordDocument(filesystem, kind, name);
 
-    const changed = entries.items.filter(isMap).filter((node) => {
-      const isRelated = replaceRelatedId(node, from, to);
+      const changed = entries.items.filter(isMap).filter((node) => {
+        const isRelated = replaceRelatedId(node, from, to);
 
-      return replaceWait(node, from, to) || isRelated;
-    });
+        return replaceWait(node, from, to) || isRelated;
+      });
 
-    if (changed.length > 0) {
-      await filesystem.write(file, formatRecordDocument(document));
+      if (changed.length > 0) {
+        await filesystem.write(file, formatRecordDocument(document));
+      }
     }
   }
 }

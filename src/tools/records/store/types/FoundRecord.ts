@@ -1,7 +1,19 @@
-import type { findRecord } from "#tools/records/store/operations/findRecord.ts";
+import type { YAMLMap } from "yaml";
+
+import type { RecordDocument } from "#tools/records/store/types/RecordDocument.ts";
 
 /**
- * A record entry found by its ID: its group, its group file as an editable
- * document, its position in the `entries` list and its keys.
+ * An entry in the editable document of its group file.
  */
-export type FoundRecord = Awaited<ReturnType<typeof findRecord>>;
+export interface FoundRecord extends RecordDocument {
+  readonly id: string;
+  /**
+   * Its position in `entries`.
+   */
+  readonly position: number;
+  readonly node: YAMLMap;
+  /**
+   * The entry as the file holds it.
+   */
+  readonly entry: Readonly<Record<string, unknown>>;
+}

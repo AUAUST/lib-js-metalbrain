@@ -659,3 +659,8 @@ entries:
     tried: A path to create, then a quoted variable
     stopped: ENOENT and a hook refusal; passed the scratchpad itself as a literal
     created: 2027-01-02T02:36:11Z
+  - id: FR-2540db
+    subject: git commit sharing its call with another command
+    tried: git add, commit and status in one call
+    stopped: the hook refuses it, the signing key being out of reach; rerun alone
+    created: 2027-01-02T02:45:10Z

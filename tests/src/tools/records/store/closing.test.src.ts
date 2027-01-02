@@ -46,7 +46,14 @@ async function createDuties() {
     );
 
     ids.push(
-      await addRecord(filesystem, duties, group, { title: "File it" }, options),
+      await addRecord(
+        filesystem,
+        [duties],
+        duties,
+        group,
+        { title: "File it" },
+        options,
+      ),
     );
   }
 
@@ -65,7 +72,7 @@ describe("a record kind naming closing events", () => {
 
     for (const event of [undefined, "done"]) {
       await expect(
-        closeRecords(filesystem, [first], () => duties, event),
+        closeRecords(filesystem, [duties], [first], event),
       ).rejects.toThrow(
         "`met`, the duty is done; `void`, the duty no longer applies",
       );
@@ -73,7 +80,7 @@ describe("a record kind naming closing events", () => {
 
     expect(await listRecords(filesystem, duties)).toHaveLength(2);
 
-    await closeRecords(filesystem, [first], () => duties, "met");
+    await closeRecords(filesystem, [duties], [first], "met");
 
     expect(await listRecords(filesystem, duties)).toMatchObject([
       {
@@ -87,6 +94,7 @@ describe("a record kind naming closing events", () => {
 
     const id = await addRecord(
       filesystem,
+      [friction],
       friction,
       friction.name,
       {
@@ -98,7 +106,7 @@ describe("a record kind naming closing events", () => {
     );
 
     await expect(
-      closeRecords(filesystem, [id], () => friction, "met"),
+      closeRecords(filesystem, [friction], [id], "met"),
     ).rejects.toThrow("leave out --event");
   });
 });
@@ -110,13 +118,13 @@ describe("a record kind keeping its groups apart", () => {
     const merging = {
       note: undefined,
       noteCap: 20,
-      ...options,
+      optionsOf: () => Promise.resolve(options),
     };
 
     await expect(
       mergeRecord(
         filesystem,
-        duties,
+        [duties],
         { removed: first, kept: second },
         merging,
       ),
@@ -124,6 +132,7 @@ describe("a record kind keeping its groups apart", () => {
 
     const twin = await addRecord(
       filesystem,
+      [duties],
       duties,
       "leases",
       { title: "File it again" },
@@ -132,7 +141,7 @@ describe("a record kind keeping its groups apart", () => {
 
     await mergeRecord(
       filesystem,
-      duties,
+      [duties],
       { removed: twin, kept: second },
       merging,
     );

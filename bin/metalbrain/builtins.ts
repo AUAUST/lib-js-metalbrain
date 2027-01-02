@@ -16,6 +16,7 @@ import {
   defineLogGroup,
   readAliases,
 } from "#bin/metalbrain/logs";
+import { createMove } from "#bin/metalbrain/move.ts";
 import { createPlanning } from "#bin/metalbrain/planning";
 import { createScratch } from "#bin/metalbrain/scratch";
 import { logKinds } from "#tools/records/logs/constants";
@@ -109,9 +110,10 @@ export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
         return run.bind(undefined, host);
       },
       parse(ids, { event }, _invocation) {
-        return [ids, undefined, isString(event) ? event : undefined];
+        return [ids, isString(event) ? event : undefined];
       },
     }),
+    createMove(host),
     command({
       name: "debt",
       description: "List the @debt markers of the project.",

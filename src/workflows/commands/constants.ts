@@ -29,6 +29,7 @@ export const commandNames = freeze([
   "guide",
   "help",
   "hook",
+  "move",
   "planning",
   "read",
   "scratch",

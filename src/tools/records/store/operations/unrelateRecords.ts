@@ -7,11 +7,13 @@ import type { RecordKind } from "#tools/records/store/types";
 
 async function removeRelation(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
   id: string,
   other: string,
 ): Promise<boolean> {
-  const { file, document, node } = await findRecord(filesystem, kind, id);
+  const {
+    found: { file, document, node },
+  } = await findRecord(filesystem, kinds, id);
 
   const isRemoved = replaceRelatedId(node, other);
 
@@ -23,31 +25,29 @@ async function removeRelation(
 }
 
 /**
- * Stages the removal of the relation between the `kind` entry `id` and each of
- * `others`, whichever names it; one of `others` may name no entry.
+ * Stages the removal of the relation between the entry `id` of `kinds` and each
+ * of `others`, whichever names it; one of `others` may name no entry.
  *
  * @throws {Error} When `findRecord` finds no entry `id`, or neither
  * names the other.
  */
 export async function unrelateRecords(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
   id: string,
   others: readonly string[],
 ): Promise<void> {
-  const open = await listRecordIds(filesystem, kind);
+  const open = await listRecordIds(filesystem, kinds);
 
   for (const other of others) {
-    const isNamed = await removeRelation(filesystem, kind, id, other);
+    const isNamed = await removeRelation(filesystem, kinds, id, other);
 
     const isNaming = (
-      open.has(other) && (await removeRelation(filesystem, kind, other, id))
+      open.has(other) && (await removeRelation(filesystem, kinds, other, id))
     );
 
     if (!isNamed && !isNaming) {
-      throw new Error(
-        `The ${kind.name} entries ${id} and ${other} are not related`,
-      );
+      throw new Error(`The entries ${id} and ${other} are not related`);
     }
   }
 }

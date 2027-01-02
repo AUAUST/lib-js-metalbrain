@@ -1,13 +1,12 @@
 import { argument, command, option } from "@auaust/extendo";
 
 import { fieldOptions } from "#bin/metalbrain/backlog/fields.ts";
-import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command changing an entry, whose action asks `host` once it runs.
  */
-export default function (host: CommandHost, kind: WorkLogKind) {
+export default function (host: CommandHost) {
   return command({
     name: "update",
     description: "Replace or remove fields of an entry.",
@@ -35,7 +34,7 @@ export default function (host: CommandHost, kind: WorkLogKind) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/update.ts");
 
-      return run.bind(undefined, host, kind);
+      return run.bind(undefined, host);
     },
     parse(id, options, _invocation) {
       return [id, options];

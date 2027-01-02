@@ -38,12 +38,18 @@ describe("findRecordViolations", () => {
     await expect(failure).rejects.toThrow('unknown key "note"');
   });
 
-  test("fails on an ID of another kind's namespace", async () => {
+  test("passes an ID of another log's prefix, and fails on another form", async () => {
     await expect(
       check(
         "  - id: FR-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n",
       ),
-    ).rejects.toThrow("expected an ID as BL-xxxxxx, 6 hex characters");
+    ).resolves.toBeUndefined();
+
+    await expect(
+      check(
+        "  - id: FR-3\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n",
+      ),
+    ).rejects.toThrow("expected an ID as <prefix>-xxxxxx, 6 hex characters");
   });
 
   test("fails on a site naming no file", async () => {

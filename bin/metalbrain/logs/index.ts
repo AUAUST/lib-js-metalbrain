@@ -176,8 +176,8 @@ export const createLogCommands = cache((host: CommandHost) => {
 
         return run.bind(undefined, host);
       },
-      parse(removed, kept, { note }, { path }) {
-        return [removed, kept, note, path.at(-2) ?? ""];
+      parse(removed, kept, { note }, _invocation) {
+        return [removed, kept, note];
       },
     }),
     tap: command({
@@ -204,8 +204,8 @@ export const createLogCommands = cache((host: CommandHost) => {
 
         return run.bind(undefined, host);
       },
-      parse(ids, { note }, { path }) {
-        return [ids, note, path.at(-2) ?? ""];
+      parse(ids, { note }, _invocation) {
+        return [ids, note];
       },
     }),
     add: command({
@@ -299,8 +299,8 @@ export const createLogCommands = cache((host: CommandHost) => {
 
         return run.bind(undefined, host);
       },
-      parse(ids, { path }) {
-        return [ids, path.at(-2) ?? ""];
+      parse(ids, _invocation) {
+        return [ids];
       },
     }),
     update: command({
@@ -355,8 +355,8 @@ export const createLogCommands = cache((host: CommandHost) => {
 
         return run.bind(undefined, host);
       },
-      parse(ids, { event }, { path }) {
-        return [ids, path.at(-2) ?? "", isString(event) ? event : undefined];
+      parse(ids, options, _invocation) {
+        return [ids, isString(options.event) ? options.event : undefined];
       },
     }),
     stats: command({

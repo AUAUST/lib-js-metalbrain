@@ -68,14 +68,15 @@ async function hasSiteChanged(
 }
 
 /**
- * Those of `records` waiting on nothing with `takeable`, on `waitsOn` when
- * given, and, with `due`, whose wait is to be checked again: the entry it awaits
- * is closed, or awaits it in turn; the reason of any other wait rests on text
- * alone; or a path changed since the commit it was read at, or that commit
- * or every path is gone.
+ * Those of `records`, entries of `kind`, waiting on nothing with `takeable`, on
+ * `waitsOn` when given, and, with `due`, whose wait is to be checked again: the
+ * entry it awaits is in none of `kinds`, or awaits it in turn; the reason of any
+ * other wait rests on text alone; or a path changed since the commit it was read
+ * at, or that commit or every path is gone.
  */
 export async function selectWorkEntries(
   filesystem: Filesystem,
+  kinds: readonly RecordKind[],
   kind: RecordKind,
   records: readonly ListedRecord[],
   {
@@ -105,10 +106,12 @@ export async function selectWorkEntries(
 
   const changes = new Map<string, ReturnType<ChangedPathLister>>();
 
-  const open = await listRecords(filesystem, kind);
+  const open = await Promise.all(
+    kinds.map(async (log) => listRecords(filesystem, log)),
+  );
 
   const waits = new Map(
-    open.map(({ entry, wait }) => {
+    open.flat().map(({ entry, wait }) => {
       return [entry.id, wait?.on];
     }),
   );

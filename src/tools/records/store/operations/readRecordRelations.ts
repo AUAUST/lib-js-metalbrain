@@ -6,16 +6,16 @@ import type { Filesystem } from "#project/files";
 import type { RecordKind, RecordRelation } from "#tools/records/store/types";
 
 /**
- * The entries related to each entry of `kind`, by ID: those it names and those
+ * The entries related to each entry of `kinds`, by ID: those it names and those
  * naming it, each once; IDs no entry holds are left out.
  */
 export async function readRecordRelations(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
 ): Promise<ReadonlyMap<string, readonly RecordRelation[]>> {
   const related = new Map<string, Set<string>>();
 
-  if (kind.related !== true) {
+  if (kinds.every((kind) => kind.related !== true)) {
     return new Map();
   }
 
@@ -25,15 +25,21 @@ export async function readRecordRelations(
     related.set(id, (related.get(id) ?? new Set()).add(other));
   }
 
-  const groups = await readRecordGroups(filesystem, kind);
+  const read = await Promise.all(
+    kinds.map(async (kind) => {
+      const groups = await readRecordGroups(filesystem, kind);
 
-  const entries = groups.flatMap((group) => {
-    return group.kind === "invalid"
-      ? []
-      : group.entries.map(({ loose }) => loose);
-  });
+      return groups.flatMap((group) => {
+        return group.kind === "invalid"
+          ? []
+          : group.entries.map(({ loose }) => {
+              return { kind, entry: loose };
+            });
+      });
+    }),
+  );
 
-  for (const entry of entries) {
+  for (const { kind, entry } of read.flat()) {
     const { id, related: named } = entry;
 
     if (id === undefined) {
@@ -44,7 +50,9 @@ export async function readRecordRelations(
 
     titles.set(id, isString(title) ? title : undefined);
 
-    for (const other of isArray(named) ? named.filter(isString) : []) {
+    for (const other of kind.related === true && isArray(named)
+      ? named.filter(isString)
+      : []) {
       relate(id, other);
 
       relate(other, id);

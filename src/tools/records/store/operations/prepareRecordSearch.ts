@@ -6,6 +6,7 @@ import {
   type PreparedDocuments,
 } from "#tools/records/store/matching";
 import { listRecords } from "#tools/records/store/operations/listRecords.ts";
+import { readRecordRelations } from "#tools/records/store/operations/readRecordRelations.ts";
 import type { Filesystem } from "#project/files";
 import type {
   RecordKind,
@@ -77,8 +78,9 @@ function createFields(
 }
 
 /**
- * The entries of `kinds` created within `period`, newest `created` first, prepared
- * for any number of rankings on the fields each kind's `search` weighs.
+ * The entries of `kinds` created within `period`, newest `created` first,
+ * prepared for any number of rankings on the fields each kind's `search` weighs,
+ * each naming those of `related` related to it.
  *
  * @throws {Error} When a kind declares no searchable field or weighs one it
  * lacks, two kinds weigh a field differently, or a group file read is unparsable.
@@ -87,12 +89,21 @@ export async function prepareRecordSearch(
   filesystem: Filesystem,
   kinds: readonly RecordKind[],
   period: RecordPeriod = {},
+  related: readonly RecordKind[] = kinds,
 ): Promise<PreparedDocuments<SearchedRecord>> {
   const fields = createFields(kinds);
 
+  const relations = await readRecordRelations(filesystem, related);
+
   const listed = await Promise.all(
     kinds.map(async (kind) => {
-      const entries = await listRecords(filesystem, kind, undefined, period);
+      const entries = await listRecords(
+        filesystem,
+        kind,
+        undefined,
+        period,
+        relations,
+      );
 
       return entries.map((entry) => {
         return { ...entry, kind };

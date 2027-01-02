@@ -1,6 +1,5 @@
 import { resolveCommit } from "#tools/git";
 import { setRecordWaits, type RecordWait } from "#tools/records/store";
-import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 async function resolveRead(
@@ -22,7 +21,6 @@ async function resolveRead(
 
 export default async function (
   host: CommandHost,
-  kind: WorkLogKind,
   ids: readonly string[],
   wait: RecordWait | undefined,
 ): Promise<void> {
@@ -30,10 +28,10 @@ export default async function (
 
   await setRecordWaits(
     project.filesystem,
-    kind,
+    await host.loadRecordKinds(),
     ids,
     wait === undefined ? undefined : await resolveRead(project.root, wait),
-    await project.loadRecordOptions(kind),
+    async (kind) => project.loadRecordOptions(kind),
   );
 
   await project.settle();

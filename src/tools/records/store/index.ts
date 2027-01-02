@@ -19,7 +19,7 @@ export { listRecordIds } from "#tools/records/store/operations/listRecordIds.ts"
 export { listRecords } from "#tools/records/store/operations/listRecords.ts";
 export { locateRecords } from "#tools/records/store/operations/locateRecords.ts";
 export { mergeRecord } from "#tools/records/store/operations/mergeRecord.ts";
-export { moveRecord } from "#tools/records/store/operations/moveRecord.ts";
+export { moveRecords } from "#tools/records/store/operations/moveRecords.ts";
 export { namesEntry } from "#tools/records/store/operations/namesEntry.ts";
 export { prepareRecordSearch } from "#tools/records/store/operations/prepareRecordSearch.ts";
 export { readRecordDocument } from "#tools/records/store/operations/readRecordDocument.ts";

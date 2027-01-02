@@ -11,11 +11,11 @@ import type { LocatedRecord, RecordKind } from "#tools/records/store/types";
  */
 export async function findRecords(
   filesystem: Filesystem,
+  kinds: readonly RecordKind[],
   givens: readonly string[],
-  kindOf: (given: string) => RecordKind,
   heading: string,
 ): Promise<readonly LocatedRecord[]> {
-  const { located, failures } = await locateRecords(filesystem, givens, kindOf);
+  const { located, failures } = await locateRecords(filesystem, kinds, givens);
 
   if (failures.length > 0) {
     throw new Error(

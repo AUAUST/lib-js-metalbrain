@@ -21,7 +21,7 @@ import {
 } from "valibot";
 import { parse as parseYaml } from "yaml";
 
-import { parseRecordId } from "#tools/records/store/ids";
+import { createRecordIdSchema } from "#tools/records/store/ids";
 import { createRelatedSchema } from "#tools/records/store/utils/createRelatedSchema.ts";
 import { createWaitSchema } from "#tools/records/store/utils/createWaitSchema.ts";
 import { formatRecordTime } from "#tools/records/store/utils/formatRecordTime.ts";
@@ -91,20 +91,10 @@ const looseGroupSchema = fallback(
   { taps: [], entries: [] },
 );
 
-function createIdSchema(namespace: string) {
-  return pipe(
-    string(),
-    check(
-      (id) => parseRecordId(id)?.namespace === namespace,
-      `expected an ID as ${namespace}-xxxxxx, 6 hex characters`,
-    ),
-  );
-}
-
-function createGroupSchema({ location, namespace, taps }: RecordKind) {
+function createGroupSchema({ location, taps }: RecordKind) {
   const tap = strictObject(
     {
-      id: createIdSchema(namespace),
+      id: createRecordIdSchema(),
       at: timeSchema,
       note: exactOptional(lineSchema),
     },
@@ -125,7 +115,7 @@ function createGroupSchema({ location, namespace, taps }: RecordKind) {
   };
 }
 
-function createEntrySchemas({ namespace, fields, waits }: RecordKind) {
+function createEntrySchemas({ fields, waits }: RecordKind) {
   const declared = Object.entries(fields);
 
   const entry: GenericSchema<
@@ -135,7 +125,7 @@ function createEntrySchemas({ namespace, fields, waits }: RecordKind) {
     >
   > = strictObject(
     {
-      id: createIdSchema(namespace),
+      id: createRecordIdSchema(),
       created: timeSchema,
       ...Object.fromEntries(
         declared.map(([key, { type }]) => [key, fieldSchemas[type]]),
@@ -148,8 +138,8 @@ function createEntrySchemas({ namespace, fields, waits }: RecordKind) {
     unknown,
     { readonly related?: readonly string[]; readonly wait?: RecordWait }
   > = object({
-    related: exactOptional(createRelatedSchema({ namespace })),
-    wait: exactOptional(createWaitSchema({ namespace, waits })),
+    related: exactOptional(createRelatedSchema()),
+    wait: exactOptional(createWaitSchema({ waits })),
   });
 
   const details = declared.filter(([, { type }]) => type === "detail");

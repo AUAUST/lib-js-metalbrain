@@ -123,3 +123,8 @@ entries:
     happened: A writer printed whole command files and every group help, six calls past 10k characters
     expected: Print only the lines or fields needed, long output to a file
     created: 2027-01-02T01:17:49Z
+  - id: IL-7d2ef6
+    subject: changeset written without reading the changesets rule
+    happened: two lines opened with verbs the gate refuses, costing a gate run
+    expected: read the changesets rule first
+    created: 2027-01-02T02:45:11Z

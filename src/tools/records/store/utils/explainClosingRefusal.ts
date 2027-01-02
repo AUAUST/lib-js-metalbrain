@@ -24,5 +24,5 @@ export function explainClosingRefusal(
     return `\`${key}\`, ${meaning}`;
   });
 
-  return `The ${name} entries close only on a named event${event === undefined ? "" : `, not \`${event}\``}: pass --event with one of ${events.join("; ")}`;
+  return `The ${name} entries close only on a named event${event === undefined ? "" : `, not \`${event}\``}: pass \`pnpm metalbrain ${name} close\` --event with one of ${events.join("; ")}`;
 }

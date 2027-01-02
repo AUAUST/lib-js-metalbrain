@@ -5,7 +5,11 @@ import { parseRecordId } from "#tools/records/store/ids";
 import { readRecordDocument } from "#tools/records/store/operations/readRecordDocument.ts";
 import { readRecordIndex } from "#tools/records/store/operations/readRecordIndex.ts";
 import type { Filesystem } from "#project/files";
-import type { RecordKind } from "#tools/records/store/types";
+import type {
+  FoundRecord,
+  LocatedRecord,
+  RecordKind,
+} from "#tools/records/store/types";
 
 const entrySchema = record(string(), unknown());
 
@@ -29,31 +33,15 @@ async function findGroup(
   return group;
 }
 
-/**
- * The `kind` entry `id`, found through the kind's index or in its one file: its
- * ID, its group file as an editable document, its position in `entries`, its
- * node, and the entry as the file holds it.
- *
- * @throws {Error} When `id` is not one of `kind`'s, the index or the kind's one
- * file lists no such entry, or its group file lacks it.
- */
-export async function findRecord(
+async function findIn(
   filesystem: Filesystem,
   kind: RecordKind,
   id: string,
-) {
-  if (parseRecordId(id)?.namespace !== kind.namespace) {
-    throw new Error(
-      `"${id}": expected a ${kind.name} entry ID as ${kind.namespace}-xxxxxx, 6 hex characters`,
-    );
-  }
-
-  const missing = `No open ${kind.name} entry ${id}: closed, or never recorded here; find open entries with \`pnpm metalbrain ${kind.name} search <keyword>\``;
-
+): Promise<FoundRecord | undefined> {
   const group = await findGroup(filesystem, kind, id);
 
   if (group === undefined) {
-    throw new Error(missing);
+    return;
   }
 
   const document = await readRecordDocument(filesystem, kind, group);
@@ -65,11 +53,13 @@ export async function findRecord(
   const node = document.entries.items[position];
 
   if (!isMap(node)) {
-    throw new Error(
-      "directory" in kind.location
-        ? `${document.file}: the ${kind.name} index lists the entry ${id}, the file lacks it`
-        : missing,
-    );
+    if ("directory" in kind.location) {
+      throw new Error(
+        `${document.file}: the ${kind.name} index lists the entry ${id}, the file lacks it`,
+      );
+    }
+
+    return;
   }
 
   return {
@@ -79,4 +69,44 @@ export async function findRecord(
     node,
     entry: parse(entrySchema, node.toJSON()),
   };
+}
+
+/**
+ * The entry `id` and the one of `kinds` holding it: the kind of its namespace is
+ * read first, then every other, as an entry moved to another log keeps its ID.
+ *
+ * @throws {Error} When `id` has no entry ID's form, none of `kinds` holds it, or
+ * an index lists it in a group file lacking it.
+ */
+export async function findRecord(
+  filesystem: Filesystem,
+  kinds: readonly RecordKind[],
+  id: string,
+): Promise<LocatedRecord> {
+  const namespace = parseRecordId(id)?.namespace;
+
+  if (namespace === undefined) {
+    throw new Error(
+      `"${id}": expected an entry ID as <prefix>-xxxxxx, 6 hex characters`,
+    );
+  }
+
+  const ownFirst = kinds.toSorted((first, second) => {
+    return (
+      Number(second.namespace === namespace) -
+      Number(first.namespace === namespace)
+    );
+  });
+
+  for (const kind of ownFirst) {
+    const found = await findIn(filesystem, kind, id);
+
+    if (found !== undefined) {
+      return { kind, found };
+    }
+  }
+
+  throw new Error(
+    `No open entry ${id}: closed, or never recorded here; find open entries with \`pnpm metalbrain search <keyword>\``,
+  );
 }

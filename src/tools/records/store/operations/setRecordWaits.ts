@@ -8,8 +8,8 @@ import { sortRecordEntryNode } from "#tools/records/store/utils/sortRecordEntryN
 import type { Filesystem } from "#project/files";
 import type {
   RecordKind,
+  RecordOptionsLoader,
   RecordWait,
-  RecordWriteOptions,
 } from "#tools/records/store/types";
 
 async function namesPath(
@@ -26,46 +26,45 @@ async function namesPath(
 }
 
 /**
- * Stages `wait` on every `kind` entry `ids` name, replacing the one it holds, or
- * its removal when `undefined`.
+ * Stages `wait` on every entry of `kinds` `ids` name, replacing the one it holds,
+ * or its removal when `undefined`.
  *
- * @throws {Error} When the kind declares no waits, an ID names no entry, an entry
+ * @throws {Error} When an ID names no entry, its kind declares no waits, an entry
  * has no wait to remove, waits on itself or an unknown entry, or has no existing
  * path among its sites for `wait.read` to be compared with, or the entry would
  * break the kind's schema.
  */
 export async function setRecordWaits(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
   ids: readonly string[],
   wait: RecordWait | undefined,
-  options: RecordWriteOptions,
+  optionsOf: RecordOptionsLoader,
 ): Promise<void> {
-  if (kind.waits === undefined) {
-    throw new Error(`The ${kind.name} records take no waits`);
-  }
-
   const located = await findRecords(
     filesystem,
+    kinds,
     ids,
-    () => kind,
     "No entry was changed:",
   );
 
   if (wait !== undefined && isRecordId(wait.on)) {
-    await findRecord(filesystem, kind, wait.on);
+    await findRecord(filesystem, kinds, wait.on);
 
     if (ids.includes(wait.on)) {
-      throw new Error(
-        `The ${kind.name} entry ${wait.on} cannot wait on itself`,
-      );
+      throw new Error(`The entry ${wait.on} cannot wait on itself`);
     }
   }
 
   for (const {
+    kind,
     found: { id },
   } of located) {
-    const found = await findRecord(filesystem, kind, id);
+    if (kind.waits === undefined) {
+      throw new Error(`The ${kind.name} records take no waits: ${id}`);
+    }
+
+    const { found } = await findRecord(filesystem, [kind], id);
 
     const { document, node, entry } = found;
 
@@ -96,7 +95,7 @@ export async function setRecordWaits(
           text: wait.why ?? wait.questions?.join("\n\n") ?? "",
         },
       }),
-      ...options,
+      ...(await optionsOf(kind)),
     });
   }
 }

@@ -6,45 +6,38 @@ import { addRelatedIds } from "#tools/records/store/utils/addRelatedIds.ts";
 import type { Filesystem } from "#project/files";
 import type {
   RecordKind,
-  RecordWriteOptions,
+  RecordOptionsLoader,
 } from "#tools/records/store/types";
 
 /**
- * Stages the `kind` entry `id` naming each of `others` as related, those either
- * side already names left as they are.
+ * Stages the entry `id` of `kinds` naming each of `others` as related, those
+ * either side already names left as they are.
  *
- * @throws {Error} When the kind relates no entries, an ID names no entry, or
+ * @throws {Error} When its kind relates no entries, an ID names no entry, or
  * `others` holds `id`.
  */
 export async function relateRecords(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
   id: string,
   others: readonly string[],
-  options: RecordWriteOptions,
+  optionsOf: RecordOptionsLoader,
 ): Promise<void> {
+  if (others.includes(id)) {
+    throw new Error(`The entry ${id} cannot relate to itself`);
+  }
+
+  await findRecords(filesystem, kinds, [id, ...others], "Nothing related:");
+
+  const { kind, found } = await findRecord(filesystem, kinds, id);
+
   if (kind.related !== true) {
     throw new Error(`The ${kind.name} records relate no entries`);
   }
 
-  if (others.includes(id)) {
-    throw new Error(`The ${kind.name} entry ${id} cannot relate to itself`);
-  }
-
-  await findRecords(
-    filesystem,
-    [id, ...others],
-    () => {
-      return kind;
-    },
-    "Nothing related:",
-  );
-
-  const relations = await readRecordRelations(filesystem, kind);
+  const relations = await readRecordRelations(filesystem, kinds);
 
   const known = new Set(relations.get(id)?.map((relation) => relation.id));
-
-  const found = await findRecord(filesystem, kind, id);
 
   addRelatedIds(
     kind,
@@ -52,5 +45,8 @@ export async function relateRecords(
     others.filter((other) => !known.has(other)),
   );
 
-  await writeRecordDocument(filesystem, kind, found, { id, ...options });
+  await writeRecordDocument(filesystem, kind, found, {
+    id,
+    ...(await optionsOf(kind)),
+  });
 }

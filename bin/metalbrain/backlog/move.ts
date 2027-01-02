@@ -1,13 +1,12 @@
 import { argument, command, option } from "@auaust/extendo";
 
-import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command moving an entry to another category, whose action asks
  * `host` once it runs.
  */
-export default function (host: CommandHost, kind: WorkLogKind) {
+export default function (host: CommandHost) {
   return command({
     name: "move",
     description: "Move an entry to another category, keeping its ID; deletes a category left empty.",
@@ -22,14 +21,12 @@ export default function (host: CommandHost, kind: WorkLogKind) {
       }),
     ],
     async action() {
-      const {
-        default: run,
-      } = await import("#bin/metalbrain/backlog/actions/move.ts");
+      const { default: run } = await import("#bin/metalbrain/actions/move.ts");
 
-      return run.bind(undefined, host, kind);
+      return run.bind(undefined, host);
     },
     parse(id, { category }, _invocation) {
-      return [id, category];
+      return [[id], undefined, category];
     },
   });
 }

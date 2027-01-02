@@ -13,6 +13,7 @@ export type * from "#tools/records/store/types/RecordGroup.ts";
 export type * from "#tools/records/store/types/RecordKind.ts";
 export type * from "#tools/records/store/types/RecordKindBase.ts";
 export type * from "#tools/records/store/types/RecordLocation.ts";
+export type * from "#tools/records/store/types/RecordOptionsLoader.ts";
 export type * from "#tools/records/store/types/RecordPeriod.ts";
 export type * from "#tools/records/store/types/RecordQuery.ts";
 export type * from "#tools/records/store/types/RecordRelation.ts";

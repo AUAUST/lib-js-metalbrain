@@ -13,41 +13,56 @@ import { listRecordTaps } from "#tools/records/store/utils/listRecordTaps.ts";
 import type { Filesystem } from "#project/files";
 import type {
   RecordKind,
-  RecordWriteOptions,
+  RecordOptionsLoader,
 } from "#tools/records/store/types";
 
 /**
- * Stages the removal of the `kind` entry `removed` and a tap at the current
- * time on the entry `kept`, which keeps its `created` and receives the removed
- * entry's taps and links but its wait; the tap's note is `note`, otherwise the
- * removed entry's `title` field on one line. Then regenerates the kind's index.
+ * Stages the removal of the entry `removed` and a tap at the current time on
+ * the entry `kept`, which keeps its `created` and receives the removed entry's
+ * taps and links but its wait; the tap's note is `note`, otherwise the removed
+ * entry's `title` field on one line. Links to it in all `kinds` then name the
+ * kept one, and the index of their kind is regenerated.
  *
  * @throws {Error} When the kind takes no taps, `note` is not one line within
- * `noteCap` words, `findRecord` finds either entry not, both name one entry, the
- * kind keeps its groups apart and they are in two, or the kept entry or the note
- * breaks what `writeRecordDocument` checks, staging nothing.
+ * `noteCap` words, `findRecord` finds either entry not, both name one entry,
+ * two kinds hold them, the kind keeps its groups apart and they are in two,
+ * or the kept entry or the note breaks what `writeRecordDocument` checks,
+ * staging nothing.
  */
 export async function mergeRecord(
   filesystem: Filesystem,
-  kind: RecordKind,
+  kinds: readonly RecordKind[],
   { removed, kept }: { removed: string; kept: string },
   {
     note,
     noteCap,
-    ...options
-  }: { note: string | undefined; noteCap: number } & RecordWriteOptions,
+    optionsOf,
+  }: {
+    note: string | undefined;
+    noteCap: number;
+    optionsOf: RecordOptionsLoader;
+  },
 ): Promise<void> {
-  if (kind.taps !== true) {
-    throw new Error(`The ${kind.name} records take no taps, so none merge`);
-  }
-
   if (note !== undefined) {
     checkTapNote(note, noteCap);
   }
 
-  const source = await findRecord(filesystem, kind, removed);
+  const { kind, found: source } = await findRecord(filesystem, kinds, removed);
 
-  const target = await findRecord(filesystem, kind, kept);
+  const {
+    kind: keptKind,
+    found: target,
+  } = await findRecord(filesystem, kinds, kept);
+
+  if (kind.name !== keptKind.name) {
+    throw new Error(
+      `Entries merge only within one log: ${source.id} is in ${kind.name}, ${target.id} in ${keptKind.name}`,
+    );
+  }
+
+  if (kind.taps !== true) {
+    throw new Error(`The ${kind.name} records take no taps, so none merge`);
+  }
 
   if (source.id === target.id) {
     throw new Error(
@@ -72,9 +87,9 @@ export async function mergeRecord(
 
   await removeRecordEntry(filesystem, source);
 
-  await replaceRecordLinks(filesystem, kind, source.id, target.id);
+  await replaceRecordLinks(filesystem, kinds, source.id, target.id);
 
-  const current = await findRecord(filesystem, kind, target.id);
+  const { found: current } = await findRecord(filesystem, [kind], target.id);
 
   const { related } = source.entry;
 
@@ -100,7 +115,7 @@ export async function mergeRecord(
     ...(tapNote !== undefined && {
       addition: { name: "tap note", text: tapNote },
     }),
-    ...options,
+    ...(await optionsOf(kind)),
   });
 
   await writeRecordIndex(filesystem, kind);

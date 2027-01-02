@@ -1,10 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 import { isString } from "@auaust/toolkit";
 
-import {
-  createRecordKindResolver,
-  formatRecordDetailTree,
-} from "#tools/records/kinds";
+import { formatRecordDetailTree } from "#tools/records/kinds";
 import {
   listRecordTaps,
   locateRecords,
@@ -17,7 +14,6 @@ import type { CommandHost } from "#workflows/commands";
 export default async function (
   host: CommandHost,
   ids: readonly string[],
-  kindName?: string,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
@@ -25,32 +21,28 @@ export default async function (
 
   const { filesystem } = project;
 
+  const kinds = await host.loadRecordKinds();
+
   // @debt a missed ID could be looked up in the record files' git history, telling a closed entry from one never recorded and printing its last state
-  const { located, failures } = await locateRecords(
-    filesystem,
-    ids,
-    createRecordKindResolver(await host.loadRecordKinds(), kindName),
-  );
+  const { located, failures } = await locateRecords(filesystem, kinds, ids);
 
-  const records = await Promise.all(
-    located.map(async ({ kind, found }) => {
-      const relations = await readRecordRelations(filesystem, kind);
+  const relations = await readRecordRelations(filesystem, kinds);
 
-      const { created, ...keys } = found.entry;
+  const records = located.map(({ kind, found }) => {
+    const { created, ...keys } = found.entry;
 
-      const { entry, ...waiting } = splitRecordLinks(kind, keys);
+    const { entry, ...waiting } = splitRecordLinks(kind, keys);
 
-      return {
-        kind,
-        group: found.group,
-        created: isString(created) ? created : undefined,
-        taps: listRecordTaps(found, found.id),
-        related: relations.get(found.id) ?? [],
-        ...waiting,
-        entry: orderRecordEntry(kind, entry),
-      };
-    }),
-  );
+    return {
+      kind,
+      group: found.group,
+      created: isString(created) ? created : undefined,
+      taps: listRecordTaps(found, found.id),
+      related: relations.get(found.id) ?? [],
+      ...waiting,
+      entry: orderRecordEntry(kind, entry),
+    };
+  });
 
   if (records.length > 0) {
     reporter.log(formatRecordDetailTree(records));

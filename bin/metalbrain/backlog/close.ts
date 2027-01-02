@@ -31,11 +31,7 @@ export default function (host: CommandHost, kind: WorkLogKind) {
       return run.bind(undefined, host);
     },
     parse(ids, options, _invocation) {
-      return [
-        ids,
-        kind.name,
-        isString(options.event) ? options.event : undefined,
-      ];
+      return [ids, isString(options.event) ? options.event : undefined];
     },
   });
 }

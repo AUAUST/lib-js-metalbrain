@@ -5,42 +5,53 @@ import { sortRecordEntryNode } from "#tools/records/store/utils/sortRecordEntryN
 import { toRecordValue } from "#tools/records/store/utils/toRecordValue.ts";
 import type { Filesystem } from "#project/files";
 import type {
-  RecordChanges,
   RecordKind,
-  RecordWriteOptions,
+  RecordOptionsLoader,
 } from "#tools/records/store/types";
 
 /**
- * Stages the `kind` entry `id` with its fields changed, its ID, `created`,
+ * Stages the entry `id` of `kinds` with its fields changed, its ID, `created`,
  * taps and other fields kept as written, its keys in the kind's order, then
  * regenerates the kind's index.
  *
- * @throws {Error} When the update changes nothing, `unset` names a field the
- * kind lacks, a required one or one `values` gives, `findRecord` finds no entry
+ * @throws {Error} When the update changes nothing or a field the kind lacks,
+ * `unset` names a required one or one `values` gives, `findRecord` finds no entry
  * `id`, or the entry would break the kind's schema, staging nothing.
  */
-export async function updateRecord<Kind extends RecordKind>(
+export async function updateRecord(
   filesystem: Filesystem,
-  kind: Kind,
+  kinds: readonly RecordKind[],
   id: string,
   {
-    values,
+    values: fields,
     unset,
   }: {
     /**
      * Fields to replace, each written as `addRecord` writes it.
      */
-    values: RecordChanges<Kind["fields"]>;
+    values: Readonly<Record<string, string | readonly string[] | undefined>>;
     /**
      * Optional fields to remove.
      */
     unset: readonly string[];
   },
-  options: RecordWriteOptions,
+  optionsOf: RecordOptionsLoader,
 ): Promise<void> {
-  const fields: Readonly<
-    Record<string, string | readonly string[] | undefined>
-  > = values;
+  const { kind, found } = await findRecord(filesystem, kinds, id);
+
+  const unknown = Object.keys(fields).filter((key) => {
+    return fields[key] !== undefined && !Object.hasOwn(kind.fields, key);
+  });
+
+  if (unknown.length > 0) {
+    throw new Error(
+      `The ${kind.name} entry ${id} holds no ${unknown
+        .map((key) => {
+          return `\`${key}\``;
+        })
+        .join(", ")}: expected ${Object.keys(kind.fields).join(", ")}`,
+    );
+  }
 
   const replaced = Object.entries(kind.fields).flatMap(([key, { type }]) => {
     const value = toRecordValue(type, fields[key]);
@@ -74,8 +85,6 @@ export async function updateRecord<Kind extends RecordKind>(
     }
   }
 
-  const found = await findRecord(filesystem, kind, id);
-
   const { document, node } = found;
 
   for (const [key, value] of replaced) {
@@ -90,7 +99,7 @@ export async function updateRecord<Kind extends RecordKind>(
 
   await writeRecordDocument(filesystem, kind, found, {
     id: found.id,
-    ...options,
+    ...(await optionsOf(kind)),
   });
 
   await writeRecordIndex(filesystem, kind);

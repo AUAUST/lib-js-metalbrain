@@ -15,7 +15,7 @@ import {
   statementWordCap,
   waitReasonWordCap,
 } from "#tools/records/store/constants";
-import { parseRecordId } from "#tools/records/store/ids";
+import { isRecordId } from "#tools/records/store/ids";
 import type { RecordKind, RecordWait } from "#tools/records/store/types";
 
 function createLineSchema(name: string, cap: number) {
@@ -32,10 +32,8 @@ function createLineSchema(name: string, cap: number) {
  * The schema of the `wait` key of a kind declaring `waits`.
  */
 export function createWaitSchema({
-  namespace,
   waits = {},
 }: {
-  readonly namespace: string;
   readonly waits?: RecordKind["waits"] | undefined;
 }): GenericSchema<unknown, RecordWait> {
   const names = Object.keys(waits);
@@ -50,11 +48,9 @@ export function createWaitSchema({
         string(),
         check(
           (on) => {
-            return (
-              names.includes(on) || parseRecordId(on)?.namespace === namespace
-            );
+            return names.includes(on) || isRecordId(on);
           },
-          `expected ${names.join(", ")} or an entry ID as ${namespace}-xxxxxx`,
+          `expected ${names.join(", ")} or an entry ID as <prefix>-xxxxxx`,
         ),
       ),
       why: exactOptional(createLineSchema("reason", waitReasonWordCap)),

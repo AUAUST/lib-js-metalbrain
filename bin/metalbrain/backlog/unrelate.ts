@@ -1,13 +1,12 @@
 import { argument, command } from "@auaust/extendo";
 
-import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 /**
  * The command removing relations of entries, whose action asks `host`
  * once it runs.
  */
-export default function (host: CommandHost, kind: WorkLogKind) {
+export default function (host: CommandHost) {
   return command({
     name: "unrelate",
     description: "Remove the relations between an entry and others, whichever side named them.",
@@ -25,7 +24,7 @@ export default function (host: CommandHost, kind: WorkLogKind) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/unrelate.ts");
 
-      return run.bind(undefined, host, kind);
+      return run.bind(undefined, host);
     },
     parse(id, others, _invocation) {
       return [id, others];

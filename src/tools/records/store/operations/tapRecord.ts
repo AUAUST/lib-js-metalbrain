@@ -27,7 +27,7 @@ export async function tapRecord(
     throw new Error(`The ${kind.name} records take no taps`);
   }
 
-  const found = await findRecord(filesystem, kind, id);
+  const { found } = await findRecord(filesystem, [kind], id);
 
   appendRecordTaps(found, [
     defined({

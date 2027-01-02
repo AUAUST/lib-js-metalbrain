@@ -7,8 +7,8 @@ import type { LocatedRecord, RecordKind } from "#tools/records/store/types";
 
 /**
  * Stages the removal of every entry `givens` name, each closed as `closeRecord`
- * closes it, once `findRecords` has found all of them in the kind `kindOf` gives
- * for each ID, and `event` closes each of their kinds.
+ * closes it, once `findRecords` has found all of them in `kinds`, and `event`
+ * closes each of their kinds.
  *
  * @returns The closed entries, in argument order.
  * @throws {Error} When `findRecords` fails on any ID, or `explainClosingRefusal`
@@ -16,14 +16,14 @@ import type { LocatedRecord, RecordKind } from "#tools/records/store/types";
  */
 export async function closeRecords(
   filesystem: Filesystem,
+  kinds: readonly RecordKind[],
   givens: readonly string[],
-  kindOf: (given: string) => RecordKind,
   event?: string,
 ): Promise<readonly LocatedRecord[]> {
   const located = await findRecords(
     filesystem,
+    kinds,
     givens,
-    kindOf,
     "No entry was closed:",
   );
 
@@ -34,8 +34,8 @@ export async function closeRecords(
     }),
   );
 
-  for (const { kind, found } of located) {
-    await closeRecord(filesystem, kind, found.id);
+  for (const { found } of located) {
+    await closeRecord(filesystem, kinds, found.id);
   }
 
   return located;

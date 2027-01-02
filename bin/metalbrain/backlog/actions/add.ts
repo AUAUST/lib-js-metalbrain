@@ -31,8 +31,11 @@ export default async function (
 
   const { filesystem } = project;
 
+  const kinds = await host.loadRecordKinds();
+
   const id = await addRecord(
     filesystem,
+    kinds,
     kind,
     category,
     {
@@ -49,13 +52,9 @@ export default async function (
   );
 
   if (related.length > 0) {
-    await relateRecords(
-      filesystem,
-      kind,
-      id,
-      related,
-      await project.loadRecordOptions(kind),
-    );
+    await relateRecords(filesystem, kinds, id, related, async (log) => {
+      return project.loadRecordOptions(log);
+    });
   }
 
   await project.settle();

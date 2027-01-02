@@ -1,4 +1,3 @@
-import { findNamedRecordKind } from "#tools/records/kinds";
 import { mergeRecord } from "#tools/records/store";
 import type { CommandHost } from "#workflows/commands";
 
@@ -7,17 +6,14 @@ export default async function (
   removed: string,
   kept: string,
   note: string | undefined,
-  kindName: string,
 ): Promise<void> {
   const project = await host.loadProject();
 
   const wordCaps = await project.loadWordCaps();
 
-  const kind = findNamedRecordKind(await host.loadRecordKinds(), kindName);
-
   await mergeRecord(
     project.filesystem,
-    kind,
+    await host.loadRecordKinds(),
     {
       removed,
       kept,
@@ -25,7 +21,7 @@ export default async function (
     {
       note,
       noteCap: wordCaps.logEntry,
-      ...(await project.loadRecordOptions(kind)),
+      optionsOf: async (kind) => project.loadRecordOptions(kind),
     },
   );
 

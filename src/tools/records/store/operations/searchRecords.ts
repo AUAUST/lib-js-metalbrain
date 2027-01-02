@@ -61,8 +61,14 @@ export async function searchRecords(
   kinds: readonly RecordKind[],
   query: RecordQuery,
   period: RecordPeriod = {},
+  related: readonly RecordKind[] = kinds,
 ) {
-  const prepared = await prepareRecordSearch(filesystem, kinds, period);
+  const prepared = await prepareRecordSearch(
+    filesystem,
+    kinds,
+    period,
+    related,
+  );
 
   if (query.kind === "text") {
     return {

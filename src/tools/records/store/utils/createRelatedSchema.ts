@@ -1,24 +1,10 @@
-import { array, check, minLength, pipe, string } from "valibot";
+import { array, minLength, pipe } from "valibot";
 
-import { parseRecordId } from "#tools/records/store/ids";
-import type { RecordKind } from "#tools/records/store/types";
+import { createRecordIdSchema } from "#tools/records/store/ids";
 
 /**
  * The schema of the `related` key of a kind declaring `related`.
  */
-export function createRelatedSchema({
-  namespace,
-}: Pick<RecordKind, "namespace">) {
-  return pipe(
-    array(
-      pipe(
-        string(),
-        check(
-          (id) => parseRecordId(id)?.namespace === namespace,
-          `expected an ID as ${namespace}-xxxxxx, 6 hex characters`,
-        ),
-      ),
-    ),
-    minLength(1, "expected IDs"),
-  );
+export function createRelatedSchema() {
+  return pipe(array(createRecordIdSchema()), minLength(1, "expected IDs"));
 }

@@ -62,7 +62,7 @@ export default function (host: CommandHost, kind: WorkLogKind) {
         default: run,
       } = await import("#bin/metalbrain/backlog/actions/wait.ts");
 
-      return run.bind(undefined, host, kind);
+      return run.bind(undefined, host);
     },
     parse(ids, { on, why, questions, read }, _invocation) {
       return [

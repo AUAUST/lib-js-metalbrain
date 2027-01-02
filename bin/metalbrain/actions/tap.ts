@@ -1,4 +1,3 @@
-import { createRecordKindResolver } from "#tools/records/kinds";
 import { tapRecords } from "#tools/records/store";
 import type { CommandHost } from "#workflows/commands";
 
@@ -6,7 +5,6 @@ export default async function (
   host: CommandHost,
   ids: readonly string[],
   note: string | undefined,
-  kindName: string,
 ): Promise<void> {
   const project = await host.loadProject();
 
@@ -14,16 +12,11 @@ export default async function (
 
   const wordCaps = await project.loadWordCaps();
 
-  await tapRecords(
-    filesystem,
-    ids,
-    createRecordKindResolver(await host.loadRecordKinds(), kindName),
-    {
-      note,
-      noteCap: wordCaps.logEntry,
-      optionsOf: (kind) => project.loadRecordOptions(kind),
-    },
-  );
+  await tapRecords(filesystem, await host.loadRecordKinds(), ids, {
+    note,
+    noteCap: wordCaps.logEntry,
+    optionsOf: async (kind) => project.loadRecordOptions(kind),
+  });
 
   await project.settle();
 }

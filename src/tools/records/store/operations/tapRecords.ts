@@ -4,26 +4,27 @@ import { findRecords } from "#tools/records/store/operations/findRecords.ts";
 import { tapRecord } from "#tools/records/store/operations/tapRecord.ts";
 import { checkTapNote } from "#tools/records/store/utils/checkTapNote.ts";
 import { formatRecordTime } from "#tools/records/store/utils/formatRecordTime.ts";
+import { throwViolations } from "#tools/records/store/utils/throwViolations.ts";
 import type { Filesystem } from "#project/files";
 import type {
   LocatedRecord,
   RecordKind,
-  RecordWriteOptions,
+  RecordOptionsLoader,
 } from "#tools/records/store/types";
 
 /**
  * Stages one tap at the current time, with `note` when given, on every entry
- * `givens` name, each tapped as `tapRecord` taps it, once `findRecords` has found
- * all of them in the kind `kindOf` gives for each ID.
+ * `givens` name, each tapped as `tapRecord` taps it, once `findRecords` has
+ * found all of them in `kinds`.
  *
  * @returns The tapped entries, in argument order.
  * @throws {Error} When the note is not one line within `noteCap` words, or
- * `findRecords` fails on any ID or its kind takes no taps, staging nothing.
+ * `findRecords` fails on any ID or a kind takes no taps, staging nothing.
  */
 export async function tapRecords(
   filesystem: Filesystem,
+  kinds: readonly RecordKind[],
   givens: readonly string[],
-  kindOf: (given: string) => RecordKind,
   {
     note,
     noteCap,
@@ -31,7 +32,7 @@ export async function tapRecords(
   }: {
     note: string | undefined;
     noteCap: number;
-    optionsOf(kind: RecordKind): Promise<RecordWriteOptions>;
+    optionsOf: RecordOptionsLoader;
   },
 ): Promise<readonly LocatedRecord[]> {
   if (note !== undefined) {
@@ -40,17 +41,18 @@ export async function tapRecords(
 
   const located = await findRecords(
     filesystem,
+    kinds,
     givens,
-    (given) => {
-      const kind = kindOf(given);
-
-      if (kind.taps !== true) {
-        throw new Error(`The ${kind.name} records take no taps: ${given}`);
-      }
-
-      return kind;
-    },
     "No entry was tapped:",
+  );
+
+  throwViolations(
+    "No entry was tapped:",
+    located
+      .filter(({ kind }) => kind.taps !== true)
+      .map(({ kind, found }) => {
+        return `The ${kind.name} records take no taps: ${found.id}`;
+      }),
   );
 
   const options = await Promise.all(

@@ -78,7 +78,7 @@ async function search(
   const {
     relaxed,
     entries,
-  } = await searchRecords(filesystem, kinds, query, period);
+  } = await searchRecords(filesystem, kinds, query, period, recordKinds);
 
   const end = offset + limit;
 

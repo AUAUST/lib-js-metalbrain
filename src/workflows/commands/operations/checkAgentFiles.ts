@@ -48,21 +48,13 @@ function readingInstructions(
 
 const runs: Readonly<Record<AgentFileCheck, CheckRun>> = {
   async "records"(source) {
-    const violations: string[] = [];
-
-    for (const kind of await loadRecordKinds(source)) {
-      violations.push(
-        ...(await findRecordViolations(
-          source.filesystem,
-          kind,
-          await resolveRecordWriteOptions(source, kind),
-        )),
-      );
-    }
-
     throwViolations(
       "Agent records depart from their file schemas:",
-      violations,
+      await findRecordViolations(
+        source.filesystem,
+        await loadRecordKinds(source),
+        async (kind) => resolveRecordWriteOptions(source, kind),
+      ),
     );
   },
   "table-cells": readingInstructions(async ({ filesystem }, { agents }) => {

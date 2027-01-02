@@ -177,7 +177,7 @@ describe("metalbrain merge", { timeout: binaryTimeout }, () => {
         "FR-0b0b0b,FR-0c0c0c",
         "FR-0a0a0a",
       ),
-    ).rejects.toThrow('"FR-0b0b0b,FR-0c0c0c": expected a friction entry ID');
+    ).rejects.toThrow('"FR-0b0b0b,FR-0c0c0c": expected an entry ID');
 
     expect(project.read(".ai/friction.yml")).toBe(before);
   });

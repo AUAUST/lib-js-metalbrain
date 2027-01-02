@@ -47,6 +47,7 @@ describe("record core", () => {
 
     const id = await addRecord(
       filesystem,
+      [notes],
       notes,
       "tools",
       { subject: "Seen in acme/app", tried: ["one"] },
@@ -67,25 +68,25 @@ describe("record core", () => {
 
     await updateRecord(
       filesystem,
-      notes,
+      [notes],
       id,
       {
         values: { tried: ["two"] },
         unset: [],
       },
-      refusing,
+      () => Promise.resolve(refusing),
     );
 
     await expect(
       updateRecord(
         filesystem,
-        notes,
+        [notes],
         id,
         {
           values: { tried: ["acme/app"] },
           unset: [],
         },
-        refusing,
+        () => Promise.resolve(refusing),
       ),
     ).rejects.toThrow("refused");
 
@@ -115,6 +116,7 @@ describe("record core", () => {
 
     const id = await addRecord(
       filesystem,
+      [notes],
       notes,
       "tools",
       {

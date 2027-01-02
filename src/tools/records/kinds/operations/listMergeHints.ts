@@ -23,7 +23,9 @@ export async function listMergeHints(
   id: string,
   { keywords = [] }: { keywords?: readonly string[] } = {},
 ): Promise<string[]> {
-  const { entry, group } = await findRecord(filesystem, kind, id);
+  const {
+    found: { entry, group },
+  } = await findRecord(filesystem, [kind], id);
 
   const text = Object.keys(kind.fields)
     .flatMap((key) => {

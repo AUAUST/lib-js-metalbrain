@@ -1,10 +1,8 @@
 import { relateRecords } from "#tools/records/store";
-import type { WorkLogKind } from "#tools/records/logs";
 import type { CommandHost } from "#workflows/commands";
 
 export default async function (
   host: CommandHost,
-  kind: WorkLogKind,
   id: string,
   others: readonly string[],
 ): Promise<void> {
@@ -12,10 +10,10 @@ export default async function (
 
   await relateRecords(
     project.filesystem,
-    kind,
+    await host.loadRecordKinds(),
     id,
     others,
-    await project.loadRecordOptions(kind),
+    async (kind) => project.loadRecordOptions(kind),
   );
 
   await project.settle();

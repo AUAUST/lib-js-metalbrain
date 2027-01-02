@@ -12,17 +12,17 @@ export default async function (
 ): Promise<void> {
   const project = await host.loadProject();
 
-  const kind = findNamedRecordKind(await host.loadRecordKinds(), name);
+  const kinds = await host.loadRecordKinds();
 
   await updateRecord(
     project.filesystem,
-    kind,
+    kinds,
     id,
     {
-      values: pickRecordValues(kind, options),
+      values: pickRecordValues(findNamedRecordKind(kinds, name), options),
       unset: isArray(options.unset) ? options.unset.filter(isString) : [],
     },
-    await project.loadRecordOptions(kind),
+    async (kind) => project.loadRecordOptions(kind),
   );
 
   await project.settle();

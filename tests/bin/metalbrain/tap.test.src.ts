@@ -214,11 +214,13 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     expect(
       await findRecordViolations(
         createStagingFilesystem(project.root),
-        friction,
-        {
-          wordCap: 200,
-          citations: citeAnything,
-          disclosure: discloseAnything,
+        [friction],
+        () => {
+          return Promise.resolve({
+            wordCap: 200,
+            citations: citeAnything,
+            disclosure: discloseAnything,
+          });
         },
       ),
     ).toEqual([]);

@@ -105,7 +105,7 @@ describe("metalbrain show", { timeout: binaryTimeout }, () => {
       "└ FR-08d2e7 git add",
       "  tried: ran it",
       "  stopped: reran",
-      "Not printed:\n- No open friction entry FR-ffffff: closed, or never recorded here; find open entries with `pnpm metalbrain friction search <keyword>`",
+      "Not printed:\n- No open entry FR-ffffff: closed, or never recorded here; find open entries with `pnpm metalbrain search <keyword>`",
     ]);
 
     expect(process.exitCode).toBeUndefined();

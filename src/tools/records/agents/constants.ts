@@ -75,9 +75,15 @@ export const recordInstructions = freeze([
     body: {
       text: "rules/agent-records",
       slots: {
-        debt: {
+        "debt": {
           kind: "condition",
           test: { kind: "file", file: ".claude/rules/debt.md" },
+        },
+        "declared-logs": {
+          kind: "fact",
+          package: metalbrainPackage,
+          name: "declared-logs",
+          join: "lines",
         },
       },
     },

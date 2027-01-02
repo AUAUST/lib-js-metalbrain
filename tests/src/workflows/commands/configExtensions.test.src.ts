@@ -187,7 +187,7 @@ describe("the packages metalbrain's config lists", () => {
         },
       },
       instructions: {
-        version: "2.3",
+        version: "2.4",
         entries: [
           rule,
           {
@@ -232,7 +232,7 @@ describe("the packages metalbrain's config lists", () => {
           },
         },
         instructions: {
-          version: "2.3",
+          version: "2.4",
           entries: [
             rule,
             {
@@ -681,7 +681,7 @@ describe("what a package installed", () => {
     });
 
     const { found, failures } = await sync({
-      instructions: { version: "2.3", entries: [entry] },
+      instructions: { version: "2.4", entries: [entry] },
       files: before,
     });
 

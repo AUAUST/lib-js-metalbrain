@@ -11,10 +11,10 @@ import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { HookGuards } from "#workflows/config";
 
-function createGatedProject() {
+function createGatedProject(config: object = {}) {
   const project = createTemporaryProject({
     ".gitignore": ".ai/stats/\n",
-    ".config/metalbrain.mjs": "export default {};",
+    ".config/metalbrain.mjs": `export default ${JSON.stringify(config)};`,
     "src/a.ts": "a\n",
     "src/b.ts": "b\n",
   });
@@ -106,8 +106,8 @@ function createGatedProject() {
   };
 }
 
-function createGatedCheckout() {
-  const gated = createGatedProject();
+function createGatedCheckout(config?: object) {
+  const gated = createGatedProject(config);
 
   return { ...gated, commit: commitProject(gated.project).commit };
 }
@@ -170,6 +170,35 @@ test("a run that changed only records and reports, or committed its files, stops
     project.write(".ai/friction.yml", "entries: []\n");
     project.write(".ai/backlog/gate.yml", "entries: []\n");
     project.write(".ai/reports/agent.md", "Report\n");
+  });
+
+  expect(await agent.stop()).toBeUndefined();
+  expect(listGated()).toBeUndefined();
+});
+
+test("a run that changed only a declared log's files stops", async () => {
+  const { project, createAgent, listGated } = createGatedCheckout({
+    logs: [
+      {
+        kind: "observation",
+        name: "finding",
+        prefix: "FD",
+        purpose: "Seen.",
+      },
+      {
+        kind: "work",
+        name: "claim",
+        prefix: "CL",
+        purpose: "Owed.",
+      },
+    ],
+  });
+
+  const agent = createAgent("agent");
+
+  await agent.shell(() => {
+    project.write(".ai/finding.yml", "entries: []\n");
+    project.write(".ai/claim/owed.yml", "entries: []\n");
   });
 
   expect(await agent.stop()).toBeUndefined();

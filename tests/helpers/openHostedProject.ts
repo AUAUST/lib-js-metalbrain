@@ -5,6 +5,7 @@ import { openProject } from "@auaust/metalbrain/hosting/v1";
 import { createHostFilesystem } from "#tests/doubles/createHostFilesystem.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import type { LogDeclaration } from "#instructions";
 
 /**
  * Opens a project linking metalbrain, whose config states what is given, as a
@@ -19,6 +20,7 @@ export async function openHostedProject(
     readonly codeFiles?: readonly string[];
     readonly github?: object;
     readonly extensions?: readonly string[];
+    readonly logs?: readonly LogDeclaration[];
   } = {},
   files: Readonly<Record<string, string>> = {},
 ) {

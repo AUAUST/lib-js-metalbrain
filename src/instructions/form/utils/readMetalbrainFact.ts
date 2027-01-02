@@ -19,6 +19,7 @@ export function readMetalbrainFact(
     profile,
     agents,
     guides,
+    logs,
     renderAgentLimits,
   }: {
     /**
@@ -45,6 +46,10 @@ export function readMetalbrainFact(
      * The name of each guide reaching the project.
      */
     readonly guides: readonly string[];
+    /**
+     * A line on each log the project or a package it lists declares.
+     */
+    readonly logs: readonly string[];
     /**
      * Writes the table of the agents `agent-limits` holds.
      */
@@ -78,6 +83,10 @@ export function readMetalbrainFact(
 
     case "guides": {
       return guides;
+    }
+
+    case "declared-logs": {
+      return logs;
     }
 
     case "word-caps": {

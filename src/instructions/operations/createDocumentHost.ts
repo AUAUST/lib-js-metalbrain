@@ -35,6 +35,7 @@ export function createDocumentHost(
     instructions,
     filesystem,
     listInstalled,
+    logs,
     renderAgentLimits,
   }: {
     readonly profile: MetalbrainProfile;
@@ -44,6 +45,10 @@ export function createDocumentHost(
      * The references of the instructions installed, every active one without it.
      */
     listInstalled?: (() => Promise<ReadonlySet<string>>) | undefined;
+    /**
+     * A line on each log the project or a package it lists declares.
+     */
+    readonly logs: readonly string[];
     renderAgentLimits(agents: readonly AgentEntry[]): string;
   },
   {
@@ -136,6 +141,7 @@ export function createDocumentHost(
         profile,
         agents,
         guides,
+        logs,
         renderAgentLimits,
       });
     },

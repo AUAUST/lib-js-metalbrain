@@ -40,6 +40,7 @@ export function createDefinedEntry(
             profile,
             agents: [],
             guides: [],
+            logs: [],
             renderAgentLimits: refuseTable,
           }) ?? []);
     });

@@ -143,7 +143,7 @@ describe("the facts a package declares", () => {
     [
       "the fact",
       {
-        version: "2.3",
+        version: "2.4",
         entries: [{ ...folder, holds: "later" }, globs, rule],
       },
     ],

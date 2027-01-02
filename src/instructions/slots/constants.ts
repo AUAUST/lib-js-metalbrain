@@ -266,7 +266,7 @@ export const instructionContribution: StandardSchemaV1<
 /**
  * Version of the instruction contract that definitions are written in.
  */
-export const instructionVersion = "2.2";
+export const instructionVersion = "2.3";
 
 /**
  * The `agents.instructions` slot, for any extension opening it to state as is,

@@ -70,6 +70,10 @@ export const metalbrainFacts = freeze({
     holds: "texts",
     isOptional: true,
   },
+  "declared-logs": {
+    holds: "texts",
+    isOptional: true,
+  },
   "word-caps": {
     holds: "text",
     args: wordCapKinds,

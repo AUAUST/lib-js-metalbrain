@@ -11,7 +11,8 @@ import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { recordFiles } from "#tools/records/kinds/constants";
+import { listRecordFiles } from "#tools/records/kinds";
+import { recordKinds } from "#tools/records/kinds/constants";
 import { friction } from "#tools/records/logs/constants";
 import { findRecordViolations } from "#tools/records/store";
 
@@ -33,7 +34,7 @@ function createProject() {
     "package.json": JSON.stringify({ type: "module", name: "project" }),
     ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
-    ".gitattributes": recordFiles
+    ".gitattributes": listRecordFiles(recordKinds)
       .map((file) => {
         return `/${file} merge=union\n`;
       })

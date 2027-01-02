@@ -1,9 +1,12 @@
 import { cache } from "@auaust/toolkit/function";
 
 import { createFragmentRenderer, listPlacedGlobs } from "#runtimes";
+import { recordKinds } from "#tools/records/kinds/constants";
+import { describeLog } from "#tools/records/logs";
 import { loadInstructionRegistry } from "#workflows/commands/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainProfile } from "#workflows/commands/operations/loadMetalbrainProfile.ts";
 import { loadOwnFillers } from "#workflows/commands/operations/loadOwnFillers.ts";
+import { loadRecordKinds } from "#workflows/commands/operations/loadRecordKinds.ts";
 import type { FragmentRenderer } from "#instructions";
 import type { ProjectSource } from "#workflows/commands/ports";
 
@@ -14,12 +17,14 @@ async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
     fillers,
     { instructionFiles },
     runtimes,
+    kinds,
   ] = await Promise.all([
     loadMetalbrainProfile(source),
     loadInstructionRegistry(source),
     loadOwnFillers(source),
     source.loadAgents(),
     source.loadRuntimes(),
+    loadRecordKinds(source),
   ]);
 
   return createFragmentRenderer({
@@ -27,6 +32,7 @@ async function buildRenderer(source: ProjectSource): Promise<FragmentRenderer> {
     instructions,
     fillers,
     filesystem: source.filesystem,
+    logs: kinds.slice(recordKinds.length).map(describeLog),
     instructionFiles: [...instructionFiles, ...listPlacedGlobs(runtimes)],
   });
 }

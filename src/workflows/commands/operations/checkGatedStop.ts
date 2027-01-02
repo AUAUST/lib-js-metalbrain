@@ -5,28 +5,26 @@ import {
 } from "#foundation/filesystem";
 import { handoffsDirectory, reportsDirectory } from "#instructions/constants";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
-import { recordFiles } from "#tools/records/kinds/constants";
+import { listRecordFiles } from "#tools/records/kinds";
+import { loadRecordKinds } from "#workflows/commands/operations/loadRecordKinds.ts";
 import type { HookEvents } from "#hooks";
-import type { Directory } from "#types";
+import type { ProjectSource } from "#workflows/commands/ports";
 import type { HookGuards } from "#workflows/config";
 
-/**
- * The agents' records and working files, which no code reads.
- */
-const isAgentFile = createGlobMatcher([
-  ...recordFiles,
-  ...[handoffsDirectory, issueDraftsDirectory, reportsDirectory].map(
-    (directory) => `${directory}**`,
-  ),
-]);
+const workingFiles = [
+  handoffsDirectory,
+  issueDraftsDirectory,
+  reportsDirectory,
+].map((directory) => `${directory}**`);
 
 /**
- * Why the host refuses the run to stop over the files it changed in the project at
- * `root`, agents' records and working files aside; it is not asked without any.
+ * Why the host refuses the run to stop over the files it changed in `source`'s
+ * project, agents' records and working files aside, which no code reads; it is
+ * not asked without any.
  */
 export async function checkGatedStop(
   { checkStop }: HookGuards,
-  root: Directory,
+  source: Pick<ProjectSource, "loadAgents" | "loadContributedLogs" | "root">,
   { directory, run, listChangedFiles }: HookEvents["stop"]["moment"],
 ): Promise<string | undefined> {
   if (checkStop === undefined) {
@@ -34,6 +32,17 @@ export async function checkGatedStop(
   }
 
   const changed = await listChangedFiles();
+
+  if (changed.length === 0) {
+    return;
+  }
+
+  const { root } = source;
+
+  const isAgentFile = createGlobMatcher([
+    ...listRecordFiles(await loadRecordKinds(source)),
+    ...workingFiles,
+  ]);
 
   const files = changed.filter((file) => {
     return !isWithin(root, file) || !isAgentFile(relativeWithin(root, file));

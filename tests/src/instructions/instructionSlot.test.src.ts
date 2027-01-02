@@ -119,7 +119,7 @@ test("an entry holding an unknown part is refused, naming metalbrain to update",
     },
   };
 
-  expect(() => readContribution("2.3", [later])).toThrow(
+  expect(() => readContribution("2.4", [later])).toThrow(
     /body\.slots\.x\.kind.*Update @auaust\/metalbrain\./u,
   );
 });

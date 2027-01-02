@@ -87,11 +87,9 @@ export function createHostAnswers({
         return async (moment) => {
           const directory = resolveHookDirectory(moment.directory);
 
-          const { root } = await loadSource(directory);
-
           const reason = await checkGatedStop(
             await loadGuards(directory),
-            root,
+            await loadSource(directory),
             { ...moment, directory },
           );
 

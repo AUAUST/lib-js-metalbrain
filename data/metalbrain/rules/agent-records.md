@@ -9,6 +9,14 @@ Each record but debt goes to its log through `pnpm metalbrain <log> add --subjec
 
 In doubt on a lapse or `missing`, record it.
 
+{{#declared-logs}}
+
+Logs declared for this project, each command's options in its `--help`:
+
+- {{declared-logs}}
+
+{{/declared-logs}}
+
 - Write each record and backlog entry yourself once you find it, before telling anyone, naming where, any still due before your final report or turn's end, ahead of any closing step your harness asks for; never ask or await review, whatever your role, mode or brief. Record only in the current repository, reporting what you notice elsewhere.
 - Read and change the logs and the backlog only through their commands, each field in few words, so mentions of one subject match. Add without searching first, passing `--keywords` with the subject's other names where a duplicate may use them; follow what `add` prints when an entry it lists records the same, or tap one you know does, either with a `--note` of what it lacks.
 - Before weighing a solution, search `discarded` for it; report as a candidate each subject `stats` flags, with its entry count and needs.

@@ -483,6 +483,40 @@ test("a text naming a private repository is refused", async () => {
   ).toBeUndefined();
 });
 
+test("the files of the logs a project declares are listed once it is given", async () => {
+  const { project } = await openHostedProject({
+    logs: [
+      {
+        kind: "observation",
+        name: "finding",
+        prefix: "FD",
+        purpose: "Seen.",
+      },
+      {
+        kind: "work",
+        name: "claim",
+        prefix: "CL",
+        purpose: "Owed.",
+      },
+    ],
+  });
+
+  const own = await listFiles();
+
+  const declared = await listFiles(project);
+
+  expect(declared).toEqual(
+    own.map((file) => {
+      return file.name === "records"
+        ? {
+            ...file,
+            globs: [...file.globs, ".ai/finding.yml", ".ai/claim/*.yml"],
+          }
+        : file;
+    }),
+  );
+});
+
 test("what needs no project is given as plain data", async () => {
   expect(await listAgents()).toContainEqual(
     expect.objectContaining({ name: "claude", shellVariable: "CLAUDECODE" }),
@@ -507,7 +541,7 @@ test("what needs no project is given as plain data", async () => {
   const slots = await getContributionSlots();
 
   expect(slots["agents.instructions"]).toMatchObject({
-    version: "2.2",
+    version: "2.3",
     package: { name: "@auaust/metalbrain" },
   });
 

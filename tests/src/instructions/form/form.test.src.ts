@@ -72,6 +72,7 @@ function createHost(
           };
         }),
         guides: [],
+        logs: [],
         renderAgentLimits: (agents) => agents.map(({ name }) => name).join(),
       });
     },

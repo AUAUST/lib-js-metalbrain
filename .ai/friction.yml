@@ -654,3 +654,8 @@ entries:
     tried: expecting undefined once a command removed the file
     stopped: ENOENT; expected the throw instead
     created: 2027-01-02T02:25:19Z
+  - id: FR-205f1a
+    subject: scratch create given the copy path instead of the scratchpad
+    tried: A path to create, then a quoted variable
+    stopped: ENOENT and a hook refusal; passed the scratchpad itself as a literal
+    created: 2027-01-02T02:36:11Z

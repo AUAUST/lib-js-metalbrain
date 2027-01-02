@@ -67,6 +67,7 @@ export function createFragmentRenderer({
   fillers: contributed,
   filesystem,
   instructionFiles,
+  logs,
 }: {
   profile: MetalbrainProfile;
   instructions: InstructionRegistry;
@@ -77,6 +78,10 @@ export function createFragmentRenderer({
    * a document's installation reads; every active one counts without them.
    */
   instructionFiles?: Globs | undefined;
+  /**
+   * A line on each log the project or a package it lists declares.
+   */
+  logs: readonly string[];
 }): FragmentRenderer {
   const fillers: BlockFillers = {
     ...contributed,
@@ -153,6 +158,7 @@ export function createFragmentRenderer({
             return listInstalledReferences({ filesystem, instructionFiles });
           })
         ),
+        logs,
         renderAgentLimits,
       },
       skill,

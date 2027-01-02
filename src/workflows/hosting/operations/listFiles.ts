@@ -8,19 +8,31 @@ import { metalbrainStateDirectory } from "#project/workspace/constants";
 import { locateGithubSnapshot } from "#tools/github";
 import { issueDraftsDirectory } from "#tools/planning/reads/constants";
 import { scratchpadFile } from "#tools/records/backlog/constants";
-import { recordFiles } from "#tools/records/kinds/constants";
-import type { MetalbrainFile } from "#workflows/hosting/types";
+import { listRecordFiles } from "#tools/records/kinds";
+import { recordKinds } from "#tools/records/kinds/constants";
+import { loadRecordKinds } from "#workflows/commands";
+import { openedProjects } from "#workflows/hosting/services/openedProjects.ts";
+import type { HostedProject, MetalbrainFile } from "#workflows/hosting/types";
 
 /**
  * The files metalbrain keeps in a project beside its instruction files, whether
- * a given project has them or not. Its generated rules, which depend on the
- * project, are those `listGeneratedRules` answers.
+ * a given project has them or not, the logs `project` declares included when
+ * it is given. Its generated rules, which depend on the project, are those
+ * `listGeneratedRules` answers.
+ *
+ * @throws {Error} When `project` declares a log under what is already taken.
  */
-export function listFiles(): Promise<readonly MetalbrainFile[]> {
-  return Promise.resolve([
+export async function listFiles(
+  project?: HostedProject,
+): Promise<readonly MetalbrainFile[]> {
+  const kinds = project === undefined
+    ? recordKinds
+    : await loadRecordKinds(openedProjects.read(project));
+
+  return [
     {
       name: "records",
-      globs: recordFiles,
+      globs: listRecordFiles(kinds),
       local: false,
       recordsCheckOnly: true,
     },
@@ -68,5 +80,5 @@ export function listFiles(): Promise<readonly MetalbrainFile[]> {
       local: true,
       recordsCheckOnly: false,
     },
-  ]);
+  ];
 }

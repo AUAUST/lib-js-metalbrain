@@ -13,6 +13,8 @@ import { recordKinds } from "#tools/records/kinds/constants";
 import { checkAgentFiles } from "#workflows/commands";
 import { createConfigProvider } from "#workflows/commands/adapters/createConfigProvider.ts";
 import { commandNames, ownPaths } from "#workflows/commands/constants";
+import { loadFragmentRenderer } from "#workflows/commands/operations/loadFragmentRenderer.ts";
+import { loadInstructionRegistry } from "#workflows/commands/operations/loadInstructionRegistry.ts";
 import { listFiles } from "#workflows/hosting";
 
 const findings = {
@@ -42,6 +44,33 @@ function createProject(logs: readonly unknown[], files = {}) {
   mockCwd(project.root);
 
   return project;
+}
+
+/**
+ * The agent records rule as the project installs it.
+ */
+async function renderRecordsRule() {
+  const provider = createConfigProvider({
+    loadFallback: () => Promise.reject(new Error("No config")),
+    getReporter: createTestReporter,
+  });
+
+  const source = await provider.load(undefined, { validated: false });
+
+  const [registry, renderer] = await Promise.all([
+    loadInstructionRegistry(source),
+    loadFragmentRenderer(source),
+  ]);
+
+  const rule = registry.find(({ reference }) => {
+    return reference.endsWith("rules/agent-records.md");
+  });
+
+  if (rule?.text === undefined) {
+    throw new Error("No agent records rule");
+  }
+
+  return renderer.renderText(rule.text);
 }
 
 async function run(...args: string[]) {
@@ -273,6 +302,23 @@ describe("a log a listed package declares", { timeout: binaryTimeout }, () => {
     expect(project.read(".ai/finding.yml")).toContain("FD-");
 
     await expect(run("search", "deposit")).resolves.toContain("CL-");
+  });
+
+  test("has its line in the agent records rule, beside the config's", async () => {
+    createListing([claims], [findings]);
+
+    const rule = await renderRecordsRule();
+
+    expect(rule).toContain(
+      [
+        "- **`finding`**: What trials showed. Closed on `published` (its result is public).",
+        "- **`claim`**: What others claim. Categories: `pnpm metalbrain claim categories`. Closed on `settled` (both sides agreed).",
+      ].join("\n"),
+    );
+
+    createProject([]);
+
+    await expect(renderRecordsRule()).resolves.not.toContain("Logs declared");
   });
 
   test("is left out by the project's choice", async () => {
